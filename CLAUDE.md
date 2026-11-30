@@ -36,7 +36,7 @@ Lingua del progetto: italiano (documentazione, messaggi all'utente, nomi degli s
 - Se una modifica tocca un formato di scambio, il confine tra componenti, la struttura del repository o una scelta già registrata, **non procedere in silenzio**: proporre una nuova decisione con il modello di `docs/decisioni/README.md` e segnalarla all'utente. Le decisioni accettate non si riscrivono: si sostituiscono con una nuova, cambiando solo la riga di stato della vecchia.
 - Le decisioni interne a un componente vanno in `docs/<componente>/` insieme a specifiche e piani di quel componente (non in `docs/superpowers/`).
 - Codice, README e decisioni cambiano nello stesso commit/PR: se il codice cambia un formato, la stessa PR aggiorna README e decisione.
-- Tutto entra tramite Pull Request rivista dagli altri membri (decisioni 0001, 0006 e 0007). Guida pratica per aprire, rivedere e unire le PR: `docs/guida-pull-request.md`.
+- Tutto entra tramite Pull Request approvata da un altro membro, che poi la unisce (decisioni 0001, 0006, 0007 e 0008). Guida pratica per aprire, rivedere e unire le PR: `docs/guida-pull-request.md`.
 
 ## Architettura prevista
 

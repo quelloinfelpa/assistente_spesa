@@ -19,8 +19,11 @@ Appunti di Emanuele Oi su `agente/` e `mcp_prodotti/`, aggiornati a ogni passo s
 | Python 3.14 con uv (`pyproject.toml` + `uv.lock` per componente) e pytest | versione stabile e supportata a lungo; versioni bloccate per un build riproducibile su macchina pulita | [0010](../decisioni/0010-stack-agente-e-mcp-prodotti.md) |
 | LangGraph per l'agente, modello via `langchain-openai` verso LM Studio | grafo esplicito (modello → strumenti → arresto) e limite di iterazioni come parametro, invece di un ciclo da costruire a mano | [0010](../decisioni/0010-stack-agente-e-mcp-prodotti.md) |
 | `langchain-mcp-adapters` come client MCP | si collega ai due server e converte gli strumenti MCP in strumenti LangGraph con poche righe | [0010](../decisioni/0010-stack-agente-e-mcp-prodotti.md) |
-| FastMCP dell'SDK ufficiale `mcp` per il server | parametri tipizzati dai type hint, trasporto HTTP incluso, libreria ufficiale | [0010](../decisioni/0010-stack-agente-e-mcp-prodotti.md) |
+| FastMCP dell'SDK ufficiale `mcp` per il server (in `mcp` 2.x si chiama `MCPServer`) | parametri tipizzati dai type hint, trasporto HTTP incluso, libreria ufficiale | [0010](../decisioni/0010-stack-agente-e-mcp-prodotti.md) |
 | Trasporto streamable HTTP su `/mcp` | i server stanno in container diversi dall'agente (niente `stdio`); SSE è deprecato | [0010](../decisioni/0010-stack-agente-e-mcp-prodotti.md) |
+| `mcp_prodotti` senza sessione (`stateless_http`) e con risposte JSON, porta 8001 | ogni richiesta è indipendente, un riavvio del container non lascia sessioni scadute; nessuno stream da gestire; si prova anche con `curl` | interna al componente (README di `mcp_prodotti`) |
+| Errori del contratto nel JSON con `isError` falso; eccezioni impreviste → `errore_interno` | il modello riceve codice e messaggio intatti; il server non cade per un errore in uno strumento | [0009](../decisioni/0009-formato-strumenti-prodotti.md) |
+| Scheletro prima della logica vera: formato e validazione definitivi, dati fissi | il sistema completo si monta presto (pianificazione, "prima finto, poi vero"); nello scheletro gli allergeni sono sempre `non verificabile`, mai `assente` | pianificazione |
 | FastAPI per l'API dell'agente | formato deciso da noi nel contratto con Carlo, streaming possibile; LangGraph Server imporrebbe formato e stato propri | [0010](../decisioni/0010-stack-agente-e-mcp-prodotti.md) |
 
 ## Limiti noti
@@ -31,7 +34,7 @@ Appunti di Emanuele Oi su `agente/` e `mcp_prodotti/`, aggiornati a ogni passo s
 | Un prodotto con ingredienti compilati ma allergeni non etichettati in Open Food Facts risulta `assente` | falso "assente" dovuto ai dati di origine | regola prudente + `avviso`; `campo` e `motivo` mostrano da dove viene l'esito | da definire |
 | La tabella degli allergeni copre solo i sinonimi elencati | un sinonimo non previsto dà `non verificabile` | errore sul lato prudente; la tabella si estende senza cambiare formato | da definire |
 | Ricerca per nome come sottostringa | nomi scritti diversamente dal catalogo non si trovano | `troppe_corrispondenze` / `nessun_prodotto` portano l'agente a chiedere chiarimenti | da definire |
-| Python 3.14 scelto senza verificare in anticipo i pacchetti precompilati delle dipendenze | il build dell'immagine potrebbe fallire o dover compilare | se succede, passaggio a 3.13 con una nuova decisione (0010) | — |
+| Python 3.14 scelto senza verificare in anticipo i pacchetti precompilati delle dipendenze | il build dell'immagine potrebbe fallire o dover compilare | verificato per `mcp_prodotti` (30/11): l'immagine `python:3.14-slim`, senza compilatori, si costruisce; resta da verificare per `agente` | — |
 
 ## Domande probabili
 
@@ -44,6 +47,9 @@ Appunti di Emanuele Oi su `agente/` e `mcp_prodotti/`, aggiornati a ogni passo s
 - **Perché non c'è un "migliore" per le proteine?** Decidere se più proteine sia meglio è un giudizio nutrizionale, fuori dal perimetro di uno strumento deterministico.
 - **Perché LangGraph e non un ciclo scritto a mano?** Il ciclo modello/strumenti diventa un grafo esplicito: un nodo chiama il modello, un nodo esegue gli strumenti, un arco condizionale decide se fermarsi (nessuna chiamata a strumenti) o continuare; il numero massimo di iterazioni è un parametro dell'esecuzione. Un ciclo a mano avrebbe richiesto di scrivere e spiegare tutto questo da zero.
 - **Perché streamable HTTP?** Agente e server MCP sono in container diversi: `stdio` funziona solo se il client avvia il server come processo figlio. SSE era il trasporto HTTP precedente ed è deprecato nella specifica MCP. Streamable HTTP è quello attuale ed è supportato sia dal server (FastMCP) sia dal client (`langchain-mcp-adapters`).
+
+- **Come provate il server senza l'agente?** I test usano il client dell'SDK `mcp` collegato al server in memoria (nessuna rete): controllano nomi e parametri degli strumenti e il formato di ogni risposta. Il container si prova con lo stesso client via HTTP o con `curl`.
+- **Cosa fa lo strumento se il codice ha un bug?** L'eccezione viene registrata nel log e lo strumento risponde `errore_interno`: l'agente lo dichiara all'utente invece di ricevere un crash.
 
 ## Collegamenti con gli altri
 

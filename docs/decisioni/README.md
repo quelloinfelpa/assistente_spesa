@@ -13,7 +13,7 @@ Qui finiscono le decisioni che riguardano più di un componente o che vanno spie
 | 0005 | [Flusso Git e Conventional Commits](0005-flusso-git-e-conventional-commits.md) | sostituita da 0006 |
 | 0006 | [Flusso Git e Conventional Commits (con branch `chore/`)](0006-flusso-git-con-branch-chore.md) | accettata |
 | 0007 | [Procedura di lavoro e blocchi automatici](0007-procedura-di-lavoro-e-blocchi.md) | accettata |
-| 0008 | [Una approvazione per PR, unisce chi approva](0008-una-approvazione-per-pr.md) | accettata |
+| 0008 | [Autonomia nella propria cartella, approvazione dei coinvolti](0008-autonomia-e-approvazione-dei-coinvolti.md) | accettata |
 
 ## Modello
 

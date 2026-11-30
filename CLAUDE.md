@@ -16,18 +16,20 @@ Lingua del progetto: italiano (documentazione, messaggi all'utente, nomi degli s
 
 1. Partire da `dev` aggiornato (`git switch dev && git pull --ff-only`) e creare un branch secondo la sezione Git. Mai lavorare su `main` o `dev`.
 2. Controllare le PR aperte (`gh pr list`) e le decisioni in stato `proposta`. Se il lavoro richiesto dipende da una PR non ancora unita o da una decisione non accettata, fermarsi e dirlo all'utente invece di procedere.
-3. Verificare che il lavoro stia nella cartella di cui l'utente è responsabile (tabella in "Architettura prevista"). Se tocca la cartella di un altro, un formato di scambio o una decisione, dirlo **prima** di scrivere codice.
+3. Controllare le Issue assegnate all'utente (`gh issue list --assignee @me`): sono richieste degli altri membri.
+4. Verificare che il lavoro stia nella cartella di cui l'utente è responsabile (tabella in "Architettura prevista"). Se tocca la cartella di un altro, un contratto o una decisione, dirlo **prima** di scrivere codice (vedi "Come collaboriamo").
 
 **Prima di chiudere**
 
 1. Verificare che il lavoro funzioni (test o avvio del componente, quando esistono).
-2. Aggiornare nello stesso branch README, decisioni e `docs/<componente>/` se il lavoro li riguarda, e la sezione "Comandi" di questo file se i comandi sono cambiati.
-3. Commit secondo Conventional Commits, push del proprio branch, PR verso `dev` con gli altri membri come revisori. Riportare all'utente il link e cosa resta in attesa di approvazione.
-4. Non unire le PR, nemmeno se approvate: lo fa una persona da GitHub.
+2. Aggiornare nello stesso branch README, contratti, decisioni e `docs/<componente>/` se il lavoro li riguarda, e la sezione "Comandi" di questo file se i comandi sono cambiati.
+3. Commit secondo Conventional Commits, push del proprio branch, PR verso `dev`. Revisori: nessuno se la PR tocca solo la cartella dell'utente; altrimenti quelli chiesti da `CODEOWNERS` più chi è coinvolto. Se la PR risolve una Issue, scrivere `Chiude #n` nella descrizione.
+4. Se il lavoro richiede qualcosa a un altro membro, aprirgli una Issue assegnata (vedi "Come collaboriamo").
+5. Riportare all'utente il link alla PR e cosa resta in attesa (approvazioni, Issue aperte). Non approvare e non unire PR: lo fa una persona da GitHub.
 
 **Blocchi automatici** (non aggirarli: se scattano, cambiare branch o chiedere all'utente)
 
-- GitHub: `main` e `dev` sono protetti per tutti, amministratori compresi. Si entra solo con PR, almeno un'approvazione e conversazioni risolte; una nuova modifica annulla le approvazioni precedenti; niente force push né cancellazione; su `dev` solo storia lineare (squash merge).
+- GitHub: `main` e `dev` sono protetti per tutti, amministratori compresi. Si entra solo con PR e conversazioni risolte; su `dev` serve l'approvazione dei proprietari in `.github/CODEOWNERS` quando la PR tocca file condivisi; una nuova modifica annulla le approvazioni precedenti; niente force push né cancellazione; su `dev` solo storia lineare (squash merge).
 - Claude Code: l'hook `.claude/hooks/proteggi-branch.sh` (in `.claude/settings.json`) blocca commit, merge, push e rebase su `main` o `dev`, i push espliciti verso `main` o `dev` e l'unione di PR da riga di comando. Scatta anche se quelle parole compaiono solo nel testo del comando (per esempio nel corpo di una PR): in quel caso riformulare il testo.
 
 ## Decisioni, documentazione e storico
@@ -35,8 +37,23 @@ Lingua del progetto: italiano (documentazione, messaggi all'utente, nomi degli s
 - Prima di lavorare leggere le decisioni in `docs/decisioni/` (indice nel suo README) e il calendario in `docs/pianificazione.md`. Una decisione `accettata` vincola. Una `proposta` non vincola, ma non si scrive codice che ne dipende finché non è accettata.
 - Se una modifica tocca un formato di scambio, il confine tra componenti, la struttura del repository o una scelta già registrata, **non procedere in silenzio**: proporre una nuova decisione con il modello di `docs/decisioni/README.md` e segnalarla all'utente. Le decisioni accettate non si riscrivono: si sostituiscono con una nuova, cambiando solo la riga di stato della vecchia.
 - Le decisioni interne a un componente vanno in `docs/<componente>/` insieme a specifiche e piani di quel componente (non in `docs/superpowers/`).
-- Codice, README e decisioni cambiano nello stesso commit/PR: se il codice cambia un formato, la stessa PR aggiorna README e decisione.
-- Tutto entra tramite Pull Request approvata da un altro membro, che poi la unisce (decisioni 0001, 0006, 0007 e 0008). Guida pratica per aprire, rivedere e unire le PR: `docs/guida-pull-request.md`.
+- Codice, contratti, README e decisioni cambiano nella stessa PR: se il codice cambia un formato, la stessa PR aggiorna il contratto in `docs/contratti/` (e la decisione, se c'è).
+- Tutto entra tramite Pull Request verso `dev`, con le approvazioni descritte in "Come collaboriamo" (decisioni 0006, 0007 e 0008). Guida pratica per aprire, rivedere e unire le PR: `docs/guida-pull-request.md`.
+
+## Come collaboriamo
+
+Regola di fondo (decisione 0008): **nella propria cartella ognuno fa quello che vuole; dove c'è di mezzo qualcun altro, approva chi è coinvolto.**
+
+| Situazione | Cosa fa Claude |
+|---|---|
+| Lavoro solo nella cartella dell'utente o nel suo `docs/<componente>/` | Procede. PR senza revisori obbligatori; la unisce l'utente da GitHub. |
+| Serve un cambiamento nella cartella di un altro | Non lo fa. Apre una Issue assegnata al responsabile (`gh issue create --assignee <login>`) con cosa serve, perché ed entro quando, e lo dice all'utente. Lo fa direttamente solo se l'utente lo chiede esplicitamente, mettendo il responsabile come revisore. |
+| Serve cambiare un contratto (`docs/contratti/`) | Prepara la proposta e la fa concordare all'utente con l'altra persona coinvolta prima della PR. Nella PR aggiorna contratto, README e codice dell'utente; per il codice dell'altro, apre una Issue. GitHub chiede l'approvazione dell'altro proprietario. |
+| Serve cambiare decisioni, README, Compose, `.env.example`, `CLAUDE.md`, `.claude/` | PR con l'approvazione di uno degli altri due (GitHub la chiede); revisore preferito: chi la modifica riguarda. |
+
+Chi è coinvolto in cosa sta in `.github/CODEOWNERS`. Login GitHub: Michele Molent `quelloinfelpa`, Emanuele Oi `emanueleoi25-debug`, Carlo Giacomini `Giacooo`.
+
+Claude può aprire, aggiornare, commentare e chiudere PR e Issue (permessi in `.claude/settings.json`). Non approva PR e non le unisce: lo fanno le persone, da GitHub. Prima di chiudere una PR o una Issue di un altro membro, chiede all'utente.
 
 ## Architettura prevista
 
@@ -55,13 +72,13 @@ Flusso: interfaccia web → agente (ciclo modello/strumenti con numero massimo d
 
 ### Interfacce tra componenti
 
-Vanno concordate all'inizio e documentate nel README (requisito della consegna). Finché non sono nel README, non inventarne il formato nel codice: chiedere o proporre una bozza da approvare. Sono tre:
+Vanno concordate all'inizio e documentate (requisito della consegna). Ogni contratto sta in un file di `docs/contratti/` richiamato dal README. Finché un contratto non è stato unito, non inventarne il formato nel codice: chiedere o proporre una bozza da approvare. Sono tre:
 
-1. formato dei risultati di ricerca (`cerca_linee_guida`): per ogni passaggio almeno testo, direttiva, sezione, pagina, punteggio;
-2. formato dei prodotti (`cerca_prodotto`): codice a barre, nome, marca, Nutri-Score, valori per 100 g (energia, grassi, zuccheri, sale, proteine);
-3. formato dei messaggi tra interfaccia e agente, comprese fonti citate ed eventuale traccia degli strumenti (argomenti, esito, durata).
+1. `docs/contratti/ricerca.md`: risultati di `cerca_linee_guida` (Michele ↔ Emanuele); per ogni passaggio almeno testo, direttiva, sezione, pagina, punteggio;
+2. `docs/contratti/prodotti.md`: prodotti e allergeni (Emanuele ↔ Carlo); codice a barre, nome, marca, Nutri-Score, valori per 100 g (energia, grassi, zuccheri, sale, proteine);
+3. `docs/contratti/messaggi.md`: messaggi tra interfaccia e agente (Carlo ↔ Emanuele), comprese fonti citate ed eventuale traccia degli strumenti (argomenti, esito, durata).
 
-Chi modifica uno di questi formati aggiorna README e consumatori nello stesso commit.
+Chi modifica un contratto aggiorna nello stesso branch il file del contratto e il proprio codice, e apre una Issue per i consumatori che non sono suoi.
 
 ## Vincoli non negoziabili
 

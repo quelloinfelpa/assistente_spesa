@@ -12,4 +12,4 @@ Formati concordati tra i componenti (decisione 0008). Ogni contratto sta in un f
 |---|---|---|
 | Risultati di ricerca (`cerca_linee_guida`) | `mcp_linee_guida` → `agente` | da concordare |
 | Prodotti e allergeni (`cerca_prodotto`, `verifica_allergeni`, `confronta_prodotti`) | `mcp_prodotti` → `agente`, `web` | [`docs/contratti/prodotti.md`](docs/contratti/prodotti.md) |
-| Messaggi tra interfaccia e agente | `web` ↔ `agente` | da concordare |
+| Messaggi tra interfaccia e agente | `web` ↔ `agente` | [`docs/contratti/messaggi.md`](docs/contratti/messaggi.md) |

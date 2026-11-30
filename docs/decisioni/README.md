@@ -11,9 +11,9 @@ Qui finiscono le decisioni che riguardano più di un componente o che vanno spie
 | 0003 | [Due server MCP separati](0003-server-mcp-separati.md) | accettata |
 | 0004 | [Dati versionati e indicizzazione automatica](0004-dati-versionati-e-indicizzazione-automatica.md) | accettata |
 | 0005 | [Flusso Git e Conventional Commits](0005-flusso-git-e-conventional-commits.md) | sostituita da 0006 |
-| 0006 | [Flusso Git e Conventional Commits (con branch `chore/`)](0006-flusso-git-con-branch-chore.md) | proposta |
-| 0007 | [Procedura di lavoro e blocchi automatici](0007-procedura-di-lavoro-e-blocchi.md) | proposta |
-| 0008 | [Una approvazione per PR, unisce chi approva](0008-una-approvazione-per-pr.md) | proposta |
+| 0006 | [Flusso Git e Conventional Commits (con branch `chore/`)](0006-flusso-git-con-branch-chore.md) | accettata |
+| 0007 | [Procedura di lavoro e blocchi automatici](0007-procedura-di-lavoro-e-blocchi.md) | accettata |
+| 0008 | [Una approvazione per PR, unisce chi approva](0008-una-approvazione-per-pr.md) | accettata |
 
 ## Modello
 

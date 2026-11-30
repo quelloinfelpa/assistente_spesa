@@ -1,6 +1,6 @@
 # 0008. Una approvazione per PR, unisce chi approva
 
-- **Stato:** proposta
+- **Stato:** accettata (2026-11-30, PR della 0008)
 - **Data:** 2026-11-30
 - **Proponente:** Michele Molent
 - **Componenti coinvolti:** tutti

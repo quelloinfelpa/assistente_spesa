@@ -1,6 +1,6 @@
 # 0006. Flusso Git e Conventional Commits (con branch `chore/`)
 
-- **Stato:** proposta
+- **Stato:** accettata (2026-11-30, PR della 0008)
 - **Data:** 2026-11-24
 - **Proponente:** Michele Molent
 - **Componenti coinvolti:** tutti

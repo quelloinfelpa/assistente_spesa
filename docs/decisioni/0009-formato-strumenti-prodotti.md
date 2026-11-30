@@ -1,6 +1,6 @@
 # 0009. Formato degli strumenti di `mcp_prodotti`
 
-- **Stato:** proposta
+- **Stato:** accettata (2026-11-30, PR #8)
 - **Data:** 2026-11-30
 - **Proponente:** Emanuele Oi
 - **Componenti coinvolti:** mcp_prodotti, agente, mcp_linee_guida (struttura comune dei risultati), web (pannello degli strumenti)

@@ -1,6 +1,6 @@
 # 0007. Procedura di lavoro e blocchi automatici
 
-- **Stato:** proposta
+- **Stato:** accettata (2026-11-30, PR #7)
 - **Data:** 2026-11-24
 - **Proponente:** Michele Molent
 - **Componenti coinvolti:** tutti

@@ -1,25 +1,35 @@
 # Guida alle Pull Request
 
-Come si apre, si rivede e si unisce una PR in questo repository. Riassume le decisioni [0001](decisioni/0001-registro-decisioni-e-approvazione.md), [0006](decisioni/0006-flusso-git-con-branch-chore.md) e [0007](decisioni/0007-procedura-di-lavoro-e-blocchi.md): in caso di dubbio fanno fede quelle.
+Come si apre, si rivede e si unisce una PR in questo repository. Riassume le decisioni [0006](decisioni/0006-flusso-git-con-branch-chore.md), [0007](decisioni/0007-procedura-di-lavoro-e-blocchi.md) e [0008](decisioni/0008-autonomia-e-approvazione-dei-coinvolti.md): in caso di dubbio fanno fede quelle.
 
 ## Quante approvazioni servono
 
-| La PR tocca… | Approvazioni |
-|---|---|
-| solo la propria cartella, senza cambiare formati di scambio | almeno 1 (degli altri due) |
-| una decisione in `docs/decisioni/`, un formato di scambio o la cartella di un altro | tutti e 2 gli altri membri |
+Dipende da cosa tocca la PR:
 
-GitHub blocca il merge solo sotto la prima soglia (1 approvazione). La seconda riga è una convenzione: GitHub lascia passare il merge anche con una sola approvazione, quindi prima di unire bisogna controllare a mano.
+| La PR tocca | Approvazioni | Chi approva |
+|---|---|---|
+| solo la propria cartella e il proprio `docs/<componente>/` | nessuna | nessuno: unisci tu quando è pronta |
+| un contratto in `docs/contratti/` | una | l'altra persona coinvolta nel contratto |
+| decisioni, README, Compose, `.env.example`, `CLAUDE.md`, `.claude/`, documenti di gruppo | una | uno degli altri due (meglio quello che la modifica riguarda) |
+| la cartella di un altro | una, per accordo | il responsabile di quella cartella |
+
+GitHub sa chi deve approvare grazie a [`.github/CODEOWNERS`](../.github/CODEOWNERS): chiede la revisione in automatico e blocca il merge finché non arriva. L'unico caso che GitHub non controlla è la cartella di un altro: lì vale l'accordo nel gruppo.
 
 Le cartelle e i responsabili sono nella tabella di [0002](decisioni/0002-struttura-repository-e-responsabilita.md).
+
+## Chiedere qualcosa agli altri: le Issue
+
+Se ti serve un cambiamento nella cartella di un altro (per esempio un servizio nel Compose, un campo nel formato prodotti), non lo fai tu: apri una **Issue** su GitHub assegnata a lui, con cosa serve, perché e per quando. La chiude lui con la PR che la risolve (scrivendo `Chiude #n` nella descrizione della PR).
+
+Le modifiche ai contratti si concordano prima tra le persone coinvolte, sui canali del gruppo o in una Issue. La PR arriva quando l'accordo c'è già.
 
 ## Chi apre la PR
 
 1. Parte da `dev` aggiornato e lavora su un branch `feature/<componente>-<descrizione>`, `fix/…`, `docs/…` o `chore/…`.
-2. Apre la PR **verso `dev`** (non verso `main`) e mette gli altri due come revisori.
+2. Apre la PR **verso `dev`** (non verso `main`). I revisori obbligatori li aggiunge GitHub; se la PR tocca qualcosa che riguarda una persona precisa, la aggiunge lui.
 3. Scrive il titolo come un commit: `<tipo>(<ambito>): <descrizione>`, per esempio `feat(mcp-linee-guida): aggiunge il filtro per direttiva`. Il titolo diventa il messaggio del commit su `dev`.
-4. Nella descrizione indica cosa cambia, come l'ha verificato e se tocca formati di scambio o decisioni.
-5. Se la PR introduce una decisione, la lascia in stato `proposta`. Quando arrivano le approvazioni necessarie, aggiunge un ultimo commit che la segna `accettata (data, PR #n)` e aggiorna l'indice in `docs/decisioni/README.md`. Questo commit annulla le approvazioni (vedi sotto): basta chiedere una riapprovazione veloce.
+4. Nella descrizione indica cosa cambia, come l'ha verificato, se tocca contratti o decisioni e quali Issue chiude.
+5. Se la PR introduce una decisione già concordata, può scriverla direttamente come `accettata (data, PR #n)` e aggiornare l'indice in `docs/decisioni/README.md`.
 
 ## Chi rivede
 
@@ -35,10 +45,10 @@ Il proprio Claude Code può aiutare a rivedere (`gh pr checkout <n>` e poi chied
 
 ## Chi unisce e come
 
-- La unisce **chi l'ha aperta**, quando ha le approvazioni richieste dalla tabella e le conversazioni sono risolte.
+- La unisce **l'autore**, da GitHub, appena GitHub lo consente (approvazioni presenti se servono, conversazioni risolte).
 - Si usa **Squash and merge** (su `dev` è l'unico consentito). Controllare che il messaggio proposto sia il titolo della PR.
 - Dopo il merge si può cancellare il branch (pulsante su GitHub).
-- Claude Code non unisce le PR: l'hook glielo impedisce.
+- Claude Code apre, aggiorna, commenta e chiude PR e Issue, ma non approva e non unisce: l'hook glielo impedisce.
 
 ## Casi frequenti
 

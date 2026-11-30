@@ -16,6 +16,12 @@ Appunti di Emanuele Oi su `agente/` e `mcp_prodotti/`, aggiornati a ogni passo s
 | 14 allergeni UE con tabella di sinonimi; nome sconosciuto → `non verificabile` | la corrispondenza è codice, non giudizio del modello; "lattosio" non è un allergene e collegarlo al latte sarebbe una deduzione | [0009](../decisioni/0009-formato-strumenti-prodotti.md) |
 | `avviso` fisso inserito dal codice in ogni risultato | l'invito a verificare l'etichetta (consegna 2.5) non dipende dal prompt | [0009](../decisioni/0009-formato-strumenti-prodotti.md) |
 | `confronta_prodotti` indica il `migliore` per riga, ma non per le proteine né con valori mancanti | il confronto è del codice (deterministico); "più proteine è meglio" sarebbe un giudizio nutrizionale; un confronto incompleto non si dichiara | [0009](../decisioni/0009-formato-strumenti-prodotti.md) |
+| Python 3.14 con uv (`pyproject.toml` + `uv.lock` per componente) e pytest | versione stabile e supportata a lungo; versioni bloccate per un build riproducibile su macchina pulita | [0010](../decisioni/0010-stack-agente-e-mcp-prodotti.md) |
+| LangGraph per l'agente, modello via `langchain-openai` verso LM Studio | grafo esplicito (modello → strumenti → arresto) e limite di iterazioni come parametro, invece di un ciclo da costruire a mano | [0010](../decisioni/0010-stack-agente-e-mcp-prodotti.md) |
+| `langchain-mcp-adapters` come client MCP | si collega ai due server e converte gli strumenti MCP in strumenti LangGraph con poche righe | [0010](../decisioni/0010-stack-agente-e-mcp-prodotti.md) |
+| FastMCP dell'SDK ufficiale `mcp` per il server | parametri tipizzati dai type hint, trasporto HTTP incluso, libreria ufficiale | [0010](../decisioni/0010-stack-agente-e-mcp-prodotti.md) |
+| Trasporto streamable HTTP su `/mcp` | i server stanno in container diversi dall'agente (niente `stdio`); SSE è deprecato | [0010](../decisioni/0010-stack-agente-e-mcp-prodotti.md) |
+| FastAPI per l'API dell'agente | formato deciso da noi nel contratto con Carlo, streaming possibile; LangGraph Server imporrebbe formato e stato propri | [0010](../decisioni/0010-stack-agente-e-mcp-prodotti.md) |
 
 ## Limiti noti
 
@@ -25,6 +31,7 @@ Appunti di Emanuele Oi su `agente/` e `mcp_prodotti/`, aggiornati a ogni passo s
 | Un prodotto con ingredienti compilati ma allergeni non etichettati in Open Food Facts risulta `assente` | falso "assente" dovuto ai dati di origine | regola prudente + `avviso`; `campo` e `motivo` mostrano da dove viene l'esito | da definire |
 | La tabella degli allergeni copre solo i sinonimi elencati | un sinonimo non previsto dà `non verificabile` | errore sul lato prudente; la tabella si estende senza cambiare formato | da definire |
 | Ricerca per nome come sottostringa | nomi scritti diversamente dal catalogo non si trovano | `troppe_corrispondenze` / `nessun_prodotto` portano l'agente a chiedere chiarimenti | da definire |
+| Python 3.14 scelto senza verificare in anticipo i pacchetti precompilati delle dipendenze | il build dell'immagine potrebbe fallire o dover compilare | se succede, passaggio a 3.13 con una nuova decisione (0010) | — |
 
 ## Domande probabili
 
@@ -35,6 +42,8 @@ Appunti di Emanuele Oi su `agente/` e `mcp_prodotti/`, aggiornati a ogni passo s
 - **Perché una struttura di errore vostra invece di quella di MCP?** Con `isError` il tipo di errore sta in un testo libero e alcuni client lo trasformano in eccezione; con codici fissi l'agente reagisce in modo diverso a "nessun prodotto" e "troppe corrispondenze".
 - **Come garantite l'invito a verificare l'etichetta?** Lo inserisce il codice in ogni risultato (`avviso`), non solo il prompt.
 - **Perché non c'è un "migliore" per le proteine?** Decidere se più proteine sia meglio è un giudizio nutrizionale, fuori dal perimetro di uno strumento deterministico.
+- **Perché LangGraph e non un ciclo scritto a mano?** Il ciclo modello/strumenti diventa un grafo esplicito: un nodo chiama il modello, un nodo esegue gli strumenti, un arco condizionale decide se fermarsi (nessuna chiamata a strumenti) o continuare; il numero massimo di iterazioni è un parametro dell'esecuzione. Un ciclo a mano avrebbe richiesto di scrivere e spiegare tutto questo da zero.
+- **Perché streamable HTTP?** Agente e server MCP sono in container diversi: `stdio` funziona solo se il client avvia il server come processo figlio. SSE era il trasporto HTTP precedente ed è deprecato nella specifica MCP. Streamable HTTP è quello attuale ed è supportato sia dal server (FastMCP) sia dal client (`langchain-mcp-adapters`).
 
 ## Collegamenti con gli altri
 

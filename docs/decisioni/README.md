@@ -15,6 +15,7 @@ Qui finiscono le decisioni che riguardano più di un componente o che vanno spie
 | 0007 | [Procedura di lavoro e blocchi automatici](0007-procedura-di-lavoro-e-blocchi.md) | accettata |
 | 0008 | [Autonomia nella propria cartella, approvazione dei coinvolti](0008-autonomia-e-approvazione-dei-coinvolti.md) | accettata |
 | 0009 | [Formato degli strumenti di `mcp_prodotti`](0009-formato-strumenti-prodotti.md) | accettata |
+| 0010 | [Stack tecnico di `agente` e `mcp_prodotti`](0010-stack-agente-e-mcp-prodotti.md) | proposta |
 
 ## Modello
 

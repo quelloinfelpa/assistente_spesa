@@ -1,6 +1,6 @@
 # 0010. Stack tecnico di `agente` e `mcp_prodotti`
 
-- **Stato:** proposta
+- **Stato:** accettata (2026-11-30, PR #11; trasporto concordato con il responsabile di mcp_linee_guida)
 - **Data:** 2026-11-30
 - **Proponente:** Emanuele Oi
 - **Componenti coinvolti:** agente, mcp_prodotti; mcp_linee_guida (trasporto MCP); web (API dell'agente, Docker Compose)

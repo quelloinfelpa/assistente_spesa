@@ -14,6 +14,7 @@ Qui finiscono le decisioni che riguardano più di un componente o che vanno spie
 | 0006 | [Flusso Git e Conventional Commits (con branch `chore/`)](0006-flusso-git-con-branch-chore.md) | accettata |
 | 0007 | [Procedura di lavoro e blocchi automatici](0007-procedura-di-lavoro-e-blocchi.md) | accettata |
 | 0008 | [Autonomia nella propria cartella, approvazione dei coinvolti](0008-autonomia-e-approvazione-dei-coinvolti.md) | accettata |
+| 0009 | [Formato degli strumenti di `mcp_prodotti`](0009-formato-strumenti-prodotti.md) | proposta |
 
 ## Modello
 

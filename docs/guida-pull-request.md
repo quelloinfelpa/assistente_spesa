@@ -1,15 +1,12 @@
 # Guida alle Pull Request
 
-Come si apre, si rivede e si unisce una PR in questo repository. Riassume le decisioni [0001](decisioni/0001-registro-decisioni-e-approvazione.md), [0006](decisioni/0006-flusso-git-con-branch-chore.md) e [0007](decisioni/0007-procedura-di-lavoro-e-blocchi.md): in caso di dubbio fanno fede quelle.
+Come si apre, si rivede e si unisce una PR in questo repository. Riassume le decisioni [0006](decisioni/0006-flusso-git-con-branch-chore.md), [0007](decisioni/0007-procedura-di-lavoro-e-blocchi.md) e [0008](decisioni/0008-una-approvazione-per-pr.md): in caso di dubbio fanno fede quelle.
 
 ## Quante approvazioni servono
 
-| La PR tocca… | Approvazioni |
-|---|---|
-| solo la propria cartella, senza cambiare formati di scambio | almeno 1 (degli altri due) |
-| una decisione in `docs/decisioni/`, un formato di scambio o la cartella di un altro | tutti e 2 gli altri membri |
+**Una**, da un membro diverso dall'autore. Vale per ogni PR, anche per quelle che toccano decisioni, formati di scambio o la cartella di un altro.
 
-GitHub blocca il merge solo sotto la prima soglia (1 approvazione). La seconda riga è una convenzione: GitHub lascia passare il merge anche con una sola approvazione, quindi prima di unire bisogna controllare a mano.
+Le modifiche che riguardano più persone (un formato di scambio, la firma di una funzione usata da un altro componente, una decisione) si concordano prima con le persone coinvolte, sui canali del gruppo. Di solito sono due alla volta: chi espone l'interfaccia e chi la usa. La PR arriva quando l'accordo c'è già, e in quel caso conviene che ad approvarla sia l'altra persona coinvolta.
 
 Le cartelle e i responsabili sono nella tabella di [0002](decisioni/0002-struttura-repository-e-responsabilita.md).
 
@@ -19,7 +16,7 @@ Le cartelle e i responsabili sono nella tabella di [0002](decisioni/0002-struttu
 2. Apre la PR **verso `dev`** (non verso `main`) e mette gli altri due come revisori.
 3. Scrive il titolo come un commit: `<tipo>(<ambito>): <descrizione>`, per esempio `feat(mcp-linee-guida): aggiunge il filtro per direttiva`. Il titolo diventa il messaggio del commit su `dev`.
 4. Nella descrizione indica cosa cambia, come l'ha verificato e se tocca formati di scambio o decisioni.
-5. Se la PR introduce una decisione, la lascia in stato `proposta`. Quando arrivano le approvazioni necessarie, aggiunge un ultimo commit che la segna `accettata (data, PR #n)` e aggiorna l'indice in `docs/decisioni/README.md`. Questo commit annulla le approvazioni (vedi sotto): basta chiedere una riapprovazione veloce.
+5. Se la PR introduce una decisione già concordata, può scriverla direttamente come `accettata (data, PR #n)` e aggiornare l'indice in `docs/decisioni/README.md`.
 
 ## Chi rivede
 
@@ -35,7 +32,7 @@ Il proprio Claude Code può aiutare a rivedere (`gh pr checkout <n>` e poi chied
 
 ## Chi unisce e come
 
-- La unisce **chi l'ha aperta**, quando ha le approvazioni richieste dalla tabella e le conversazioni sono risolte.
+- La unisce **chi l'ha approvata**, subito dopo l'approvazione, se le conversazioni sono risolte. L'autore non deve fare altro.
 - Si usa **Squash and merge** (su `dev` è l'unico consentito). Controllare che il messaggio proposto sia il titolo della PR.
 - Dopo il merge si può cancellare il branch (pulsante su GitHub).
 - Claude Code non unisce le PR: l'hook glielo impedisce.

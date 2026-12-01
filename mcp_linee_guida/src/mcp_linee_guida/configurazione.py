@@ -19,6 +19,8 @@ class Documento:
     indirizzi: tuple[str, ...]  # in ordine di tentativo
     sha256: str
     scarto_pagina: int  # pagina stampata = pagina del file - scarto
+    pagina_inizio: int | None = None  # pagine stampate da estrarre (None = dall'inizio / fino alla fine)
+    pagina_fine: int | None = None
 
     def pagina_stampata(self, pagina_pdf: int) -> int:
         return pagina_pdf - self.scarto_pagina

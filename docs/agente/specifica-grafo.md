@@ -4,7 +4,7 @@
 - **Data:** 2026-12-01
 - **Proponente:** Emanuele Oi
 - **Componenti coinvolti:** agente (decisione interna: i contratti non cambiano)
-- **Riferimenti:** `consegna.md` 1.1.2, 1.1.4, 1.1.5, 1.1.6 e 2.5; decisione 0010 (LangGraph, `langchain-openai`, `langchain-mcp-adapters`); decisione 0011 e `docs/contratti/messaggi.md` (formato della risposta, errori, tempi); decisione 0012 e `docs/contratti/ricerca.md` (passaggi e loro `id`); decisione 0009 e `docs/contratti/prodotti.md` (risultati degli strumenti dei prodotti)
+- **Riferimenti:** `consegna.md` 1.1.2, 1.1.4, 1.1.5, 1.1.6 e 2.5; decisione 0010 (LangGraph, `langchain-openai`); decisione 0014, proposta (client MCP con l'SDK `mcp` 2.x al posto di `langchain-mcp-adapters`); decisione 0011 e `docs/contratti/messaggi.md` (formato della risposta, errori, tempi); decisione 0012 e `docs/contratti/ricerca.md` (passaggi e loro `id`); decisione 0009 e `docs/contratti/prodotti.md` (risultati degli strumenti dei prodotti)
 
 ## Contesto
 
@@ -112,7 +112,7 @@ Tenerlo fuori dallo stato fa sì che traccia e passaggi siano disponibili anche 
 
 ### 3. Strumenti
 
-**Caricamento a ogni turno.** All'inizio di ogni richiesta l'agente chiede l'elenco degli strumenti (`tools/list`) ai due server in parallelo, con un client `langchain-mcp-adapters` per server e un timeout di 2 secondi. Gli strumenti di un server che non risponde mancano per quel turno; il server entra in `server_non_disponibili`, il prompt dell'agente riceve una nota e la risposta riceve la frase fissa del punto 5.
+**Caricamento a ogni turno.** All'inizio di ogni richiesta l'agente chiede l'elenco degli strumenti (`tools/list`) ai due server in parallelo, con il `Client` dell'SDK `mcp` 2.x (decisione 0014) e un timeout di 2 secondi. Ogni strumento MCP diventa uno `StructuredTool` di LangChain con nome, descrizione e schema JSON dei parametri dichiarati dal server; l'esecuzione chiama `tools/call` sullo stesso server. Gli strumenti di un server che non risponde mancano per quel turno; il server entra in `server_non_disponibili`, il prompt dell'agente riceve una nota e la risposta riceve la frase fissa del punto 5.
 
 **Involucro.** Ogni strumento caricato è avvolto da un involucro che:
 1. misura `durata_ms`;
@@ -202,7 +202,7 @@ In `agente/src/agente/`:
 
 Senza LM Studio e senza rete, con:
 - un **modello finto** scritto per i test: restituisce in sequenza risposte preparate (testo, chiamate a strumenti, JSON per router e revisore) e registra i messaggi ricevuti;
-- **strumenti finti** con i nomi di quelli veri, che rispondono nel formato dei contratti; uno simula un server che cade durante la chiamata; un caricatore finto simula un server che non risponde a `tools/list`.
+- **server MCP finti in memoria** (`MCPServer` dell'SDK, come nei test di `/salute`) con strumenti dai nomi di quelli veri, che rispondono nel formato dei contratti; per i casi di guasto, un server che non risponde a `tools/list` e uno strumento che solleva un errore di connessione durante la chiamata.
 
 | Gruppo | Casi |
 |---|---|
@@ -217,7 +217,7 @@ Le prove con LM Studio reale sono i casi di prova del rapporto (combinato, ambig
 
 ## Conseguenze
 
-- **agente:** nuove dipendenze `langgraph`, `langchain-openai`, `langchain-mcp-adapters` (0010); le risposte fisse restano dietro `AGENTE_FINTO`; `/salute` non cambia in questa fase (`indice_non_pronto` resta un limite noto, gestito nel ciclo come errore dello strumento).
+- **agente:** nuove dipendenze `langgraph`, `langchain-openai` (0010); niente `langchain-mcp-adapters`, che richiede `mcp<2`: il client MCP è scritto con l'SDK `mcp` 2.x già presente (0014, da accettare prima di scrivere `strumenti.py`); le risposte fisse restano dietro `AGENTE_FINTO`; `/salute` non cambia in questa fase (`indice_non_pronto` resta un limite noto, gestito nel ciclo come errore dello strumento).
 - **Contratti:** nessun cambiamento di formato. `TEMPO_MASSIMO` predefinito a 240 secondi rientra in "configurabile, da confermare dopo le prove" di `messaggi.md`, ma il timeout dell'interfaccia va riallineato: Issue a Carlo dopo le misure, insieme ad `AGENTE_FINTO` e alle nuove variabili per `.env.example` (Issue #18).
 - **mcp_prodotti:** il grafo si prova con strumenti finti; il server vero non è un prerequisito.
 - **Più facile:** spiegare il grafo con lo schema della lezione; provare ogni nodo e ogni arco senza LM Studio; garantire nel codice fonti, traccia, dichiarazione dei server mancanti e invito sull'etichetta.

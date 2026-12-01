@@ -1,6 +1,6 @@
 # 0013. Corpus scaricato durante il build e indice persistente
 
-- **Stato:** proposta
+- **Stato:** accettata (2026-12-01, PR #19)
 - **Data:** 2026-12-01
 - **Proponente:** Michele Molent
 - **Componenti coinvolti:** mcp_linee_guida; web (Docker Compose: volume di Qdrant)

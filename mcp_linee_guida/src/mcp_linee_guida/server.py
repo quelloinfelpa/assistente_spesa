@@ -4,23 +4,18 @@ Nell'SDK `mcp` 2.x la classe FastMCP si chiama MCPServer: è la stessa libreria 
 """
 
 import logging
-import os
 from typing import Annotated, Any
 
 from mcp.server.mcpserver import MCPServer
 from pydantic import Field
 
 from mcp_linee_guida import ricerca
+from mcp_linee_guida.configurazione import Impostazioni
 from mcp_linee_guida.direttive import DIRETTIVE
 from mcp_linee_guida.motore_fisso import MotoreFisso
 from mcp_linee_guida.risposte import errore
 
 logger = logging.getLogger(__name__)
-
-# PROVVISORIO: soglie pensate per il punteggio fittizio del motore fisso (frazione di parole in comune).
-# Dalla fase 4 i valori predefiniti vengono dalla taratura (specifica §3.5 e §6).
-SOGLIA_ASSOLUTA_PREDEFINITA = 0.3
-MARGINE_RELATIVO_PREDEFINITO = 0.10
 
 # PROVVISORIO: passaggi fissi; dalla fase 3 il motore Qdrant.
 motore: ricerca.Motore = MotoreFisso()
@@ -39,10 +34,8 @@ server = MCPServer(
 
 def _soglie() -> ricerca.Soglie:
     """Lette a ogni chiamata, così si possono cambiare senza toccare il codice (né reindicizzare)."""
-    return ricerca.Soglie(
-        assoluta=float(os.environ.get("SOGLIA_ASSOLUTA", SOGLIA_ASSOLUTA_PREDEFINITA)),
-        margine=float(os.environ.get("MARGINE_RELATIVO", MARGINE_RELATIVO_PREDEFINITO)),
-    )
+    impostazioni = Impostazioni.da_ambiente()
+    return ricerca.Soglie(assoluta=impostazioni.soglia_assoluta, margine=impostazioni.margine_relativo)
 
 
 @server.tool(
@@ -84,10 +77,11 @@ def main() -> None:
     aggiornamenti intermedi, e il JSON si legge facilmente anche con curl.
     """
     logging.basicConfig(level=logging.INFO)
+    impostazioni = Impostazioni.da_ambiente()
     server.run(
         "streamable-http",
-        host=os.environ.get("MCP_LINEE_GUIDA_HOST", "127.0.0.1"),
-        port=int(os.environ.get("MCP_LINEE_GUIDA_PORT", "8002")),
+        host=impostazioni.host,
+        port=impostazioni.porta,
         streamable_http_path="/mcp",
         stateless_http=True,
         json_response=True,

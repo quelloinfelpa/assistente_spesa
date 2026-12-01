@@ -7,7 +7,25 @@ Server MCP con lo strumento `cerca_linee_guida` sulle *Linee guida per una sana 
 - Specifica e piano: [`docs/mcp_linee_guida/`](../docs/mcp_linee_guida/).
 - Stack: Python 3.14, SDK ufficiale `mcp`, uv, pytest (decisione [0010](../docs/decisioni/0010-stack-agente-e-mcp-prodotti.md)).
 
-> **Stato: scheletro provvisorio (fase 1 del piano).** Lo strumento rispetta già il contratto: validazione dei parametri, filtro per direttiva, soglia di pertinenza, margine relativo e tutti i codici di errore sono quelli definitivi. I passaggi però sono **quattro testi finti** ([`motore_fisso.py`](src/mcp_linee_guida/motore_fisso.py)), riconoscibili dall'inizio `[PASSAGGIO DI PROVA]`, con un punteggio fittizio (frazione delle parole della query presenti nel testo). Non vanno citati come contenuto delle Linee guida. Le parti da sostituire sono segnate `PROVVISORIO` nel codice; Qdrant non è ancora usato.
+> **Stato: fase 2 del piano.** Lo strumento rispetta già il contratto (validazione, filtro per direttiva, soglia, margine e codici di errore definitivi), ma il server risponde ancora con **quattro passaggi finti** ([`motore_fisso.py`](src/mcp_linee_guida/motore_fisso.py)), riconoscibili dall'inizio `[PASSAGGIO DI PROVA]`, da non citare. Scaricamento, estrazione e chunking del corpus vero sono pronti e provati; embedding, Qdrant e indicizzazione automatica arrivano con la fase 3. Le parti da sostituire sono segnate `PROVVISORIO` nel codice.
+
+## Corpus
+
+*Linee guida per una sana alimentazione*, revisione 2018 (CREA): documento completo, dalla Presentazione (p. 11) all'ultima pagina di testo (p. 229).
+
+*Dossier scientifico*, edizione 2018 (CREA), capitoli e sezioni scelti per il tema dell'assistente (decisione 0013):
+
+| Parte del Dossier | Pagine | Direttiva |
+|---|---|---|
+| Cap. 4 Più cereali integrali e legumi | 645-706 | `cereali_legumi` |
+| Cap. 6 I grassi alimentari | 759-856 | `grassi` |
+| Cap. 7 Zuccheri ed edulcoranti naturali e sintetici | 857-930 | `zuccheri` |
+| Cap. 8 Sale | 931-978 | `sale` |
+| Cap. 10 §4 Porzioni standard e frequenze di consumo | 1117-1126 | `varieta` |
+| Cap. 12 §7 Allergie e intolleranze alimentari | 1416-1424 | `sicurezza` |
+| Cap. 12 §8 L'etichettatura degli alimenti | 1425-1444 | `sicurezza` |
+
+Indirizzi, impronte SHA-256 e confini sono in [`corpus.toml`](corpus.toml). Le pagine 1415 e 1445, comprese negli intervalli della 0013, si escludono con i titoli di inizio e fine: la §7 inizia a pagina 1416, la §9 all'inizio della 1445. Non si indicizzano bibliografie, sommari, abbreviazioni e sitografie. I PDF non sono nel repository (diritti riservati): li scarica `mcp-linee-guida-scarica` in `dati/` e ne verifica l'impronta.
 
 ## Collegamento
 
@@ -16,7 +34,8 @@ Server MCP con lo strumento `cerca_linee_guida` sulle *Linee guida per una sana 
 | Trasporto | MCP streamable HTTP |
 | Indirizzo nel container | `http://mcp_linee_guida:8002/mcp` (nome del servizio in Docker Compose) |
 | Variabili d'ambiente | `MCP_LINEE_GUIDA_HOST` (predefinito `127.0.0.1`; nell'immagine `0.0.0.0`), `MCP_LINEE_GUIDA_PORT` (predefinito `8002`), `SOGLIA_ASSOLUTA` (provvisorio `0.3`), `MARGINE_RELATIVO` (provvisorio `0.10`) |
-| Volumi | nessuno nello scheletro; dalla fase 3 l'indice sta nel volume di Qdrant |
+| Volumi | nessuno per ora; dalla fase 3 l'indice sta nel volume di Qdrant |
+| Altre variabili | `CARTELLA_PDF` (predefinito `dati/` nella cartella del componente), `DIMENSIONE_FRAMMENTO` (provvisorio `400`), `QDRANT_URL` (dalla fase 3) |
 
 Scelte del server (le stesse di `mcp_prodotti`):
 
@@ -32,10 +51,21 @@ Scelte del server (le stesse di `mcp_prodotti`):
 Dalla cartella `mcp_linee_guida/`, con [uv](https://docs.astral.sh/uv/) installato (scarica da sé Python 3.14):
 
 ```bash
-uv sync                   # crea l'ambiente con le dipendenze bloccate in uv.lock
-uv run pytest             # test (nessuna rete: client MCP in memoria)
-uv run mcp-linee-guida    # avvia il server su http://127.0.0.1:8002/mcp
+uv sync                          # crea l'ambiente con le dipendenze bloccate in uv.lock
+uv run mcp-linee-guida-scarica   # scarica i due PDF in dati/ (~30 MB) e ne verifica l'impronta; una volta sola
+uv run pytest -m "not pdf"       # test veloci (~1 s, nessuna rete)
+uv run pytest                    # tutti i test: con i PDF in dati/ anche quelli sulle pagine vere (~3 min)
+uv run mcp-linee-guida           # avvia il server su http://127.0.0.1:8002/mcp
 ```
+
+Controlli a mano dell'estrazione e del chunking (con i PDF scaricati), per il confronto a vista con il PDF:
+
+```bash
+uv run python -m mcp_linee_guida.estrai --pagine lg:184 dossier:863   # blocchi di alcune pagine del file PDF, con sezione e pagina
+uv run python -m mcp_linee_guida.frammenta --statistiche               # numero e lunghezza dei frammenti, 5 esempi (~3 min)
+```
+
+L'estrazione completa dura ~2,5 minuti, quasi tutti spesi a cercare le tabelle: `find_tables()` di PyMuPDF 2.x usa un piccolo modello di analisi del layout incluso nel pacchetto (specifica §3.1). Lo scaricamento è pensato per il build dell'immagine (fase 3) e non va ripetuto senza motivo.
 
 Con Docker:
 
@@ -63,8 +93,15 @@ Con `"arguments":{"query":"tiramisu"}` si ottiene `nessun_risultato`, con `"dire
 | `src/mcp_linee_guida/direttive.py` | identificatori e titoli delle 13 direttive, nomi dei due documenti (valori del contratto) |
 | `src/mcp_linee_guida/risposte.py` | struttura comune `esito` / `dati` / `errore` |
 | `src/mcp_linee_guida/motore_fisso.py` | PROVVISORIO: quattro passaggi finti |
-| `tests/` | regola di ricerca (`test_ricerca.py`), direttive confrontate con le tabelle del contratto (`test_direttive.py`), server visto da un client MCP (`test_server.py`) |
+| `src/mcp_linee_guida/configurazione.py` | `corpus.toml` e variabili d'ambiente |
+| `src/mcp_linee_guida/scarica.py` | scaricamento dei PDF con verifica SHA-256, su file temporaneo, con indirizzo di riserva |
+| `src/mcp_linee_guida/estrai.py` | PyMuPDF: blocchi (paragrafo, voce di elenco, tabella) con direttiva, percorso della sezione e pagina; regole tipografiche nella specifica §3.1 |
+| `src/mcp_linee_guida/frammenta.py` | chunking dentro la sezione con sovrapposizione, elenchi e tabelle (specifica §3.3); testo per l'embedding con il prefisso `title: … \| text: …` |
+| `corpus.toml` | documenti, indirizzi, impronte, pagine e parti del Dossier |
+| `tests/` | regola di ricerca, direttive contro il contratto, server con client MCP, configurazione, scaricamento senza rete, estrazione (funzioni e pagine vere, marcati `pdf`), chunking |
 
 ## Prossimi passi
 
-Dal [piano](../docs/mcp_linee_guida/piano.md): scaricamento dei PDF con verifica SHA-256, estrazione e chunking (fase 2); embedding EmbeddingGemma 2, Qdrant e indicizzazione automatica al primo avvio (fase 3); taratura di dimensione dei frammenti e soglie (fase 4).
+Dal [piano](../docs/mcp_linee_guida/piano.md): embedding EmbeddingGemma 2, Qdrant, impronta e indicizzazione automatica al primo avvio, Dockerfile che scarica PDF e modello durante il build (fase 3); taratura di dimensione dei frammenti e soglie (fase 4).
+
+Limiti noti finora: immagine di ~1,2 GB già senza modello di embedding (PyMuPDF porta con sé onnxruntime e numpy); limiti dell'estrazione elencati nella specifica §3.1 ("Regole verificate sui PDF nella fase 2").

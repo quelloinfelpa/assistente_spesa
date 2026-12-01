@@ -1,6 +1,6 @@
 # 0011. Formato dei messaggi tra interfaccia e agente
 
-- **Stato:** proposta
+- **Stato:** accettata (2026-12-01, PR #14; formato concordato con il responsabile di web)
 - **Data:** 2026-11-30
 - **Proponente:** Emanuele Oi
 - **Componenti coinvolti:** agente, web; mcp_linee_guida (campi delle fonti)

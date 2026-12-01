@@ -157,6 +157,28 @@ def test_lg_pagina_140_tabella_non_diventa_titoli(blocchi_lg):
 
 
 @pytest.mark.pdf
+def test_lg_elenco_allergeni_con_trattino(blocchi_lg):
+    voci = [b for b in della_pagina(blocchi_lg, 210) if b.tipo == "voce_elenco"]
+    assert len(voci) >= 9
+    assert voci[-1].testo == "Lupini e prodotti contenenti lupini"
+    assert all(b.sezione == "Gestione e comunicazione degli allergeni" for b in voci)
+
+
+@pytest.mark.pdf
+def test_dossier_titolo_con_seconda_riga_minuscola(blocchi_dossier):
+    blocchi = della_pagina(blocchi_dossier, 677)
+    assert blocchi[-1].sezione.endswith("micronutrienti e sostanze bioattive apportate")
+    assert all(b.tipo == "paragrafo" for b in blocchi)  # "(Glycine max" non è una voce di elenco
+
+
+@pytest.mark.pdf
+@pytest.mark.parametrize("pagina", [868, 869, 870])
+def test_dossier_intestazione_delle_pagine_orizzontali(blocchi_dossier, pagina):
+    assert not any("CAPITOLO 7" in b.testo or b.testo == "ZUCCHERI ED EDULCORANTI NATURALI E SINTETICI"
+                   for b in della_pagina(blocchi_dossier, pagina))
+
+
+@pytest.mark.pdf
 def test_dossier_pagina_863(blocchi_dossier):
     blocchi = della_pagina(blocchi_dossier, 863)
     sezioni = {b.sezione for b in blocchi}

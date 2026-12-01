@@ -23,7 +23,7 @@ from mcp_linee_guida.direttive import DIRETTIVE
 
 # --- costanti misurate sui PDF ---
 
-MARGINE_ALTO = 0.065  # frazione dell'altezza: intestazioni ripetute (Dossier ~0,047)
+MARGINE_ALTO = 0.075  # frazione dell'altezza: intestazioni ripetute (Dossier ~0,047; ~0,066 nelle pagine orizzontali)
 MARGINE_BASSO = 0.93  # numero di pagina delle Linee guida (~0,948)
 FONDO_NUMERO_PAGINA = 0.85  # sotto questa quota una riga di sole cifre è un numero di pagina (Dossier ~0,920)
 MARGINE_LATERALE = 0.88  # frazione della larghezza: intestazione del capitolo nel margine destro del Dossier
@@ -39,7 +39,8 @@ _DIDASCALIA_TABELLA = re.compile(r"^(tabella|tab\.)\s*\d", re.IGNORECASE)
 _DIDASCALIA_FIGURA = re.compile(r"^(figura|fig\.|grafico)\s*\d", re.IGNORECASE)
 _NUMERAZIONE = re.compile(r"^(\d+(?:\.\d+)*\.?)\s+(.*)$")
 _VOCE_NUMERATA = re.compile(r"^\d{1,2}[.)]\s")
-_SIMBOLI_ELENCO = ("•", "-", "–", "")
+# Simboli di elenco scritti in uno span a sé con un font normale (il "o" è il sotto-elenco in Courier).
+_SIMBOLI_IN_SPAN_PROPRIO = {"•", "-", "–", "—", "▪", "■", "□", "○", "◦", "●", "·", "»", "*", "o", "", ""}
 _FONT_SIMBOLI = ("wingdings", "symbol")
 # Sezioni che non si indicizzano (specifica §3.1, "Bibliografie escluse", più indici ed elenchi di servizio).
 _SEZIONI_ESCLUSE = re.compile(
@@ -129,7 +130,7 @@ def _riga(span: list[dict]) -> Riga:
         fine_precedente = s["bbox"][2]
     primo = span[0]
     simbolo = primo["font"].lower().startswith(_FONT_SIMBOLI) or (
-        len(primo["text"].strip()) == 1 and not primo["text"].strip().isalnum() and len(span) > 1
+        primo["text"].strip() in _SIMBOLI_IN_SPAN_PROPRIO and len(span) > 1
     )
     return Riga(
         testo=re.sub(r"\s+", " ", testo).strip(),
@@ -413,7 +414,7 @@ def _nuovo_paragrafo(stato: _Stato, riga: Riga, pagina_pdf: int) -> bool:
     p = stato.corrente
     if p is None or p.pagina_pdf != pagina_pdf and p.testo.rstrip().endswith(_FINE_FRASE):
         return True
-    if riga.simbolo_iniziale or riga.testo.startswith(("• ", "– ")):
+    if riga.simbolo_iniziale or riga.testo.startswith(("• ", "– ", "- ")):
         return True
     if _VOCE_NUMERATA.match(riga.testo) and p.testo.rstrip().endswith(_FINE_FRASE):
         return True
@@ -512,6 +513,13 @@ def estrai_documento(documento: Documento, corpus: Corpus, percorso_pdf: Path) -
 
 
 def _elabora_riga(stato: _Stato, riga: Riga, pagina_pdf: int, parte: Parte | None, solo_titoli: bool = False) -> None:
+    # Seconda riga di un titolo che inizia in minuscolo ("... micronutrienti / e sostanze bioattive"):
+    # stesso stile del titolo appena letto e nessuno stacco.
+    if stato._ultimo is not None:
+        precedente, genere_precedente = stato._ultimo
+        stesso_stile = precedente.font == riga.font and precedente.grassetto == riga.grassetto
+        if stesso_stile and riga.testo[:1].islower() and _ultimo_titolo_riga(stato, riga, genere_precedente):
+            return
     if stato.documento.id == "lg":
         genere, titolo = _titolo_linee_guida(riga, stato.numerati)
         if genere == "gruppo":

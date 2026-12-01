@@ -28,6 +28,7 @@ from dataclasses import dataclass, field
 
 from mcp_linee_guida.configurazione import Corpus
 from mcp_linee_guida.direttive import DIRETTIVE
+from mcp_linee_guida.embedding import testo_documento
 from mcp_linee_guida.estrai import Blocco
 
 ContaToken = Callable[[str], int]
@@ -288,7 +289,7 @@ def frammenta(
             frammenti.append(Frammento(
                 id=f"{documento.id}-p{pagina:04d}-{n:02d}",
                 testo=testo,
-                testo_embedding=f"title: {titolo} | text: {testo}",
+                testo_embedding=testo_documento(titolo, testo),
                 documento=documento.nome,
                 direttiva=primo.direttiva,
                 titolo_direttiva=titolo_direttiva,

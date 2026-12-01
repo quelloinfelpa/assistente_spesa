@@ -7,12 +7,18 @@ authors = [{ name = "Michele Molent" }]
 requires-python = ">=3.14"
 dependencies = [
     "mcp>=2.3.0",
+    "pillow>=13.0.0",
     "pymupdf>=2.2",
+    "qdrant-client>=1.20.0",
+    "sentence-transformers>=6.1.0",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
 ]
 
 [project.scripts]
 mcp-linee-guida = "mcp_linee_guida.server:main"
 mcp-linee-guida-scarica = "mcp_linee_guida.scarica:main"
+mcp-linee-guida-scarica-modello = "mcp_linee_guida.embedding:scarica"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
@@ -30,3 +36,13 @@ markers = [
     "pdf: richiede i PDF scaricati in dati/",
     "lento: richiede il modello di embedding vero",
 ]
+
+# PyTorch solo CPU: la variante con CUDA aggiunge GB inutili all'immagine (specifica §7).
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }

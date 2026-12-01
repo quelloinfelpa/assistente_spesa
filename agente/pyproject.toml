@@ -8,6 +8,8 @@ requires-python = ">=3.14"
 dependencies = [
     "fastapi>=0.165.0",
     "httpx>=0.29.0",
+    "langchain-openai>=1.8",
+    "langgraph>=1.2",
     "mcp>=2.3.0",
     "uvicorn>=0.55.0",
 ]
@@ -21,6 +23,9 @@ build-backend = "uv_build"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# langsmith (dipendenza di langchain-core) registra un plugin di pytest che usa
+# asyncio.iscoroutinefunction, deprecata in Python 3.14: avviso non nostro.
+filterwarnings = ["ignore:'asyncio.iscoroutinefunction' is deprecated:DeprecationWarning:langsmith"]
 
 [dependency-groups]
 dev = [

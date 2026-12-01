@@ -56,8 +56,20 @@ curl -s -X POST http://localhost:8001/mcp \
 | `src/mcp_prodotti/strumenti.py` | logica degli strumenti senza MCP: validazione, ricerca, errori |
 | `src/mcp_prodotti/risposte.py` | struttura comune `esito` / `dati` / `errore` e avviso sull'etichetta |
 | `src/mcp_prodotti/catalogo_fisso.py` | PROVVISORIO: due prodotti finti |
-| `tests/` | formato del contratto (`test_strumenti.py`) e server visto da un client MCP (`test_server.py`) |
+| `scripts/acquisisci_catalogo.py` | acquisizione una tantum del catalogo da Open Food Facts (`scarica` / `costruisci`), fuori dal pacchetto del server |
+| `tests/` | formato del contratto (`test_strumenti.py`), server visto da un client MCP (`test_server.py`), script di acquisizione con una finta Open Food Facts (`test_acquisizione.py`) |
 
 ## Dati
 
-Il catalogo definitivo sarà acquisito una sola volta da [Open Food Facts](https://world.openfoodfacts.org) e salvato in `data/` (decisione 0004); i dati di Open Food Facts sono rilasciati con licenza [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/). I due prodotti dello scheletro sono inventati.
+I prodotti provengono da [Open Food Facts](https://world.openfoodfacts.org), base di dati aperta compilata da volontari. I dati sono rilasciati con licenza [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/) e i contenuti dei singoli prodotti con [Database Contents License (DbCL) 1.0](https://opendatacommons.org/licenses/dbcl/1-0/): © contributori di Open Food Facts. Il catalogo derivato (`data/catalogo.json`) resta sotto la stessa licenza e ne riporta l'attribuzione nel campo `meta`. I due prodotti dello scheletro sono inventati.
+
+Il catalogo si acquisisce **una sola volta** (decisione 0004; formato, categorie e limiti in [`docs/mcp_prodotti/decisione-catalogo.md`](../docs/mcp_prodotti/decisione-catalogo.md)) e si versiona insieme alle risposte grezze, così nessuno deve rifarlo:
+
+```bash
+uv run python scripts/acquisisci_catalogo.py scarica      # RETE: al massimo 8 ricerche, una ogni 7 s (circa 1 minuto)
+uv run python scripts/acquisisci_catalogo.py costruisci   # senza rete: data/grezzi/ -> data/catalogo.json
+```
+
+- **`scarica` non va rilanciato** se `data/grezzi/` è già completa: l'aula condivide lo stesso indirizzo IP e Open Food Facts blocca chi supera 10 ricerche al minuto. Si esegue solo con il consenso del responsabile e mai durante le prove degli altri gruppi. User-Agent `AssistenteSpesa/0.1 (progetto didattico)`; su 429, 5xx o errori di rete attende 60 s e ritenta al massimo due volte, poi si ferma. Rilanciato, riprende saltando le pagine già salvate.
+- **`costruisci`** è deterministico: per ogni categoria tiene i primi 20 prodotti con codice e nome in ordine di popolarità, scarta i doppioni e conserva i campi grezzi di Open Food Facts senza completarli né correggerli. Si riesegue quando si vuole.
+- Entrambi accettano `--dati <cartella>` (predefinita `data/`). I test dello script usano una finta Open Food Facts e un orologio finto: nessuna rete e nessuna attesa reale.

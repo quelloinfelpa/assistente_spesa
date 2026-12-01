@@ -1,7 +1,7 @@
 # Catalogo prodotti: formato, categorie e acquisizione
 
 - **Stato:** accettata
-- **Data:** 2026-12-01
+- **Data:** 2026-12-01 (precisati lo stesso giorno, prima di scrivere lo script: numero di prodotti per categoria e data dell'acquisizione)
 - **Proponente:** Emanuele Oi
 - **Componenti coinvolti:** mcp_prodotti (decisione interna: nessun altro componente legge il catalogo)
 - **Riferimenti:** decisione 0004 (catalogo generato una volta e versionato), decisione 0009 e `docs/contratti/prodotti.md` (regole sugli esiti), `consegna.md` 2.3
@@ -41,9 +41,18 @@ Fatti verificati nella documentazione OFF (pagine delle API e schema in `openfoo
 - *Solo 3 categorie*: il minimo della consegna, meno varietà nei confronti.
 - *Biscotti, cereali da colazione, snack salati, creme spalmabili*: coprono zuccheri, sale e grassi (direttive 5, 6 e 7 delle linee guida), si confrontano bene all'interno della categoria e hanno allergeni vari (glutine, latte, frutta a guscio, tracce). **Scelto.**
 
+**Prodotti per categoria** (una pagina di ricerca ne restituisce fino a 30)
+- *Tenerli tutti* (fino a circa 120): più prodotti, ma catalogo lungo da rivedere nelle PR e più casi di "troppe corrispondenze".
+- *I primi 15*: catalogo minimo (60), poco margine sopra i 50 richiesti se alcuni prodotti vengono scartati.
+- *I primi 20 validi per popolarità*: 80 prodotti al massimo, margine sopra i 50 anche con qualche scarto, catalogo ancora rivedibile. **Scelto.**
+
+**Data dell'acquisizione** (le risposte OFF si salvano così come sono, quindi la data non può stare lì dentro)
+- *Data di modifica dei file*: nessun file in più, ma cambia a ogni clone del repository e il catalogo non sarebbe più deterministico.
+- *File `grezzi/acquisizione.json` scritto da `scarica`* con data, User-Agent e parametri, letto da `costruisci`: risposte grezze intatte e catalogo riproducibile. **Scelto.**
+
 ## Decisione
 
-1. **Categorie.** Quattro, circa 15 prodotti ciascuna (60 in totale, minimo 50). L'identificatore è il valore del parametro `categoria` di `cerca_prodotto` e del campo `categoria` nei risultati.
+1. **Categorie.** Quattro, fino a 20 prodotti ciascuna scelti per popolarità (al massimo 80 in totale, minimo 50). L'identificatore è il valore del parametro `categoria` di `cerca_prodotto` e del campo `categoria` nei risultati.
 
    | `categoria` | Tag OFF proposto |
    |---|---|
@@ -55,12 +64,12 @@ Fatti verificati nella documentazione OFF (pagine delle API e schema in `openfoo
    I tag delle categorie e quello dell'Italia (`en:italy`) seguono la convenzione dei tag OFF ma non sono mostrati come esempio nella documentazione: lo script li verifica alla prima esecuzione (una categoria che non restituisce prodotti ferma lo script con un errore chiaro, senza altre richieste) e si correggono qui prima di riprovare.
 
 2. **Acquisizione in due fasi**, nello script `mcp_prodotti/scripts/acquisisci_catalogo.py`:
-   - **`scarica`** (rete): per ogni categoria una ricerca `GET https://world.openfoodfacts.org/api/v2/search` con il tag della categoria, `countries_tags_en=italy`, `sort_by=popularity_key`, `page_size=30` e `fields` limitato ai campi del punto 3. Se dopo i filtri restano meno di 15 prodotti, chiede la pagina successiva (al massimo 2 pagine per categoria, quindi al massimo 8 ricerche). Ogni risposta è salvata così com'è in `mcp_prodotti/data/grezzi/<categoria>-p<n>.json`.
+   - **`scarica`** (rete): per ogni categoria una ricerca `GET https://world.openfoodfacts.org/api/v2/search` con il tag della categoria, `countries_tags_en=italy`, `sort_by=popularity_key`, `page_size=30` e `fields` limitato ai campi del punto 3. Se dopo i filtri del punto 4 restano meno di 20 prodotti e la pagina era piena, chiede la pagina successiva (al massimo 2 pagine per categoria, quindi al massimo 8 ricerche). Ogni risposta è salvata così com'è in `mcp_prodotti/data/grezzi/<categoria>-p<n>.json`; data, User-Agent e parametri dell'acquisizione vanno in `mcp_prodotti/data/grezzi/acquisizione.json`, riscritto solo quando `scarica` ha fatto almeno una richiesta (o se manca).
    - **`costruisci`** (senza rete): legge i file in `grezzi/` e scrive `mcp_prodotti/data/catalogo.json`. È deterministica, si riesegue quando si vuole e si prova con dati finti.
 3. **Contenuto di `catalogo.json`.**
-   - `meta`: fonte e licenza (ODbL, con attribuzione a Open Food Facts), data dell'acquisizione, User-Agent, parametri di ricerca, numero di prodotti per categoria.
+   - `meta`: fonte e licenza (ODbL, con attribuzione a Open Food Facts), data dell'acquisizione, User-Agent e parametri di ricerca (letti da `grezzi/acquisizione.json`), numero di prodotti per categoria.
    - `prodotti`: elenco di oggetti con `categoria` (assegnata dallo script) e i soli campi OFF `code`, `product_name`, `product_name_it`, `brands`, `nutriscore_grade`, `nutriments` (solo `energy-kcal_100g`, `energy-kj_100g`, `fat_100g`, `sugars_100g`, `salt_100g`, `proteins_100g`), `allergens_tags`, `traces_tags`, `ingredients_text`, `categories_tags`, `countries_tags`, `last_modified_t`. I campi mancanti in OFF restano assenti o `null`: lo script non li completa né li corregge.
-4. **Filtri dello script** (in `costruisci`): si scartano solo i prodotti senza `code` o senza nome (`product_name_it` e `product_name` entrambi vuoti) e i doppioni (un codice già presente in una categoria precedente resta nella prima). I dati incompleti si tengono: diventano `non verificabile` secondo la 0009.
+4. **Filtri dello script** (in `costruisci`): si scartano solo i prodotti senza `code` o senza nome (`product_name_it` e `product_name` entrambi vuoti) e i doppioni (un codice già presente in una categoria precedente resta nella prima). Dei prodotti rimasti si tengono i primi 20 per categoria nell'ordine di popolarità restituito da OFF (pagina 1, poi pagina 2). I dati incompleti si tengono: diventano `non verificabile` secondo la 0009.
 5. **Lettura nel server.** `mcp_prodotti` carica `catalogo.json` all'avvio e applica a ogni richiesta le regole della 0009 (nome mostrato: `product_name_it`, altrimenti `product_name`; marca: la prima di `brands`; plausibilità dei valori; esiti degli allergeni). Se il file manca o non è valido, gli strumenti rispondono `errore_interno` (contratto `prodotti.md`).
 6. **Rispetto dei limiti e dell'aula.**
    - User-Agent `AssistenteSpesa/0.1 (progetto didattico)`: nome e versione, senza contatti né dati personali.
@@ -68,7 +77,7 @@ Fatti verificati nella documentazione OFF (pagine delle API e schema in `openfoo
    - Su 429 o 5xx: attesa di 60 secondi e al massimo 2 nuovi tentativi, poi lo script si ferma conservando le pagine già salvate.
    - **Ripresa:** una pagina già presente in `grezzi/` non viene richiesta di nuovo.
    - Lo script si esegue **una sola volta, solo con il consenso esplicito del responsabile**, non durante le prove degli altri gruppi e mai in un ciclo. Per sviluppo e test si usano dati finti locali: i test non usano mai la rete.
-7. **Versionamento.** `grezzi/` e `catalogo.json` sono versionati (0004): chiunque ricostruisce il catalogo con `costruisci` senza toccare la rete.
+7. **Versionamento.** `grezzi/` (compreso `acquisizione.json`) e `catalogo.json` sono versionati (0004): chiunque ricostruisce il catalogo con `costruisci` senza toccare la rete.
 
 ## Conseguenze
 

@@ -24,3 +24,5 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Lo script di acquisizione non fa parte del pacchetto: i test lo importano da scripts/.
+pythonpath = ["scripts"]

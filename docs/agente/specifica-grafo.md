@@ -96,7 +96,9 @@ START → riassunto → router ──fuori_ambito──→ rifiuto → END
 
 | Campo | Contenuto |
 |---|---|
-| `messaggi` | cronologia (eventualmente riassunta), messaggio nuovo, risposte del modello e risultati degli strumenti (riduttore `add_messages`) |
+| `cronologia`, `domanda` | ingresso: la cronologia ricevuta (come messaggi LangChain) e il messaggio nuovo |
+| `messaggi` | costruiti dal riassunto: eventuale riassunto, ultimi messaggi della cronologia e domanda; poi risposte del modello e risultati degli strumenti (riduttore `add_messages`) |
+| `risposta` | testo finale scritto dai nodi `rifiuto` e `limite`; negli altri casi vale l'ultima risposta dell'agente |
 | `ambito`, `motivo_ambito` | uscita del router |
 | `iterazioni` | chiamate al nodo agente |
 | `rimandi` | rimandi del revisore |
@@ -190,8 +192,9 @@ In `agente/src/agente/`:
 |---|---|
 | `stato.py` | stato del grafo |
 | `nodi.py` | i sette nodi, creati a partire dal modello e dalle impostazioni |
-| `grafo.py` | `costruisci_grafo(modello, strumenti, impostazioni)`: nodi e archi |
-| `strumenti.py` | caricamento dai server MCP, involucro, registro del turno |
+| `grafo.py` | `costruisci_grafo(modello, strumenti, impostazioni, registro)`: nodi e archi |
+| `registro.py` | registro del turno |
+| `strumenti.py` | involucro degli strumenti, caricamento dai server MCP |
 | `fonti.py` | numerazione dei passaggi, filtro delle citazioni, costruzione delle fonti |
 | `servizio.py` | `rispondi(richiesta)`: registro, strumenti, grafo, tempo massimo, costruzione della risposta |
 | `prompt/*.md` | un prompt per nodo |

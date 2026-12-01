@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+dati/
+tests/
+valutazione/
+Dockerfile
+.dockerignore

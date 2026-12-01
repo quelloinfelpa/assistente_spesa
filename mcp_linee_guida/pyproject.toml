@@ -1,0 +1,30 @@
+[project]
+name = "mcp-linee-guida"
+version = "0.1.0"
+description = "Server MCP con cerca_linee_guida sulle Linee guida CREA 2018 e sul Dossier scientifico"
+readme = "README.md"
+authors = [{ name = "Michele Molent" }]
+requires-python = ">=3.14"
+dependencies = [
+    "mcp>=2.3.0",
+]
+
+[project.scripts]
+mcp-linee-guida = "mcp_linee_guida.server:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "anyio>=4.16.0",
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "pdf: richiede i PDF scaricati in dati/",
+    "lento: richiede il modello di embedding vero",
+]

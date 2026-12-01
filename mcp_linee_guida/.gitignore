@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# PDF scaricati in locale (fase 2)
+dati/

@@ -117,6 +117,12 @@ Le tabelle si estraggono con `find_tables()` di PyMuPDF e si convertono in Markd
 
 Similarità: coseno, con vettori normalizzati.
 
+**Verificato nella fase 3 (2026-12-01).**
+- Revisione fissata `f9972ac` (28/10/2026): entra nell'impronta, così un aggiornamento del modello su Hugging Face non cambia i vettori di nascosto.
+- Caricato con `config_kwargs={"vision_config": None, "audio_config": None}` e `dtype=float32`: 271 M parametri in memoria. Il processore del modello richiede comunque Pillow e torchvision anche senza le parti per immagini e video: sono nelle dipendenze (torchvision dall'indice solo CPU, pochi MB).
+- Servono `sentence-transformers` ≥ 6.1 e una versione di `transformers` che conosca l'architettura `embedding_gemma2` (usata la 5.24). Python 3.14 va bene: PyTorch 2.15 CPU ha pacchetti precompilati per Linux.
+- Velocità su CPU (portatile di sviluppo): circa 0,8 s per frammento da ~400 token, quindi la prima indicizzazione dura una quindicina di minuti; il caricamento del modello circa 10 s.
+
 ### 3.3 Divisione in frammenti (chunking)
 
 | Alternativa | Pro | Contro |
@@ -155,6 +161,8 @@ Dettagli di applicazione delle regole:
 - **Frase introduttiva di un elenco:** passa con le prime voci solo se ci sta.
 - **Pagina dei pezzi:** un paragrafo diviso tra frasi porta in ogni pezzo la pagina in cui inizia il paragrafo. Lo scarto possibile è di una pagina, solo per i paragrafi più lunghi del massimo.
 
+**Con il tokenizer vero (fase 3, 2026-12-01):** a 400 token i frammenti sono **1210** (2121 blocchi), non i 1024 della stima a parole: in italiano EmbeddingGemma produce più token di quanti ne preveda il rapporto 0,75 parole per token. La dimensione resta provvisoria fino alla taratura.
+
 ### 3.4 Qdrant: collezione e metadati
 
 - Una collezione, distanza coseno, vettori da 768.
@@ -182,6 +190,16 @@ Dettagli di applicazione delle regole:
 - All'avvio: se esiste una collezione **completa** con l'impronta attuale, si usa; altrimenti si indicizza da capo.
 - "Completa" significa che l'indicizzazione è arrivata in fondo: un'indicizzazione interrotta (container fermato a metà) non deve essere scambiata per buona. Come registrare impronta e completamento (nome della collezione, alias di Qdrant, collezione di servizio) è lasciato al costruttore, purché valgano queste due regole e le collezioni vecchie vengano cancellate.
 - Durante l'indicizzazione il server è già in ascolto e `cerca_linee_guida` risponde `indice_non_pronto`.
+
+**Come sono registrati impronta e completamento (scelta della fase 3):**
+- ogni indicizzazione scrive in una collezione nuova `linee_guida_<primi 12 caratteri dell'impronta>_<suffisso casuale>`;
+- l'alias `linee_guida`, su cui si fanno le ricerche, si sposta sulla nuova collezione **solo a indicizzazione finita**: l'indice è completo e aggiornato se e solo se l'alias punta a una collezione con l'impronta attuale. Una collezione interrotta non ha l'alias, quindi al riavvio si ricomincia;
+- finita l'indicizzazione si cancellano tutte le altre collezioni `linee_guida_*`;
+- il suffisso casuale serve alla reindicizzazione forzata (`mcp-linee-guida-indicizza --forza`): con la stessa impronta la collezione in uso non si tocca e continua a rispondere finché la nuova non è pronta. Il piano prevedeva il solo nome con l'impronta, che in quel caso avrebbe cancellato l'indice in uso.
+
+**Cosa entra nell'impronta, oltre a quanto detto sopra:** il codice di `estrai.py` e `frammenta.py` (fine riga normalizzati). Le regole di estrazione e di chunking stanno lì, e un numero di versione da aumentare a mano si dimentica; il prezzo è che anche una modifica solo estetica di quei due file fa reindicizzare. Restano fuori soglia e margine (si applicano dopo la ricerca) e gli indirizzi dei PDF (il contenuto è garantito dall'impronta del file).
+
+**Qdrant irraggiungibile:** per i primi 120 s le chiamate ricevono `indice_non_pronto`, poi `errore_interno`; i tentativi continuano ogni 5 s e, quando Qdrant torna, il server prosegue da solo (indicizza se serve e diventa pronto).
 
 ### 3.5 Soglia di pertinenza e taratura
 

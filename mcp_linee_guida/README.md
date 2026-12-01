@@ -7,7 +7,7 @@ Server MCP con lo strumento `cerca_linee_guida` sulle *Linee guida per una sana 
 - Specifica e piano: [`docs/mcp_linee_guida/`](../docs/mcp_linee_guida/).
 - Stack: Python 3.14, SDK ufficiale `mcp`, uv, pytest (decisione [0010](../docs/decisioni/0010-stack-agente-e-mcp-prodotti.md)).
 
-> **Stato: fase 2 del piano.** Lo strumento rispetta già il contratto (validazione, filtro per direttiva, soglia, margine e codici di errore definitivi), ma il server risponde ancora con **quattro passaggi finti** ([`motore_fisso.py`](src/mcp_linee_guida/motore_fisso.py)), riconoscibili dall'inizio `[PASSAGGIO DI PROVA]`, da non citare. Scaricamento, estrazione e chunking del corpus vero sono pronti e provati; embedding, Qdrant e indicizzazione automatica arrivano con la fase 3. Le parti da sostituire sono segnate `PROVVISORIO` nel codice.
+> **Stato: fase 3 del piano.** Il server cerca nel corpus vero: PDF scaricati durante il build, testo estratto e diviso in frammenti, vettori di EmbeddingGemma 2 in Qdrant. Al primo avvio indicizza da solo (intanto risponde `indice_non_pronto`); ai riavvii successivi riusa l'indice. Dimensione dei frammenti e soglie sono **provvisorie** fino alla taratura (fase 4), segnate `PROVVISORIO` nel codice.
 
 ## Corpus
 
@@ -34,17 +34,26 @@ Indirizzi, impronte SHA-256 e confini sono in [`corpus.toml`](corpus.toml). Le p
 | Trasporto | MCP streamable HTTP |
 | Indirizzo nel container | `http://mcp_linee_guida:8002/mcp` (nome del servizio in Docker Compose) |
 | Variabili d'ambiente | `MCP_LINEE_GUIDA_HOST` (predefinito `127.0.0.1`; nell'immagine `0.0.0.0`), `MCP_LINEE_GUIDA_PORT` (predefinito `8002`), `SOGLIA_ASSOLUTA` (provvisorio `0.3`), `MARGINE_RELATIVO` (provvisorio `0.10`) |
-| Volumi | nessuno per ora; dalla fase 3 l'indice sta nel volume di Qdrant |
-| Altre variabili | `CARTELLA_PDF` (predefinito `dati/` nella cartella del componente), `DIMENSIONE_FRAMMENTO` (provvisorio `400`), `QDRANT_URL` (dalla fase 3) |
+| Dipende da | Qdrant (`QDRANT_URL`, predefinito `http://qdrant:6333`), immagine `qdrant/qdrant:v1.20.3` con un volume con nome su `/qdrant/storage`: l'indice sopravvive ai riavvii (decisione 0013) |
+| Altre variabili | `CARTELLA_PDF` (predefinito `dati/` nella cartella del componente), `DIMENSIONE_FRAMMENTO` (provvisorio `400`; cambiarlo fa reindicizzare), `HF_HUB_OFFLINE` (`1` nell'immagine: il modello è già dentro) |
 
 Scelte del server (le stesse di `mcp_prodotti`):
 
 - **Senza sessione** (`stateless_http`): ogni richiesta è indipendente; se il container si riavvia l'agente non resta con una sessione scaduta.
 - **Risposte JSON** (`json_response`) invece di uno stream SSE: lo strumento non manda aggiornamenti intermedi e le risposte si leggono anche con `curl`.
 - **Errori del contratto nel JSON, non come errore MCP**: `isError` resta `false` e il risultato contiene `{"esito": "errore", ...}`, così il modello riceve codice e messaggio intatti. Un'eccezione imprevista diventa `errore_interno`.
-- **Regola di ricerca separata dal motore** ([`ricerca.py`](src/mcp_linee_guida/ricerca.py)): validazione, soglia assoluta e margine dal miglior punteggio (specifica §3.5) non dipendono da dove arrivano i candidati. Nello scheletro li fornisce il motore fisso, dalla fase 3 Qdrant: la regola resta la stessa e i suoi test restano validi.
-- **Soglie lette dall'ambiente a ogni chiamata**: si possono cambiare senza ricostruire l'immagine né reindicizzare. I valori provvisori `0.3` e `0.10` valgono solo per il punteggio fittizio; quelli veri vengono dalla taratura (fase 4).
+- **Regola di ricerca separata dal motore** ([`ricerca.py`](src/mcp_linee_guida/ricerca.py)): validazione, soglia assoluta e margine dal miglior punteggio (specifica §3.5) non dipendono da dove arrivano i candidati. Nel server li fornisce Qdrant, nei test un motore con passaggi fissi: la regola si prova una volta sola.
+- **Soglie lette dall'ambiente a ogni chiamata**: si possono cambiare senza ricostruire l'immagine né reindicizzare. I valori `0.3` e `0.10` sono provvisori; quelli veri vengono dalla taratura (fase 4).
 - Nell'SDK `mcp` 2.x la classe `FastMCP` si chiama `MCPServer`: è la stessa libreria scelta nella 0010.
+
+## Indice e avvio
+
+- **Modello:** `google/embeddinggemma-2` con revisione fissata, solo la parte testuale (271 M parametri), float32 su CPU, vettori da 768 normalizzati, prefissi `task: search result | query: ` e `title: … | text: …` (specifica §3.2).
+- **Impronta:** SHA-256 di impronte dei PDF, intervalli di pagine, parametri di chunking, modello (nome, revisione, dimensioni) e codice di `estrai.py` e `frammenta.py`. Se cambia, l'indice si ricostruisce da solo al riavvio; soglia e margine non ne fanno parte (specifica §3.4).
+- **Completamento:** ogni indicizzazione scrive in una collezione nuova `linee_guida_<impronta>_<suffisso>`; l'alias `linee_guida`, su cui si cerca, si sposta solo a lavoro finito. Un'indicizzazione interrotta non è mai quella in uso; le collezioni vecchie si cancellano.
+- **Avvio:** il server risponde subito; un thread carica il modello, si collega a Qdrant, confronta l'impronta e se serve indicizza. Qdrant irraggiungibile: `indice_non_pronto` per 120 s, poi `errore_interno`, con tentativi ogni 5 s finché non torna.
+- **Reindicizzare a mano:** `docker compose exec mcp_linee_guida mcp-linee-guida-indicizza --forza` (la collezione in uso risponde finché la nuova non è pronta), oppure cancellare il volume di Qdrant.
+- **Tempi misurati** (portatile di sviluppo, Docker Desktop): build dell'immagine ~4 minuti (dipendenze, modello 1 minuto, PDF); **primo avvio ~21 minuti** (estrazione ~1,5 minuti, poi 1210 frammenti a circa 1 s l'uno su CPU), con `indice_non_pronto` nel frattempo; **riavvio ~10 s** (caricamento del modello, nessuna reindicizzazione).
 
 ## Comandi
 
@@ -52,10 +61,18 @@ Dalla cartella `mcp_linee_guida/`, con [uv](https://docs.astral.sh/uv/) installa
 
 ```bash
 uv sync                          # crea l'ambiente con le dipendenze bloccate in uv.lock
-uv run mcp-linee-guida-scarica   # scarica i due PDF in dati/ (~30 MB) e ne verifica l'impronta; una volta sola
-uv run pytest -m "not pdf"       # test veloci (~1 s, nessuna rete)
-uv run pytest                    # tutti i test: con i PDF in dati/ anche quelli sulle pagine vere (~3 min)
-uv run mcp-linee-guida           # avvia il server su http://127.0.0.1:8002/mcp
+uv run mcp-linee-guida-scarica           # scarica i due PDF in dati/ (~30 MB) e ne verifica l'impronta; una volta sola
+uv run mcp-linee-guida-scarica-modello   # scarica il modello di embedding (~1,5 GB) nella cache di Hugging Face; una volta sola
+uv run pytest -m "not pdf and not lento" # test veloci (~2 s, nessuna rete, nessun modello)
+uv run pytest                            # tutti: con PDF e modello presenti anche pagine vere e modello vero (~3 min)
+```
+
+Avvio locale senza Docker, con Qdrant in un container:
+
+```bash
+docker run -d --name qdrant -p 6333:6333 -v qdrant-dati:/qdrant/storage qdrant/qdrant:v1.20.3
+QDRANT_URL=http://localhost:6333 uv run mcp-linee-guida                     # server su http://127.0.0.1:8002/mcp; indicizza al primo avvio
+QDRANT_URL=http://localhost:6333 uv run mcp-linee-guida-indicizza --forza   # reindicizzazione a mano
 ```
 
 Controlli a mano dell'estrazione e del chunking (con i PDF scaricati), per il confronto a vista con il PDF:
@@ -65,13 +82,15 @@ uv run python -m mcp_linee_guida.estrai --pagine lg:184 dossier:863   # blocchi 
 uv run python -m mcp_linee_guida.frammenta --statistiche               # numero e lunghezza dei frammenti, 5 esempi (~3 min)
 ```
 
-L'estrazione completa dura ~2,5 minuti, quasi tutti spesi a cercare le tabelle: `find_tables()` di PyMuPDF 2.x usa un piccolo modello di analisi del layout incluso nel pacchetto (specifica §3.1). Lo scaricamento è pensato per il build dell'immagine (fase 3) e non va ripetuto senza motivo.
+L'estrazione completa dura ~2,5 minuti, quasi tutti spesi a cercare le tabelle: `find_tables()` di PyMuPDF 2.x usa un piccolo modello di analisi del layout incluso nel pacchetto (specifica §3.1).
 
-Con Docker:
+Con Docker (il build scarica modello e PDF: se l'impronta di un PDF non coincide si ferma con file e indirizzo):
 
 ```bash
 docker build -t mcp_linee_guida .
-docker run --rm -p 8002:8002 mcp_linee_guida
+docker network create prova
+docker run -d --network prova --name qdrant -v qdrant-dati:/qdrant/storage qdrant/qdrant:v1.20.3
+docker run --rm --network prova -e QDRANT_URL=http://qdrant:6333 -p 8002:8002 mcp_linee_guida
 ```
 
 Prova rapida con `curl` (server avviato):
@@ -79,10 +98,10 @@ Prova rapida con `curl` (server avviato):
 ```bash
 curl -s -X POST http://localhost:8002/mcp \
   -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"cerca_linee_guida","arguments":{"query":"zuccheri"}}}'
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"cerca_linee_guida","arguments":{"query":"Quanto sale al giorno?"}}}'
 ```
 
-Con `"arguments":{"query":"tiramisu"}` si ottiene `nessun_risultato`, con `"direttiva":"dolci"` l'errore `direttiva_inesistente`. Su Windows (Git Bash) le lettere accentate passate a `curl -d` possono arrivare corrotte: in quel caso scrivere il JSON in un file UTF-8 e usare `--data-binary @file.json`.
+Durante la prima indicizzazione si ottiene `indice_non_pronto`. Con `"direttiva":"dolci"` l'errore `direttiva_inesistente`. Su Windows (Git Bash) le lettere accentate passate a `curl -d` possono arrivare corrotte: in quel caso scrivere il JSON in un file UTF-8 e usare `--data-binary @file.json`.
 
 ## Struttura
 
@@ -92,16 +111,22 @@ Con `"arguments":{"query":"tiramisu"}` si ottiene `nessun_risultato`, con `"dire
 | `src/mcp_linee_guida/ricerca.py` | logica senza MCP: validazione, soglia, margine, forma del risultato, errori; interfacce `Motore`, `Candidato`, `Soglie` |
 | `src/mcp_linee_guida/direttive.py` | identificatori e titoli delle 13 direttive, nomi dei due documenti (valori del contratto) |
 | `src/mcp_linee_guida/risposte.py` | struttura comune `esito` / `dati` / `errore` |
-| `src/mcp_linee_guida/motore_fisso.py` | PROVVISORIO: quattro passaggi finti |
+| `src/mcp_linee_guida/embedding.py` | EmbeddingGemma 2: caricamento solo testo, prefissi, vettori, conteggio dei token; comando di scaricamento del modello |
+| `src/mcp_linee_guida/impronta.py` | impronta della configurazione dell'indice |
+| `src/mcp_linee_guida/indice.py` | Qdrant: collezione per impronta, alias, indici sul payload, caricamento a lotti, ricerca con filtro |
+| `src/mcp_linee_guida/avvio.py` | motore Qdrant del server e preparazione in background; comando `mcp-linee-guida-indicizza` |
 | `src/mcp_linee_guida/configurazione.py` | `corpus.toml` e variabili d'ambiente |
 | `src/mcp_linee_guida/scarica.py` | scaricamento dei PDF con verifica SHA-256, su file temporaneo, con indirizzo di riserva |
 | `src/mcp_linee_guida/estrai.py` | PyMuPDF: blocchi (paragrafo, voce di elenco, tabella) con direttiva, percorso della sezione e pagina; regole tipografiche nella specifica §3.1 |
 | `src/mcp_linee_guida/frammenta.py` | chunking dentro la sezione con sovrapposizione, elenchi e tabelle (specifica §3.3); testo per l'embedding con il prefisso `title: … \| text: …` |
 | `corpus.toml` | documenti, indirizzi, impronte, pagine e parti del Dossier |
-| `tests/` | regola di ricerca, direttive contro il contratto, server con client MCP, configurazione, scaricamento senza rete, estrazione (funzioni e pagine vere, marcati `pdf`), chunking |
+| `tests/` | regola di ricerca, direttive contro il contratto, server con client MCP, configurazione, scaricamento senza rete, estrazione (pagine vere, marcati `pdf`), chunking, embedding (modello vero, marcati `lento`), impronta, indice e avvio con Qdrant in memoria; `motore_fisso.py` con passaggi finti per i test |
 
 ## Prossimi passi
 
-Dal [piano](../docs/mcp_linee_guida/piano.md): embedding EmbeddingGemma 2, Qdrant, impronta e indicizzazione automatica al primo avvio, Dockerfile che scarica PDF e modello durante il build (fase 3); taratura di dimensione dei frammenti e soglie (fase 4).
+Dal [piano](../docs/mcp_linee_guida/piano.md), fase 4: domande di taratura, misura di dimensione dei frammenti, soglia e margine, valori definitivi.
 
-Limiti noti finora: immagine di ~1,2 GB già senza modello di embedding (PyMuPDF porta con sé onnxruntime e numpy); limiti dell'estrazione elencati nella specifica §3.1 ("Regole verificate sui PDF nella fase 2").
+Limiti noti:
+- immagine di circa 3,5 GB: dipendenze 1,8 GB (PyTorch CPU, transformers, PyMuPDF con onnxruntime), modello 1,5 GB, PDF 31 MB; accettato per un prototipo locale;
+- la soglia misura se un passaggio parla dell'argomento, non se risponde alla domanda (specifica §3.5, Issue #29);
+- limiti dell'estrazione nella specifica §3.1 ("Regole verificate sui PDF nella fase 2").

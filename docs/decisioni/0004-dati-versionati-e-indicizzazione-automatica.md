@@ -1,6 +1,6 @@
 # 0004. Dati versionati e indicizzazione automatica
 
-- **Stato:** accettata (2026-11-24, PR #1)
+- **Stato:** accettata (2026-11-24, PR #1); il punto sui PDF versionati è sostituito da [0013](0013-corpus-scaricato-e-indice-persistente.md)
 - **Data:** 2026-11-24
 - **Proponente:** Michele Molent
 - **Componenti coinvolti:** mcp_prodotti, mcp_linee_guida, web (Docker Compose)

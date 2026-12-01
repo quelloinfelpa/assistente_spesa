@@ -1,8 +1,9 @@
 """POST /messaggio: formato della richiesta, della risposta e degli errori (contratto messaggi, decisione 0011)."""
 
 import pytest
+from pydantic import ValidationError
 
-from agente.modelli import Risposta
+from agente.modelli import Fonte, Risposta
 from agente.risposte_fisse import PAROLE_CHIAVE
 
 RICHIESTA_VALIDA = {
@@ -37,6 +38,18 @@ def test_fonti_citate_nel_testo(client):
     assert corpo["fonti"]
     for fonte in corpo["fonti"]:
         assert f"[{fonte['numero']}]" in corpo["risposta"]
+
+
+def test_fonte_senza_direttiva_ammessa():
+    # Passaggi delle parti introduttive: titolo_direttiva null in ricerca.md, quindi direttiva null nella fonte.
+    fonte = Fonte(numero=1, documento="Linee guida", direttiva=None, sezione="Introduzione", pagina=9)
+    assert fonte.model_dump()["direttiva"] is None
+
+
+def test_fonte_richiede_il_campo_direttiva():
+    # null è ammesso, ma il campo c'è sempre: l'interfaccia non deve gestire la sua assenza.
+    with pytest.raises(ValidationError):
+        Fonte(numero=1, documento="Linee guida", sezione="Introduzione")
 
 
 def test_cronologia_vuota_accettata(client):

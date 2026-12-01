@@ -29,10 +29,11 @@ class Richiesta(BaseModel):
 
 
 class Fonte(BaseModel):
-    # PROVVISORIO nel contratto: i campi dipendono da docs/contratti/ricerca.md (Issue #9).
+    # Campi ricavati dai passaggi di cerca_linee_guida (corrispondenza in docs/contratti/ricerca.md).
     numero: int
     documento: str
-    direttiva: str
+    # Titolo della direttiva (titolo_direttiva del passaggio); None per le parti introduttive.
+    direttiva: str | None
     sezione: str
     pagina: int | None = None
     url: str | None = None

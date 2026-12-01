@@ -51,10 +51,10 @@ L'agente non conserva nulla tra una richiesta e l'altra: la memoria della conver
     {
       "numero": 2,
       "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
-      "direttiva": "Zuccheri, dolci e bevande zuccherate: nei giusti limiti",
-      "sezione": "Cosa fare",
-      "pagina": 78,
-      "url": null,
+      "direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+      "sezione": "Come comportarsi",
+      "pagina": 187,
+      "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=189",
       "estratto": "Limita il consumo di zuccheri semplici..."
     }
   ],
@@ -98,14 +98,14 @@ L'agente non conserva nulla tra una richiesta e l'altra: la memoria della conver
 | Campo | Tipo | Note |
 |---|---|---|
 | `numero` | intero | il numero citato nel testo |
-| `documento` | testo | titolo del documento |
-| `direttiva` | testo | capitolo delle linee guida |
-| `sezione` | testo | sezione all'interno della direttiva |
+| `documento` | testo | titolo del documento (uno dei due del corpus) |
+| `direttiva` | testo o `null` | titolo della direttiva delle linee guida; `null` per i passaggi delle parti introduttive, che non appartengono a nessuna direttiva |
+| `sezione` | testo | titolo del paragrafo che contiene il passaggio |
 | `pagina` | intero o `null` | |
 | `url` | testo o `null` | collegamento, se disponibile (consegna 3.1.5) |
 | `estratto` | testo o `null` | inizio del passaggio citato, per un'anteprima |
 
-> **Provvisorio:** i campi delle fonti dipendono dal contratto di ricerca (`docs/contratti/ricerca.md`, di Michele Molent), non ancora concordato. Se quel contratto usa nomi o campi diversi, questa tabella si aggiorna e l'interfaccia riceve una Issue.
+I campi si ricavano dai passaggi restituiti da `cerca_linee_guida`: la corrispondenza campo per campo è in [`ricerca.md`](ricerca.md) (decisione 0012).
 
 ### Strumenti
 
@@ -125,11 +125,11 @@ Come si ricava `esito`:
 | Situazione | `esito` | `codice` |
 |---|---|---|
 | lo strumento risponde con dati | `ok` | `null` |
-| nessun risultato (`nessun_prodotto` per i prodotti; per la ricerca secondo il contratto di ricerca) | `vuoto` | il codice dello strumento |
-| errore dichiarato dallo strumento (per esempio `parametri_non_validi`, `prodotto_inesistente`, `troppe_corrispondenze`, `errore_interno`) | `errore` | il codice dello strumento |
+| nessun risultato (`nessun_prodotto` per i prodotti, `nessun_risultato` per la ricerca) | `vuoto` | il codice dello strumento |
+| errore dichiarato dallo strumento (per esempio `parametri_non_validi`, `prodotto_inesistente`, `troppe_corrispondenze`, `direttiva_inesistente`, `indice_non_pronto`, `errore_interno`) | `errore` | il codice dello strumento |
 | il server MCP non risponde | `errore` | `strumento_non_disponibile` |
 
-I codici degli strumenti dei prodotti sono in [`prodotti.md`](prodotti.md).
+I codici degli strumenti dei prodotti sono in [`prodotti.md`](prodotti.md), quelli della ricerca in [`ricerca.md`](ricerca.md).
 
 ### Casi particolari con risposta normale (HTTP 200)
 

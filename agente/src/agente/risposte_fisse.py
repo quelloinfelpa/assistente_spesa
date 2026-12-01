@@ -92,9 +92,13 @@ _CHIAMATA_LINEE_GUIDA = ChiamataStrumento(
 _FONTE = Fonte(
     numero=1,
     documento="Linee guida per una sana alimentazione (CREA, 2018)",
-    direttiva="Zuccheri, dolci e bevande zuccherate: nei giusti limiti",
-    sezione="Cosa fare",
-    pagina=78,
+    direttiva="Zuccheri, dolci e bevande zuccherate: meno è meglio",
+    sezione="Come comportarsi",
+    pagina=187,
+    url=(
+        "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/"
+        "3c13ff3d-74dc-88d7-0985-4678aec18537#page=189"
+    ),
     estratto="Limita il consumo di zuccheri semplici...",
 )
 

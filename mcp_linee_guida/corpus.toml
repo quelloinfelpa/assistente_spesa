@@ -1,0 +1,91 @@
+# Corpus di cerca_linee_guida (decisione 0013). Valori presi dalla 0013: cambiarli cambia l'impronta
+# dell'indice e provoca la reindicizzazione al riavvio successivo (dalla fase 3).
+#
+# scarto_pagina: pagina stampata = pagina del file PDF - scarto_pagina (specifica §3.1).
+# pagina_inizio / pagina_fine (stampate, facoltative): pagine del documento da estrarre.
+# inizio_dal_titolo / fine_al_titolo: numerazione del titolo da cui parte la parte e di quello in cui
+# finisce, anche a metà pagina (specifica §3.1, "Intervalli che finiscono a metà pagina").
+# Verificati sui PDF il 2026-12-01.
+
+[[documenti]]
+id = "lg"
+nome = "Linee guida per una sana alimentazione (CREA, 2018)"
+file = "linee_guida_2018.pdf"
+indirizzi = [
+    "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537",
+]
+sha256 = "61eea995b7760191c931ef8cd09b17ad9ea246899861e5d95ae0c27a47760bfd"
+scarto_pagina = 1
+# Da PRESENTAZIONE (pagina stampata 11) all'ultima pagina di testo: esclusi copertina, crediti e indice.
+pagina_inizio = 11
+pagina_fine = 229
+
+[[documenti]]
+id = "dossier"
+nome = "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)"
+file = "dossier_scientifico_2018.pdf"
+indirizzi = [
+    "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf",
+    "https://www.crea.gov.it/documents/59764/0/Dossier+Scientifico+Linee+Guida+2018.pdf",
+]
+sha256 = "bf62cd49776c9d825b7bfd525cce7221133e73e774007a9b5c1d3603b482001d"
+scarto_pagina = 0
+
+# Parti del Dossier (pagine stampate, estremi compresi). Le Linee guida si usano per intero.
+
+[[parti]]
+documento = "dossier"
+nome = "Cap. 4 Più cereali integrali e legumi"
+pagina_inizio = 645
+pagina_fine = 706
+direttiva = "cereali_legumi"
+
+[[parti]]
+documento = "dossier"
+nome = "Cap. 6 I grassi alimentari"
+pagina_inizio = 759
+pagina_fine = 856
+direttiva = "grassi"
+
+[[parti]]
+documento = "dossier"
+nome = "Cap. 7 Zuccheri ed edulcoranti naturali e sintetici"
+pagina_inizio = 857
+pagina_fine = 930
+direttiva = "zuccheri"
+
+[[parti]]
+documento = "dossier"
+nome = "Cap. 8 Sale"
+pagina_inizio = 931
+pagina_fine = 978
+direttiva = "sale"
+
+[[parti]]
+documento = "dossier"
+nome = "Cap. 10 §4 Porzioni standard e frequenze di consumo"
+pagina_inizio = 1117
+pagina_fine = 1126
+direttiva = "varieta"
+inizio_dal_titolo = "4."
+fine_al_titolo = "5."
+
+[[parti]]
+documento = "dossier"
+nome = "Cap. 12 §7 Allergie e intolleranze alimentari"
+pagina_inizio = 1415
+pagina_fine = 1424
+direttiva = "sicurezza"
+# La pagina 1415 è ancora la fine della §6 (figura sui nitriti): la §7 inizia a pagina 1416.
+inizio_dal_titolo = "7."
+fine_al_titolo = "8."
+
+[[parti]]
+documento = "dossier"
+nome = "Cap. 12 §8 L'etichettatura degli alimenti"
+pagina_inizio = 1425
+pagina_fine = 1445
+direttiva = "sicurezza"
+# La pagina 1445 inizia con il titolo della §9: della §8 non contiene nulla.
+inizio_dal_titolo = "8."
+fine_al_titolo = "9."

@@ -55,7 +55,7 @@ Per ogni scelta: alternative considerate, scelta, motivo. Sono le scelte da sape
 | Analisi del layout con modelli (Docling, Unstructured) | generici, buone tabelle | PyTorch e modelli di qualche GB in più, build lento su CPU, difficili da spiegare |
 | OCR con modelli (es. Unlimited-OCR) | tabelle strutturate | il testo nativo c'è già: rileggerlo da immagine aggiunge errori, perde gli stili, richiede GPU |
 
-Le tabelle si estraggono con `find_tables()` di PyMuPDF e si convertono in Markdown, senza modelli.
+Le tabelle si estraggono con `find_tables()` di PyMuPDF e si convertono in Markdown. Da PyMuPDF 2.x `find_tables()` usa un piccolo modello ONNX di analisi del layout, incluso nel pacchetto (niente download, CPU, deterministico): **scelta di Michele (2026-12-01) di tenerlo acceso**, perché senza modello le tabelle senza bordi del Dossier (porzioni standard e frequenze di consumo, classi di carboidrati, lipidi per età) non vengono trovate e finiscono come righe di testo sparse. Costo: ~2,5 minuti per estrarre l'intero corpus, una volta per indicizzazione; per contenerlo `find_tables()` si chiama solo sulle pagine con almeno 3 tratti vettoriali nell'area del testo (si perdono solo sommari ed elenchi di abbreviazioni, già esclusi).
 
 **Regole osservate sui PDF** (misurate il 2026-12-01; il costruttore le verifica e le affina):
 
@@ -79,6 +79,27 @@ Le tabelle si estraggono con `find_tables()` di PyMuPDF e si convertono in Markd
 **Direttiva di ogni pagina:**
 - Linee guida: dal titolo di direttiva più recente; le pagine prima della direttiva 1 e le premesse ai gruppi di direttive hanno direttiva `null` (contratto, sezione "Direttive").
 - Dossier: dall'intervallo di pagine della 0013.
+
+**Regole verificate sui PDF nella fase 2 (2026-12-01)**, che precisano o correggono quelle sopra. Il codice è in `estrai.py`, i valori sono controllati dai test marcati `pdf`.
+
+- **Gerarchia del Dossier, corretta:** i titoli hanno tre stili, non due. DIN ~20 pt è il livello 1 ("1. Carboidrati e zuccheri: definizioni", ma anche "Premessa", "Stato dell'arte", "Bibliografia"); DIN ~15 pt è il livello 2 ("1.3 Zuccheri e salute"); grassetto ~12 pt è il livello 3 o più profondo, secondo la numerazione ("1.2.2 Zuccheri Totali"). Quindi "1.3 Zuccheri e salute" ha percorso `["1. Carboidrati e zuccheri: definizioni", "1.3 Zuccheri e salute"]`: non sta sotto "1.2.x". La `sezione`, cioè l'ultimo elemento, è quella attesa.
+- **Forma di `sezione`:** "com'è scritto" vale anche per le iniziali maiuscole del Dossier ("1.2.2 Zuccheri Totali"). Le sigle dentro i titoli tutti maiuscoli diventano minuscole ("Indagine minisal-gircsi"): è un limite accettato della regola.
+- **Linee guida, pagine estratte:** dalla pagina stampata 11 (Presentazione) alla 229. Copertina, crediti e indice restano fuori (`corpus.toml`).
+- **Linee guida, casi particolari:**
+  - "COME COMPORTARSI" è un titolo anche quando non è in grassetto (direttiva 12);
+  - un riquadro che `find_tables()` legge come tabella a una sola colonna è testo, non una tabella (direttiva 3);
+  - le pagine con la tabella girata di 90° (131-141 e Dossier 664, 666, 681) si leggono ruotate e se ne tiene solo la tabella con la didascalia;
+  - alcuni titoli hanno cifre con codifica rotta ("ϰ." per "4."), che si correggono;
+  - il testo tra il titolo di una direttiva e il primo titolo di sezione ha come `sezione` il titolo della direttiva ("10. Consigli speciali per…").
+- **Elenchi:** sono voci le righe che iniziano con un simbolo (•, , trattino seguito da spazio, "o" per i sotto-elenchi) o con "1." / "1)" dopo una frase conclusa.
+- **Paragrafi:** nelle Linee guida si separano per stacco verticale, nel Dossier per rientro della prima riga. Un paragrafo continua nella pagina successiva se non finisce con un segno di fine frase.
+- **Confini delle parti del Dossier (`corpus.toml`):** la §7 del cap. 12 inizia a pagina **1416** (la 1415 è ancora la fine della §6, una figura sui nitriti) e la §8 finisce alla 1444 (la 1445 inizia con il titolo della §9). Gli intervalli della 0013 restano validi: a escludere quelle pagine bastano `inizio_dal_titolo` e `fine_al_titolo`.
+- **Esclusioni:** oltre alle bibliografie si escludono sommari, indici, abbreviazioni, sitografie e gli elenchi "Banche dati consultate" e "Keywords adoperate". Nel Dossier si esclude anche il testo prima del primo titolo di una parte (copertina del capitolo con gli autori). Una pagina fatta per almeno il 60% di riferimenti bibliografici si salta anche senza titolo, ma i suoi titoli si leggono, per non perdere l'inizio della sezione successiva.
+- **Margini:** si scartano le righe sopra il 7,5% dell'altezza (intestazioni, che nelle pagine orizzontali del Dossier stanno a ~6,6%) e sotto il 93%; le righe di sole cifre sotto l'85% (numero di pagina del Dossier, a ~92%); il testo oltre l'88% della larghezza (margine laterale del Dossier); le righe sotto 8,5 pt (etichette dei grafici).
+- **Limiti noti:**
+  - nella direttiva 10 i sottogruppi senza numero ("Gli anziani", "Gli sportivi e gli atleti") stanno allo stesso livello di "Come comportarsi", come vuole la regola a due livelli. La `sezione` resta corretta, ma il percorso dei consigli per anziani e sportivi è "2. Le età della crescita › Come comportarsi";
+  - le tabelle senza bordi possono avere celle accorpate;
+  - qualche carattere di font simbolici esce sbagliato ("1Ò4" nelle formule chimiche).
 
 ### 3.2 Modello di embedding
 
@@ -120,6 +141,19 @@ Similarità: coseno, con vettori normalizzati.
 Motivo dei limiti: il modello locale riceve `k` passaggi (5 se non indicato): con ~400 token sono ~2000 token di contesto, compatibili con un modello piccolo in LM Studio; sotto ~200 token i frammenti diventano frasi isolate.
 
 **Stima:** corpus di ~245.000 parole (~400.000 token), quindi ~1000-1600 frammenti.
+
+**Prima misura (fase 2, 2026-12-01)**, con i token stimati come parole / 0,75 in attesa del tokenizer vero. Il corpus estratto ha ~214.000 parole in ~2100 blocchi.
+
+| Dimensione | Frammenti (LG + Dossier) | Mediana | Oltre il massimo |
+|---|---|---|---|
+| 400 | 1024 (527 + 497) | 315 | 0 |
+| 250 | 1522 (796 + 726) | 209 | 6 tabelle |
+
+Dettagli di applicazione delle regole:
+- **Righe di tabella:** una riga non si divide. Con celle lunghissime (tabelle 11.x delle Linee guida) il pezzo può superare il massimo, ma resta molto sotto il limite del modello.
+- **Sovrapposizione:** si omette se farebbe superare il massimo.
+- **Frase introduttiva di un elenco:** passa con le prime voci solo se ci sta.
+- **Pagina dei pezzi:** un paragrafo diviso tra frasi porta in ogni pezzo la pagina in cui inizia il paragrafo. Lo scarto possibile è di una pagina, solo per i paragrafi più lunghi del massimo.
 
 ### 3.4 Qdrant: collezione e metadati
 

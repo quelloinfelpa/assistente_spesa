@@ -7,10 +7,12 @@ authors = [{ name = "Michele Molent" }]
 requires-python = ">=3.14"
 dependencies = [
     "mcp>=2.3.0",
+    "pymupdf>=2.2",
 ]
 
 [project.scripts]
 mcp-linee-guida = "mcp_linee_guida.server:main"
+mcp-linee-guida-scarica = "mcp_linee_guida.scarica:main"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]

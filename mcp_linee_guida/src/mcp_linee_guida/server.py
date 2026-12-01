@@ -10,15 +10,15 @@ from mcp.server.mcpserver import MCPServer
 from pydantic import Field
 
 from mcp_linee_guida import ricerca
+from mcp_linee_guida.avvio import MotoreQdrant, avvia_in_background
 from mcp_linee_guida.configurazione import Impostazioni
 from mcp_linee_guida.direttive import DIRETTIVE
-from mcp_linee_guida.motore_fisso import MotoreFisso
 from mcp_linee_guida.risposte import errore
 
 logger = logging.getLogger(__name__)
 
-# PROVVISORIO: passaggi fissi; dalla fase 3 il motore Qdrant.
-motore: ricerca.Motore = MotoreFisso()
+# Qdrant, preparato in background da `main` (avvio.py); nei test si sostituisce con il motore fisso.
+motore: ricerca.Motore = MotoreQdrant()
 
 _ELENCO_DIRETTIVE = "\n".join(f"- `{id_}`: {d.numero}. {d.titolo}" for id_, d in DIRETTIVE.items())
 
@@ -76,8 +76,11 @@ def main() -> None:
     json_response: risposte JSON semplici invece di uno stream SSE; lo strumento non invia
     aggiornamenti intermedi, e il JSON si legge facilmente anche con curl.
     """
-    logging.basicConfig(level=logging.INFO)
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     impostazioni = Impostazioni.da_ambiente()
+    if isinstance(motore, MotoreQdrant):
+        # il server risponde subito (indice_non_pronto) mentre l'indice si prepara
+        avvia_in_background(motore, impostazioni)
     server.run(
         "streamable-http",
         host=impostazioni.host,

@@ -1,7 +1,7 @@
 """Motore provvisorio dello scheletro: passaggi fissi, ma nel formato del contratto."""
 
 from mcp_linee_guida.direttive import DIRETTIVE, DOCUMENTO_DOSSIER, DOCUMENTO_LINEE_GUIDA
-from mcp_linee_guida.motore_fisso import PASSAGGI, MotoreFisso
+from motore_fisso import PASSAGGI, MotoreFisso
 from mcp_linee_guida.ricerca import CAMPI_PASSAGGIO
 
 CAMPI_SENZA_PUNTEGGIO = set(CAMPI_PASSAGGIO) - {"punteggio"}

@@ -1,8 +1,8 @@
 """Logica di `cerca_linee_guida`, indipendente da dove arrivano i candidati (docs/contratti/ricerca.md).
 
 Qui stanno validazione dei parametri, soglia di pertinenza, margine relativo e forma del risultato.
-Il "motore" fornisce soltanto i candidati con il loro punteggio: nello scheletro è `motore_fisso`,
-dalla fase 3 sarà Qdrant. Così la regola di ricerca (specifica §3.5) si scrive e si prova una volta sola.
+Il "motore" fornisce soltanto i candidati con il loro punteggio: nei test è `motore_fisso`,
+nel server è Qdrant (`indice`, `avvio`). Così la regola di ricerca (specifica §3.5) si scrive e si prova una volta sola.
 """
 
 import logging

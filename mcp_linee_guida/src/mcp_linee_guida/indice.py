@@ -1,9 +1,11 @@
 """Indice Qdrant (specifica §3.4, decisione 0013).
 
 Come si registrano impronta e completamento (scelta del piano, compito 3.4):
-- ogni indicizzazione scrive in una collezione `linee_guida_<primi 12 caratteri dell'impronta>`;
+- ogni indicizzazione scrive in una collezione nuova `linee_guida_<primi 12 caratteri dell'impronta>_<suffisso>`;
+  il suffisso casuale serve alla reindicizzazione forzata: con la stessa impronta non si tocca la collezione
+  in uso, che continua a rispondere finché la nuova non è pronta;
 - l'alias `linee_guida` punta alla collezione in uso e si sposta **solo a indicizzazione finita**;
-- quindi l'indice è "completo e aggiornato" se e solo se l'alias punta alla collezione dell'impronta attuale.
+- quindi l'indice è "completo e aggiornato" se e solo se l'alias punta a una collezione dell'impronta attuale.
   Una collezione interrotta a metà (container fermato) non ha l'alias: al riavvio si ricomincia da capo;
 - finita l'indicizzazione si cancellano le altre collezioni `linee_guida_*`, vecchie o interrotte.
 
@@ -12,6 +14,7 @@ quindi stabile tra un'indicizzazione e l'altra; l'`id` del contratto resta nel p
 """
 
 import logging
+import secrets
 import uuid
 from collections.abc import Callable, Sequence
 from typing import Any, Protocol
@@ -48,7 +51,7 @@ class Indice:
         self._client = client
         self._vettori = vettori
         self._dimensioni = dimensioni
-        self.collezione = nome_collezione(impronta)
+        self.prefisso = nome_collezione(impronta)
 
     def collezione_in_uso(self) -> str | None:
         for alias in self._client.get_aliases().aliases:
@@ -57,25 +60,25 @@ class Indice:
         return None
 
     def serve_indicizzare(self) -> bool:
-        return self.collezione_in_uso() != self.collezione
+        in_uso = self.collezione_in_uso()
+        return in_uso is None or not in_uso.startswith(f"{self.prefisso}_")
 
     def indicizza(self, frammenti: Sequence[Frammento], avanzamento: Callable[[int, int], None] | None = None) -> None:
         client = self._client
-        if client.collection_exists(self.collezione):
-            # stessa impronta ma senza alias: un'indicizzazione interrotta, da rifare
-            client.delete_collection(self.collezione)
+        collezione = f"{self.prefisso}_{secrets.token_hex(3)}"
+        logger.info("Indicizzazione di %d frammenti nella collezione %s", len(frammenti), collezione)
         client.create_collection(
-            self.collezione,
+            collezione,
             vectors_config=models.VectorParams(size=self._dimensioni, distance=models.Distance.COSINE),
         )
         for campo in CAMPI_INDICIZZATI:
-            client.create_payload_index(self.collezione, campo, models.PayloadSchemaType.KEYWORD)
+            client.create_payload_index(collezione, campo, models.PayloadSchemaType.KEYWORD)
 
         for inizio in range(0, len(frammenti), LOTTO_CARICAMENTO):
             lotto = frammenti[inizio : inizio + LOTTO_CARICAMENTO]
             vettori = self._vettori.documenti([f.testo_embedding for f in lotto])
             client.upsert(
-                self.collezione,
+                collezione,
                 points=[
                     models.PointStruct(id=id_qdrant(f.id), vector=v, payload=f.payload())
                     for f, v in zip(lotto, vettori, strict=True)
@@ -90,14 +93,14 @@ class Indice:
         if self.collezione_in_uso() is not None:
             operazioni.append(models.DeleteAliasOperation(delete_alias=models.DeleteAlias(alias_name=ALIAS)))
         operazioni.append(
-            models.CreateAliasOperation(create_alias=models.CreateAlias(collection_name=self.collezione, alias_name=ALIAS))
+            models.CreateAliasOperation(create_alias=models.CreateAlias(collection_name=collezione, alias_name=ALIAS))
         )
         client.update_collection_aliases(operazioni)
 
-        for collezione in client.get_collections().collections:
-            if collezione.name.startswith(PREFISSO) and collezione.name != self.collezione:
-                logger.info("Cancello la collezione non più in uso %s", collezione.name)
-                client.delete_collection(collezione.name)
+        for altra in client.get_collections().collections:
+            if altra.name.startswith(PREFISSO) and altra.name != collezione:
+                logger.info("Cancello la collezione non più in uso %s", altra.name)
+                client.delete_collection(altra.name)
 
     def cerca(self, query: str, direttiva: str | None, limite: int) -> list[Candidato]:
         filtro = None

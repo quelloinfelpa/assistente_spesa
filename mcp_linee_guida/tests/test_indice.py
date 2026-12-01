@@ -70,7 +70,7 @@ def test_indice_vuoto_poi_indicizzato(client):
     assert i.serve_indicizzare()
     i.indicizza(FRAMMENTI)
     assert not i.serve_indicizzare()
-    assert i.collezione_in_uso() == nome_collezione("a" * 64) == "linee_guida_aaaaaaaaaaaa"
+    assert i.collezione_in_uso().startswith("linee_guida_aaaaaaaaaaaa_")
     assert client.count(ALIAS).count == len(FRAMMENTI)
 
 
@@ -80,18 +80,20 @@ def test_impronta_diversa_reindicizza_e_cancella_la_vecchia(client):
     assert nuovo.serve_indicizzare()
     nuovo.indicizza(FRAMMENTI[:2])
     assert not nuovo.serve_indicizzare()
-    assert not client.collection_exists(nome_collezione("a" * 64))
+    assert [c.name for c in client.get_collections().collections] == [nuovo.collezione_in_uso()]
     assert client.count(ALIAS).count == 2
 
 
 def test_collezione_interrotta_senza_alias_va_rifatta(client):
     i = indice(client)
     # un'indicizzazione fermata a metà: la collezione c'è, l'alias no
-    client.create_collection(i.collezione, vectors_config=models.VectorParams(size=5, distance=models.Distance.COSINE))
+    interrotta = f"{i.prefisso}_000000"
+    client.create_collection(interrotta, vectors_config=models.VectorParams(size=5, distance=models.Distance.COSINE))
     assert i.serve_indicizzare()
     i.indicizza(FRAMMENTI)
     assert not i.serve_indicizzare()
     assert client.count(ALIAS).count == len(FRAMMENTI)
+    assert not client.collection_exists(interrotta)
 
 
 def test_interruzione_dopo_un_indice_completo_lascia_in_uso_il_vecchio(client):
@@ -105,13 +107,29 @@ def test_interruzione_dopo_un_indice_completo_lascia_in_uso_il_vecchio(client):
     with pytest.raises(RuntimeError):
         nuovo.indicizza(FRAMMENTI)
     assert nuovo.serve_indicizzare()
-    assert nuovo.collezione_in_uso() == nome_collezione("a" * 64)
+    assert nuovo.collezione_in_uso().startswith(nome_collezione("a" * 64))
+
+
+def test_reindicizzazione_forzata_non_tocca_la_collezione_in_uso(client):
+    i = indice(client)
+    i.indicizza(FRAMMENTI)
+    in_uso = i.collezione_in_uso()
+
+    class Controllo(VettoriFinti):
+        def documenti(self, testi):
+            # durante la nuova indicizzazione, con la stessa impronta, la ricerca funziona ancora
+            assert client.count(ALIAS).count == len(FRAMMENTI)
+            return super().documenti(testi)
+
+    Indice(client, Controllo(), "a" * 64, dimensioni=5).indicizza(FRAMMENTI[:1])
+    assert i.collezione_in_uso() != in_uso
+    assert client.count(ALIAS).count == 1
 
 
 def test_indici_sul_payload(client):
     i = indice(client)
     i.indicizza(FRAMMENTI)
-    assert {(c, campo) for c, campo, _ in client.indici} == {(i.collezione, campo) for campo in CAMPI_INDICIZZATI}
+    assert {(c, campo) for c, campo, _ in client.indici} == {(i.collezione_in_uso(), campo) for campo in CAMPI_INDICIZZATI}
     assert all("keyword" in tipo.lower() for _, _, tipo in client.indici)
 
 

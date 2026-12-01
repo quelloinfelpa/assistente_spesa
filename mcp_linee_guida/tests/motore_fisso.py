@@ -1,9 +1,7 @@
-"""PROVVISORIO: motore con passaggi fissi per lo scheletro.
+"""Motore con passaggi fissi, solo per i test (nella fase 1 era il motore provvisorio del server).
 
-Quattro passaggi inventati, già nel formato del contratto, per permettere a agente e interfaccia
-di integrare `cerca_linee_guida` prima che esista l'indice vero. Testi, sezioni e pagine NON sono
-estratti dai documenti CREA (il testo inizia con "[PASSAGGIO DI PROVA]"). Dalla fase 3 il server
-usa il motore Qdrant e questo modulo resta solo per i test.
+Quattro passaggi inventati, già nel formato del contratto. Testi, sezioni e pagine NON sono
+estratti dai documenti CREA (il testo inizia con "[PASSAGGIO DI PROVA]"). Il server usa Qdrant.
 
 Punteggio fittizio e deterministico: la frazione delle parole della query (di almeno 4 lettere)
 presenti nel testo del passaggio. Una query senza parole in comune (es. "tiramisù") ottiene 0 e

@@ -19,6 +19,7 @@ dependencies = [
 mcp-linee-guida = "mcp_linee_guida.server:main"
 mcp-linee-guida-scarica = "mcp_linee_guida.scarica:main"
 mcp-linee-guida-scarica-modello = "mcp_linee_guida.embedding:scarica"
+mcp-linee-guida-indicizza = "mcp_linee_guida.avvio:main"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
@@ -35,6 +36,10 @@ testpaths = ["tests"]
 markers = [
     "pdf: richiede i PDF scaricati in dati/",
     "lento: richiede il modello di embedding vero",
+]
+filterwarnings = [
+    # Qdrant in memoria ignora gli indici sul payload: nei test si controlla che vengano chiesti
+    "ignore:Payload indexes have no effect in the local Qdrant:UserWarning",
 ]
 
 # PyTorch solo CPU: la variante con CUDA aggiunge GB inutili all'immagine (specifica §7).

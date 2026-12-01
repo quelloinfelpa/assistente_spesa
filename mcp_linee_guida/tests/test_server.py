@@ -7,9 +7,16 @@ from mcp import Client
 
 from mcp_linee_guida import server as modulo_server
 from mcp_linee_guida.direttive import DIRETTIVE
+from motore_fisso import MotoreFisso
 from mcp_linee_guida.server import server
 
 pytestmark = pytest.mark.anyio
+
+
+@pytest.fixture(autouse=True)
+def motore_fisso(monkeypatch):
+    # il server vero usa Qdrant; qui bastano i passaggi fissi per provare il protocollo MCP
+    monkeypatch.setattr(modulo_server, "motore", MotoreFisso())
 
 
 def leggi(risultato):

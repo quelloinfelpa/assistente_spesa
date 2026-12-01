@@ -8,7 +8,7 @@ Prototipo di assistente agentico per la scelta consapevole di prodotti alimentar
 
 Lingua del progetto: italiano (documentazione, messaggi all'utente, nomi degli strumenti MCP). I nomi degli strumenti sono fissati dalla traccia e non vanno cambiati: `cerca_linee_guida`, `cerca_prodotto`, `verifica_allergeni`, `confronta_prodotti` (facoltativo).
 
-**Stato attuale:** il repository contiene specifica, registro delle decisioni e pianificazione; il codice non esiste ancora. Quando una scelta viene presa, aggiornare questo file (sezioni "Comandi" e "Architettura") invece di lasciarla implicita nel codice.
+**Stato attuale:** esistono gli scheletri di `mcp_prodotti` (dati fissi) e `agente` (risposte fisse); i tre contratti in `docs/contratti/` sono uniti. Mancano catalogo prodotti, ciclo dell'agente, `mcp_linee_guida` e `web`. Quando una scelta viene presa, aggiornare questo file (sezioni "Comandi" e "Architettura") invece di lasciarla implicita nel codice.
 
 ## Procedura di lavoro (ogni sessione)
 
@@ -70,6 +70,12 @@ Non modificare una cartella di cui l'utente corrente non è responsabile se non 
 
 Flusso: interfaccia web → agente (ciclo modello/strumenti con numero massimo di iterazioni esplicito) → due server MCP (decisione 0003) → Qdrant (linee guida) e catalogo prodotti locale. Il modello gira in **LM Studio sull'host**, non in un container, ed è raggiunto tramite endpoint compatibile OpenAI: dai container serve un indirizzo che punti all'host (es. `host.docker.internal`), configurato via `.env`.
 
+### Stack e indirizzi
+
+- `agente/` e `mcp_prodotti/`: Python 3.14, uv (`pyproject.toml` + `uv.lock` per componente), pytest (decisione 0010).
+- `agente`: API FastAPI sulla porta **8000** (`POST /messaggio`, `GET /salute`, decisione 0011); LangGraph per il grafo, `langchain-openai` verso LM Studio, `langchain-mcp-adapters` come client MCP (0010). Variabili: `LMSTUDIO_URL`, `MODELLO`, `MCP_PRODOTTI_URL`, `MCP_LINEE_GUIDA_URL` (dettagli nel README di `agente/`).
+- Server MCP in streamable HTTP su `/mcp`: `mcp_prodotti` sulla porta **8001** (SDK ufficiale `mcp`, 0010), `mcp_linee_guida` sulla porta **8002** (0012).
+
 ### Interfacce tra componenti
 
 Vanno concordate all'inizio e documentate (requisito della consegna). Ogni contratto sta in un file di `docs/contratti/` richiamato dal README. Finché un contratto non è stato unito, non inventarne il formato nel codice: chiedere o proporre una bozza da approvare. Sono tre:
@@ -110,7 +116,19 @@ Ogni membro deve saper spiegare anche le parti degli altri: le scelte progettual
 
 ## Comandi
 
-Da definire. Inserire qui avvio (`docker compose up`), ingestion dei documenti, generazione del catalogo prodotti ed esecuzione dei test appena esistono.
+Per `agente/` e `mcp_prodotti/`, dalla cartella del componente, con [uv](https://docs.astral.sh/uv/) installato:
+
+```bash
+uv sync                    # ambiente con le dipendenze bloccate in uv.lock
+uv run pytest              # test, senza rete
+uv run agente              # API su http://127.0.0.1:8000 (in agente/)
+uv run mcp-prodotti        # server MCP su http://127.0.0.1:8001/mcp (in mcp_prodotti/)
+docker build -t <nome> .   # immagine del componente
+```
+
+Fuori da Docker l'agente va avviato con gli indirizzi locali (per esempio `LMSTUDIO_URL=http://localhost:1234/v1`, `MCP_PRODOTTI_URL=http://localhost:8001/mcp`): i valori predefiniti valgono dentro Compose.
+
+Da completare: avvio completo (`docker compose up`), indicizzazione dei documenti e generazione del catalogo prodotti, appena esistono.
 
 ## Git
 

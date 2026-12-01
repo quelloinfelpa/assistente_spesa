@@ -29,6 +29,8 @@ Appunti di Emanuele Oi su `agente/` e `mcp_prodotti/`, aggiornati a ogni passo s
 | Errori HTTP con `{"errore": {"codice", "messaggio"}}`; server MCP giù e limite di iterazioni come risposta normale che lo dichiara | l'interfaccia distingue i casi senza leggere testo libero; l'utente riceve comunque ciò che l'agente sa | [0011](../decisioni/0011-formato-messaggi-interfaccia-agente.md) |
 | `GET /salute` risponde 200 anche senza LM Studio | `docker compose up` parte anche con il modello spento; l'interfaccia mostra l'errore solo quando serve (consegna 4.3.3) | [0011](../decisioni/0011-formato-messaggi-interfaccia-agente.md) |
 | FastAPI per l'API dell'agente | formato deciso da noi nel contratto con Carlo, streaming possibile; LangGraph Server imporrebbe formato e stato propri | [0010](../decisioni/0010-stack-agente-e-mcp-prodotti.md) |
+| Scheletro dell'agente con risposte fisse e parole chiave (`#errore-modello`, `#limite`, `#mcp-giu`, ...) che provocano ogni caso del contratto | l'interfaccia si sviluppa e si prova in tutti i suoi stati senza LM Studio e prima del ciclo vero; validazione ed errori sono già definitivi | [0011](../decisioni/0011-formato-messaggi-interfaccia-agente.md) |
+| `/salute` con controlli veri in parallelo (2 s di timeout ciascuno); il modello è "raggiungibile" solo se `GET /models` di LM Studio elenca quello configurato | diagnosi utile già ora; LM Studio acceso ma senza il modello farebbe comunque fallire `/messaggio` | [0011](../decisioni/0011-formato-messaggi-interfaccia-agente.md) |
 
 ## Limiti noti
 
@@ -39,7 +41,7 @@ Appunti di Emanuele Oi su `agente/` e `mcp_prodotti/`, aggiornati a ogni passo s
 | La tabella degli allergeni copre solo i sinonimi elencati | un sinonimo non previsto dà `non verificabile` | errore sul lato prudente; la tabella si estende senza cambiare formato | da definire |
 | Ricerca per nome come sottostringa | nomi scritti diversamente dal catalogo non si trovano | `troppe_corrispondenze` / `nessun_prodotto` portano l'agente a chiedere chiarimenti | da definire |
 | Il controllo delle citazioni verifica che il passaggio sia stato recuperato, non che dica ciò che la risposta gli attribuisce | una citazione può essere formalmente valida ma usata male | prompt che chiede di citare solo ciò che il passaggio afferma; `estratto` visibile all'utente | quesito sui documenti |
-| Python 3.14 scelto senza verificare in anticipo i pacchetti precompilati delle dipendenze | il build dell'immagine potrebbe fallire o dover compilare | verificato per `mcp_prodotti` (30/11): l'immagine `python:3.14-slim`, senza compilatori, si costruisce; resta da verificare per `agente` | — |
+| Python 3.14 scelto senza verificare in anticipo i pacchetti precompilati delle dipendenze | il build dell'immagine potrebbe fallire o dover compilare | verificato per `mcp_prodotti` (30/11) e per lo scheletro di `agente` con FastAPI e `mcp` (1/12): l'immagine `python:3.14-slim`, senza compilatori, si costruisce; da ricontrollare quando si aggiungono LangGraph e `langchain-openai` | — |
 
 ## Domande probabili
 
@@ -58,8 +60,9 @@ Appunti di Emanuele Oi su `agente/` e `mcp_prodotti/`, aggiornati a ogni passo s
 - **Cosa succede se LM Studio è spento?** `POST /messaggio` risponde 503 `modello_non_raggiungibile` con un messaggio leggibile, che l'interfaccia mostra nella conversazione; `GET /salute` continua a rispondere 200, quindi il sistema resta in piedi.
 - **Come provate il server senza l'agente?** I test usano il client dell'SDK `mcp` collegato al server in memoria (nessuna rete): controllano nomi e parametri degli strumenti e il formato di ogni risposta. Il container si prova con lo stesso client via HTTP o con `curl`.
 - **Cosa fa lo strumento se il codice ha un bug?** L'eccezione viene registrata nel log e lo strumento risponde `errore_interno`: l'agente lo dichiara all'utente invece di ricevere un crash.
+- **Come rifiuta l'agente una richiesta malformata?** FastAPI valida il JSON con i modelli Pydantic prima di chiamare il nostro codice; l'eccezione di validazione viene intercettata e riscritta come 422 `richiesta_non_valida` nel formato del contratto, al posto del `{"detail": [...]}` standard di FastAPI.
 
 ## Collegamenti con gli altri
 
 - **Michele (`mcp_linee_guida`)**: l'agente chiama `cerca_linee_guida` e costruisce le fonti citate solo dai passaggi restituiti. Proposta aperta: usare la stessa struttura `esito` / `dati` / `errore` (0009); il trasporto MCP deve essere lo stesso per i due server (0003).
-- **Carlo (`web`, Docker Compose)**: l'interfaccia chiama `POST http://agente:8000/messaggio` con il messaggio e la cronologia (soli testi) della conversazione selezionata, e mostra `risposta` in Markdown, `fonti` sotto la risposta e `strumenti` nel pannello (contratto `messaggi.md`, decisione 0011). Gli errori arrivano come codice HTTP con `codice` e `messaggio`. Il pannello strumenti può leggere `esito` e codice di errore di ogni chiamata. Compose avvia `mcp_prodotti` con il catalogo versionato.
+- **Carlo (`web`, Docker Compose)**: l'interfaccia chiama `POST http://agente:8000/messaggio` con il messaggio e la cronologia (soli testi) della conversazione selezionata, e mostra `risposta` in Markdown, `fonti` sotto la risposta e `strumenti` nel pannello (contratto `messaggi.md`, decisione 0011). Gli errori arrivano come codice HTTP con `codice` e `messaggio`. Il pannello strumenti può leggere `esito` e codice di errore di ogni chiamata. Compose avvia `mcp_prodotti` con il catalogo versionato. Finché il ciclo non c'è, Carlo prova l'interfaccia con le parole chiave dello scheletro (tabella nel README di `agente/`); in Compose servono le variabili `LMSTUDIO_URL`, `MODELLO`, `MCP_PRODOTTI_URL`, `MCP_LINEE_GUIDA_URL` e l'healthcheck su `GET /salute`.

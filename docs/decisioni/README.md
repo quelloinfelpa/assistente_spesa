@@ -19,7 +19,6 @@ Qui finiscono le decisioni che riguardano più di un componente o che vanno spie
 | 0011 | [Formato dei messaggi tra interfaccia e agente](0011-formato-messaggi-interfaccia-agente.md) | accettata |
 | 0012 | [Formato di `cerca_linee_guida`](0012-formato-ricerca-linee-guida.md) | accettata |
 | 0013 | [Corpus scaricato durante il build e indice persistente](0013-corpus-scaricato-e-indice-persistente.md) | accettata |
-| 0014 | [Client MCP dell'agente con l'SDK `mcp` 2.x](0014-client-mcp-agente-sdk-mcp.md) | proposta |
 
 ## Modello
 

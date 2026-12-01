@@ -18,6 +18,7 @@ Qui finiscono le decisioni che riguardano più di un componente o che vanno spie
 | 0010 | [Stack tecnico di `agente` e `mcp_prodotti`](0010-stack-agente-e-mcp-prodotti.md) | accettata |
 | 0011 | [Formato dei messaggi tra interfaccia e agente](0011-formato-messaggi-interfaccia-agente.md) | accettata |
 | 0012 | [Formato di `cerca_linee_guida`](0012-formato-ricerca-linee-guida.md) | proposta |
+| 0013 | [Corpus scaricato durante il build e indice persistente](0013-corpus-scaricato-e-indice-persistente.md) | proposta |
 
 ## Modello
 

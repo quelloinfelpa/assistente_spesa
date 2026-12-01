@@ -1,6 +1,6 @@
 # 0012. Formato di `cerca_linee_guida`
 
-- **Stato:** proposta
+- **Stato:** accettata (2026-12-01, PR #16)
 - **Data:** 2026-12-01
 - **Proponente:** Michele Molent
 - **Componenti coinvolti:** mcp_linee_guida, agente, web (pannello degli strumenti)

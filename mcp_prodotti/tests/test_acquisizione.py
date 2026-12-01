@@ -224,6 +224,15 @@ def test_dopo_due_nuovi_tentativi_si_ferma_e_tiene_le_pagine_salvate(tmp_path, o
     assert not (tmp_path / "snack_salati-p1.json").exists()
 
 
+def test_annuncia_un_nuovo_tentativo_solo_se_ce_ne_sara_uno(tmp_path, orologio, capsys):
+    off = FintoOFF(orologio, guasti={("biscotti", 1): [503, 503, 503]})
+
+    with pytest.raises(ErroreAcquisizione):
+        esegui_scarica(tmp_path, orologio, off)
+
+    assert capsys.readouterr().err.count("nuovo tentativo") == ac.MAX_NUOVI_TENTATIVI
+
+
 def test_un_errore_4xx_diverso_da_429_ferma_subito(tmp_path, orologio):
     off = FintoOFF(orologio, guasti={("biscotti", 1): [404]})
 

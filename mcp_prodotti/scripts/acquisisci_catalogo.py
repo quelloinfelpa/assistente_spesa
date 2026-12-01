@@ -173,17 +173,18 @@ def _richiedi_con_tentativi(
             risposta = richiedi(url, USER_AGENT)
         except OSError as errore:  # comprende timeout e connessione rifiutata
             motivo = f"errore di rete ({errore})"
-            print(f"  {motivo}, nuovo tentativo tra {ATTESA_DOPO_ERRORE} s", file=sys.stderr)
-            continue
-        if risposta.stato == 200:
-            return risposta.corpo
-        if risposta.stato == 429 or 500 <= risposta.stato < 600:
+        else:
+            if risposta.stato == 200:
+                return risposta.corpo
+            if risposta.stato != 429 and not 500 <= risposta.stato < 600:
+                raise ErroreAcquisizione(
+                    f"HTTP {risposta.stato} per {url}: errore non temporaneo, nessun nuovo tentativo"
+                )
             motivo = f"HTTP {risposta.stato}"
+        if tentativo < MAX_NUOVI_TENTATIVI:
             print(f"  {motivo}, nuovo tentativo tra {ATTESA_DOPO_ERRORE} s", file=sys.stderr)
-            continue
-        raise ErroreAcquisizione(
-            f"HTTP {risposta.stato} per {url}: errore non temporaneo, nessun nuovo tentativo"
-        )
+        else:
+            print(f"  {motivo}, tentativi esauriti", file=sys.stderr)
     raise ErroreAcquisizione(
         f"{motivo} per {url} anche dopo {MAX_NUOVI_TENTATIVI} nuovi tentativi. "
         "Le pagine già salvate restano: rilanciare più tardi per riprendere."
@@ -343,4 +344,9 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    # Su Windows, se l'output passa da una pipe (Git Bash, IDE), Python usa la codifica di
+    # sistema e le lettere accentate escono storpiate; e l'output normale, bufferizzato,
+    # comparirebbe dopo i messaggi di errore. UTF-8 e una riga alla volta per entrambi.
+    for flusso in (sys.stdout, sys.stderr):
+        flusso.reconfigure(encoding="utf-8", line_buffering=True)
     sys.exit(main())

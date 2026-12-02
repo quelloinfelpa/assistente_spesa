@@ -1,8 +1,8 @@
-"""PROVVISORIO: risposte fisse di POST /messaggio, finché non c'è il ciclo LangGraph (scadenza 4/12).
+"""Risposte fisse di POST /messaggio, attive solo con AGENTE_FINTO=1.
 
 Servono all'interfaccia web per provare ogni caso del contratto 0011 senza LM Studio.
 Se il messaggio contiene una delle parole chiave sotto, l'agente restituisce quel caso;
-altrimenti la risposta d'esempio del contratto. Questo file sparirà con il ciclo vero.
+altrimenti la risposta d'esempio del contratto. Senza AGENTE_FINTO risponde il grafo vero.
 """
 
 from agente.errori import modello_non_raggiungibile, tempo_scaduto

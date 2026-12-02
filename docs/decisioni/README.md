@@ -15,11 +15,11 @@ Qui finiscono le decisioni che riguardano più di un componente o che vanno spie
 | 0007 | [Procedura di lavoro e blocchi automatici](0007-procedura-di-lavoro-e-blocchi.md) | accettata |
 | 0008 | [Autonomia nella propria cartella, approvazione dei coinvolti](0008-autonomia-e-approvazione-dei-coinvolti.md) | accettata |
 | 0009 | [Formato degli strumenti di `mcp_prodotti`](0009-formato-strumenti-prodotti.md) | accettata |
-| 0010 | [Stack tecnico di `agente` e `mcp_prodotti`](0010-stack-agente-e-mcp-prodotti.md) | accettata |
+| 0010 | [Stack tecnico di `agente` e `mcp_prodotti`](0010-stack-agente-e-mcp-prodotti.md) | accettata, in parte sostituita da 0014 |
 | 0011 | [Formato dei messaggi tra interfaccia e agente](0011-formato-messaggi-interfaccia-agente.md) | accettata |
 | 0012 | [Formato di `cerca_linee_guida`](0012-formato-ricerca-linee-guida.md) | accettata |
 | 0013 | [Corpus scaricato durante il build e indice persistente](0013-corpus-scaricato-e-indice-persistente.md) | accettata |
-| 0014 | [Client MCP dell'agente con l'SDK `mcp` 2.x](0014-client-mcp-agente-sdk-mcp.md) | proposta |
+| 0014 | [Client MCP dell'agente con l'SDK `mcp` 2.x](0014-client-mcp-agente-sdk-mcp.md) | accettata |
 
 ## Modello
 

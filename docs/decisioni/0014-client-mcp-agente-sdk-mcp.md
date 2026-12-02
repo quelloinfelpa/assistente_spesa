@@ -1,6 +1,6 @@
 # 0014. Client MCP dell'agente con l'SDK `mcp` 2.x
 
-- **Stato:** proposta
+- **Stato:** accettata (2026-12-01, PR #33)
 - **Data:** 2026-12-01
 - **Proponente:** Emanuele Oi
 - **Componenti coinvolti:** agente; mcp_prodotti e mcp_linee_guida (server a cui l'agente si collega, nessun cambiamento richiesto)

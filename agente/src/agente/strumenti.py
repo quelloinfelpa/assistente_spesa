@@ -4,18 +4,31 @@ L'involucro è il punto in cui il codice, non il modello, costruisce la traccia 
 (nome, argomenti, esito, codice, durata, risultato) e numera i passaggi di cerca_linee_guida.
 Non solleva mai eccezioni: un server che non risponde o un risultato malformato diventano un
 errore esplicito, che il modello riceve e deve dichiarare (consegna 1.1.6).
+
+Client MCP (decisione 0014): a ogni turno `carica_strumenti` chiede l'elenco degli strumenti ai server
+con il `Client` dell'SDK `mcp` 2.x e converte ogni strumento MCP in uno strumento LangChain.
 """
 
 import json
+import logging
 import time
 from collections.abc import Awaitable, Callable
 from typing import Any, Literal
 
-from langchain_core.tools import StructuredTool
+import anyio
+from langchain_core.tools import BaseTool, StructuredTool
+from mcp import Client
+from mcp.types import TextContent, Tool
 
 from agente.fonti import numera_passaggi
 from agente.modelli import ChiamataStrumento
 from agente.registro import Registro
+
+log = logging.getLogger(__name__)
+
+# Una chiamata a uno strumento legge un catalogo locale o interroga Qdrant: 30 s bastano con ampio
+# margine; oltre, il server è considerato non disponibile invece di consumare il tempo del turno.
+TIMEOUT_CHIAMATA_S = 30.0
 
 STRUMENTI_PRODOTTI = frozenset({"cerca_prodotto", "verifica_allergeni", "confronta_prodotti"})
 
@@ -104,3 +117,73 @@ def avvolgi(nome: str, descrizione: str, schema: dict[str, Any], chiama: Chiamat
         return json.dumps(per_il_modello, ensure_ascii=False)
 
     return StructuredTool(name=nome, description=descrizione, args_schema=schema, coroutine=esegui)
+
+
+# --- Client MCP (decisione 0014) -----------------------------------------------------------------
+
+def _decodifica(risultato: Any) -> Any:
+    """JSON dello strumento: `structured_content` se c'è, altrimenti il primo contenuto testuale.
+
+    I nostri server restituiscono un dict, che l'SDK manda in entrambe le forme. Un testo non JSON
+    (per esempio un errore di validazione dell'SDK) passa così com'è: l'involucro lo registra come
+    `errore_interno`.
+    """
+    if isinstance(risultato.structured_content, dict):
+        return risultato.structured_content
+    testo = next((c.text for c in risultato.content if isinstance(c, TextContent)), None)
+    if testo is None:
+        return None
+    try:
+        return json.loads(testo)
+    except json.JSONDecodeError:
+        return testo
+
+
+def converti(indirizzo: Any, definizione: Tool, registro: Registro) -> StructuredTool:
+    """Strumento LangChain da una definizione MCP: nome, descrizione e schema JSON del server.
+
+    Ogni esecuzione apre un client nuovo verso `indirizzo` (URL, o istanza `MCPServer` nei test):
+    i server sono senza sessione, quindi non c'è nulla da tenere aperto tra una chiamata e l'altra.
+    """
+
+    async def chiama(argomenti: dict[str, Any]) -> Any:
+        try:
+            with anyio.fail_after(TIMEOUT_CHIAMATA_S):
+                async with Client(indirizzo) as client:
+                    risultato = await client.call_tool(definizione.name, argomenti)
+        except Exception as eccezione:
+            # Connessione rifiutata, timeout, errore di trasporto (l'SDK li avvolge in un ExceptionGroup).
+            log.warning("Strumento %s: server non disponibile (%r)", definizione.name, eccezione)
+            raise ServerNonDisponibile(definizione.name) from eccezione
+        return _decodifica(risultato)
+
+    return avvolgi(definizione.name, definizione.description or "", definizione.input_schema, chiama, registro)
+
+
+async def carica_strumenti(server: dict[str, Any], registro: Registro, timeout_s: float = 2.0) -> list[BaseTool]:
+    """Strumenti di tutti i server che rispondono all'elenco entro `timeout_s`, chiesti in parallelo.
+
+    I server che non rispondono finiscono in `registro.server_non_disponibili`, nell'ordine di `server`:
+    il prompt dell'agente riceve una nota e la risposta una frase fissa (specifica del grafo, punto 3).
+    """
+    definizioni: dict[str, list[Tool]] = {}
+
+    async def elenca(nome: str, indirizzo: Any) -> None:
+        try:
+            with anyio.fail_after(timeout_s):
+                async with Client(indirizzo) as client:
+                    definizioni[nome] = (await client.list_tools()).tools
+        except Exception as eccezione:
+            log.warning("Server MCP %s non disponibile (%s): %r", nome, indirizzo, eccezione)
+
+    async with anyio.create_task_group() as gruppo:
+        for nome, indirizzo in server.items():
+            gruppo.start_soon(elenca, nome, indirizzo)
+
+    strumenti: list[BaseTool] = []
+    for nome, indirizzo in server.items():
+        if nome not in definizioni:
+            registro.server_non_disponibili.append(nome)
+            continue
+        strumenti.extend(converti(indirizzo, d, registro) for d in definizioni[nome])
+    return strumenti

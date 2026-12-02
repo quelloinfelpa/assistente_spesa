@@ -4,7 +4,7 @@
 - **Data:** 2026-12-01
 - **Proponente:** Emanuele Oi
 - **Componenti coinvolti:** agente (decisione interna: i contratti non cambiano)
-- **Riferimenti:** `consegna.md` 1.1.2, 1.1.4, 1.1.5, 1.1.6 e 2.5; decisione 0010 (LangGraph, `langchain-openai`); decisione 0014, proposta (client MCP con l'SDK `mcp` 2.x al posto di `langchain-mcp-adapters`); decisione 0011 e `docs/contratti/messaggi.md` (formato della risposta, errori, tempi); decisione 0012 e `docs/contratti/ricerca.md` (passaggi e loro `id`); decisione 0009 e `docs/contratti/prodotti.md` (risultati degli strumenti dei prodotti)
+- **Riferimenti:** `consegna.md` 1.1.2, 1.1.4, 1.1.5, 1.1.6 e 2.5; decisione 0010 (LangGraph, `langchain-openai`); decisione 0014, accettata il 2026-12-01 con la PR #33 (client MCP con l'SDK `mcp` 2.x al posto di `langchain-mcp-adapters`); decisione 0011 e `docs/contratti/messaggi.md` (formato della risposta, errori, tempi); decisione 0012 e `docs/contratti/ricerca.md` (passaggi e loro `id`); decisione 0009 e `docs/contratti/prodotti.md` (risultati degli strumenti dei prodotti)
 
 ## Contesto
 
@@ -220,7 +220,7 @@ Le prove con LM Studio reale sono i casi di prova del rapporto (combinato, ambig
 
 ## Conseguenze
 
-- **agente:** nuove dipendenze `langgraph`, `langchain-openai` (0010); niente `langchain-mcp-adapters`, che richiede `mcp<2`: il client MCP è scritto con l'SDK `mcp` 2.x già presente (0014, da accettare prima di scrivere `strumenti.py`); le risposte fisse restano dietro `AGENTE_FINTO`; `/salute` non cambia in questa fase (`indice_non_pronto` resta un limite noto, gestito nel ciclo come errore dello strumento).
+- **agente:** nuove dipendenze `langgraph`, `langchain-openai` (0010); niente `langchain-mcp-adapters`, che richiede `mcp<2`: il client MCP è scritto con l'SDK `mcp` 2.x già presente (0014, accettata); le risposte fisse restano dietro `AGENTE_FINTO`; `/salute` non cambia in questa fase (`indice_non_pronto` resta un limite noto, gestito nel ciclo come errore dello strumento).
 - **Contratti:** nessun cambiamento di formato. `TEMPO_MASSIMO` predefinito a 240 secondi rientra in "configurabile, da confermare dopo le prove" di `messaggi.md`, ma il timeout dell'interfaccia va riallineato: Issue a Carlo dopo le misure, insieme ad `AGENTE_FINTO` e alle nuove variabili per `.env.example` (Issue #18).
 - **mcp_prodotti:** il grafo si prova con strumenti finti; il server vero non è un prerequisito.
 - **Più facile:** spiegare il grafo con lo schema della lezione; provare ogni nodo e ogni arco senza LM Studio; garantire nel codice fonti, traccia, dichiarazione dei server mancanti e invito sull'etichetta.

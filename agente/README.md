@@ -3,9 +3,36 @@
 Agente dell'assistente spesa: API HTTP per l'interfaccia web, ciclo modello/strumenti, client verso i server MCP `mcp_prodotti` e `mcp_linee_guida`. Responsabile: Emanuele Oi.
 
 - Formato di richieste, risposte ed errori: [`docs/contratti/messaggi.md`](../docs/contratti/messaggi.md) (decisione [0011](../docs/decisioni/0011-formato-messaggi-interfaccia-agente.md)).
-- Stack: Python 3.14, FastAPI, LangGraph, `langchain-mcp-adapters`, uv, pytest (decisione [0010](../docs/decisioni/0010-stack-agente-e-mcp-prodotti.md)).
+- Stack: Python 3.14, FastAPI, LangGraph, `langchain-openai` verso LM Studio, uv, pytest (decisione [0010](../docs/decisioni/0010-stack-agente-e-mcp-prodotti.md)); client MCP scritto con l'SDK `mcp` 2.x (decisione [0014](../docs/decisioni/0014-client-mcp-agente-sdk-mcp.md)).
+- Grafo, nodi, prompt e scelte: [`docs/agente/specifica-grafo.md`](../docs/agente/specifica-grafo.md); piano di implementazione: [`docs/agente/piano-grafo.md`](../docs/agente/piano-grafo.md).
 
-> **Stato: scheletro provvisorio.** `POST /messaggio` valida la richiesta e risponde nel formato del contratto, ma con **risposte fisse** ([`risposte_fisse.py`](src/agente/risposte_fisse.py)): non chiama ancora il modello né gli strumenti. `GET /salute` è già definitivo e controlla davvero LM Studio e i server MCP. Le parti da sostituire sono segnate `PROVVISORIO` nel codice.
+## Come risponde
+
+A ogni `POST /messaggio` l'agente chiede l'elenco degli strumenti ai due server MCP, poi esegue il grafo (stesso modello in tutti i nodi, con prompt diversi in [`src/agente/prompt/`](src/agente/prompt/)):
+
+```
+START → riassunto → router ──fuori_ambito──→ rifiuto → END
+                       │ in_ambito
+                       ↓
+          ┌──────→  agente  ⇄  strumenti
+          │            │  └── iterazioni = MAX_ITERAZIONI ──→ limite → END
+          │   nessuna chiamata a strumenti
+          │            ↓
+          └─ non_coerente (rimandi < MAX_RIMANDI) ── revisore ── coerente / rimandi esauriti → END
+```
+
+| Nodo | Cosa fa |
+|---|---|
+| `riassunto` | solo oltre `SOGLIA_RIASSUNTO` messaggi: riassume i più vecchi, tiene intatti gli ultimi `MESSAGGI_RECENTI` |
+| `router` | `in_ambito` / `fuori_ambito` (richieste mediche e non alimentari); uscita non valida → in ambito |
+| `rifiuto` | rifiuto motivato, rinvio al medico se serve; nessuno strumento |
+| `agente` ⇄ `strumenti` | il modello sceglie gli strumenti (tool calling), `ToolNode` li esegue; si ferma quando risponde senza strumenti |
+| `revisore` | controlla la risposta sui risultati degli strumenti; se non è coerente la rimanda all'agente con il motivo (al massimo `MAX_RIMANDI` volte) |
+| `limite` | testo fisso scritto dal codice quando le chiamate all'agente arrivano a `MAX_ITERAZIONI`; imposta `limite_raggiunto` |
+
+Dopo il grafo il **codice**, non il modello, costruisce il resto della risposta ([`servizio.py`](src/agente/servizio.py)): verifica le citazioni `[n]` sui passaggi restituiti da `cerca_linee_guida` nel turno (le altre finiscono in `citazioni_scartate`), costruisce le fonti, aggiunge la frase sui server MCP non disponibili e l'invito a verificare l'etichetta dopo gli strumenti dei prodotti, allega la traccia degli strumenti (nome, argomenti, esito, codice, durata, risultato).
+
+Errori: LM Studio spento o senza il modello → 503 `modello_non_raggiungibile`; turno oltre `TEMPO_MASSIMO` → 504 `tempo_scaduto`; errore imprevisto → 500 `errore_interno`. Un server MCP che non risponde non è un errore: l'agente prosegue con l'altro e lo dichiara.
 
 ## Collegamento
 
@@ -24,12 +51,16 @@ Variabili d'ambiente:
 | `MCP_LINEE_GUIDA_URL` | `http://mcp_linee_guida:8002/mcp` | server MCP delle linee guida (porta di `docs/contratti/ricerca.md`) |
 | `AGENTE_HOST` | `127.0.0.1` (nell'immagine `0.0.0.0`) | interfaccia di ascolto dell'API |
 | `AGENTE_PORT` | `8000` | porta dell'API |
+| `MAX_ITERAZIONI` | `6` | chiamate massime al nodo agente per turno: un combinato tipico ne usa 4 (prodotto, allergeni, linee guida, risposta), un rimando 1, più 1 di margine |
+| `MAX_RIMANDI` | `1` | rimandi massimi del revisore (anche 0): ogni rimando costa da 20 a 130 s su CPU |
+| `SOGLIA_RIASSUNTO` | `8` | oltre questo numero di messaggi nella cronologia i più vecchi vengono riassunti; i casi di prova stanno sotto |
+| `MESSAGGI_RECENTI` | `4` | messaggi che restano parola per parola quando si riassume (gli ultimi due scambi) |
+| `TEMPO_MASSIMO` | `240` | secondi per l'intero turno: fino a 7 chiamate al modello da 10-65 s su CPU; da confermare con le misure su LM Studio |
+| `AGENTE_FINTO` | `0` | con `1` `POST /messaggio` usa le risposte fisse (vedi sotto), senza LM Studio né server MCP |
 
-Limite di iterazioni e tempo massimo di risposta si aggiungeranno con il ciclo vero.
+## Risposte fisse per provare l'interfaccia (`AGENTE_FINTO=1`)
 
-## Casi di prova per l'interfaccia (provvisorio)
-
-Finché il ciclo non c'è, chi sviluppa l'interfaccia può provocare ogni caso del contratto scrivendo nel messaggio una di queste parole chiave:
+Con `AGENTE_FINTO=1` l'agente non chiama il modello né i server MCP: chi sviluppa l'interfaccia può provocare ogni caso del contratto scrivendo nel messaggio una di queste parole chiave:
 
 | Parola chiave | Risultato |
 |---|---|
@@ -48,6 +79,11 @@ Una richiesta malformata (messaggio vuoto, ruolo sconosciuto, campo mancante) re
 
 - **Errori nel formato del contratto.** FastAPI valida il JSON con i modelli Pydantic di [`modelli.py`](src/agente/modelli.py) prima di chiamare il nostro codice; il suo 422 standard (`{"detail": [...]}`) viene riscritto come `{"errore": {"codice": "richiesta_non_valida", ...}}`. Ogni eccezione imprevista diventa 500 `errore_interno`, senza dettagli tecnici verso l'utente.
 - **Campi in più ignorati** nella richiesta: un campo aggiunto dall'interfaccia non rompe l'agente.
+- **Grafo come lo schema della lezione, con tutti i nodi sul modello**; la ricerca nei documenti è uno strumento scelto dall'agente (consegna 1.1.4), non un nodo fisso. Fonti, traccia, server mancanti e invito sull'etichetta li garantisce il codice dopo il grafo.
+- **Limite di iterazioni come contatore nostro** delle chiamate all'agente, invece del `recursion_limit` di LangGraph (che conta ogni passo e, quando scatta, perde lo stato): numero spiegabile in una frase e traccia conservata. Il `recursion_limit` resta come rete di sicurezza.
+- **Strumenti chiesti ai server a ogni turno**: un server riavviato torna disponibile al turno dopo; uno spento non blocca l'altro (2 s di timeout per l'elenco, 30 s per una chiamata).
+- **Un solo messaggio di sistema per chiamata**: il riassunto si unisce al prompt del nodo, perché i template di chat tipo Gemma possono rifiutarne due.
+- **Temperatura 0 e nessun nuovo tentativo automatico** verso LM Studio: casi di prova più ripetibili, e un LM Studio spento diventa subito 503.
 - **`/salute` con controlli veri, sempre 200.** LM Studio è considerato raggiungibile solo se `GET /models` elenca il modello configurato; un server MCP solo se risponde all'elenco degli strumenti. I controlli girano in parallelo con 2 s di timeout ciascuno, così `/salute` resta veloce anche con tutto spento e `docker compose up` non dipende da LM Studio.
 
 ## Comandi
@@ -56,11 +92,11 @@ Dalla cartella `agente/`, con [uv](https://docs.astral.sh/uv/) installato:
 
 ```bash
 uv sync                 # crea l'ambiente con le dipendenze bloccate in uv.lock
-uv run pytest           # test (nessuna rete: LM Studio e server MCP simulati)
+uv run pytest           # test (nessuna rete: modello finto, server MCP in memoria)
 uv run agente           # avvia l'API su http://127.0.0.1:8000
 ```
 
-Fuori da Docker gli indirizzi predefiniti (`host.docker.internal`, `mcp_prodotti`) non si risolvono: per provare in locale impostare per esempio `LMSTUDIO_URL=http://localhost:1234/v1` e `MCP_PRODOTTI_URL=http://localhost:8001/mcp`.
+Fuori da Docker gli indirizzi predefiniti (`host.docker.internal`, `mcp_prodotti`) non si risolvono: per provare in locale impostare per esempio `LMSTUDIO_URL=http://localhost:1234/v1`, `MCP_PRODOTTI_URL=http://localhost:8001/mcp` e `MCP_LINEE_GUIDA_URL=http://localhost:8002/mcp`. Per provare solo l'API senza LM Studio: `AGENTE_FINTO=1`.
 
 Con Docker:
 
@@ -81,10 +117,15 @@ curl -s -X POST http://localhost:8000/messaggio -H "Content-Type: application/js
 
 | File | Contenuto |
 |---|---|
-| `src/agente/app.py` | endpoint FastAPI, conversione degli errori nel formato del contratto, avvio |
+| `src/agente/app.py` | endpoint FastAPI, creazione del modello (`ChatOpenAI` verso LM Studio) e del caricatore degli strumenti, conversione degli errori nel formato del contratto, avvio |
+| `src/agente/servizio.py` | un turno: strumenti, grafo con tempo massimo, costruzione della risposta |
+| `src/agente/grafo.py`, `nodi.py`, `stato.py` | grafo LangGraph, nodi e instradamento, stato del turno |
+| `src/agente/prompt/*.md` | prompt di sistema dei nodi (`agente.md` contiene le regole dell'assistente) |
+| `src/agente/strumenti.py` | client MCP (elenco e chiamate) e involucro che registra la traccia |
+| `src/agente/registro.py`, `fonti.py` | registro del turno; numerazione dei passaggi e verifica delle citazioni |
 | `src/agente/modelli.py` | modelli Pydantic di richiesta, risposta, salute ed errori |
 | `src/agente/errori.py` | errori previsti dal contratto (503, 504) e messaggio di errore interno |
 | `src/agente/salute.py` | controlli di LM Studio e dei server MCP per `/salute` |
 | `src/agente/config.py` | lettura delle variabili d'ambiente |
-| `src/agente/risposte_fisse.py` | PROVVISORIO: risposte fisse e parole chiave dei casi di prova |
-| `tests/` | contratto di `/messaggio` (`test_messaggio.py`) e controlli di `/salute` (`test_salute.py`) |
+| `src/agente/risposte_fisse.py` | risposte fisse e parole chiave dei casi di prova (`AGENTE_FINTO=1`) |
+| `tests/` | grafo (`test_grafo.py`), servizio (`test_servizio.py`), client MCP (`test_client_mcp.py`), API con il grafo (`test_api_grafo.py`), contratto con le risposte fisse (`test_messaggio.py`), `/salute`, configurazione, fonti, involucro; `finti.py` è il modello finto con risposte preparate |

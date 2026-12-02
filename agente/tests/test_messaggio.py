@@ -17,6 +17,12 @@ RICHIESTA_VALIDA = {
 CAMPI_RISPOSTA = {"risposta", "fonti", "strumenti", "citazioni_scartate", "limite_raggiunto"}
 
 
+@pytest.fixture(autouse=True)
+def agente_finto(monkeypatch):
+    # Questi test provano il contratto con le risposte fisse; il grafo vero è in test_api_grafo.py.
+    monkeypatch.setenv("AGENTE_FINTO", "1")
+
+
 def _errore(risposta, stato_http: int, codice: str) -> None:
     assert risposta.status_code == stato_http
     corpo = risposta.json()

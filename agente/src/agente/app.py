@@ -1,4 +1,8 @@
-"""API HTTP dell'agente per l'interfaccia web (contratto docs/contratti/messaggi.md, decisione 0011)."""
+"""API HTTP dell'agente per l'interfaccia web (contratto docs/contratti/messaggi.md, decisione 0011).
+
+`POST /messaggio` esegue il grafo dell'agente (servizio.py); con `AGENTE_FINTO=1` usa invece le
+risposte fisse, per provare l'interfaccia senza LM Studio.
+"""
 
 import logging
 
@@ -7,10 +11,16 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from agente import risposte_fisse, salute
-from agente.config import leggi_impostazioni
+from langchain_core.language_models import BaseChatModel
+from langchain_core.tools import BaseTool
+from langchain_openai import ChatOpenAI
+
+from agente import risposte_fisse, salute, servizio
+from agente.config import Impostazioni, leggi_impostazioni
 from agente.errori import MESSAGGIO_ERRORE_INTERNO, ErroreAgente
 from agente.modelli import CorpoErrore, DettaglioErrore, Richiesta, Risposta, Salute, StatoModello
+from agente.registro import Registro
+from agente.strumenti import carica_strumenti
 
 logger = logging.getLogger(__name__)
 
@@ -42,10 +52,43 @@ async def _errore_imprevisto(_: Request, eccezione: Exception) -> JSONResponse:
     return _corpo_errore(500, "errore_interno", MESSAGGIO_ERRORE_INTERNO)
 
 
+def crea_modello(impostazioni: Impostazioni) -> BaseChatModel:
+    """Client verso l'endpoint compatibile OpenAI di LM Studio.
+
+    LM Studio non controlla la chiave, ma il client OpenAI ne vuole una. Temperatura 0 per casi di
+    prova ripetibili; nessun nuovo tentativo automatico, così un LM Studio spento diventa subito 503.
+    """
+    return ChatOpenAI(
+        base_url=impostazioni.lmstudio_url,
+        api_key="lm-studio",
+        model=impostazioni.modello,
+        temperature=0,
+        timeout=impostazioni.tempo_massimo,
+        max_retries=0,
+    )
+
+
+def crea_caricatore(impostazioni: Impostazioni) -> servizio.Caricatore:
+    """Strumenti del turno chiesti ai due server MCP (decisione 0014); chi non risponde va nel registro."""
+    server = {"mcp_prodotti": impostazioni.mcp_prodotti_url, "mcp_linee_guida": impostazioni.mcp_linee_guida_url}
+
+    async def carica(registro: Registro) -> list[BaseTool]:
+        return await carica_strumenti(server, registro)
+
+    return carica
+
+
 @app.post("/messaggio", response_model=Risposta)
 async def messaggio(richiesta: Richiesta) -> Risposta:
-    # PROVVISORIO: al posto del ciclo LangGraph, risposte fisse per provare l'interfaccia.
-    return risposte_fisse.rispondi(richiesta)
+    impostazioni = leggi_impostazioni()
+    if impostazioni.agente_finto:
+        return risposte_fisse.rispondi(richiesta)
+    return await servizio.rispondi(
+        richiesta,
+        modello=crea_modello(impostazioni),
+        caricatore=crea_caricatore(impostazioni),
+        impostazioni=impostazioni,
+    )
 
 
 @app.get("/salute", response_model=Salute)

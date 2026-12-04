@@ -1,18 +1,21 @@
-"""Logica dei tre strumenti, senza MCP: ogni funzione restituisce il dizionario del contratto.
+"""Logica dei tre strumenti, senza MCP: ogni funzione restituisce il dizionario del contratto prodotti.md.
 
-Scheletro: la validazione dei parametri e gli errori sono definitivi; i dati vengono dal
-catalogo fisso (catalogo_fisso.py) e le parti segnate PROVVISORIO vanno sostituite.
+Tutto è deterministico: nessuna chiamata al modello. I parametri si validano prima di leggere il
+catalogo; un catalogo mancante solleva ErroreCatalogo, che il server trasforma in `errore_interno`.
 """
 
 from typing import Any
 
-from mcp_prodotti.catalogo_fisso import MIGLIORE_NEL_CONFRONTO, PRODOTTI
+from mcp_prodotti import catalogo, regole
+from mcp_prodotti import allergeni as tabella_allergeni
 from mcp_prodotti.risposte import errore, ok
 
 MASSIMO_RISULTATI = 5
 MINIMO_CONFRONTO = 2
 MASSIMO_CONFRONTO = 5
-VOCI_CONFRONTO = ["nutriscore", "energia_kcal", "energia_kj", "grassi_g", "zuccheri_g", "sale_g", "proteine_g"]
+VOCI_CONFRONTO = ["nutriscore", *regole.NUTRIENTI]
+# Righe del confronto senza "migliore": decidere se più proteine sia meglio è un giudizio nutrizionale.
+SENZA_MIGLIORE = frozenset({"proteine_g"})
 
 
 def _testo(valore: str | None) -> str | None:
@@ -23,7 +26,7 @@ def _testo(valore: str | None) -> str | None:
     return valore or None
 
 
-def _intestazione(prodotto: dict[str, Any]) -> dict[str, str]:
+def _intestazione(prodotto: dict[str, Any]) -> dict[str, Any]:
     return {k: prodotto[k] for k in ("codice_a_barre", "nome", "marca")}
 
 
@@ -33,24 +36,24 @@ def cerca_prodotto(
     categoria: str | None = None,
 ) -> dict[str, Any]:
     nome, codice, categoria = _testo(nome), _testo(codice_a_barre), _testo(categoria)
-
     if (nome is None) == (codice is None):
         return errore("parametri_non_validi", "Indicare uno solo tra nome e codice a barre.")
 
-    categorie = sorted({p["categoria"] for p in PRODOTTI.values()})
+    attivo = catalogo.attivo()
     if categoria is not None:
         categoria = categoria.lower()
-        if categoria not in categorie:
+        if categoria not in attivo.categorie:
             return errore(
                 "parametri_non_validi",
-                f"Categoria '{categoria}' inesistente. Categorie disponibili: {', '.join(categorie)}.",
+                f"Categoria '{categoria}' inesistente. Categorie disponibili: {', '.join(attivo.categorie)}.",
             )
 
+    prodotti = [regole.prodotto(p) for p in attivo.prodotti]
     if codice is not None:
-        trovati = [p for p in PRODOTTI.values() if p["codice_a_barre"] == codice]
+        trovati = [p for p in prodotti if p["codice_a_barre"] == codice]
     else:
         cercato = nome.lower()
-        trovati = [p for p in PRODOTTI.values() if cercato in f"{p['nome']} {p['marca']}".lower()]
+        trovati = [p for p in prodotti if cercato in f"{p['nome'] or ''} {p['marca'] or ''}".lower()]
     if categoria is not None:
         trovati = [p for p in trovati if p["categoria"] == categoria]
 
@@ -74,37 +77,32 @@ def verifica_allergeni(codice_a_barre: str, allergeni: list[str]) -> dict[str, A
     if not nomi or None in nomi:
         return errore("parametri_non_validi", "Indicare almeno un allergene, senza voci vuote.")
 
-    prodotto = PRODOTTI.get(codice)
-    if prodotto is None:
+    grezzo = catalogo.attivo().per_codice.get(codice)
+    if grezzo is None:
         return errore("prodotto_inesistente", f"Nessun prodotto con codice a barre {codice} nel catalogo.")
 
-    # PROVVISORIO: la regola dell'esito (contratto, "Regola dell'esito") non è ancora
-    # implementata. Finché manca, l'unico esito onesto è "non verificabile", mai "assente".
-    risultati = [
-        {
-            "allergene": nome,
-            "categoria": None,
-            "esito": "non verificabile",
-            "campo": None,
-            "motivo": "verifica non ancora disponibile (server in versione provvisoria)",
-        }
-        for nome in nomi
-    ]
-    return ok({"prodotto": _intestazione(prodotto), "risultati": risultati})
+    prodotto = regole.prodotto(grezzo)
+    return ok({"prodotto": _intestazione(prodotto), "risultati": [tabella_allergeni.esito(grezzo, n) for n in nomi]})
+
+
+def _migliore(voce: str, valori: dict[str, Any]) -> list[str] | None:
+    """Codici col valore migliore (pari merito compresi, nell'ordine richiesto); None se manca un dato."""
+    if voce in SENZA_MIGLIORE or any(v is None for v in valori.values()):
+        return None
+    # Nutri-Score: la lettera più vicina ad "a" è la minore; per energia, grassi, zuccheri e sale il valore più basso.
+    minimo = min(valori.values())
+    return [codice for codice, valore in valori.items() if valore == minimo]
 
 
 def confronta_prodotti(codici_a_barre: list[str]) -> dict[str, Any]:
     codici = [_testo(c) for c in codici_a_barre]
-
     if None in codici or not MINIMO_CONFRONTO <= len(codici) <= MASSIMO_CONFRONTO:
-        return errore(
-            "parametri_non_validi",
-            f"Indicare da {MINIMO_CONFRONTO} a {MASSIMO_CONFRONTO} codici a barre.",
-        )
+        return errore("parametri_non_validi", f"Indicare da {MINIMO_CONFRONTO} a {MASSIMO_CONFRONTO} codici a barre.")
     if len(set(codici)) != len(codici):
         return errore("parametri_non_validi", "Codici a barre duplicati.")
 
-    mancanti = [c for c in codici if c not in PRODOTTI]
+    per_codice = catalogo.attivo().per_codice
+    mancanti = [c for c in codici if c not in per_codice]
     if mancanti:
         return errore(
             "prodotto_inesistente",
@@ -112,20 +110,16 @@ def confronta_prodotti(codici_a_barre: list[str]) -> dict[str, Any]:
             {"codici_mancanti": mancanti},
         )
 
-    prodotti = [PRODOTTI[c] for c in codici]
+    prodotti = [regole.prodotto(per_codice[c]) for c in codici]
     tabella = []
     for voce in VOCI_CONFRONTO:
         valori = {
-            p["codice_a_barre"]: p["nutriscore"] if voce == "nutriscore" else p["valori_100g"][voce]
-            for p in prodotti
+            p["codice_a_barre"]: p["nutriscore"] if voce == "nutriscore" else p["valori_100g"][voce] for p in prodotti
         }
-        # PROVVISORIO: "migliore" copiato dall'esempio del contratto, non calcolato.
-        tabella.append({"voce": voce, "valori": valori, "migliore": MIGLIORE_NEL_CONFRONTO[voce]})
+        tabella.append({"voce": voce, "valori": valori, "migliore": _migliore(voce, valori)})
 
-    return ok(
-        {
-            "prodotti": [_intestazione(p) for p in prodotti],
-            "tabella": tabella,
-            "non_verificabili": {p["codice_a_barre"]: p["non_verificabili"] for p in prodotti if p["non_verificabili"]},
-        }
-    )
+    return ok({
+        "prodotti": [_intestazione(p) for p in prodotti],
+        "tabella": tabella,
+        "non_verificabili": {p["codice_a_barre"]: p["non_verificabili"] for p in prodotti if p["non_verificabili"]},
+    })

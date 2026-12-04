@@ -77,6 +77,7 @@ Il Nutri-Score è non verificabile se Open Food Facts lo indica come sconosciuto
 }
 ```
 
+- `marca`: la prima marca indicata in Open Food Facts, oppure `null` se non è indicata (anche in `verifica_allergeni`, `confronta_prodotti` e negli `esempi` di `troppe_corrispondenze`).
 - `nutriscore`: lettera minuscola da `a` a `e`, oppure `null`.
 - `non_verificabili`: nomi dei campi (`nutriscore` o chiavi di `valori_100g`) che valgono `null`; elenco vuoto se tutti i dati sono verificabili.
 

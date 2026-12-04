@@ -12,6 +12,7 @@ from mcp.server.mcpserver import MCPServer
 from pydantic import Field
 
 from mcp_prodotti import strumenti
+from mcp_prodotti.catalogo import ErroreCatalogo
 from mcp_prodotti.risposte import errore
 
 logger = logging.getLogger(__name__)
@@ -27,9 +28,15 @@ server = MCPServer(
 
 
 def _protetto(chiamata: Callable[[], dict[str, Any]]) -> dict[str, Any]:
-    """Un'eccezione imprevista diventa l'errore `errore_interno` del contratto, non un crash del server."""
+    """Catalogo mancante o eccezione imprevista diventano `errore_interno` del contratto, non un crash del server."""
     try:
         return chiamata()
+    except ErroreCatalogo:
+        logger.exception("Catalogo prodotti non disponibile")
+        return errore(
+            "errore_interno",
+            "Catalogo prodotti non disponibile: il server non riesce a leggere i dati dei prodotti.",
+        )
     except Exception:
         logger.exception("Errore imprevisto in uno strumento")
         return errore("errore_interno", "Errore interno del server prodotti: riprovare più tardi.")

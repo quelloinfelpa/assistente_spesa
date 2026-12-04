@@ -37,7 +37,7 @@ async def test_parametri_tipizzati():
 
 async def test_risposta_ok_arriva_come_json_del_contratto():
     async with Client(server) as client:
-        risposta = leggi(await client.call_tool("cerca_prodotto", {"nome": "biscotti"}))
+        risposta = leggi(await client.call_tool("cerca_prodotto", {"nome": "frollini"}))
     assert risposta["esito"] == "ok"
     assert risposta["dati"]["prodotti"]
 
@@ -60,3 +60,20 @@ async def test_eccezione_imprevista_diventa_errore_interno(monkeypatch):
         risposta = leggi(await client.call_tool("cerca_prodotto", {"nome": "biscotti"}))
     assert risposta["esito"] == "errore"
     assert risposta["errore"]["codice"] == "errore_interno"
+
+
+@pytest.mark.parametrize("contenuto", [None, "non è json", '{"meta": {}}'])
+async def test_catalogo_mancante_o_non_valido_diventa_errore_interno(monkeypatch, tmp_path, contenuto):
+    file = tmp_path / "catalogo.json"
+    if contenuto is not None:
+        file.write_text(contenuto, encoding="utf-8")
+    monkeypatch.setenv("MCP_PRODOTTI_CATALOGO", str(file))
+    async with Client(server) as client:
+        for nome, argomenti in [
+            ("cerca_prodotto", {"nome": "frollini"}),
+            ("verifica_allergeni", {"codice_a_barre": "8000000000011", "allergeni": ["latte"]}),
+            ("confronta_prodotti", {"codici_a_barre": ["8000000000011", "8000000000066"]}),
+        ]:
+            risposta = leggi(await client.call_tool(nome, argomenti))
+            assert risposta["errore"]["codice"] == "errore_interno", nome
+            assert "catalogo" in risposta["errore"]["messaggio"].lower()

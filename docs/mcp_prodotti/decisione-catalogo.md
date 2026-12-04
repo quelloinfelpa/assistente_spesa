@@ -1,6 +1,6 @@
 # Catalogo prodotti: formato, categorie e acquisizione
 
-- **Stato:** accettata
+- **Stato:** accettata; punti 2, 4 e 6 sostituiti da [decisione-catalogo-parquet.md](decisione-catalogo-parquet.md) (2026-12-04)
 - **Data:** 2026-12-01 (precisati lo stesso giorno, prima di scrivere lo script: numero di prodotti per categoria e data dell'acquisizione)
 - **Proponente:** Emanuele Oi
 - **Componenti coinvolti:** mcp_prodotti (decisione interna: nessun altro componente legge il catalogo)

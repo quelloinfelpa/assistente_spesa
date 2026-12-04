@@ -1,0 +1,65 @@
+# Catalogo prodotti: acquisizione dall'export Parquet di Open Food Facts
+
+- **Stato:** accettata (2026-12-04)
+- **Data:** 2026-12-04
+- **Proponente:** Emanuele Oi
+- **Componenti coinvolti:** mcp_prodotti (decisione interna)
+- **Sostituisce:** i punti 2 (acquisizione), 4 (filtri) e 6 (limiti) della [decisione sul catalogo](decisione-catalogo.md). Formato, categorie, contenuto e versionamento (punti 1, 3, 5, 7) restano validi.
+
+## Contesto
+
+Dal 2/12 Open Food Facts (OFF) risponde **503 a tutte le ricerche degli utenti anonimi**: sia `/api/v2/search` sia `/cgi/search.pl`, con una pagina che invita a registrarsi o a scaricare i dati. La lettura dei singoli prodotti funziona ancora, ma la v3 non ha la ricerca. La documentazione OFF chiede di usare gli export per più di qualche centinaio di prodotti, e la consegna (2.3) cita espressamente le "esportazioni dei dati".
+
+OFF pubblica su Hugging Face un export ufficiale in Parquet (`openfoodfacts/product-database`): libero, senza accesso, licenza ODbL, aggiornato ogni giorno. Fatti verificati il 4/12 leggendo solo i metadati:
+
+- `food.parquet`: 7,1 GB, 4,83 milioni di prodotti, 4.831 blocchi da circa 1.000 righe;
+- ci sono `code`, `brands`, `nutriscore_grade`, `allergens_tags`, `traces_tags`, `categories_tags`, `countries_tags`, `last_modified_t`, `popularity_key`;
+- `product_name` e `ingredients_text` sono elenchi di `{lang, text}`; `nutriments` è un elenco di `{name, 100g, unit, …}`, con `100g` in virgola mobile a 32 bit;
+- leggendo solo le colonne necessarie: circa 110 MB per scegliere i prodotti e circa 13 MB per i loro dati.
+
+## Alternative considerate
+
+- *Account OFF per le ricerche:* script quasi invariato, ma credenziali personali da proteggere, e la documentazione non garantisce che l'accesso sblocchi le ricerche.
+- *Elenco fisso di codici + lettura v3:* funziona oggi, ma i codici sarebbero scritti a mano (alcuni sbagliati), il criterio diventerebbe "scelti da noi" e servirebbero ~100 richieste a OFF dall'IP dell'aula.
+- *Export completo CSV/JSONL:* fonte ufficiale, ma diversi GB da scaricare per tenerne 80 prodotti.
+- *Export Parquet letto con DuckDB:* nessuna richiesta a OFF; stesso criterio di popolarità; circa 120 MB di traffico verso Hugging Face; in cambio va convertita la forma di tre colonne. **Scelto.**
+
+## Decisione
+
+1. **Fonte fissata.** `scarica` legge una volta dall'API di Hugging Face il commit corrente del dataset e da quel momento usa solo `…/product-database/resolve/<commit>/food.parquet`. Il commit va in `grezzi/acquisizione.json`: una ripresa usa lo stesso, e chiunque può rileggere esattamente gli stessi dati.
+2. **Stesso criterio di prima.** Valgono le quattro categorie con i loro tag (punto 1 della decisione sul catalogo) e il filtro `countries_tags` contenente `en:italy`. L'ordine è `popularity_key` decrescente e, a parità, `code` crescente, così il risultato è deterministico.
+3. **`scarica` in due passi** (DuckDB via HTTP, nessuna richiesta a OFF):
+   - **passo 1:** legge `code`, `categories_tags`, `countries_tags` e `popularity_key` e salva i primi **30 candidati** per categoria in `grezzi/candidati.json`. Sono 30 per avere margine sui prodotti senza nome, come la vecchia pagina da 30;
+   - **passo 2:** per ogni categoria legge le colonne del punto 3 della decisione sul catalogo, solo per i suoi candidati, con le sole lingue `main` e `it` di nomi e ingredienti e i soli sei nutrienti del punto 4, e salva le righe **nella forma del Parquet** in `grezzi/<categoria>.json`;
+   - **ripresa:** un file già presente in `grezzi/` non viene riletto;
+   - **errori:** su un errore di rete aspetta 60 s e ritenta al massimo 2 volte, poi si ferma conservando i file già salvati. Una categoria senza prodotti ferma lo script con un errore chiaro, come prima.
+4. **`costruisci` (senza rete) riporta le righe nella forma dell'API**, così `catalogo.json` e il server non cambiano:
+   - `product_name`: testo con `lang` = `main` → `product_name`; testo con `lang` = `it` → `product_name_it`;
+   - `ingredients_text`: testo `main` → `ingredients_text`;
+   - `nutriments`: per `energy-kcal`, `energy-kj`, `fat`, `sugars`, `salt`, `proteins` il valore `100g` → `nutriments.<nome>_100g`. `100g` è il campo `<nome>_100g` dell'API, già normalizzato da OFF (g; kcal e kJ per l'energia) qualunque sia `unit`. `unit` e `value` sono l'unità e il valore come inseriti dal volontario, spesso per porzione, e non si usano. Verificato il 4/12 sulle prime 5.000 righe: sale con `unit` = `mg`, `value` 1340 → `100g` 1,34. Il valore si scrive con le cifre significative di un numero a 32 bit (7): 1,340000033 diventa 1,34. È solo una questione di rappresentazione, non una stima;
+   - **nessun valore convertito, stimato o completato:** un nutriente assente o con `100g` nullo resta assente (quindi `non verificabile` per la 0009). I valori non plausibili li scartano le regole del server, come per l'API.
+   - gli altri campi restano come sono. Filtri invariati: si scartano i prodotti senza codice o senza nome e i doppioni (resta la prima categoria), e si tengono i primi 20 per categoria;
+   - `meta` riporta, al posto dei parametri di ricerca, la fonte (dataset, commit, file) e i parametri di selezione.
+5. **Dipendenza.** `duckdb` va nel gruppo `dev` di `pyproject.toml`: è usato solo dallo script e dai test, e l'immagine (`uv sync --no-dev`) non lo contiene.
+6. **Rete e aula.** Nessuna richiesta a OFF. Verso Hugging Face circa 120 MB una sola volta. Lo script si esegue **solo con il consenso esplicito del responsabile**, e i test usano un piccolo Parquet finto creato in locale, mai la rete.
+
+## Conseguenze
+
+- **mcp_prodotti:** in `scripts/acquisisci_catalogo.py` cambiano `scarica` (riscritta, la modalità con le ricerche viene tolta e resta nella storia di git) e la lettura dei grezzi in `costruisci`; `test_acquisizione.py` va riscritto. Server e regole non cambiano. Il Dockerfile copia `data/` nell'immagine. Il README aggiorna i comandi.
+- **Contratto `prodotti.md`:** nessun cambiamento.
+- **Limiti noti** (in aggiunta a quelli della decisione sul catalogo, che restano):
+  - l'export è una "versione semplificata" del dump giornaliero: alcuni campi potrebbero differire dall'API, e la conversione del punto 4 lo dichiara;
+  - si dipende da Hugging Face e dalla forma attuale delle colonne, che la scheda dichiara provvisoria ("for now"). Il commit fissato garantisce la riproducibilità, ma un nuovo export potrebbe richiedere di adattare `costruisci`;
+  - il primo passo legge circa 110 MB su 4.831 blocchi, quindi richiede qualche minuto.
+- **Decisione sul catalogo:** cambia solo la riga di stato, con il rimando a questa.
+
+## Esito delle prove (4/12, verifica in corso)
+
+Il catalogo non è ancora stato acquisito. Fatti verificati durante le prove, da cui dipende se questa strada resta valida:
+
+- **Limite di Hugging Face su `/resolve/`:** al massimo 3.000 richieste ogni 5 minuti per IP da anonimi, 5.000 con un token (intestazioni `RateLimit-Policy`). DuckDB legge il Parquet con migliaia di richieste a pezzi: il primo `scarica` ha ricevuto 429 nel passo 1. Lo script ora chiede `/resolve/` una sola volta e legge dall'indirizzo firmato del CDN (`risolvi_cdn`).
+- **Il CDN accetta letture a pezzi:** `HEAD` 200 con `accept-ranges: bytes` e `content-length` (7.757.660.979 byte); `Range` di 1 KB → 206 con i primi byte `PAR1`.
+- **DuckDB legge molto più del previsto:** con l'indirizzo del CDN il passo 1 ha occupato 3,2 GB di memoria in circa 15 minuti senza finire, ed è stato interrotto. Ipotesi da verificare: DuckDB unisce le letture vicine e, con blocchi da circa 1,5 MB, legge quasi tutto il file invece delle sole quattro colonne (circa 110 MB). Da provare con `disable_parquet_prefetching` su pochi blocchi e un tetto ai byte ricevuti.
+- **Dataset Viewer (`/filter`) scartato salvo conferma:** la documentazione ammette in `where` solo confronti e `AND`/`OR`/`NOT` (nessuna funzione sulle liste documentata) e sopra i 5 GB indicizza solo i primi 5 GB; il file sembra ordinato per codice, quindi i codici italiani (80-83) cadrebbero probabilmente nella parte esclusa.
+
+Se nessuna verifica regge, la strada di riserva è l'elenco fisso di codici con la lettura v3 dei singoli prodotti, da registrare con una nuova decisione che sostituisca questa.

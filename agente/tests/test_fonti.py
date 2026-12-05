@@ -179,3 +179,61 @@ def test_caso_misto_codice_a_barre_citazioni_valide_e_non_valide():
     assert testo == "Il prodotto [8076809513388] ha molti zuccheri [1]. Le linee guida [2, 3] consigliano meno."
     assert [f.numero for f in fonti] == [1, 2, 3]
     assert scartate == [999]
+
+
+# Nomi di strumenti e codici di esito tra parentesi quadre (correzione dopo le prove del 2/12 e del
+# 5/12 con LM Studio: il modello aveva scritto [nessun_risultato] e [verifica_allergeni] come se
+# fossero citazioni). Vengono tolti dal testo ma non finiscono in citazioni_scartate.
+
+
+def test_nome_di_strumento_tra_parentesi_tolto_dal_testo():
+    testo = "La frutta a guscio risulta presente [verifica_allergeni]."
+
+    assert applica_citazioni(testo, registro_con(passaggio("A"))) == (
+        "La frutta a guscio risulta presente.", [], [],
+    )
+
+
+def test_codice_di_esito_tra_parentesi_tolto_dal_testo():
+    testo = "I documenti non contengono passaggi pertinenti [nessun_risultato]."
+
+    assert applica_citazioni(testo, Registro()) == (
+        "I documenti non contengono passaggi pertinenti.", [], [],
+    )
+
+
+def test_tutti_i_nomi_di_strumenti_e_i_codici_dei_contratti_tolti():
+    nomi = [
+        "cerca_linee_guida", "cerca_prodotto", "verifica_allergeni", "confronta_prodotti",
+        "nessun_prodotto", "nessun_risultato", "troppe_corrispondenze", "parametri_non_validi",
+        "prodotto_inesistente", "direttiva_inesistente", "indice_non_pronto", "errore_interno",
+        "strumento_non_disponibile", "richiesta_non_valida", "modello_non_raggiungibile", "tempo_scaduto",
+    ]
+    for nome in nomi:
+        assert applica_citazioni(f"Testo [{nome}].", Registro()) == ("Testo.", [], []), nome
+
+
+def test_elenco_di_nomi_e_nome_tra_apici_inversi_tolti():
+    testo = "Ho cercato [cerca_prodotto, verifica_allergeni] e [`nessun_prodotto`]."
+
+    assert applica_citazioni(testo, Registro()) == ("Ho cercato e.", [], [])
+
+
+def test_altre_parole_tra_parentesi_restano():
+    testo = "Vedi [nota], [verifica allergeni], [cerca_ricette] e [Verifica_Allergeni]."
+
+    assert applica_citazioni(testo, Registro()) == (testo, [], [])
+
+
+def test_nomi_tolti_insieme_a_citazioni_valide_e_codici_a_barre():
+    registro = registro_con(passaggio("A"))
+
+    testo, fonti, scartate = applica_citazioni(
+        "Il prodotto [8076809573252] contiene frutta a guscio [verifica_allergeni]. "
+        "Meno zuccheri [1] [cerca_linee_guida]; altro [5].",
+        registro,
+    )
+
+    assert testo == "Il prodotto [8076809573252] contiene frutta a guscio. Meno zuccheri [1]; altro."
+    assert [f.numero for f in fonti] == [1]
+    assert scartate == [5]

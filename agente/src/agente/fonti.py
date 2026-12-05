@@ -21,6 +21,27 @@ LUNGHEZZA_ESTRATTO = 200
 # nelle prove del 2/12) non è una citazione e resta nel testo invariato.
 _CITAZIONE = re.compile(r"(\s*)\[(\d{1,3}(?:\s*,\s*\d{1,3})*)\]")
 
+# Nomi di strumenti e codici di esito/errore che il modello a volte scrive tra parentesi quadre come
+# se fossero citazioni (prove con LM Studio: [nessun_risultato] il 2/12, [verifica_allergeni] il 5/12).
+# Non sono fonti: si tolgono dal testo con lo spazio che li precede. Elenco chiuso, preso dai
+# contratti: i nomi degli strumenti sono fissati dalla consegna; i codici vengono da prodotti.md e
+# ricerca.md (errori e risultati vuoti degli strumenti) e da messaggi.md (strumento_non_disponibile
+# nella traccia, codici HTTP dell'agente). Ogni altra parola tra parentesi resta nel testo.
+NOMI_NON_CITAZIONI = frozenset({
+    # strumenti
+    "cerca_linee_guida", "cerca_prodotto", "verifica_allergeni", "confronta_prodotti",
+    # prodotti.md
+    "parametri_non_validi", "nessun_prodotto", "troppe_corrispondenze", "prodotto_inesistente",
+    # ricerca.md
+    "direttiva_inesistente", "nessun_risultato", "indice_non_pronto", "errore_interno",
+    # messaggi.md
+    "strumento_non_disponibile", "richiesta_non_valida", "modello_non_raggiungibile", "tempo_scaduto",
+})
+
+# [verifica_allergeni], [`nessun_risultato`] oppure [cerca_prodotto, verifica_allergeni]: sono solo
+# candidati, tolti se ogni elemento è in NOMI_NON_CITAZIONI.
+_RIFERIMENTO_NOME = re.compile(r"(\s*)\[(`?[a-z_]+`?(?:\s*,\s*`?[a-z_]+`?)*)\]")
+
 
 def numera_passaggi(registro: Registro, risultato: dict[str, Any]) -> dict[str, Any]:
     """Copia di un risultato `ok` di cerca_linee_guida con `numero` in ogni passaggio.
@@ -60,8 +81,27 @@ def _fonte(numero: int, passaggio: dict[str, Any]) -> Fonte:
     )
 
 
+def _togli_nomi(testo: str) -> str:
+    """Toglie i riferimenti tra parentesi quadre fatti solo di nomi di strumenti o codici di esito.
+
+    Non finiscono in `citazioni_scartate`: il contratto messaggi.md ne fa un elenco di numeri, e non
+    sono tentativi di citare una fonte non recuperata ma etichette copiate dai risultati.
+    """
+
+    def sostituisci(corrispondenza: re.Match) -> str:
+        nomi = [n.strip().strip("`") for n in corrispondenza.group(2).split(",")]
+        if all(n in NOMI_NON_CITAZIONI for n in nomi):
+            return ""
+        return corrispondenza.group(0)
+
+    return _RIFERIMENTO_NOME.sub(sostituisci, testo)
+
+
 def applica_citazioni(testo: str, registro: Registro) -> tuple[str, list[Fonte], list[int]]:
-    """Restituisce testo ripulito, fonti citate (in ordine di numero) e citazioni scartate."""
+    """Restituisce testo ripulito, fonti citate (in ordine di numero) e citazioni scartate.
+
+    Prima toglie i nomi di strumenti e i codici di esito tra parentesi quadre, poi verifica le [n].
+    """
     citati: set[int] = set()
     scartate: list[int] = []
 
@@ -78,6 +118,6 @@ def applica_citazioni(testo: str, registro: Registro) -> tuple[str, list[Fonte],
             return ""
         return f"{spazio}[{', '.join(str(n) for n in validi)}]"
 
-    testo_pulito = _CITAZIONE.sub(sostituisci, testo)
+    testo_pulito = _CITAZIONE.sub(sostituisci, _togli_nomi(testo))
     fonti = [_fonte(n, registro.passaggi[n]) for n in sorted(citati)]
     return testo_pulito, fonti, scartate

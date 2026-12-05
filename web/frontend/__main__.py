@@ -1,4 +1,4 @@
-"""Avvio del front-end: python -m frontend (porta 8002). Uscita 2 = configurazione non valida.
+"""Avvio del front-end: python -m frontend (porta 8080). Uscita 2 = configurazione non valida.
 
 Il back-end può essere spento: sarà la pagina a mostrare l'errore.
 """

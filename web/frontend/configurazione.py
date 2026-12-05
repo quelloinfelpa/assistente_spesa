@@ -48,7 +48,7 @@ def _intero(ambiente: Mapping[str, str], nome: str, predefinito: str, minimo: in
 def carica_configurazione(ambiente: Mapping[str, str]) -> ConfigurazioneFrontend:
     # 127.0.0.1 e non "localhost": su Windows "localhost" prova prima IPv6, dove il back-end non
     # ascolta, e ogni richiesta perde circa 2 secondi.
-    backend_url = ambiente.get("BACKEND_URL", "").strip() or "http://127.0.0.1:8001"
+    backend_url = ambiente.get("BACKEND_URL", "").strip() or "http://127.0.0.1:8081"
     if not backend_url.startswith(("http://", "https://")):
         raise ErroreConfigurazioneFrontend(f"BACKEND_URL deve cominciare con http:// o https://, non {backend_url!r}")
 
@@ -59,8 +59,8 @@ def carica_configurazione(ambiente: Mapping[str, str]) -> ConfigurazioneFrontend
     return ConfigurazioneFrontend(
         backend_url=backend_url.rstrip("/"),
         host=ambiente.get("FRONTEND_HOST", "").strip() or "127.0.0.1",
-        porta=_intero(ambiente, "FRONTEND_PORTA", "8002", 1, 65535),
-        agente_timeout=_intero(ambiente, "AGENTE_TIMEOUT", "120", 1, 3600),
+        porta=_intero(ambiente, "FRONTEND_PORTA", "8080", 1, 65535),
+        agente_timeout=_intero(ambiente, "AGENTE_TIMEOUT", "660", 1, 3600),
         log_level=log_level,
     )
 

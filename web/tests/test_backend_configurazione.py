@@ -31,9 +31,9 @@ def test_predefiniti():
         utente="utente", password="segreta", database="chat", host="127.0.0.1", porta=5432
     )
     assert config.host == "127.0.0.1"
-    assert config.porta == 8001
+    assert config.porta == 8081
     assert config.agente_url == "http://127.0.0.1:8000"
-    assert config.agente_timeout == 120
+    assert config.agente_timeout == 660  # messaggi.md, "Tempi": almeno 660 s
     assert config.log_level == "INFO"
 
 

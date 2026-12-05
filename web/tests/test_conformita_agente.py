@@ -16,7 +16,7 @@ from fastapi.testclient import TestClient
 from agente_finto.app import crea_app
 
 INDIRIZZO = os.environ.get("AGENTE_PROVA_URL", "").strip()
-ATTESA = 130  # poco più dei 120 secondi dell'interfaccia: il modello vero può essere lento
+ATTESA = 670  # poco più dei 660 secondi dell'interfaccia (TEMPO_MASSIMO dell'agente 600)
 pytestmark = [pytest.mark.agente_vero] if INDIRIZZO else []
 
 DOMANDE = ["Ciao, che cosa sai fare?", "Sono allergico alla frutta a guscio: quale biscotto posso comprare?",

@@ -80,9 +80,9 @@ def carica_configurazione(ambiente: Mapping[str, str]) -> ConfigurazioneBackend:
     return ConfigurazioneBackend(
         database=database,
         host=ambiente.get("BACKEND_HOST", "").strip() or "127.0.0.1",
-        porta=_intero(ambiente, "BACKEND_PORTA", "8001", 1, 65535),
+        porta=_intero(ambiente, "BACKEND_PORTA", "8081", 1, 65535),
         agente_url=agente_url,
-        agente_timeout=_intero(ambiente, "AGENTE_TIMEOUT", "120", 1, 3600),
+        agente_timeout=_intero(ambiente, "AGENTE_TIMEOUT", "660", 1, 3600),
         log_level=log_level,
     )
 

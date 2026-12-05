@@ -1,4 +1,4 @@
-"""Avvio del back-end: python -m backend (porta 8001).
+"""Avvio del back-end: python -m backend (porta 8081).
 
 Uscite: 2 = configurazione non valida, 3 = database non disponibile.
 """

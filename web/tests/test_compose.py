@@ -20,15 +20,36 @@ RADICE = Path(__file__).resolve().parents[2]
 COMPOSE = RADICE / "docker-compose.yml"
 ESEMPIO = RADICE / ".env.example"
 OBBLIGATORIE = {"POSTGRES_USER", "POSTGRES_PASSWORD", "POSTGRES_DB"}
-AGENTE = {
-    "LMSTUDIO_URL": "http://host.docker.internal:1234/v1",
-    "MODELLO": "google/gemma-4-e4b",
-    "MCP_PRODOTTI_URL": "http://mcp_prodotti:8001/mcp",
-    "MCP_LINEE_GUIDA_URL": "http://mcp_linee_guida:8002/mcp",
-}
-FACOLTATIVE = {"AGENTE_TIMEOUT": "120", "LOG_LEVEL": "INFO"} | AGENTE
+# Il contratto dei messaggi ("Tempi") chiede all'interfaccia almeno 660 s: TEMPO_MASSIMO dell'agente + 60.
+FACOLTATIVE = {"AGENTE_TIMEOUT": "660", "LOG_LEVEL": "INFO"}
+DI_WEB = {"frontend", "backend", "db"}
 # ${NOME}, ${NOME:-predefinito}, ${NOME:?messaggio}; "$$" è un dollaro vero, non una variabile.
 VARIABILE = re.compile(r"(?<!\$)\$\{(\w+)(?:(:?[-?])([^}]*))?\}")
+
+
+def _variabili_dell_agente():
+    """{nome: predefinito} letti da agente/src/agente/config.py, senza importarlo."""
+    codice = ast.parse((RADICE / "agente/src/agente/config.py").read_text(encoding="utf-8"))
+    lette = {}
+    for nodo in ast.walk(codice):
+        if not isinstance(nodo, ast.Call) or len(nodo.args) < 2:
+            continue
+        if ast.unparse(nodo.func) in ("os.environ.get", "_intero", "_secondi"):
+            nome, predefinito = nodo.args[0], nodo.args[1]
+            if isinstance(nome, ast.Constant) and isinstance(predefinito, ast.Constant):
+                lette[nome.value] = str(predefinito.value)
+    # Indirizzo e porta di ascolto li fissa il suo Dockerfile.
+    return {n: v for n, v in lette.items() if n not in ("AGENTE_HOST", "AGENTE_PORT")}
+
+
+AGENTE = _variabili_dell_agente()
+
+
+def _stesso_valore(a, b):
+    try:
+        return float(a) == float(b)
+    except ValueError:
+        return a == b
 
 
 @pytest.fixture(scope="module")
@@ -62,7 +83,7 @@ def usate(valore):
 
 
 def test_servizi(servizi):
-    assert set(servizi) == {"frontend", "backend", "agente", "mcp_prodotti", "db"}
+    assert set(servizi) == DI_WEB | {"agente", "mcp_prodotti", "mcp_linee_guida", "qdrant"}
 
 
 def test_nessun_servizio_resta_fuori_da_up(servizi):
@@ -70,8 +91,14 @@ def test_nessun_servizio_resta_fuori_da_up(servizi):
 
 
 def test_nome_del_progetto_fisso(compose):
-    # Altrimenti il volume delle chat cambierebbe nome con la cartella del clone.
-    assert compose["name"] == "assistente-spesa"
+    # Altrimenti i volumi (chat e indice di Qdrant) cambierebbero nome con la cartella del clone.
+    assert compose["name"] == "assistente_spesa"
+
+
+@pytest.mark.parametrize("servizio", sorted(DI_WEB))
+def test_ripartono_come_gli_altri_servizi(servizi, servizio):
+    # Come agente e server MCP: dopo un errore o un riavvio di Docker ripartono da soli.
+    assert servizi[servizio]["restart"] == "unless-stopped"
 
 
 # --- Porte ---
@@ -80,16 +107,22 @@ def test_nome_del_progetto_fisso(compose):
 @pytest.mark.parametrize(
     ("servizio", "porte"),
     [
-        ("frontend", ["127.0.0.1:8002:8002"]),
-        ("backend", ["127.0.0.1:8001:8001"]),
-        ("agente", None),
-        ("mcp_prodotti", None),
+        # 8000, 8001 e 8002 sono di agente e server MCP (pubblicate per le prove con curl).
+        ("frontend", ["127.0.0.1:8080:8080"]),
+        ("backend", ["127.0.0.1:8081:8081"]),
         ("db", None),
     ],
 )
 def test_porte_sul_pc(servizi, servizio, porte):
     assert servizi[servizio].get("ports") == porte
     assert "network_mode" not in servizi[servizio]
+
+
+def test_porte_diverse_e_solo_su_questo_pc(servizi):
+    pubblicate = [p for s in servizi.values() for p in s.get("ports", [])]
+    assert all(p.startswith("127.0.0.1:") for p in pubblicate), pubblicate
+    sul_pc = [p.split(":")[1] for p in pubblicate]
+    assert len(sul_pc) == len(set(sul_pc)), sul_pc
 
 
 # --- Immagini ---
@@ -107,7 +140,7 @@ def test_immagini_di_web(servizi, servizio, dockerfile):
     assert (RADICE / "web" / dockerfile).is_file()
 
 
-@pytest.mark.parametrize("componente", ["agente", "mcp_prodotti"])
+@pytest.mark.parametrize("componente", ["agente", "mcp_prodotti", "mcp_linee_guida"])
 def test_immagini_dei_componenti(servizi, componente):
     # Cartella intera: come costruirla lo decide il Dockerfile del responsabile.
     assert servizi[componente]["build"] == f"./{componente}"
@@ -134,13 +167,12 @@ def test_agente_finto_solo_per_i_test():
 
 
 def test_ordine_di_avvio(servizi):
-    attese = {nome: s.get("depends_on") for nome, s in servizi.items()}
+    attese = {nome: servizi[nome].get("depends_on") for nome in DI_WEB}
     assert attese == {
         "frontend": {"backend": {"condition": "service_healthy"}},
-        # L'agente basta che sia avviato: la pagina deve aprirsi anche se non risponde.
-        "backend": {"db": {"condition": "service_healthy"}, "agente": {"condition": "service_started"}},
-        "agente": None,
-        "mcp_prodotti": None,
+        # Il /salute dell'agente risponde anche con LM Studio spento e l'agente non aspetta i server
+        # MCP: si attende pochi secondi, non l'indicizzazione di Qdrant (consiglio di Emanuele).
+        "backend": {"db": {"condition": "service_healthy"}, "agente": {"condition": "service_healthy"}},
         "db": None,
     }
 
@@ -149,8 +181,8 @@ def test_ordine_di_avvio(servizi):
     ("servizio", "indirizzo"),
     [
         # Il front-end non ha un suo /salute: /api/salute è del back-end.
-        ("frontend", "http://127.0.0.1:8002/"),
-        ("backend", "http://127.0.0.1:8001/salute"),
+        ("frontend", "http://127.0.0.1:8080/"),
+        ("backend", "http://127.0.0.1:8081/salute"),
         ("agente", "http://127.0.0.1:8000/salute"),
     ],
 )
@@ -209,20 +241,15 @@ def test_salute_del_database(servizi):
     assert comando == "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"
 
 
-def test_prodotti_senza_controllo_di_salute(servizi):
-    # Manca /salute nel server di Emanuele: si aggiunge quando arriva.
-    assert "healthcheck" not in servizi["mcp_prodotti"]
-
-
 # --- Configurazione ---
 
 
 def test_indirizzi_interni(servizi):
     fissi = {
-        "frontend": {"FRONTEND_HOST": "0.0.0.0", "FRONTEND_PORTA": "8002", "BACKEND_URL": "http://backend:8001"},
+        "frontend": {"FRONTEND_HOST": "0.0.0.0", "FRONTEND_PORTA": "8080", "BACKEND_URL": "http://backend:8081"},
         "backend": {
             "BACKEND_HOST": "0.0.0.0",
-            "BACKEND_PORTA": "8001",
+            "BACKEND_PORTA": "8081",
             "AGENTE_URL": "http://agente:8000",
             "POSTGRES_HOST": "db",
             "POSTGRES_PORTA": "5432",
@@ -235,7 +262,14 @@ def test_indirizzi_interni(servizi):
 
 def test_stesso_tempo_massimo_per_front_end_e_back_end(servizi):
     attese = {servizi[s]["environment"]["AGENTE_TIMEOUT"] for s in ("frontend", "backend")}
-    assert attese == {"${AGENTE_TIMEOUT:-120}"}
+    assert attese == {"${AGENTE_TIMEOUT:-660}"}
+
+
+def test_interfaccia_aspetta_piu_dell_agente():
+    """messaggi.md, "Tempi": così di norma arriva l'errore leggibile tempo_scaduto dell'agente."""
+    esempio = dotenv_values(ESEMPIO)
+    for tempo_massimo in (AGENTE["TEMPO_MASSIMO"], esempio["TEMPO_MASSIMO"]):
+        assert int(esempio["AGENTE_TIMEOUT"]) >= float(tempo_massimo) + 60
 
 
 def test_livello_dei_log(servizi):
@@ -243,19 +277,12 @@ def test_livello_dei_log(servizi):
 
 
 def test_variabili_dell_agente(servizi):
-    # Solo queste: indirizzo e porta di ascolto li fissa il suo Dockerfile.
-    assert servizi["agente"]["environment"] == {n: f"${{{n}:-{v}}}" for n, v in AGENTE.items()}
+    """Tutte quelle del suo config.py, passate solo se scritte in .env (scelta di Emanuele).
 
-
-def test_variabili_dell_agente_come_nel_suo_codice():
-    """Se Emanuele aggiunge, rinomina o cambia una variabile, Compose va aggiornato."""
-    codice = ast.parse((RADICE / "agente/src/agente/config.py").read_text(encoding="utf-8"))
-    lette = {
-        nodo.args[0].value: nodo.args[1].value
-        for nodo in ast.walk(codice)
-        if isinstance(nodo, ast.Call) and ast.unparse(nodo.func) == "os.environ.get"
-    }
-    assert {n: v for n, v in lette.items() if n not in ("AGENTE_HOST", "AGENTE_PORT")} == AGENTE
+    Se Emanuele aggiunge o rinomina una variabile, questo test fallisce: aggiornare Compose ed esempio.
+    """
+    assert {"LMSTUDIO_URL", "MODELLO", "TEMPO_MASSIMO", "AGENTE_FINTO"} <= set(AGENTE)
+    assert servizi["agente"]["environment"] == {n: None for n in AGENTE}
 
 
 def test_agente_ascolta_nella_rete_di_docker():
@@ -289,10 +316,12 @@ def test_senza_env_compose_si_ferma_con_le_istruzioni(compose):
 
 def test_esempio_con_tutte_le_variabili():
     esempio = dotenv_values(ESEMPIO)
-    assert set(esempio) == OBBLIGATORIE | set(FACOLTATIVE)
+    assert set(esempio) == OBBLIGATORIE | set(FACOLTATIVE) | set(AGENTE)
     assert all(esempio.values())
-    # Gli stessi valori predefiniti del Compose: copiare il file non cambia il comportamento.
+    # Gli stessi valori predefiniti di Compose e dell'agente: copiare il file non cambia il comportamento.
     assert {n: esempio[n] for n in FACOLTATIVE} == FACOLTATIVE
+    diversi = {n: (esempio[n], v) for n, v in AGENTE.items() if not _stesso_valore(esempio[n], v)}
+    assert not diversi
 
 
 def test_password_dell_esempio_e_un_segnaposto():
@@ -310,8 +339,9 @@ def test_env_fuori_da_git_e_dalle_immagini():
 
 
 def test_chat_in_un_volume(compose, servizi):
-    assert list(compose["volumes"]) == ["dati-postgres"]
-    assert servizi["db"]["volumes"] == ["dati-postgres:/var/lib/postgresql/data"]
+    # Nome come quello dell'indice (qdrant_dati): nel PC diventa assistente_spesa_postgres_dati.
+    assert set(compose["volumes"]) == {"qdrant_dati", "postgres_dati"}
+    assert servizi["db"]["volumes"] == ["postgres_dati:/var/lib/postgresql/data"]
     assert "tmpfs" not in servizi["db"]
 
 

@@ -8,7 +8,7 @@ from frontend.configurazione import ErroreConfigurazioneFrontend, carica_configu
 def test_predefiniti():
     c = carica_configurazione({})
     assert (c.backend_url, c.host, c.porta, c.agente_timeout, c.log_level) == (
-        "http://127.0.0.1:8001", "127.0.0.1", 8002, 120, "INFO")
+        "http://127.0.0.1:8081", "127.0.0.1", 8080, 660, "INFO")
 
 
 def test_valori_dall_ambiente():

@@ -1,0 +1,106 @@
+[
+  {
+    "caso": "evidenze_4b",
+    "tipologia": "Privo di evidenze, risultato vuoto",
+    "richiesta": "Cosa dicono le linee guida sulla kombucha?",
+    "avvio": "2026-12-05T03:26:40",
+    "http": 200,
+    "secondi": 201.7,
+    "chiamate_modello": 4,
+    "risposta": "I ho consultato le Linee guida per una sana alimentazione del CREA riguardo alla kombucha.\n\nAttualmente, i documenti consultati non contengono informazioni specifiche su questo prodotto.",
+    "fonti": [],
+    "strumenti": [
+      {
+        "nome": "cerca_linee_guida",
+        "argomenti": {
+          "query": "kombucha"
+        },
+        "esito": "ok",
+        "codice": null,
+        "durata_ms": 290
+      }
+    ],
+    "citazioni_scartate": [],
+    "limite_raggiunto": false,
+    "corpo_completo": {
+      "risposta": "I ho consultato le Linee guida per una sana alimentazione del CREA riguardo alla kombucha.\n\nAttualmente, i documenti consultati non contengono informazioni specifiche su questo prodotto.",
+      "fonti": [],
+      "strumenti": [
+        {
+          "nome": "cerca_linee_guida",
+          "argomenti": {
+            "query": "kombucha"
+          },
+          "esito": "ok",
+          "codice": null,
+          "durata_ms": 290,
+          "risultato": {
+            "esito": "ok",
+            "dati": {
+              "direttiva": null,
+              "passaggi": [
+                {
+                  "id": "dossier-p0866-03",
+                  "testo": "Tra i dolcificanti di recente introduzione si annovera lo sciroppo di mais ad alto contenuto in fruttosio (High-Fructose Corn Syrup, HFCS). Questo dolcificante si ottiene industrialmente a seguito dell’idrolisi enzimatica dell’amido ed è costituito da maltosio, destrine e fruttosio. E’ diffuso soprattutto negli Stati Uniti meno in Europa. Viene utilizzato come dolcificante in bevande gassate, succhi di frutta, yogurt, ketchup, dolci, merendine, biscotti, brioches, crackers, bevande energetiche per sportivi etc.",
+                  "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                  "direttiva": "zuccheri",
+                  "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+                  "sezione": "1.4 Edulcoranti naturali e sintetici",
+                  "pagina": 866,
+                  "punteggio": 0.6042,
+                  "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=866"
+                },
+                {
+                  "id": "lg-p0217-01",
+                  "testo": "Preparare conserve a livello casalingo, pur se ritenuto “sano e genuino” da parte del consumatore, richiede estrema attenzione poiché può rappresentare una vera insidia. Se non trattate a temperature appropriate e con le dovute norme igieniche, le conserve possono ad esempio contenere un batterio estremamente pericoloso, il botulino, che produce una tossina dagli effetti letali. È particolarmente insidioso perché spesso non cambia le caratteristiche apparenti del prodotto. Sono a minore rischio le conserve acide, come quelle sotto aceto e le conserve di pomodoro o di frutta (marmellate), perché la loro composizione (presenza di zucchero) inibisce la crescita di tale batterio. Le conserve sott’olio e al naturale invece sono ad alto rischio. E’ sempre utile far riferimento alle apposite Linee Guida dell’Istituto Superiore di Sanità (2014)",
+                  "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+                  "direttiva": "sicurezza",
+                  "titolo_direttiva": "La sicurezza degli alimenti dipende anche da te",
+                  "sezione": "Attenzione nel preparare conserve domestiche",
+                  "pagina": 217,
+                  "punteggio": 0.5998,
+                  "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=218"
+                },
+                {
+                  "id": "lg-p0106-04",
+                  "testo": "Anche in questo caso si raccomanda di limitarne l’uso perché si tratta comunque di una fonte di sodio. Il gomasio è una preparazione tipica della cucina asiatica composta da semi di sesamo tostati a cui viene aggiunto sale e qualche volta alghe.\n\nIl sale presente in questa preparazione è comunque tanto e non ne è giustificato un uso con accezione salutistica di qualsiasi tipo. Le alghe aggiunte al gomasio possono contenere iodio ma non ne costituiscono una fonte affidabile, anzi al contrario il contenuto di iodio delle alghe può essere troppo o troppo poco. Dal punto di vista del sale, queste considerazioni valgono anche per le salse quali ketchup, senape, ecc. È quindi importante limitare l’uso di tutti questi condimenti alternativi che sono tutti fonti di sodio.",
+                  "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+                  "direttiva": "sale",
+                  "titolo_direttiva": "Il sale? Meno è meglio",
+                  "sezione": "7. Gli altri condimenti ricchi di sodio",
+                  "pagina": 106,
+                  "punteggio": 0.5985,
+                  "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=107"
+                },
+                {
+                  "id": "lg-p0113-03",
+                  "testo": "Bisogna tenere tuttavia presente che una concentrazione ematica di etanolo, ben inferiore a quella consentita per poter guidare, è già in grado di alterare la percezione del pericolo, la visione laterale, la velocità dei riflessi ecc.\n\nLe bevande alcoliche fermentate contengono anche, in quantità molto variabili, molecole bioattive quali acidi fenolici, stilbeni (quali il resveratrolo), lignani e flavonoidi presenti naturalmente nelle materie prime usate per la loro produzione (frutta, cereali, ecc.) o derivate dai materiali utilizzati per l’invecchiamento. Questi composti, isolati e somministrati in una certa quantità, hanno dimostrato di esercitare azione antiossidante, antinfiammatoria e antiaggregante in studi sperimentali e tali proprietà sono state attribuite alla bevanda che li contiene. Ma ciò non è corretto poiché le bevande alcoliche non rappresentano una fonte utile di molecole bioattive, sia perché l’apporto di tali sostanze da alimenti non contenenti alcol, tra cui la frutta e la verdura, è decine di volte superiore, sia perché occorrerebbero grandissime quantità di bevanda alcolica per ottenere valori significativi di molecole bioattive. In altri termini, sia per quantità che per concomitante presenza di un tossico, non possiamo considerare le bevande alcoliche come una fonte di sostanze protettive per la salute.",
+                  "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+                  "direttiva": "alcol",
+                  "titolo_direttiva": "Bevande alcoliche: il meno possibile",
+                  "sezione": "2. Le bevande alcoliche: composizione ed effetti.",
+                  "pagina": 113,
+                  "punteggio": 0.597,
+                  "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=114"
+                },
+                {
+                  "id": "lg-p0139-02",
+                  "testo": "Tabella 9.3 - Suggerimenti pratici per gli alimenti voluttuari: alimenti che non sono indispensabili per le esigenze di macro e micronutrienti e che, a causa dell’alta\n\n|  | Porzioni standard e misure di riferimento(1) PORZIONE UNITA’ DI MISURA DI RIFERIMENTO STANDARD |  |  | RACCOMANDAZIONI DI CONSUMO |\n|---|---|---|---|---|\n| succhi di frutta, tè freddo, bibite | 200ml 330ml | 1 bicchiere medio/brik/bottiglietta/ 1 lattina |  | OCCASIONALE |\n| Bevande alcoliche |  |  |  |  |\n| vino | 125ml | 1 bicchiere piccolo |  |  |\n| birra vermouth/aperitivi | 330ml 75ml | 1 lattina 1 bicchierino da vermouth |  | CONSUMO NON CONSIGLIATO Se non si beve, meglio continuare a non farlo; se si beve limitarsi alle quantità indicate, occasionalmente e durante i |\n|  |  |  |  | pasti |\n| superalcolici | 40ml | 1 bicchierino da superalcolico |  | ATTENZIONE: MAI per bambini, adolescenti, allattamento e |\n|  |  |  |  | gravidanza |",
+                  "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+                  "direttiva": "varieta",
+                  "titolo_direttiva": "Varia la tua alimentazione: come e perché",
+                  "sezione": "4. Standard quantitativi e porzioni consigliate",
+                  "pagina": 139,
+                  "punteggio": 0.5967,
+                  "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=140"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "citazioni_scartate": [],
+      "limite_raggiunto": false
+    }
+  }
+]

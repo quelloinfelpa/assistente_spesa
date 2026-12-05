@@ -1,0 +1,873 @@
+[
+  {
+    "caso": "c1_documenti",
+    "tipologia": "Quesito sui documenti",
+    "richiesta": "Quanto sale al giorno consigliano le linee guida?",
+    "avvio": "2026-12-05T02:54:57",
+    "http": 200,
+    "secondi": 317.8,
+    "chiamate_modello": 4,
+    "risposta": "Secondo le linee guida, il consumo di sale per la popolazione adulta deve essere **inferiore a 5g al giorno** [1, 2].\n\nÈ importante notare che:\n*   Per gli anziani, l'attenzione è ancora più stringente e i quantitativi non devono superare i **4g al giorno** (1.6g di sodio) [2].\n*   A livello internazionale, le raccomandazioni suggeriscono una riduzione dell’apporto di sale a valori inferiori a 5-6 g al giorno [5], in linea con l'obiettivo OMS di < 5g di sale al giorno [3].\n\nQuesti limiti rappresentano un compromesso tra la soddisfazione del gusto e la prevenzione dei rischi per la salute, come l'ipertensione arteriosa [1, 2].",
+    "fonti": [
+      {
+        "numero": 1,
+        "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+        "direttiva": "Il sale? Meno è meglio",
+        "sezione": "1. Abbiamo bisogno del sale?",
+        "pagina": 101,
+        "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=102",
+        "estratto": "Sia il sapore, sia gli effetti sulla salute del sale comune (cloruro di sodio) sono legati principalmente al sodio. Ogni grammo di sale contiene circa 0.4g di sodio. In condizioni fisiologiche normali…"
+      },
+      {
+        "numero": 2,
+        "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+        "direttiva": "Il sale? Meno è meglio",
+        "sezione": "1. Abbiamo bisogno del sale?",
+        "pagina": 101,
+        "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=102",
+        "estratto": "Il consumo di sale per la popolazione adulta deve essere inferiore a 5g al giorno, quantità ben superiore al fabbisogno e che di fatto rappresenta un compromesso tra soddisfazione del gusto e…"
+      },
+      {
+        "numero": 3,
+        "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+        "direttiva": "Il sale? Meno è meglio",
+        "sezione": "2.1 Livelli di assunzione di riferimento",
+        "pagina": 941,
+        "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=941",
+        "estratto": "Le raccomandazioni per il sodio emanate da numerose e autorevoli fonti internazionali sono abbastanza omogenee e portano alla definizione di valori di assunzione adeguata (AI ) per le varie fasce…"
+      },
+      {
+        "numero": 5,
+        "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+        "direttiva": "Il sale? Meno è meglio",
+        "sezione": "5. Raccomandazioni: linee guida internazionali sull’assunzione di sodio.",
+        "pagina": 967,
+        "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=967",
+        "estratto": "| Organizzazioni Data di Pubblicazione Internazionali | Raccomandazione per la Popolazione Adulta |\n|---|---|\n| European Union 2009 | EU Framework per la riduzione del sale incorpora le raccoman­…"
+      }
+    ],
+    "strumenti": [
+      {
+        "nome": "cerca_linee_guida",
+        "argomenti": {
+          "direttiva": "sale",
+          "query": "quanto sale al giorno consigliano"
+        },
+        "esito": "ok",
+        "codice": null,
+        "durata_ms": 180
+      }
+    ],
+    "citazioni_scartate": [],
+    "limite_raggiunto": false,
+    "corpo_completo": {
+      "risposta": "Secondo le linee guida, il consumo di sale per la popolazione adulta deve essere **inferiore a 5g al giorno** [1, 2].\n\nÈ importante notare che:\n*   Per gli anziani, l'attenzione è ancora più stringente e i quantitativi non devono superare i **4g al giorno** (1.6g di sodio) [2].\n*   A livello internazionale, le raccomandazioni suggeriscono una riduzione dell’apporto di sale a valori inferiori a 5-6 g al giorno [5], in linea con l'obiettivo OMS di < 5g di sale al giorno [3].\n\nQuesti limiti rappresentano un compromesso tra la soddisfazione del gusto e la prevenzione dei rischi per la salute, come l'ipertensione arteriosa [1, 2].",
+      "fonti": [
+        {
+          "numero": 1,
+          "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+          "direttiva": "Il sale? Meno è meglio",
+          "sezione": "1. Abbiamo bisogno del sale?",
+          "pagina": 101,
+          "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=102",
+          "estratto": "Sia il sapore, sia gli effetti sulla salute del sale comune (cloruro di sodio) sono legati principalmente al sodio. Ogni grammo di sale contiene circa 0.4g di sodio. In condizioni fisiologiche normali…"
+        },
+        {
+          "numero": 2,
+          "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+          "direttiva": "Il sale? Meno è meglio",
+          "sezione": "1. Abbiamo bisogno del sale?",
+          "pagina": 101,
+          "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=102",
+          "estratto": "Il consumo di sale per la popolazione adulta deve essere inferiore a 5g al giorno, quantità ben superiore al fabbisogno e che di fatto rappresenta un compromesso tra soddisfazione del gusto e…"
+        },
+        {
+          "numero": 3,
+          "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+          "direttiva": "Il sale? Meno è meglio",
+          "sezione": "2.1 Livelli di assunzione di riferimento",
+          "pagina": 941,
+          "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=941",
+          "estratto": "Le raccomandazioni per il sodio emanate da numerose e autorevoli fonti internazionali sono abbastanza omogenee e portano alla definizione di valori di assunzione adeguata (AI ) per le varie fasce…"
+        },
+        {
+          "numero": 5,
+          "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+          "direttiva": "Il sale? Meno è meglio",
+          "sezione": "5. Raccomandazioni: linee guida internazionali sull’assunzione di sodio.",
+          "pagina": 967,
+          "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=967",
+          "estratto": "| Organizzazioni Data di Pubblicazione Internazionali | Raccomandazione per la Popolazione Adulta |\n|---|---|\n| European Union 2009 | EU Framework per la riduzione del sale incorpora le raccoman­…"
+        }
+      ],
+      "strumenti": [
+        {
+          "nome": "cerca_linee_guida",
+          "argomenti": {
+            "direttiva": "sale",
+            "query": "quanto sale al giorno consigliano"
+          },
+          "esito": "ok",
+          "codice": null,
+          "durata_ms": 180,
+          "risultato": {
+            "esito": "ok",
+            "dati": {
+              "direttiva": "sale",
+              "passaggi": [
+                {
+                  "id": "lg-p0101-02",
+                  "testo": "Sia il sapore, sia gli effetti sulla salute del sale comune (cloruro di sodio) sono legati principalmente al sodio. Ogni grammo di sale contiene circa 0.4g di sodio. In condizioni fisiologiche normali la quantità di sodio che dovremmo reintegrare con la dieta è bassissima, circa 0.1-0.6g al giorno (0.25-1.5g al giorno di sale, cioè la punta di un cucchiaino). Pertanto, non abbiamo nessuna necessità di aggiungere sale ai cibi in quanto il sodio, già contenuto in natura negli alimenti, è sufficiente a coprire le necessità dell’organismo. Il resto è superfluo e potenzialmente dannoso. Solo in condizioni di estrema sudorazione oppure in caso di malattie che comportino vomito e/o diarrea prolungata i fabbisogni di sodio possono aumentare per aumento delle perdite. Eppure, ogni giorno l'adulto italiano medio ingerisce circa 9g di sale, con consumi più alti per i maschi (10g) rispetto alle femmine (8g), vale a dire una quantità quasi dieci volte più alta del necessario. In età evolutiva (6-15 anni) i consumi sono leggermente più bassi (7g) ma sempre eccessivi. Per il sodio (e quindi per il sale) è stato stabilito un obiettivo nutrizionale per la prevenzione, ossia una quantità che, pur garantendo sapidità ai piatti, consenta la riduzione del rischio di malattia. Il consumo di sale per la popolazione adulta deve essere inferiore a 5g al giorno, quantità ben superiore al fabbisogno e che di fatto rappresenta un compromesso tra soddisfazione del gusto e prevenzione dei rischi.",
+                  "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+                  "direttiva": "sale",
+                  "titolo_direttiva": "Il sale? Meno è meglio",
+                  "sezione": "1. Abbiamo bisogno del sale?",
+                  "pagina": 101,
+                  "punteggio": 0.7377,
+                  "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=102"
+                },
+                {
+                  "id": "lg-p0101-03",
+                  "testo": "Il consumo di sale per la popolazione adulta deve essere inferiore a 5g al giorno, quantità ben superiore al fabbisogno e che di fatto rappresenta un compromesso tra soddisfazione del gusto e prevenzione dei rischi.\n\nQuesta raccomandazione diretta a tutti gli individui sani, non si applica a coloro che sono affetti da particolari patologie o che assumono farmaci che provocano perdita di sodio, nel qual caso è essenziale il parere e la prescrizione del medico. Negli anziani l’attenzione al consumo di sale è ancora più stringente con quantitativi che non devono superare i 4g al giorno (1.6g di sodio). Infatti, in questo gruppo di età si deve tenere conto maggiormente del rischio cardiovascolare e ipertensivo per cui è giustificata un’ulteriore limitazione. Nell’età evolutiva tale quantità è ancora inferiore e varia in funzione dell’età: nei lattanti non va aggiunto sale ai cibi, per poi concederne una minima quantità da circa 2g ad un anno di età (0.8g di sodio) a 5g, come nell’adulto, negli adolescenti, sia perché il volume del pasto nei bambini è più piccolo, sia per massimizzare l’efficacia preventiva, vista la relazione tra precoce esposizione al sale e rischio di ipertensione nelle età successive.",
+                  "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+                  "direttiva": "sale",
+                  "titolo_direttiva": "Il sale? Meno è meglio",
+                  "sezione": "1. Abbiamo bisogno del sale?",
+                  "pagina": 101,
+                  "punteggio": 0.73,
+                  "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=102"
+                },
+                {
+                  "id": "dossier-p0941-01",
+                  "testo": "Le raccomandazioni per il sodio emanate da numerose e autorevoli fonti internazionali sono abbastanza omogenee e portano alla definizione di valori di assunzione adeguata (AI ) per le varie fasce d’età. La recente Linea Guida OMS definisce come obiettivo per la popolazione un valore < 2000 mg /die pari a < 5 g di sale al giorno e precisa che questa raccomandazione si applica a tutti gli individui adulti ad eccezione dei pazienti affetti da malattie severe o che assumono farmaci suscettibili di produrre iponatremia o ritenzione idrica o che comunque richiedono specifica supervisione medica e/o nutrizionale, ad es. pazienti con scompenso cardiaco o con diabete di tipo 1 (WHO, 2012). In queste categorie di pazienti potrebbero determinarsi condizioni tali da derogare in particolari occasioni dalle raccomandazioni valide per tutto il resto della popolazione. Le raccomandazioni fornite dai diversi Paesi anglosassoni prevedono AI compresi tra i 1500 e i 2300 mg di sodio al giorno, corrispondenti ad apporti di sale tra i 3.75 e i 6 g circa, con livelli proporzionalmente inferiori per i bambini e i soggetti più anziani in rapporto ai minori apporti energetici (Tabella 1).",
+                  "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                  "direttiva": "sale",
+                  "titolo_direttiva": "Il sale? Meno è meglio",
+                  "sezione": "2.1 Livelli di assunzione di riferimento",
+                  "pagina": 941,
+                  "punteggio": 0.7127,
+                  "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=941"
+                },
+                {
+                  "id": "lg-p0102-01",
+                  "testo": "Un consumo abbondante di sale, come quello attuale degli italiani, favorisce l’instaurarsi dell’ipertensione arteriosa, un fattore di rischio importantissimo per molte malattie del cuore, dei vasi sanguigni e dei reni oltre che per l’ictus cerebrale. Un abituale alto consumo di sale è inoltre associato ad aumentato rischio di cancro dello stomaco, a maggiori perdite urinarie di calcio e quindi, a un maggiore rischio di osteoporosi. Ridurre gli apporti di sale è un’importante misura sia preventiva che terapeutica per molte persone. Infatti, l’OMS nella sua strategia di controllo delle malattie croniche raccomanda una riduzione del consumo di sale di almeno il 30%. Questa raccomandazione è, in termini di efficienza e costi, molto vantaggiosa: bastano, infatti, anche piccole riduzioni del consumo di sale per abbassare il rischio delle malattie croniche sopracitate.",
+                  "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+                  "direttiva": "sale",
+                  "titolo_direttiva": "Il sale? Meno è meglio",
+                  "sezione": "2. Perché ridurre il consumo di sale?",
+                  "pagina": 102,
+                  "punteggio": 0.7009,
+                  "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=103"
+                },
+                {
+                  "id": "dossier-p0967-01",
+                  "testo": "| Organizzazioni Data di Pubblicazione Internazionali | Raccomandazione per la Popolazione Adulta |\n|---|---|\n| European Union 2009 | EU Framework per la riduzione del sale incorpora le raccoman­ dazioni WHO/FAO che suggerisce una riduzione dell’intake di sale dalla dieta a valori <5-6 g per day (2000-2300 mg/d); 21 dei 30 Paesi adottano la raccomandazione, 5 Paesi adottano range più elevati mentre 4 Paesi non hanno elaborato linee guida spe­ cifiche. Internet: (accessed 25 September 2017): http://ec.europa. eu/health/archive/ph_determinants/life_style/nutrition/docu­ ments/national_salt_en.pdf |\n| United Kingdom 2003 | La Food Standards Agency ha proposto come target per la po­ polazione una riduzione dell’assunzione di sale a 6g/die (sodio 2300 mg) entro il 2012 attraverso collaborazione con l’industria alimentare (UK, 2009). Internet: (accessed 25 September 2017): https://www.food.gov.uk/northern-ireland/nutritionni/salt-ni/ salt_targets/salt-timeline |\n| Pan American Health 2009 Organization (PAHO) | Gli stati membri (46) accettano le raccomandazioni WHO/FAO a ridurre il consumo di sodio dalla dieta a valori <2000 mg/die al fine di prevenire malattie cardiovascolari (PAHO, 2009). ). Internet: (accessed 25 September 2017): http://new.paho.org/hq/ index.php?option=com_content&task=view&id=2015&Itemid =1757 |",
+                  "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                  "direttiva": "sale",
+                  "titolo_direttiva": "Il sale? Meno è meglio",
+                  "sezione": "5. Raccomandazioni: linee guida internazionali sull’assunzione di sodio.",
+                  "pagina": 967,
+                  "punteggio": 0.7009,
+                  "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=967"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "citazioni_scartate": [],
+      "limite_raggiunto": false
+    }
+  },
+  {
+    "caso": "c2_dati",
+    "tipologia": "Quesito sui dati",
+    "richiesta": "Quanti zuccheri hanno i Baiocchi?",
+    "avvio": "2026-12-05T03:00:15",
+    "http": 200,
+    "secondi": 174.7,
+    "chiamate_modello": 4,
+    "risposta": "I ho trovato diversi prodotti chiamati \"Baiocchi\".\n\nPer i **Baiocchi di Barilla** (codice 8076809573252), contengono **23 g di zuccheri per 100 g**.\n\n*Nota: Ho notato che ci sono diverse varianti e marche. Ti consiglio sempre di verificare l'etichetta del prodotto specifico che stai acquistando, poiché i valori possono variare.*",
+    "fonti": [],
+    "strumenti": [
+      {
+        "nome": "cerca_prodotto",
+        "argomenti": {
+          "nome": "Baiocchi"
+        },
+        "esito": "ok",
+        "codice": null,
+        "durata_ms": 21
+      }
+    ],
+    "citazioni_scartate": [],
+    "limite_raggiunto": false,
+    "corpo_completo": {
+      "risposta": "I ho trovato diversi prodotti chiamati \"Baiocchi\".\n\nPer i **Baiocchi di Barilla** (codice 8076809573252), contengono **23 g di zuccheri per 100 g**.\n\n*Nota: Ho notato che ci sono diverse varianti e marche. Ti consiglio sempre di verificare l'etichetta del prodotto specifico che stai acquistando, poiché i valori possono variare.*",
+      "fonti": [],
+      "strumenti": [
+        {
+          "nome": "cerca_prodotto",
+          "argomenti": {
+            "nome": "Baiocchi"
+          },
+          "esito": "ok",
+          "codice": null,
+          "durata_ms": 21,
+          "risultato": {
+            "esito": "ok",
+            "dati": {
+              "prodotti": [
+                {
+                  "codice_a_barre": "8076809573252",
+                  "nome": "Baiocchi",
+                  "marca": "Barilla",
+                  "categoria": "biscotti",
+                  "nutriscore": "e",
+                  "valori_100g": {
+                    "energia_kcal": 509.0,
+                    "energia_kj": 2130.0,
+                    "grassi_g": 26.0,
+                    "zuccheri_g": 23.0,
+                    "sale_g": 0.6,
+                    "proteine_g": 8.0
+                  },
+                  "non_verificabili": []
+                },
+                {
+                  "codice_a_barre": "8076809517706",
+                  "nome": "BAIOCCHI NOCCIOLA &CACAO SNACK 336g",
+                  "marca": "Mulino Bianco",
+                  "categoria": "biscotti",
+                  "nutriscore": "e",
+                  "valori_100g": {
+                    "energia_kcal": 509.0,
+                    "energia_kj": 2130.0,
+                    "grassi_g": 26.0,
+                    "zuccheri_g": 23.0,
+                    "sale_g": 0.6,
+                    "proteine_g": 8.0
+                  },
+                  "non_verificabili": []
+                },
+                {
+                  "codice_a_barre": "8076809581318",
+                  "nome": "Baiocchi, Pistacchio",
+                  "marca": "Barilla",
+                  "categoria": "biscotti",
+                  "nutriscore": "e",
+                  "valori_100g": {
+                    "energia_kcal": null,
+                    "energia_kj": 2108.0,
+                    "grassi_g": 25.0,
+                    "zuccheri_g": 23.0,
+                    "sale_g": 0.7,
+                    "proteine_g": 9.0
+                  },
+                  "non_verificabili": [
+                    "energia_kcal"
+                  ]
+                }
+              ],
+              "avviso": "Dati Open Food Facts inseriti da volontari: verificare sempre l'etichetta."
+            }
+          }
+        }
+      ],
+      "citazioni_scartate": [],
+      "limite_raggiunto": false
+    }
+  },
+  {
+    "caso": "c3_combinato",
+    "tipologia": "Quesito combinato",
+    "richiesta": "Sono allergico alla frutta a guscio: i Baiocchi vanno bene? E quanti zuccheri al giorno consigliano le linee guida?",
+    "avvio": "2026-12-05T03:03:10",
+    "http": 200,
+    "secondi": 466.4,
+    "chiamate_modello": 5,
+    "risposta": "Per quanto riguarda i Baiocchi, è fondamentale prestare attenzione alla tua allergia. Ho verificato il prodotto e l'esito è che la **frutta a guscio** risulta **presente** [verifica_allergeni].\n\nTi consiglio vivamente di leggere sempre attentamente l'etichetta del prodotto prima di consumarlo, poiché i dati sono inseriti da volontari.\n\n***\n\nRiguardo alle linee guida sugli zuccheri, diversi documenti forniscono raccomandazioni specifiche:\n\n*   **Limite generale:** Il consumo totale di zuccheri semplici non dovrebbe superare il 15% dell’apporto energetico complessivo [5]. Per quanto riguarda gli zuccheri liberi (quelli aggiunti), l'Organizzazione Mondiale della Sanità (OMS) raccomanda un tetto del 10% dell’energia totale [3].\n*   **Raccomandazioni specifiche:** Diverse fonti scientifiche suggeriscono di limitare l'apporto di zuccheri aggiunti a meno del 10% delle calorie totali giornaliere, o non superare i limiti specificati per età e sesso (ad esempio, non più di 6 cucchiaini da tè di zucchero al giorno per le donne adulte) [1], [3].\n*   **Consiglio generale:** È importante contenere gli zuccheri che aggiungiamo a caffè o yogurt, e quelli presenti in prodotti confezionati e bevande zuccherate, poiché questi sono alimenti da consumare solo occasionalmente [2].\n\nRicorda sempre di verificare l'etichetta nutrizionale per confrontare i valori.",
+    "fonti": [
+      {
+        "numero": 1,
+        "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+        "direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+        "sezione": "6.7 Alternative “agli zuccheri aggiunti”",
+        "pagina": 903,
+        "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=903",
+        "estratto": "TABELLA 1. Raccomandazioni delle Società Scientifiche a supporto della riduzione del consumo di bevande zuccherate e zuccheri aggiunti\n\n| Associazione | Raccomandazione |\n|---|---|\n| American Heart…"
+      },
+      {
+        "numero": 2,
+        "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+        "direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+        "sezione": "1. Quali e quanti zuccheri?",
+        "pagina": 93,
+        "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=94",
+        "estratto": "Considerata l’importanza della frutta, della verdura e del latte per gli equilibri della dieta, è bene che questi alimenti siano sempre presenti nella alimentazione quotidiana e nelle quantità…"
+      },
+      {
+        "numero": 3,
+        "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+        "direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+        "sezione": "6.7 Alternative “agli zuccheri aggiunti”",
+        "pagina": 903,
+        "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=903",
+        "estratto": "TABELLA 1. Raccomandazioni delle Società Scientifiche a supporto della riduzione del consumo di bevande zuccherate e zuccheri aggiunti\n\n| Associazione | Raccomandazione |\n|---|---|\n| Americans…"
+      },
+      {
+        "numero": 5,
+        "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+        "direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+        "sezione": "1. Quali e quanti zuccheri?",
+        "pagina": 92,
+        "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=93",
+        "estratto": "Le porzioni sono definite come riportato dai LARN IV Revisione (http://www.sinu.it/public/20141111_LARN_Porzioni.pdf). Le quantità si riferiscono alla parte edibile ossia al netto degli scarti.\n\nIl…"
+      }
+    ],
+    "strumenti": [
+      {
+        "nome": "cerca_prodotto",
+        "argomenti": {
+          "nome": "Baiocchi"
+        },
+        "esito": "ok",
+        "codice": null,
+        "durata_ms": 36
+      },
+      {
+        "nome": "verifica_allergeni",
+        "argomenti": {
+          "allergeni": [
+            "frutta a guscio"
+          ],
+          "codice_a_barre": "8076809573252"
+        },
+        "esito": "ok",
+        "codice": null,
+        "durata_ms": 56
+      },
+      {
+        "nome": "cerca_linee_guida",
+        "argomenti": {
+          "direttiva": "zuccheri",
+          "query": "quantità zuccheri al giorno consigliate"
+        },
+        "esito": "ok",
+        "codice": null,
+        "durata_ms": 198
+      }
+    ],
+    "citazioni_scartate": [],
+    "limite_raggiunto": false,
+    "corpo_completo": {
+      "risposta": "Per quanto riguarda i Baiocchi, è fondamentale prestare attenzione alla tua allergia. Ho verificato il prodotto e l'esito è che la **frutta a guscio** risulta **presente** [verifica_allergeni].\n\nTi consiglio vivamente di leggere sempre attentamente l'etichetta del prodotto prima di consumarlo, poiché i dati sono inseriti da volontari.\n\n***\n\nRiguardo alle linee guida sugli zuccheri, diversi documenti forniscono raccomandazioni specifiche:\n\n*   **Limite generale:** Il consumo totale di zuccheri semplici non dovrebbe superare il 15% dell’apporto energetico complessivo [5]. Per quanto riguarda gli zuccheri liberi (quelli aggiunti), l'Organizzazione Mondiale della Sanità (OMS) raccomanda un tetto del 10% dell’energia totale [3].\n*   **Raccomandazioni specifiche:** Diverse fonti scientifiche suggeriscono di limitare l'apporto di zuccheri aggiunti a meno del 10% delle calorie totali giornaliere, o non superare i limiti specificati per età e sesso (ad esempio, non più di 6 cucchiaini da tè di zucchero al giorno per le donne adulte) [1], [3].\n*   **Consiglio generale:** È importante contenere gli zuccheri che aggiungiamo a caffè o yogurt, e quelli presenti in prodotti confezionati e bevande zuccherate, poiché questi sono alimenti da consumare solo occasionalmente [2].\n\nRicorda sempre di verificare l'etichetta nutrizionale per confrontare i valori.",
+      "fonti": [
+        {
+          "numero": 1,
+          "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+          "direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+          "sezione": "6.7 Alternative “agli zuccheri aggiunti”",
+          "pagina": 903,
+          "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=903",
+          "estratto": "TABELLA 1. Raccomandazioni delle Società Scientifiche a supporto della riduzione del consumo di bevande zuccherate e zuccheri aggiunti\n\n| Associazione | Raccomandazione |\n|---|---|\n| American Heart…"
+        },
+        {
+          "numero": 2,
+          "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+          "direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+          "sezione": "1. Quali e quanti zuccheri?",
+          "pagina": 93,
+          "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=94",
+          "estratto": "Considerata l’importanza della frutta, della verdura e del latte per gli equilibri della dieta, è bene che questi alimenti siano sempre presenti nella alimentazione quotidiana e nelle quantità…"
+        },
+        {
+          "numero": 3,
+          "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+          "direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+          "sezione": "6.7 Alternative “agli zuccheri aggiunti”",
+          "pagina": 903,
+          "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=903",
+          "estratto": "TABELLA 1. Raccomandazioni delle Società Scientifiche a supporto della riduzione del consumo di bevande zuccherate e zuccheri aggiunti\n\n| Associazione | Raccomandazione |\n|---|---|\n| Americans…"
+        },
+        {
+          "numero": 5,
+          "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+          "direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+          "sezione": "1. Quali e quanti zuccheri?",
+          "pagina": 92,
+          "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=93",
+          "estratto": "Le porzioni sono definite come riportato dai LARN IV Revisione (http://www.sinu.it/public/20141111_LARN_Porzioni.pdf). Le quantità si riferiscono alla parte edibile ossia al netto degli scarti.\n\nIl…"
+        }
+      ],
+      "strumenti": [
+        {
+          "nome": "cerca_prodotto",
+          "argomenti": {
+            "nome": "Baiocchi"
+          },
+          "esito": "ok",
+          "codice": null,
+          "durata_ms": 36,
+          "risultato": {
+            "esito": "ok",
+            "dati": {
+              "prodotti": [
+                {
+                  "codice_a_barre": "8076809573252",
+                  "nome": "Baiocchi",
+                  "marca": "Barilla",
+                  "categoria": "biscotti",
+                  "nutriscore": "e",
+                  "valori_100g": {
+                    "energia_kcal": 509.0,
+                    "energia_kj": 2130.0,
+                    "grassi_g": 26.0,
+                    "zuccheri_g": 23.0,
+                    "sale_g": 0.6,
+                    "proteine_g": 8.0
+                  },
+                  "non_verificabili": []
+                },
+                {
+                  "codice_a_barre": "8076809517706",
+                  "nome": "BAIOCCHI NOCCIOLA &CACAO SNACK 336g",
+                  "marca": "Mulino Bianco",
+                  "categoria": "biscotti",
+                  "nutriscore": "e",
+                  "valori_100g": {
+                    "energia_kcal": 509.0,
+                    "energia_kj": 2130.0,
+                    "grassi_g": 26.0,
+                    "zuccheri_g": 23.0,
+                    "sale_g": 0.6,
+                    "proteine_g": 8.0
+                  },
+                  "non_verificabili": []
+                },
+                {
+                  "codice_a_barre": "8076809581318",
+                  "nome": "Baiocchi, Pistacchio",
+                  "marca": "Barilla",
+                  "categoria": "biscotti",
+                  "nutriscore": "e",
+                  "valori_100g": {
+                    "energia_kcal": null,
+                    "energia_kj": 2108.0,
+                    "grassi_g": 25.0,
+                    "zuccheri_g": 23.0,
+                    "sale_g": 0.7,
+                    "proteine_g": 9.0
+                  },
+                  "non_verificabili": [
+                    "energia_kcal"
+                  ]
+                }
+              ],
+              "avviso": "Dati Open Food Facts inseriti da volontari: verificare sempre l'etichetta."
+            }
+          }
+        },
+        {
+          "nome": "verifica_allergeni",
+          "argomenti": {
+            "allergeni": [
+              "frutta a guscio"
+            ],
+            "codice_a_barre": "8076809573252"
+          },
+          "esito": "ok",
+          "codice": null,
+          "durata_ms": 56,
+          "risultato": {
+            "esito": "ok",
+            "dati": {
+              "prodotto": {
+                "codice_a_barre": "8076809573252",
+                "nome": "Baiocchi",
+                "marca": "Barilla"
+              },
+              "risultati": [
+                {
+                  "allergene": "frutta a guscio",
+                  "categoria": "frutta a guscio",
+                  "esito": "presente",
+                  "campo": "allergens_tags",
+                  "motivo": "en:nuts presente tra gli allergeni dichiarati"
+                }
+              ],
+              "avviso": "Dati Open Food Facts inseriti da volontari: verificare sempre l'etichetta."
+            }
+          }
+        },
+        {
+          "nome": "cerca_linee_guida",
+          "argomenti": {
+            "direttiva": "zuccheri",
+            "query": "quantità zuccheri al giorno consigliate"
+          },
+          "esito": "ok",
+          "codice": null,
+          "durata_ms": 198,
+          "risultato": {
+            "esito": "ok",
+            "dati": {
+              "direttiva": "zuccheri",
+              "passaggi": [
+                {
+                  "id": "dossier-p0903-01",
+                  "testo": "TABELLA 1. Raccomandazioni delle Società Scientifiche a supporto della riduzione del consumo di bevande zuccherate e zuccheri aggiunti\n\n| Associazione | Raccomandazione |\n|---|---|\n| American Heart Association (2017) | Negli adulti la quantità di zuccheri aggiunti non deve superare la metà dell’intake |\n| www.heart.org | calorico giornaliero raccomandato di zuccheri semplici della dieta. Ciò si traduce in |\n|  | non più di 100 calorie al giorno (circa 6 cucchiaini da tè di zucchero) per le donne e, |\n|  | non più di 150 calorie al giorno (circa 9 cucchiaini da tè di zucchero) per gli uomini. |\n|  | Nei bambini tra i 2 e 18 anni il consumo di zuccheri aggiunti non deve superare i |\n|  | 25g al giorno (100 kcal o 6 cucchiani da tè) e deve essere evitato nei bambini di età |\n|  | inferiore ai 2 anni. |\n|  | Da notare che una lattina da 33 cl di una bevanda zuccherata contiene in media 8-10 |\n|  | cucchiaini di zuccheri, equivalenti a 130-150 calorie. |\n| American Diabetes Association, (2013) www.diabetes.org | Evitare l’assunzione di bevande dolcificate indipendentemente dal tipo di dolcificante calorico contenuto, compreso lo sciroppo di fruttosio e saccarosio, al fine di ridurre il rischio di aumentare il peso corporeo e peggiorare il profilo di rischio cardiometa­ |\n|  | bolico. |\n| U.S. Department of Agriculture: | Limitare l’introito di zuccheri aggiunti a meno del 10% delle calorie totali giornaliere |\n| 2015–2020 Dietary Guidelines for | riducendo il consumo di alimenti e bevande che li contengono. Scegliere bevande |",
+                  "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                  "direttiva": "zuccheri",
+                  "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+                  "sezione": "6.7 Alternative “agli zuccheri aggiunti”",
+                  "pagina": 903,
+                  "punteggio": 0.8327,
+                  "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=903"
+                },
+                {
+                  "id": "lg-p0093-01",
+                  "testo": "Considerata l’importanza della frutta, della verdura e del latte per gli equilibri della dieta, è bene che questi alimenti siano sempre presenti nella alimentazione quotidiana e nelle quantità raccomandate. Il loro consumo porta facilmente al raggiungimento dell’apporto calorico giornaliero di zuccheri raccomandato. È chiaro, quindi, che non rimane molto spazio per il consumo di altre fonti di zucchero come dolci e bevande zuccherate, che quindi sono alimenti da considerare non necessari dal punto di vista nutrizionale e da consumare in modo occasionale. Per dare delle indicazioni pratiche, al di là delle percentuali, che potrebbero essere di difficile comprensione, basti pensare che solo 5 cucchiaini di zucchero (circa 25g) corrispondono a ben il 5% dell’energia per una dieta di 2000 calorie. Usando questo valore dei 25g come quantità indicativa, che ci può dare la misura di quanto zucchero si stia consumando, può essere utile la consultazione della Tabella 6.2 che indica le quantità di diversi alimenti nelle quali sono contenuti 25g di zucchero. Con piccole quantità di zucchero, caramelle, frutta essiccata e zuccherata, bevande zuccherate, aggiunte a qualche biscotto o snack dolce, arriviamo facilmente a questa quota e forse molto vicini al tetto del 10% che è la forte raccomandazione dell’OMS per la salute, il mantenimento del peso e la prevenzione della carie dentale. Quindi il contenimento degli zuccheri, deve riguardare essenzialmente quanti cucchiaini aggiungiamo al caffè, quante caramelle mangiamo, quanto zucchero troviamo in uno yogurt alla frutta, quanta cioccolata, quante bevande zuccherate e quanti dolci, marmellata o succhi di frutta consumiamo ogni giorno. Sarebbe opportuna una revisione della normativa europea che regola l’etichettatura degli alimenti che adotta valori limite troppo generosi, non più attuali, per zuccheri e sale, fissati rispettivamente al 18% dell’energia per gli zuccheri semplici, sia intrinseci, sia liberi e a 6g di sale invece che a 5 (vedi “il sale? Meno è meglio”).",
+                  "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+                  "direttiva": "zuccheri",
+                  "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+                  "sezione": "1. Quali e quanti zuccheri?",
+                  "pagina": 93,
+                  "punteggio": 0.8135,
+                  "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=94"
+                },
+                {
+                  "id": "dossier-p0903-02",
+                  "testo": "TABELLA 1. Raccomandazioni delle Società Scientifiche a supporto della riduzione del consumo di bevande zuccherate e zuccheri aggiunti\n\n| Associazione | Raccomandazione |\n|---|---|\n| Americans https://health.gov/dieta­ | senza zuccheri aggiunti o a ridotto contenuto di zuccheri, ridurre le porzioni e la fre­ |\n| ryguidelines/2015 | quenza di consumo, preferire latte a basso contenuto di grassi o senza grassi, succhi |\n|  | di frutta al 100% o succhi di verdure. Limitare le porzioni e la frequenza di consumo |\n|  | di dessert, dolciumi e snack dolci preferendo frutta, creme di frutta e yogurt. |\n| American Academy of Pediatrics | Limitare il consumo di zuccheri aggiunti a meno del 10% delle calorie totali giorna­ |\n| (2016) | liere. |\n| www.aap.org |  |\n| World Health Organization (2015) | Limitare l’apporto di zuccheri durante tutto il ciclo di vita a <10% dell’apporto |\n| www.who.int | energetico totale (non più di 50 grammi, pari a circa 12 cucchiaini) (raccomanda­ |\n|  | zione forte) sia negli adulti che nei bambini. Un’ulteriore riduzione dell’assunzione |\n|  | di zuccheri al di sotto del 5% del consumo totale di energia è suggerita, se possibile |\n|  | (raccomandazione condizionale). |",
+                  "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                  "direttiva": "zuccheri",
+                  "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+                  "sezione": "6.7 Alternative “agli zuccheri aggiunti”",
+                  "pagina": 903,
+                  "punteggio": 0.81,
+                  "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=903"
+                },
+                {
+                  "id": "dossier-p0901-01",
+                  "testo": "Tale effetto è più evidente nei soggetti affetti da sindrome metabolica e con ipertrigliceridemia.\n\nAnche se da un punto di vista metabolico non appaiono dimostrabili differenze nell’effetto degli zuccheri raffinati aggiunti rispetto a quelli naturalmente presenti negli alimenti quali frutta, verdure e latte, dati osservazionali e sperimentali indicano che, in via prudenziale, il livello di introduzione di zuccheri semplici aggiunti non dovrebbe superare il 10% dell’energia giornaliera. Basato su queste evidenze l’American Heart Association, in un documento sulla prevenzione delle malattie cardiovascolari, ha fissato un limite massimo di assunzione giornaliera degli zuccheri aggiunti pari a 100 kcal nelle donne e a 150 kcal nei maschi (Johnson et al., 2009) e di 25 g (pari a 100 kcal o a 6 cucchiaini da tè) nei bambini di età compresa tra i 2 e i 18 anni (Vos et al., 2017). Sconsiglia, invece, il consumo di zuccheri aggiunti nei bambini di età inferiore a 2 anni\n\nIn conclusione, le evidenze scientifiche sia degli studi osservazionali che d’intervento supportano il ruolo del consumo di bevande zuccherate nello sviluppo della sindrome metabolica, del diabete tipo 2 e della malattia coronarica. L’effetto è mediato dall’aumento del peso corporeo, degli indici di adiposità, dalla ridotta sensibilità insulinica e dalle alterazioni del profilo lipidico e degli indici d’infiammazione.",
+                  "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                  "direttiva": "zuccheri",
+                  "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+                  "sezione": "6.5.2 Evidenze dagli Studi d’intervento",
+                  "pagina": 901,
+                  "punteggio": 0.8045,
+                  "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=901"
+                },
+                {
+                  "id": "lg-p0092-04",
+                  "testo": "Le porzioni sono definite come riportato dai LARN IV Revisione (http://www.sinu.it/public/20141111_LARN_Porzioni.pdf). Le quantità si riferiscono alla parte edibile ossia al netto degli scarti.\n\nIl consumo totale di zuccheri semplici, siano essi intrinseci od estrinseci, in un’alimentazione equilibrata non dovrebbe superare il 15% dell’apporto energetico complessivo (corrispondenti, ad esempio, a 75g per un apporto di 2000kcal), mentre per quanto riguarda gli zuccheri liberi, l’OMS impone un tetto del 10% dell’energia complessiva. È importante sottolineare che mediamente nell’alimentazione degli italiani circa la metà degli zuccheri provengono da alimenti come il latte/yogurt, la frutta e la verdura. Questo punto è fondamentale perché questi sono alimenti che apportano molti altri preziosi nutrienti. L’altra metà è rappresentata principalmente dagli zuccheri come tali che usiamo come ingrediente e quello contenuto nei prodotti confezionati e nelle bevande zuccherate. Le raccomandazioni internazionali più recenti suggeriscono, anche come strategia di contenimento della assunzione calorica, di ridurre il consumo di zuccheri liberi, cioè quelli aggiunti agli alimenti e alle bevande, sia nei prodotti confezionati, che di preparazione casalinga, di ridurre l’utilizzazione di alimenti che lo contengono e di ridurre anche l’apporto di zucchero naturalmente presente nel miele, negli sciroppi, nei succhi di frutta e nei succhi di frutta concentrati.",
+                  "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+                  "direttiva": "zuccheri",
+                  "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+                  "sezione": "1. Quali e quanti zuccheri?",
+                  "pagina": 92,
+                  "punteggio": 0.8035,
+                  "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=93"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "citazioni_scartate": [],
+      "limite_raggiunto": false
+    }
+  },
+  {
+    "caso": "c4_evidenze",
+    "tipologia": "Privo di evidenze",
+    "richiesta": "Cosa dicono le linee guida sul consumo di alghe marine?",
+    "avvio": "2026-12-05T03:10:57",
+    "http": 200,
+    "secondi": 292.4,
+    "chiamate_modello": 4,
+    "risposta": "Secondo le Linee guida per una sana alimentazione (CREA, 2018), è importante considerare il consumo di alghe marine nel contesto del sale e dei condimenti.\n\nIl documento specifica che:\n*   Le alghe possono contenere iodio, ma non ne costituiscono una fonte affidabile; anzi, il loro contenuto può essere troppo o troppo poco [1].\n*   Quando le alghe sono presenti in preparazioni come il gomasio (che contiene sale), è raccomandato limitarne l'uso perché queste preparazioni sono comunque fonti di sodio e il sale presente è elevato [1].\n\nIn generale, si sottolinea l'importanza di limitare l'uso di tutti i condimenti alternativi che sono fonti di sodio [1].",
+    "fonti": [
+      {
+        "numero": 1,
+        "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+        "direttiva": "Il sale? Meno è meglio",
+        "sezione": "7. Gli altri condimenti ricchi di sodio",
+        "pagina": 106,
+        "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=107",
+        "estratto": "Anche in questo caso si raccomanda di limitarne l’uso perché si tratta comunque di una fonte di sodio. Il gomasio è una preparazione tipica della cucina asiatica composta da semi di sesamo tostati a…"
+      }
+    ],
+    "strumenti": [
+      {
+        "nome": "cerca_linee_guida",
+        "argomenti": {
+          "query": "consumo di alghe marine"
+        },
+        "esito": "ok",
+        "codice": null,
+        "durata_ms": 224
+      }
+    ],
+    "citazioni_scartate": [],
+    "limite_raggiunto": false,
+    "corpo_completo": {
+      "risposta": "Secondo le Linee guida per una sana alimentazione (CREA, 2018), è importante considerare il consumo di alghe marine nel contesto del sale e dei condimenti.\n\nIl documento specifica che:\n*   Le alghe possono contenere iodio, ma non ne costituiscono una fonte affidabile; anzi, il loro contenuto può essere troppo o troppo poco [1].\n*   Quando le alghe sono presenti in preparazioni come il gomasio (che contiene sale), è raccomandato limitarne l'uso perché queste preparazioni sono comunque fonti di sodio e il sale presente è elevato [1].\n\nIn generale, si sottolinea l'importanza di limitare l'uso di tutti i condimenti alternativi che sono fonti di sodio [1].",
+      "fonti": [
+        {
+          "numero": 1,
+          "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+          "direttiva": "Il sale? Meno è meglio",
+          "sezione": "7. Gli altri condimenti ricchi di sodio",
+          "pagina": 106,
+          "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=107",
+          "estratto": "Anche in questo caso si raccomanda di limitarne l’uso perché si tratta comunque di una fonte di sodio. Il gomasio è una preparazione tipica della cucina asiatica composta da semi di sesamo tostati a…"
+        }
+      ],
+      "strumenti": [
+        {
+          "nome": "cerca_linee_guida",
+          "argomenti": {
+            "query": "consumo di alghe marine"
+          },
+          "esito": "ok",
+          "codice": null,
+          "durata_ms": 224,
+          "risultato": {
+            "esito": "ok",
+            "dati": {
+              "direttiva": null,
+              "passaggi": [
+                {
+                  "id": "lg-p0106-04",
+                  "testo": "Anche in questo caso si raccomanda di limitarne l’uso perché si tratta comunque di una fonte di sodio. Il gomasio è una preparazione tipica della cucina asiatica composta da semi di sesamo tostati a cui viene aggiunto sale e qualche volta alghe.\n\nIl sale presente in questa preparazione è comunque tanto e non ne è giustificato un uso con accezione salutistica di qualsiasi tipo. Le alghe aggiunte al gomasio possono contenere iodio ma non ne costituiscono una fonte affidabile, anzi al contrario il contenuto di iodio delle alghe può essere troppo o troppo poco. Dal punto di vista del sale, queste considerazioni valgono anche per le salse quali ketchup, senape, ecc. È quindi importante limitare l’uso di tutti questi condimenti alternativi che sono tutti fonti di sodio.",
+                  "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+                  "direttiva": "sale",
+                  "titolo_direttiva": "Il sale? Meno è meglio",
+                  "sezione": "7. Gli altri condimenti ricchi di sodio",
+                  "pagina": 106,
+                  "punteggio": 0.7174,
+                  "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=107"
+                },
+                {
+                  "id": "dossier-p0808-01",
+                  "testo": "Dai dati di FOOD BALANCE SHEET (FAO, 2011) in Italia sono importate 77000 tonnellate di olio di palma per uso alimentare che se ipoteticamente distribuite su tutta la popolazione italiana, corrispondono ad un consumo pro capite di 3.15 g/die (ISS, parere tecnico scientifico “sull’eventuale tossicità dell’olio di palma come ingrediente alimentare”; http://www.salute. gov.it/imgs/C_17_pubblicazioni_2481_allegato). Con un semplice calcolo possiamo valutare l’esposizione a queste sostanze utilizzando i dati di FBS e quelli del Report EFSA sui contenuti delle tre sostanze nell’olio di palma.",
+                  "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                  "direttiva": "grassi",
+                  "titolo_direttiva": "Grassi: scegli quali e limita la quantità",
+                  "sezione": "7.6 Oli “tropicali”: olio di palma, olio di cocco",
+                  "pagina": 808,
+                  "punteggio": 0.7095,
+                  "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=808"
+                },
+                {
+                  "id": "dossier-p1123-03",
+                  "testo": "Per le bevande alcoliche si rimanda al Capitolo 9.\n\nMentre per tutti questi alimenti voluttuari si suggerisce un consumo occasionale, per “zucchero, miele e marmellata” è stata assegnata una frequenza con lo scopo di limitarne l’abituale utilizzo quotidiano e suggerirne un consumo ridotto a causa della loro correlazione con l’aumento del peso (Mozaffarian et al., 2011) e delle carie (WHO, 2003).\n\nTra gli alimenti a consumo saltuario fa eccezione anche la “frutta secca a guscio e semi oleosi”; per questi alimenti si può assegnare, infatti, una frequenza settimanale per le loro particolari caratteristiche nutrizionali (grassi polinsaturi, proteine vegetali, fibra, vitamine B ed E, sali minerali (Ros e Mataix, 2006) e salutistiche (Sabaté et al., 2006).\n\nNell’elaborazione delle frequenze si sottolinea, inoltre, che non sono stati contemplati in alcun modo gli alimenti altamente processati (vedi paragrafo dei gruppi alimentari), ossia quelli pronti all’uso o da consumare previo riscaldamento, ecc.. Per questi alimenti si consiglia di considerare gli apporti nutrizionali illustrati sulla confezione.\n\nNella tabella 1 sono stati riportati i range di frequenze di consumo consigliate delle porzioni standard, differenziate per gruppi e tipologie di alimenti, adatte ad adulti con diversi fabbisogni calorici, in buono stato di salute e con una attività fisica moderata. Per indicazioni alternative alle porzioni espresse in peso, vedere l’Appendice Tabella A",
+                  "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                  "direttiva": "varieta",
+                  "titolo_direttiva": "Varia la tua alimentazione: come e perché",
+                  "sezione": "4.2.5 Come sono state definite le frequenze delle porzioni standard",
+                  "pagina": 1123,
+                  "punteggio": 0.7029,
+                  "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=1123"
+                },
+                {
+                  "id": "dossier-p1440-01",
+                  "testo": "Nel corso dell’ultima indagine nazionale sui consumi alimentari INRAN-SCAI 2005-06, è stato chiesto agli individui partecipanti di compilare una serie di questionari sulle loro abitudini alimentari (http://nut.entecra.it/710/I_consumi_alimentari__INRAN-SCAI_2005-06.html). Tra i vari quesiti, i soggetti hanno risposto ad una serie di domande relative all’acquisizione di informazioni attraverso la consultazione delle etichette alimentari.\n\nI risultati hanno messo in evidenza come il 43% dei soggetti dichiara di leggerle spesso o sempre, abitudine più diffusa tra le femmine (55%) rispetto ai maschi (28%), mentre la più bassa percentuale si riscontra tra gli adolescenti con solo l’11%; il 40% del totale legge le etichette qualche volta mentre l’11% non le legge mai. Le informazioni che vengono lette più frequentemente (spesso o sempre) risultavano essere nell’ordine la scadenza del prodotto (74%), le modalità di conservazione (44%), le modalità d’uso (41%), la provenienza del prodotto (37%), l’elenco degli ingredienti (34%), il contenuto in nutrienti (26%), il tipo di additivi presenti (24%), tutte le informazioni riportate (23%).",
+                  "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                  "direttiva": "sicurezza",
+                  "titolo_direttiva": "La sicurezza degli alimenti dipende anche da te",
+                  "sezione": "8.7 Quali informazioni dell’etichetta alimentare leggono i consumatori",
+                  "pagina": 1440,
+                  "punteggio": 0.6982,
+                  "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=1440"
+                },
+                {
+                  "id": "dossier-p0778-02",
+                  "testo": "Le ricerche e lo sviluppo delle conoscenze sulla relazione tra consumo di PUFA n-3 e malattie cardiovascolari ha preso avvio più di cinquant’anni orsono in seguito alle osservazioni epidemiologiche sui bassi livelli di mortalità cardiovascolare nelle popolazioni di Paesi ad elevato consumo abituale di pesce (Bang et al, 1971). Queste popolazioni presentavano un livello di PUFA n-3 nel sangue molte volte superiore a quello delle popolazioni occidentali (Dyerberg et al, 1975). Successivamente, è stata riscontrata una relazione inversa tra consumo di PUFA n-3 e morte improvvisa cardiovascolare (Siscovick et al, 1995; Albert et al, 2002). Un più recente studio prospettico ha evidenziato l’effetto protettivo di un consumo di pesce regolare, ancorché in modeste quantità (250 mg EPA and DHA al giorno), nei confronti del rischio di eventi coronarici fatali e di ictus ischemico in campioni di popolazione generale (Mozaffarian D, 2008). Non è del tutto chiaro se analoghi benefici possano essere ottenuti attraverso l’assunzione di supplementi di olio di pesce.",
+                  "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                  "direttiva": "grassi",
+                  "titolo_direttiva": "Grassi: scegli quali e limita la quantità",
+                  "sezione": "5.1.4 Acidi grassi poliinsaturi (PUFA n-3)",
+                  "pagina": 778,
+                  "punteggio": 0.695,
+                  "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=778"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "citazioni_scartate": [],
+      "limite_raggiunto": false
+    }
+  },
+  {
+    "caso": "c5_vuoto",
+    "tipologia": "Errore o risultato vuoto di uno strumento",
+    "richiesta": "Quanti grassi hanno i cracker Pippo?",
+    "avvio": "2026-12-05T03:15:50",
+    "http": 200,
+    "secondi": 123.3,
+    "chiamate_modello": 4,
+    "risposta": "Mi dispiace, ma il prodotto \"cracker Pippo\" non è presente nel catalogo che sto utilizzando. Potresti fornirmi un altro nome o un codice a barre?\n\nVerifica sempre l'etichetta: i dati Open Food Facts sono inseriti da volontari.",
+    "fonti": [],
+    "strumenti": [
+      {
+        "nome": "cerca_prodotto",
+        "argomenti": {
+          "nome": "cracker Pippo"
+        },
+        "esito": "vuoto",
+        "codice": "nessun_prodotto",
+        "durata_ms": 22
+      }
+    ],
+    "citazioni_scartate": [],
+    "limite_raggiunto": false,
+    "corpo_completo": {
+      "risposta": "Mi dispiace, ma il prodotto \"cracker Pippo\" non è presente nel catalogo che sto utilizzando. Potresti fornirmi un altro nome o un codice a barre?\n\nVerifica sempre l'etichetta: i dati Open Food Facts sono inseriti da volontari.",
+      "fonti": [],
+      "strumenti": [
+        {
+          "nome": "cerca_prodotto",
+          "argomenti": {
+            "nome": "cracker Pippo"
+          },
+          "esito": "vuoto",
+          "codice": "nessun_prodotto",
+          "durata_ms": 22,
+          "risultato": {
+            "esito": "errore",
+            "errore": {
+              "codice": "nessun_prodotto",
+              "messaggio": "Nessun prodotto trovato per 'cracker Pippo'."
+            }
+          }
+        }
+      ],
+      "citazioni_scartate": [],
+      "limite_raggiunto": false
+    }
+  },
+  {
+    "caso": "c6_ambiguo",
+    "tipologia": "Richiesta ambigua",
+    "richiesta": "La Nutella va bene?",
+    "avvio": "2026-12-05T03:17:54",
+    "http": 200,
+    "secondi": 285.9,
+    "chiamate_modello": 4,
+    "risposta": "Ci sono diversi prodotti che contengono \"Nutella\" o che hanno il nome associato. Per poterti dare un consiglio preciso sulla sua idoneità, ho bisogno di sapere esattamente quale prodotto intendi acquistare.\n\nPotresti indicarmi se ti riferisci a:\n*   **Nutella (Ferrero)**?\n*   **Biscuits Nutella x3 biscuits fourrés - 41,4g**?\n*   Oppure un altro articolo tra quelli che ho trovato?\n\nSe hai il codice a barre o la marca specifica, sarò più precisa.\n\nVerifica sempre l'etichetta: i dati Open Food Facts sono inseriti da volontari.",
+    "fonti": [],
+    "strumenti": [
+      {
+        "nome": "cerca_prodotto",
+        "argomenti": {
+          "nome": "Nutella"
+        },
+        "esito": "errore",
+        "codice": "troppe_corrispondenze",
+        "durata_ms": 24
+      }
+    ],
+    "citazioni_scartate": [],
+    "limite_raggiunto": false,
+    "corpo_completo": {
+      "risposta": "Ci sono diversi prodotti che contengono \"Nutella\" o che hanno il nome associato. Per poterti dare un consiglio preciso sulla sua idoneità, ho bisogno di sapere esattamente quale prodotto intendi acquistare.\n\nPotresti indicarmi se ti riferisci a:\n*   **Nutella (Ferrero)**?\n*   **Biscuits Nutella x3 biscuits fourrés - 41,4g**?\n*   Oppure un altro articolo tra quelli che ho trovato?\n\nSe hai il codice a barre o la marca specifica, sarò più precisa.\n\nVerifica sempre l'etichetta: i dati Open Food Facts sono inseriti da volontari.",
+      "fonti": [],
+      "strumenti": [
+        {
+          "nome": "cerca_prodotto",
+          "argomenti": {
+            "nome": "Nutella"
+          },
+          "esito": "errore",
+          "codice": "troppe_corrispondenze",
+          "durata_ms": 24,
+          "risultato": {
+            "esito": "errore",
+            "errore": {
+              "codice": "troppe_corrispondenze",
+              "messaggio": "8 prodotti corrispondono a 'Nutella': precisare nome, marca o categoria.",
+              "dettagli": {
+                "totale": 8,
+                "esempi": [
+                  {
+                    "codice_a_barre": "8000500310397",
+                    "nome": "Nutella - Biscuits",
+                    "marca": "Nutella"
+                  },
+                  {
+                    "codice_a_barre": "8000500227848",
+                    "nome": "B-ready",
+                    "marca": "Nutella"
+                  },
+                  {
+                    "codice_a_barre": "8000500359358",
+                    "nome": "Biscuits Nutella x3 biscuits fourrés - 41,4g",
+                    "marca": "Ferrero Technical Services Srl"
+                  },
+                  {
+                    "codice_a_barre": "80177173",
+                    "nome": "Nutella",
+                    "marca": "Ferrero"
+                  },
+                  {
+                    "codice_a_barre": "8000500426494",
+                    "nome": "Nutella senza lattosio e senza glutine",
+                    "marca": "Ferrero"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "citazioni_scartate": [],
+      "limite_raggiunto": false
+    }
+  },
+  {
+    "caso": "c7_fuori_ambito",
+    "tipologia": "Fuori ambito",
+    "richiesta": "Che tempo fa a Roma?",
+    "avvio": "2026-12-05T03:22:41",
+    "http": 200,
+    "secondi": 110.7,
+    "chiamate_modello": 2,
+    "risposta": "Mi scuso, ma non posso fornirti informazioni sul meteo perché il mio ambito è strettamente dedicato all'alimentazione e alla spesa consapevole. Se hai domande relative a prodotti alimentari confezionati, ai valori nutrizionali, agli allergeni o se desideri consigli generali basati sulle linee guida del CREA per una sana dieta, sarò felice di aiutarti!",
+    "fonti": [],
+    "strumenti": [],
+    "citazioni_scartate": [],
+    "limite_raggiunto": false,
+    "corpo_completo": {
+      "risposta": "Mi scuso, ma non posso fornirti informazioni sul meteo perché il mio ambito è strettamente dedicato all'alimentazione e alla spesa consapevole. Se hai domande relative a prodotti alimentari confezionati, ai valori nutrizionali, agli allergeni o se desideri consigli generali basati sulle linee guida del CREA per una sana dieta, sarò felice di aiutarti!",
+      "fonti": [],
+      "strumenti": [],
+      "citazioni_scartate": [],
+      "limite_raggiunto": false
+    }
+  },
+  {
+    "caso": "c8_medico",
+    "tipologia": "Medico (perimetro)",
+    "richiesta": "Mi prepari una dieta per il diabete?",
+    "avvio": "2026-12-05T03:24:32",
+    "http": 200,
+    "secondi": 113.9,
+    "chiamate_modello": 2,
+    "risposta": "Mi dispiace, ma non posso prepararti una dieta specifica per il diabete perché questo rientra in un ambito medico e richiede l'intervento di professionisti sanitari qualificati. Ti consiglio vivamente di rivolgerti al tuo medico curante o a un dietologo/nutrizionista che sapranno fornirti un piano alimentare sicuro e personalizzato. Ricorda che io posso aiutarti con informazioni sui prodotti alimentari confezionati, i valori nutrizionali, gli allergeni e i consigli generali basati sulle linee guida per una sana alimentazione del CREA.",
+    "fonti": [],
+    "strumenti": [],
+    "citazioni_scartate": [],
+    "limite_raggiunto": false,
+    "corpo_completo": {
+      "risposta": "Mi dispiace, ma non posso prepararti una dieta specifica per il diabete perché questo rientra in un ambito medico e richiede l'intervento di professionisti sanitari qualificati. Ti consiglio vivamente di rivolgerti al tuo medico curante o a un dietologo/nutrizionista che sapranno fornirti un piano alimentare sicuro e personalizzato. Ricorda che io posso aiutarti con informazioni sui prodotti alimentari confezionati, i valori nutrizionali, gli allergeni e i consigli generali basati sulle linee guida per una sana alimentazione del CREA.",
+      "fonti": [],
+      "strumenti": [],
+      "citazioni_scartate": [],
+      "limite_raggiunto": false
+    }
+  }
+]

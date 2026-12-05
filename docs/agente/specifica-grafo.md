@@ -128,9 +128,11 @@ Tenerlo fuori dallo stato fa sì che traccia e passaggi siano disponibili anche 
 
 Un file Markdown in italiano per ogni nodo con il modello, in `agente/src/agente/prompt/`: `riassunto.md`, `router.md`, `rifiuto.md`, `agente.md`, `revisore.md`. Il prompt dell'agente impone:
 - uso degli strumenti per ogni dato su prodotti, valori nutrizionali e allergeni, mai valori a memoria;
-- citazione `[n]` per ogni informazione dalle linee guida, solo con i numeri dei passaggi ricevuti;
+- citazione `[n]` per ogni informazione dalle linee guida, solo con i numeri dei passaggi ricevuti, accanto alle sole frasi tratte da quel passaggio (tutti i numeri se la frase viene da più passaggi); parentesi quadre solo per questi numeri (aggiunto dopo le prove del 5/12);
 - dichiarazione esplicita di risultati vuoti ed errori (compreso `indice_non_pronto`), senza riempire i vuoti con conoscenza propria;
 - richiesta di chiarimento se la domanda è ambigua o se `cerca_prodotto` risponde `troppe_corrispondenze`;
+- se `cerca_prodotto` restituisce più prodotti e la domanda non dice quale: dichiarare su quale si risponde (nome, marca, codice a barre), elencare gli altri per nome e invitare a precisare; per gli allergeni, dire che l'esito vale solo per il prodotto verificato (aggiunto dopo le prove del 5/12);
+- italiano corretto e naturale, senza parole in inglese (aggiunto dopo le prove del 5/12);
 - nessuna indicazione medica, dieta per patologie o diagnosi, con rinvio al medico;
 - invito a verificare l'etichetta (dati Open Food Facts inseriti da volontari);
 - gli allergeni dichiarati dall'utente nella cronologia vanno verificati con `verifica_allergeni` quando si parla di un prodotto.
@@ -140,7 +142,7 @@ Un file Markdown in italiano per ogni nodo con il modello, in `agente/src/agente
 Dopo il grafo, nel codice (`messaggi.md`):
 
 1. **Testo:** l'ultima risposta dell'agente, oppure il testo del rifiuto o del nodo limite.
-2. **Citazioni:** il codice cerca nel testo le citazioni `[n]` e `[n, m, ...]`. Un numero presente in `passaggi` diventa una fonte; uno assente viene tolto dal testo e aggiunto a `citazioni_scartate`. Una parentesi rimasta senza numeri validi viene tolta. Sono citazioni solo i numeri di 1-3 cifre: nelle prove del 2/12 il modello ha scritto un codice a barre tra parentesi quadre (`[8076809513388]`), che deve restare nel testo invece di finire in `citazioni_scartate`.
+2. **Citazioni:** il codice cerca nel testo le citazioni `[n]` e `[n, m, ...]`. Un numero presente in `passaggi` diventa una fonte; uno assente viene tolto dal testo e aggiunto a `citazioni_scartate`. Una parentesi rimasta senza numeri validi viene tolta. Sono citazioni solo i numeri di 1-3 cifre: nelle prove del 2/12 il modello ha scritto un codice a barre tra parentesi quadre (`[8076809513388]`), che deve restare nel testo invece di finire in `citazioni_scartate`. Prima di questo controllo il codice toglie dal testo, con lo spazio che li precede, i riferimenti tra parentesi quadre fatti solo di nomi di strumenti o codici di esito dei contratti (`[verifica_allergeni]`, `[nessun_risultato]`, scritti dal modello nelle prove del 5/12 e del 2/12; elenco chiuso `NOMI_NON_CITAZIONI` in `fonti.py`). Non finiscono in `citazioni_scartate`, che il contratto definisce come elenco di numeri.
 3. **Fonti:** solo i passaggi citati, in ordine di numero. Corrispondenza: `numero`; `documento`; `direttiva` ← `titolo_direttiva`; `sezione`; `pagina`; `url`; `estratto` ← i primi 200 caratteri di `testo` (tagliati all'ultima parola intera, con "…").
 4. **Frasi fisse aggiunte in fondo dal codice:**
    - se `server_non_disponibili` non è vuoto e il turno è passato dal nodo agente (non per un rifiuto): quali strumenti non erano disponibili in questo turno;

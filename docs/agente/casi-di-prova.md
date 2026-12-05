@@ -2,7 +2,7 @@
 
 Casi di prova di `agente/` nel formato di `consegna.md` §4.2 (richiesta, strumenti invocati, risposta, esito), uno o più per tipologia, più il caso medico (perimetro, consegna 2.5). La tabella finale del rapporto la raccoglie Michele: questo file è la parte dell'agente, da cui copiare le righe.
 
-La serie da usare per il rapporto è quella del **5 dicembre 2026** sul sistema in Compose con catalogo e indice veri; per i casi 1, 2, 3, 4b, 5 e 6 valgono le esecuzioni della sezione "Dopo le correzioni (5/12)". Le prove precedenti restano in fondo come storico.
+La serie da usare per il rapporto è quella del **5 dicembre 2026** sul sistema in Compose con catalogo e indice veri; per i casi 1, 2, 3, 4b, 5 e 6 valgono le esecuzioni della sezione "Dopo le correzioni (5/12)". Le prove precedenti restano in fondo come storico. Tabella riassuntiva per il rapporto, una riga per tipologia, in [`tabella-casi-rapporto.md`](tabella-casi-rapporto.md).
 
 ## Serie principale del 5 dicembre 2026 (Compose, catalogo e indice veri)
 

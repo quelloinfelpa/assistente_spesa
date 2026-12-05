@@ -66,9 +66,12 @@ def leggi_impostazioni() -> Impostazioni:
         soglia_riassunto=_intero("SOGLIA_RIASSUNTO", 8, minimo=1),
         # Gli ultimi due scambi (utente + assistente) restano parola per parola.
         messaggi_recenti=_intero("MESSAGGI_RECENTI", 4, minimo=1),
-        # Fino a 7 chiamate al modello da 10-65 s su CPU: i 90 s indicativi di messaggi.md non bastano.
-        # Da confermare con le misure su LM Studio.
-        tempo_massimo=_secondi("TEMPO_MASSIMO", 240.0),
+        # Misure del 2/12 (LM Studio, google/gemma-4-e4b su CPU): una chiamata al modello costa
+        # circa 50-70 s e il caso combinato ha impiegato 339 s con 5 chiamate. 480 s coprono il
+        # combinato misurato con circa il 40% di margine; un turno con un rimando del revisore
+        # (7 chiamate, 350-490 s) può ancora scadere nei casi più lenti. Il timeout dell'interfaccia
+        # deve restare più lungo (almeno 540 s).
+        tempo_massimo=_secondi("TEMPO_MASSIMO", 480.0),
         # Con 1, POST /messaggio usa le risposte fisse dello scheletro (prove dell'interfaccia senza LM Studio).
         agente_finto=os.environ.get("AGENTE_FINTO", "0") == "1",
     )

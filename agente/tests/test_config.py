@@ -18,7 +18,7 @@ def ambiente_pulito(monkeypatch):
 def test_valori_predefiniti():
     i = leggi_impostazioni()
     assert (i.max_iterazioni, i.max_rimandi, i.soglia_riassunto, i.messaggi_recenti) == (6, 1, 8, 4)
-    assert i.tempo_massimo == 240.0
+    assert i.tempo_massimo == 480.0
     assert i.agente_finto is False
 
 

@@ -16,7 +16,7 @@
 - `uv run pytest` non usa mai la rete né LM Studio: modello finto, server MCP in memoria.
 - Nomi, messaggi, commenti e prompt in italiano. Nomi degli strumenti fissi: `cerca_prodotto`, `verifica_allergeni`, `confronta_prodotti`, `cerca_linee_guida`.
 - Formati di `docs/contratti/messaggi.md` invariati: `Risposta`, `Fonte`, `ChiamataStrumento` di `agente/src/agente/modelli.py` non cambiano.
-- Valori predefiniti: `MAX_ITERAZIONI=6`, `MAX_RIMANDI=1`, `SOGLIA_RIASSUNTO=8`, `MESSAGGI_RECENTI=4`, `TEMPO_MASSIMO=240` (secondi), `AGENTE_FINTO=0`; temperatura 0; timeout `tools/list` 2 s.
+- Valori predefiniti: `MAX_ITERAZIONI=6`, `MAX_RIMANDI=1`, `SOGLIA_RIASSUNTO=8`, `MESSAGGI_RECENTI=4`, `TEMPO_MASSIMO=240` (secondi; portato a 480 dopo le misure del Task 9, vedi `specifica-grafo.md`), `AGENTE_FINTO=0`; temperatura 0; timeout `tools/list` 2 s.
 - Codici di `esito`: `nessun_prodotto` e `nessun_risultato` → `vuoto`; server che non risponde → `errore` con `strumento_non_disponibile` e `risultato` `null`.
 - **Il Task 7 (client MCP) si esegue solo dopo l'accettazione della decisione 0014.** Gli altri task non dipendono dalla 0014.
 - Commit in Conventional Commits con ambito `agente`, sul branch `feature/agente-grafo` nato da `dev` dopo l'unione della PR di specifica e piano.

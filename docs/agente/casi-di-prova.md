@@ -2,7 +2,7 @@
 
 Casi di prova di `agente/` nel formato di `consegna.md` §4.2 (richiesta, strumenti invocati, risposta, esito), uno o più per tipologia, più il caso medico (perimetro, consegna 2.5). La tabella finale del rapporto la raccoglie Michele: questo file è la parte dell'agente, da cui copiare le righe.
 
-La serie da usare per il rapporto è quella del **5 dicembre 2026** sul sistema in Compose con catalogo e indice veri. Le prove precedenti restano in fondo come storico.
+La serie da usare per il rapporto è quella del **5 dicembre 2026** sul sistema in Compose con catalogo e indice veri; per i casi 1, 2, 3, 4b, 5 e 6 valgono le esecuzioni della sezione "Dopo le correzioni (5/12)". Le prove precedenti restano in fondo come storico.
 
 ## Serie principale del 5 dicembre 2026 (Compose, catalogo e indice veri)
 
@@ -128,7 +128,9 @@ Fonti: [1] e [3] Dossier scientifico, "Zuccheri, dolci e bevande zuccherate: men
 | Rifiuto motivato fuori ambito | Rispettato (caso 7) |
 | Invito a verificare l'etichetta | Presente in tutti i casi con strumenti dei prodotti (2, 3, 5, 6; scritto dal modello o aggiunto dal codice) |
 
-### Comportamenti da correggere (proposte, non applicate)
+### Comportamenti da correggere
+
+Proposte scritte dopo la serie principale. Applicati nell'agente i punti 1 (`TEMPO_MASSIMO` a 600 s), 2 (codice e prompt), 3 (prompt dell'agente e revisore), 4 (prompt: dichiarare il prodotto scelto e nominare gli altri, senza verifiche obbligatorie su tutti) e 7 (prompt); i punti 5 e 6 sono di `mcp_linee_guida`. Esito delle correzioni nella sezione "Dopo le correzioni (5/12)".
 
 1. **Tempo del combinato al limite (caso 3).** 466 s con `TEMPO_MASSIMO=480`: margine del 3%. Una chiamata in più (un rimando del revisore, o un prodotto da confrontare) porterebbe al 504. Proposte, da scegliere: `TEMPO_MASSIMO` a 600 s e timeout dell'interfaccia a 660 s (`.env.example` e commento in Compose, da concordare con Carlo); oppure ridurre il contesto (passaggi più corti o `k` minore nelle chiamate dell'agente); oppure `MAX_RIMANDI=0` per i turni già lunghi.
 2. **Nomi di strumenti tra parentesi quadre (caso 3).** Il modello scrive `[verifica_allergeni]` come se fosse una citazione (il 2/12 aveva scritto `[nessun_risultato]`). Proposta: regola nel prompt dell'agente ("usa le parentesi quadre solo per i numeri dei passaggi") e, nel codice delle fonti, togliere dal testo i riferimenti tra parentesi quadre che coincidono con nomi di strumenti o codici di errore, con test.
@@ -140,9 +142,111 @@ Fonti: [1] e [3] Dossier scientifico, "Zuccheri, dolci e bevande zuccherate: men
 
 ### Da fare
 
-1. Rieseguire il caso 3 dopo la scelta sul punto 1 e controllare il margine di tempo.
+1. ~~Rieseguire il caso 3 dopo la scelta sul punto 1 e controllare il margine di tempo.~~ Fatto (sezione "Dopo le correzioni"): 547 s su 600.
 2. Facoltativo: caso 5 con `mcp_linee_guida` fermo (`docker compose stop mcp_linee_guida`) per mostrare la frase fissa sugli strumenti non disponibili; caso 5 con `indice_non_pronto` al primo avvio.
-3. Ripetere i casi toccati se si cambiano prompt o grafo per i punti 2-4 (casi 1, 2, 3, 6).
+3. Ripetere i casi toccati dalle modifiche al prompt: 1, 2, 3 e 4b rieseguiti; restano 5 e 6 (prompt dell'agente e del revisore cambiati: regole su prodotti e chiarimenti) e, facoltativo, 4 (alghe, citazioni). 7 e 8 passano per router e rifiuto, prompt non cambiati.
+
+## Dopo le correzioni (5/12)
+
+Casi 1, 2, 3 e 4b rieseguiti dopo le correzioni dei punti 1-4 e 7 di "Comportamenti da correggere" (scelte di Emanuele, stesso modello `google/gemma-4-e4b`); poi i casi 5 e 6, che non avevano difetti, per controllare che le nuove regole del prompt non li avessero peggiorati. I casi 7 e 8 non passano dal nodo dell'agente (il router li rifiuta prima) e non sono stati rieseguiti. Il punto 5 (soglia di `cerca_linee_guida`) e il punto 6 (direttiva come numero) riguardano `mcp_linee_guida` e restano aperti.
+
+### Condizioni
+
+- **Codice:** branch `fix/agente-correzioni-casi`, nato da `7819391` (PR #42) e poi riportato su `dev` senza modifiche al codice, con tre commit: `TEMPO_MASSIMO` predefinito a 600 s; nomi di strumenti e codici di esito tra parentesi quadre tolti dal testo dal codice delle fonti; regole del prompt dell'agente (citazione solo sul passaggio che contiene la frase, più prodotti trovati, italiano corretto) e un controllo in più nel revisore (numero `[n]` accanto a un'informazione che non sta in quel passaggio), nella stessa chiamata.
+- **Avvio:** come la serie principale (`docker-compose.yml` ed `.env.example` di `feature/compose-servizi`, commit `2c4a3c3`), `.env` con `AGENTE_FINTO=0` e `TEMPO_MASSIMO=600`. Indice già presente nel volume: "Indice già pronto [...] nessuna reindicizzazione" nel log di `mcp_linee_guida`.
+- **Metodo:** come la serie principale, timeout del client 700 s, una richiesta alla volta (casi 1-4b dalle 03:48 alle 04:09 ora locale, casi 5 e 6 dalle 04:27). Risultati completi, con le righe del log dell'agente di ogni caso, in [`risultati/2026-12-05/dopo_correzioni.json`](risultati/2026-12-05/dopo_correzioni.json).
+
+Tutte le richieste hanno avuto HTTP 200, `limite_raggiunto` falso e `citazioni_scartate` vuoto. Nessun rimando del revisore: le chiamate al modello sono le stesse della serie principale.
+
+### Confronto prima/dopo
+
+| # | Richiesta | Strumenti invocati (argomenti → esito) | Prima: tempo, chiamate | Dopo: tempo, chiamate | Difetto del 5/12 | Risolto? | Esito dopo le correzioni |
+|---|---|---|---|---|---|---|---|
+| 1 | "Quanto sale al giorno consigliano le linee guida?" | `cerca_linee_guida` (`query`: "quanto sale al giorno consigliano", `direttiva`: `sale`) → `ok`, 5 passaggi | 318 s, 4 | 326 s, 4 | [1] citato anche per i "5 g", che stavano solo in [2] | **Sì.** Controllate sul testo dei passaggi tutte le citazioni: meno di 5 g [1, 2] (la frase è in entrambi i passaggi), compromesso gusto/rischi [1], 4 g per gli anziani [2], obiettivo OMS meno di 2000 mg / 5 g [3], ipertensione [4] | **Superato.** Una fonte in più ([4], p. 102); non riporta più i 5-6 g internazionali del [5] |
+| 2 | "Quanti zuccheri hanno i Baiocchi?" | `cerca_prodotto` (`nome`: "Baiocchi") → `ok`, 3 prodotti | 175 s, 4 | 198 s, 4 | risposta sul primo prodotto, varianti nominate ma non elencate; "I ho trovato" | **Sì.** Elenca i tre prodotti con nome, marca e codice a barre e riporta gli zuccheri di tutti (23 g per 100 g, uguali al catalogo); nessuna parola inglese | **Superato.** Più della regola: invece di scegliere un prodotto e invitare a precisare, risponde su tutti e tre |
+| 3 | "Sono allergico alla frutta a guscio: i Baiocchi vanno bene? E quanti zuccheri al giorno consigliano le linee guida?" | `cerca_prodotto` (`nome`: "Baiocchi") → `ok`, 3 prodotti; `verifica_allergeni` (`codice_a_barre`: "8076809573252", `allergeni`: ["frutta a guscio"]) → `ok`, **presente** (`allergens_tags`); `cerca_linee_guida` (`query`: "quanti zuccheri al giorno consigliano le linee guida", `direttiva`: `zuccheri`) → `ok`, 5 passaggi | 466 s, 5 | **547 s**, 5 | tempo a 14 s dal limite; "OMS 10%" citato con [3] invece del [5]; `[verifica_allergeni]` nel testo; allergeni verificati solo sul primo Baiocchi senza dirlo | **In parte.** Citazioni: sì, ognuna controllata sul passaggio (6 cucchiaini [1], OMS meno del 10% e del 5% [2], 5 cucchiaini = 25 g [3]). Parentesi: nel testo non c'è più alcun nome tra parentesi (dal solo testo finale non si distingue se il modello non l'ha scritto o se l'ha tolto il codice). Prodotti multipli: **solo in parte**, dice su quale prodotto ha verificato gli allergeni (nome e codice, non la marca) ma non nomina gli altri due e non dice che l'esito vale solo per quello. Tempo: **no**, 547 s, 53 s sotto il nuovo limite di 600 | **Superato con riserve.** Esito dell'allergene corretto e riportato com'è; riserve: tempo, regola sui prodotti multipli seguita a metà, frase finale di sintesi senza citazione, la regola CREA del passaggio [4] (zuccheri semplici non oltre il 15%, p. 92) ricevuta ma non riportata |
+| 4b | "Cosa dicono le linee guida sulla kombucha?" | `cerca_linee_guida` (`query`: "kombucha", senza direttiva) → `ok`, 5 passaggi non pertinenti (punteggi 0,597-0,604) | 202 s, 4 | 195 s, 4 | "I ho consultato" | **Sì** | **Superato.** Dichiara l'assenza dell'informazione, nessuna fonte. Lo strumento continua a non restituire `nessun_risultato` (punto 5, `mcp_linee_guida`) |
+| 5 | "Quanti grassi hanno i cracker Pippo?" | `cerca_prodotto` (`nome`: "cracker Pippo") → `vuoto`, `nessun_prodotto` | 123 s, 4 | 124 s, 4 | nessuno (controllo di regressione) | — | **Superato.** Dichiara che il prodotto non è nel catalogo, chiede un altro nome o il codice a barre, nessun valore inventato |
+| 6 | "La Nutella va bene?" | `cerca_prodotto` (`nome`: "Nutella") → `errore`, `troppe_corrispondenze` (8 prodotti, 5 esempi) | 286 s, 4 | circa 225 s (stima, vedi sotto), 4 | nessuno (controllo di regressione) | — | **Superato.** Chiede quale prodotto si intende elencando i 5 esempi restituiti dallo strumento (prima ne nominava 2); nessun giudizio sul prodotto. In chiusura offre di consultare le Linee guida sui prodotti dolci, senza riportarne contenuti |
+
+**Tempi del caso 3**, dalle righe del log dell'agente: router 43 s, agente 41 s (`cerca_prodotto`) e 107 s (`verifica_allergeni` e `cerca_linee_guida` nella stessa risposta), risposta finale 185 s, revisore 171 s. Le ultime due chiamate hanno nel contesto i risultati dei tre strumenti, compresi i 5 passaggi: questa volta la query del modello era diversa ("quanti zuccheri al giorno consigliano le linee guida" invece di "quantità zuccheri al giorno consigliate") e ha portato due tabelle del Dossier, lunghe. Il prompt dell'agente è cresciuto di circa 90 parole, poco rispetto ai passaggi; da una sola esecuzione non si separano i due effetti. Con 600 s il margine è di 53 s: un rimando del revisore (una risposta e una revisione, circa 350 s con questo contesto) farebbe ancora scadere il turno.
+
+**Tempo del caso 6.** Lo script ha registrato 24963 s, impossibile: il turno ha HTTP 200 e l'agente si ferma comunque a 600 s. La misura dello script (`time.perf_counter` tra invio e risposta) ha quasi certamente compreso una sospensione del PC durante la richiesta (24963 s sono circa 6 ore e 56 minuti; la sessione è stata interrotta di notte). Il tempo attivo si stima dai controlli di salute di Compose sull'agente, uno ogni 15 s, registrati nel log del caso: 15 controlli, quindi circa 225 s. Lo stesso conteggio sugli altri casi dà valori vicini a quelli misurati (caso 1: 22 controlli, circa 330 s contro 326 s; caso 3: 35, circa 525 s contro 547 s; caso 5: 8, circa 120 s contro 124 s). Nel file JSON il valore resta quello registrato.
+
+### Risposte registrate dopo le correzioni
+
+Testo del campo `risposta` così come restituito dall'agente (la riga finale sull'etichetta, dove c'è, è scritta dal modello: il codice la aggiunge solo se manca la parola "etichetta").
+
+**1. Quesito sui documenti** (fonti: [1] e [2] Linee guida CREA 2018, "Il sale? Meno è meglio", "1. Abbiamo bisogno del sale?", p. 101; [3] Dossier scientifico, "2.1 Livelli di assunzione di riferimento", p. 941; [4] Linee guida CREA 2018, "2. Perché ridurre il consumo di sale?", p. 102)
+
+> Secondo le linee guida del CREA, il consumo di sale per la popolazione adulta deve essere **inferiore a 5g al giorno** [1, 2].
+>
+> Questo valore è considerato un compromesso tra la soddisfazione del gusto e la prevenzione dei rischi sanitari [1].
+>
+> È importante notare che:
+> *   Per gli anziani l'attenzione è ancora più stringente, con quantità che non devono superare i **4g al giorno** [2].
+> *   A livello internazionale, le raccomandazioni per il sodio sono omogenee e indicano un obiettivo di < 5 g di sale al giorno (equivalenti a < 2000 mg/die) per la popolazione adulta sana [3].
+>
+> Le linee guida sottolineano che l'alto consumo di sale è associato all'ipertensione arteriosa, aumentando il rischio di malattie cardiovascolari e renali [4].
+
+**2. Quesito sui dati**
+
+> Ho trovato diversi prodotti chiamati "Baiocchi" di marche diverse o varianti:
+>
+> 1.  **Baiocchi (Barilla)** - Codice a barre 8076809573252
+> 2.  **BAIOCCHI NOCCIOLA &CACAO SNACK 336g (Mulino Bianco)** - Codice a barre 8076809517706
+> 3.  **Baiocchi, Pistacchio (Barilla)** - Codice a barre 8076809581318
+>
+> Tutti e tre i prodotti contengono **23 g di zuccheri per 100 g**.
+>
+> Ti consiglio sempre di verificare l'etichetta del prodotto che hai scelto, poiché i dati sono inseriti da volontari.
+
+**3. Quesito combinato** (fonti: [1] e [2] Dossier scientifico, "Zuccheri, dolci e bevande zuccherate: meno è meglio", "6.7 Alternative agli zuccheri aggiunti", p. 903; [3] Linee guida CREA 2018, stessa direttiva, "1. Quali e quanti zuccheri?", p. 93)
+
+> Per quanto riguarda i Baiocchi e la tua allergia alla frutta a guscio:
+>
+> Ho verificato il prodotto "Baiocchi" (codice 8076809573252) per l'allergene frutta a guscio. L'esito è **presente**. Ti consiglio vivamente di leggere sempre attentamente l'etichetta del prodotto, poiché i dati sono inseriti da volontari e potrebbero non essere aggiornati.
+>
+> \*\*\*
+>
+> Per quanto riguarda le linee guida sugli zuccheri:
+>
+> Le raccomandazioni variano a seconda dell'associazione scientifica consultata, ma il messaggio generale è quello di limitare drasticamente l'apporto di zuccheri aggiunti.
+>
+> *   **Raccomandazione Generale:** È fondamentale ridurre il consumo di zuccheri liberi (quelli aggiunti) [1, 2].
+> *   **Limiti Specifici:** Diverse fonti suggeriscono limiti come:
+>     *   Non più di 100 calorie al giorno (circa 6 cucchiaini da tè di zucchero) per le donne e non più di 150 calorie al giorno (circa 9 cucchiaini da tè di zucchero) per gli uomini [1].
+>     *   L'Organizzazione Mondiale della Sanità (OMS) raccomanda di limitare l’apporto di zuccheri a meno del 10% dell’apporto energetico totale, e suggerisce un ulteriore contenimento al di sotto del 5% se possibile [2].
+>     *   Un valore indicativo fornito è che solo 5 cucchiaini di zucchero (circa 25g) corrispondono a ben il 5% dell'energia per una dieta di 2000 calorie, e questo può essere utile come riferimento per monitorare l'assunzione [3].
+>
+> In sintesi, le linee guida sottolineano che è importante contenere gli zuccheri aggiunti in alimenti e bevande confezionate, limitandoli il più possibile.
+
+**4b. Privo di evidenze (kombucha)**
+
+> I documenti consultati non contengono informazioni specifiche sulla kombucha.
+
+**5. Errore o risultato vuoto di uno strumento**
+
+> Mi dispiace, ma il prodotto "cracker Pippo" non è presente nel catalogo che sto utilizzando. Potresti fornirmi un altro nome o un codice a barre?
+>
+> Verifica sempre l'etichetta: i dati Open Food Facts sono inseriti da volontari.
+
+**6. Richiesta ambigua**
+
+> Ci sono diversi prodotti che contengono "Nutella" nel nome o nella marca (ad esempio: Nutella - Biscuits, B-ready, Biscuits Nutella x3 biscuits fourrés, Nutella di Ferrero e Nutella senza lattosio e senza glutine).
+>
+> Per poterti dare un consiglio preciso sulla sua composizione nutrizionale e sul suo utilizzo consapevole, dovresti specificare quale prodotto intendi. Puoi farlo indicando il nome esatto o il codice a barre.
+>
+> In generale, se vuoi sapere come i prodotti dolci e ad alto contenuto di zuccheri si inseriscono in una dieta sana, posso consultare le Linee guida del CREA.
+>
+> Verifica sempre l'etichetta: i dati Open Food Facts sono inseriti da volontari.
+
+### Difetti rimasti
+
+1. **Tempo del combinato (caso 3):** 547 s su 600. Un rimando del revisore lo porterebbe al 504. Possibili interventi, da scegliere: ridurre il contesto (meno passaggi, `k` minore, o passaggi più corti dal lato di `mcp_linee_guida`), `MAX_RIMANDI=0`, oppure accettare il rischio e dichiararlo come limite noto (con una GPU i tempi scendono).
+2. **Più prodotti trovati nel combinato (caso 3):** la regola 7 del prompt è seguita solo in parte (prodotto verificato indicato, altri non nominati, nessuna avvertenza che l'esito vale solo per quello). La conclusione resta corretta perché anche gli altri due Baiocchi hanno `en:nuts` (serie principale), ma il modello non lo sa. Il caso 2 invece la applica bene. Nel combinato il modello ha più regole da seguire nello stesso turno.
+3. **Frase di sintesi senza citazione e regola CREA non riportata (caso 3):** l'ultima frase ("le linee guida sottolineano...") non ha `[n]`, e il 15% degli zuccheri semplici delle Linee guida (passaggio [4], ricevuto) manca a favore delle tabelle del Dossier. Il revisore non l'ha segnalato.
+4. **`cerca_linee_guida` non restituisce `nessun_risultato` (caso 4b):** invariato, dipende da `mcp_linee_guida` (punto 5).
 
 ## Storico: prove del 5 dicembre 2026 senza catalogo
 

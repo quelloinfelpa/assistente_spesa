@@ -7,6 +7,16 @@ Server MCP con gli strumenti `cerca_prodotto`, `verifica_allergeni` e `confronta
 
 > **Stato:** strumenti definitivi sul catalogo locale `data/catalogo.json`: **80 prodotti** reali di Open Food Facts, 20 per categoria (biscotti, cereali da colazione, snack salati, creme spalmabili), acquisiti il 5/12/2026 dall'export Parquet (vedi "Dati"). Il catalogo è versionato ed è copiato nell'immagine Docker. Se manca o non è valido, ogni strumento risponde `errore_interno` ("catalogo prodotti non disponibile"). Per provare il server con il catalogo finto dei test: `MCP_PRODOTTI_CATALOGO=tests/dati/catalogo_finto.json uv run mcp-prodotti`.
 
+## Strumenti
+
+Riepilogo per il requisito 1.1.3 della consegna; i dettagli (esempi di risultato completi, campi, codici) sono nel contratto [`prodotti.md`](../docs/contratti/prodotti.md). Ogni risultato ha la forma `{"esito": "ok", "dati": {...}}` con il campo fisso `avviso` ("verificare sempre l'etichetta") oppure `{"esito": "errore", "errore": {"codice", "messaggio", "dettagli"}}`; per tutti gli strumenti vale anche `errore_interno` (catalogo non leggibile o errore imprevisto).
+
+| Strumento | Cosa fa | Parametri | Risultato | Errori |
+|---|---|---|---|---|
+| `cerca_prodotto` | cerca nel catalogo locale per nome (anche nella marca, senza distinzione di maiuscole) o per codice a barre esatto | `nome` **oppure** `codice_a_barre` (testo, uno solo dei due); `categoria` facoltativa | fino a 5 prodotti con codice a barre, nome, marca, Nutri-Score, valori per 100 g (energia, grassi, zuccheri, sale, proteine) ed elenco `non_verificabili` | `parametri_non_validi`, `nessun_prodotto`, `troppe_corrispondenze` (più di 5, con `totale` e fino a 5 `esempi`) |
+| `verifica_allergeni` | esito deterministico per ciascun allergene dichiarato dall'utente | `codice_a_barre` (testo); `allergeni` (elenco di testi, almeno uno, come li scrive l'utente) | per ogni allergene: `presente` / `tracce` / `assente` / `non verificabile`, con il campo del prodotto da cui deriva (e il motivo se non verificabile) | `parametri_non_validi`, `prodotto_inesistente` |
+| `confronta_prodotti` (facoltativo) | tabella dei valori per 100 g calcolata dal codice | `codici_a_barre` (elenco di 2-5 testi, senza duplicati) | valori per prodotto e, per ogni riga, il `migliore`; i valori non verificabili sono segnalati, non omessi | `parametri_non_validi`, `prodotto_inesistente` (con `codici_mancanti`) |
+
 ## Regole applicate dal codice
 
 Tutto è deterministico, senza modello (contratto [`prodotti.md`](../docs/contratti/prodotti.md), decisione 0009). Il catalogo conserva i campi grezzi di Open Food Facts; le regole si applicano a ogni richiesta, così ogni `campo` citato negli esiti esiste davvero nel file.

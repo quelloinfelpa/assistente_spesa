@@ -3,7 +3,7 @@
 Regole in docs/mcp_prodotti/decisione-catalogo.md e decisione-catalogo-parquet.md (che sostituisce
 la ricerca con l'API, bloccata per gli utenti anonimi). Due comandi, dalla cartella mcp_prodotti/:
 
-    uv run python scripts/acquisisci_catalogo.py scarica      # RETE: circa 120 MB da Hugging Face
+    uv run python scripts/acquisisci_catalogo.py scarica      # RETE: circa 230 MB da Hugging Face
     uv run python scripts/acquisisci_catalogo.py costruisci   # senza rete
 
 `scarica` legge con DuckDB, via HTTP, solo le colonne necessarie di `food.parquet` (export ufficiale
@@ -211,16 +211,18 @@ def esegui_duckdb(sql: str, parametri: dict) -> list[dict]:
 
 
 # Passo 1: i primi candidati per categoria tra i prodotti venduti in Italia. Una sola lettura
-# del file, delle sole quattro colonne necessarie (circa 110 MB su 7 GB).
+# del file, delle sole quattro colonne necessarie (circa 110 MB su 7 GB). Di ogni candidato si
+# salva anche la posizione nel file (`file_row_number`, colonna virtuale: nessun byte in più),
+# che il passo 2 usa per leggere solo i blocchi giusti.
 SQL_CANDIDATI = """
-SELECT categoria, code, popularity_key
+SELECT categoria, code, popularity_key, riga
 FROM (
-    SELECT c.categoria, p.code, p.popularity_key,
+    SELECT c.categoria, p.code, p.popularity_key, p.file_row_number AS riga,
            row_number() OVER (
                PARTITION BY c.categoria
                ORDER BY p.popularity_key DESC NULLS LAST, p.code
            ) AS posizione
-    FROM read_parquet($parquet) AS p
+    FROM read_parquet($parquet, file_row_number = true) AS p
     JOIN (SELECT unnest($categorie) AS categoria, unnest($tag) AS tag) AS c
       ON list_contains(p.categories_tags, c.tag)
     WHERE list_contains(p.countries_tags, $paese)
@@ -230,11 +232,31 @@ ORDER BY categoria, posizione
 """
 
 
-def sql_righe(codici: list[str]) -> str:
-    """Passo 2: le colonne della decisione per i soli codici dati, con le sole lingue e i soli
-    nutrienti che servono. I codici sono confronti con costanti, così DuckDB salta i blocchi
-    del file che non possono contenerli."""
+def sql_posizioni(codici: list[str]) -> str:
+    """Posizione nel file dei codici dati, per i candidati salvati senza (versione precedente).
+
+    Legge la sola colonna `code` di tutto il file, una volta per tutte le categorie.
+    """
     segnaposti = ", ".join(f"$c{i}" for i in range(len(codici)))
+    return f"""
+SELECT code, min(file_row_number) AS riga
+FROM read_parquet($parquet, file_row_number = true)
+WHERE code IN ({segnaposti})
+GROUP BY code
+"""
+
+
+def sql_righe(righe: list[int]) -> str:
+    """Passo 2: le colonne della decisione per le sole righe date, con le sole lingue e i soli
+    nutrienti che servono.
+
+    Si filtra per posizione e non per codice: su food.parquet le statistiche dei blocchi non
+    escludono nessun codice (il file non risulta ordinato per codice), e DuckDB, via HTTP, legge
+    tutte le colonne chieste di tutti i blocchi (prova del 5/12: lettura interrotta dopo
+    oltre 90 MiB per la prima categoria). Con `file_row_number` salta i blocchi senza
+    candidati (prova locale su 200 blocchi: 5 righe lette con 20 richieste).
+    """
+    elenco = ", ".join(str(int(r)) for r in righe)
     return f"""
 SELECT code,
        list_filter(product_name, lambda x: list_contains($lingue, x.lang)) AS product_name,
@@ -247,8 +269,8 @@ SELECT code,
        categories_tags,
        countries_tags,
        last_modified_t
-FROM read_parquet($parquet)
-WHERE code IN ({segnaposti})
+FROM read_parquet($parquet, file_row_number = true)
+WHERE file_row_number IN ({elenco})
 """
 
 
@@ -332,6 +354,10 @@ def _commit_salvato(file_acquisizione: Path) -> str:
     return commit
 
 
+def _e_riga(valore) -> bool:
+    return isinstance(valore, int) and not isinstance(valore, bool) and valore >= 0
+
+
 def _leggi_candidati(file: Path) -> dict[str, list[dict]]:
     candidati = _leggi_json(file)
     if not isinstance(candidati, dict) or not all(isinstance(candidati.get(c), list) for c in CATEGORIE):
@@ -410,7 +436,9 @@ def _scarica(grezzi, commit_attuale, indirizzo, risolvi, esegui, dormi, adesso) 
         letture += 1
         candidati = {c: [] for c in CATEGORIE}
         for riga in righe:
-            candidati[riga["categoria"]].append({"code": riga["code"], "popularity_key": riga["popularity_key"]})
+            candidati[riga["categoria"]].append(
+                {"code": riga["code"], "popularity_key": riga["popularity_key"], "riga": riga["riga"]}
+            )
         for categoria, tag in CATEGORIE.items():
             if not candidati[categoria]:
                 raise ErroreAcquisizione(
@@ -419,18 +447,43 @@ def _scarica(grezzi, commit_attuale, indirizzo, risolvi, esegui, dormi, adesso) 
                 )
         _scrivi_json(file_candidati, candidati)
 
+    # Candidati salvati da una versione precedente, senza la posizione nel file: una lettura
+    # della sola colonna `code` per tutte le categorie ancora da scaricare, poi si salvano.
+    senza_riga = sorted({
+        c["code"] for categoria in mancanti for c in candidati[categoria]
+        if isinstance(c.get("code"), str) and not _e_riga(c.get("riga"))
+    })
+    if senza_riga:
+        print(f"{FILE_CANDIDATI}: posizione nel file di {len(senza_riga)} candidati")
+        parametri = {"parquet": sorgente} | {f"c{i}": codice for i, codice in enumerate(senza_riga)}
+        trovate = _con_tentativi(lambda: esegui(sql_posizioni(senza_riga), parametri), "posizioni dei candidati", dormi)
+        letture += 1
+        posizioni = {r["code"]: r["riga"] for r in trovate}
+        assenti = [codice for codice in senza_riga if codice not in posizioni]
+        if assenti:
+            raise ErroreAcquisizione(
+                f"candidati non trovati nel file del commit salvato: {', '.join(assenti)}. "
+                "Svuotare data/grezzi/ e rilanciare"
+            )
+        for categoria in mancanti:
+            for c in candidati[categoria]:
+                if c.get("code") in posizioni and not _e_riga(c.get("riga")):
+                    c["riga"] = posizioni[c["code"]]
+        _scrivi_json(file_candidati, candidati)
+
     for categoria, tag in CATEGORIE.items():
         file = grezzi / f"{categoria}.json"
         if file.exists():
             print(f"{file.name}: già presente, nessuna lettura")
             continue
-        codici = [c["code"] for c in candidati[categoria] if isinstance(c.get("code"), str)]
+        scelti = [c for c in candidati[categoria] if isinstance(c.get("code"), str) and _e_riga(c.get("riga"))]
+        codici = [c["code"] for c in scelti]
         righe = []
-        if codici:
-            print(f"{file.name}: lettura delle righe di {len(codici)} candidati")
+        if scelti:
+            print(f"{file.name}: lettura delle righe di {len(scelti)} candidati")
             parametri = {"parquet": sorgente, "lingue": LINGUE, "nutrienti": NUTRIENTI}
-            parametri |= {f"c{i}": codice for i, codice in enumerate(codici)}
-            righe = _con_tentativi(lambda: esegui(sql_righe(codici), parametri), f"passo 2 ({categoria})", dormi)
+            sql = sql_righe([c["riga"] for c in scelti])
+            righe = _con_tentativi(lambda: esegui(sql, parametri), f"passo 2 ({categoria})", dormi)
             letture += 1
         # Nell'ordine dei candidati (popolarità); a parità di codice resta l'ordine del file.
         posizione = {codice: i for i, codice in reversed(list(enumerate(codici)))}

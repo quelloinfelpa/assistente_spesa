@@ -412,6 +412,61 @@ def test_passo2_righe_nella_forma_del_parquet_con_le_sole_colonne_della_decision
     assert r["allergens_tags"] == ["en:gluten"]
 
 
+def test_passo1_salva_la_posizione_di_ogni_candidato_nel_file(tmp_path, orologio):
+    file = tmp_path / "food.parquet"
+    righe = [riga("9999", paesi=("en:france",)), *tutte_valide()]
+    scrivi_parquet(file, righe)
+    esegui_scarica(tmp_path / "grezzi", orologio, Fonte(file))
+
+    candidati = leggi(tmp_path / "grezzi" / "candidati.json")
+    posizioni = {r["code"]: i for i, r in enumerate(righe)}
+    for categoria in ORDINE:
+        assert [c["riga"] for c in candidati[categoria]] == [posizioni[c["code"]] for c in candidati[categoria]]
+
+
+def test_passo2_legge_le_righe_per_posizione_non_per_codice(tmp_path, orologio):
+    # Un doppione del codice altrove nel file (non italiano, quindi non candidato) non entra nelle righe:
+    # il passo 2 legge la riga scelta nel passo 1, così DuckDB salta i blocchi del file che non la contengono.
+    file = tmp_path / "food.parquet"
+    doppione = riga("1000000", "en:biscuits", pop=0, nome="Doppione", paesi=("en:france",))
+    scrivi_parquet(file, [*tutte_valide(), doppione])
+    esegui_scarica(tmp_path / "grezzi", orologio, Fonte(file))
+
+    righe = leggi(tmp_path / "grezzi" / "biscotti.json")["righe"]
+    assert [r["product_name"][0]["text"] for r in righe if r["code"] == "1000000"] == ["biscotti 0"]
+    assert "file_row_number" not in righe[0]
+
+
+def test_ripresa_con_candidati_senza_posizione_le_cerca_una_volta_per_tutte_le_categorie(tmp_path, orologio, parquet):
+    grezzi = tmp_path / "grezzi"
+    esegui_scarica(grezzi, orologio, Fonte(parquet))
+    candidati = leggi(grezzi / "candidati.json")
+    attesi = {c: [x["riga"] for x in v] for c, v in candidati.items()}
+    vecchi = {c: [{"code": x["code"], "popularity_key": x["popularity_key"]} for x in v] for c, v in candidati.items()}
+    ac._scrivi_json(grezzi / "candidati.json", vecchi)  # come li scriveva la versione precedente
+    for categoria in ORDINE:
+        (grezzi / f"{categoria}.json").unlink()
+
+    lettore = Lettore()
+    assert esegui_scarica(grezzi, orologio, Fonte(parquet), lettore) == 5  # posizioni + 4 categorie
+    assert lettore.chiamate == 5
+    assert {c: [x["riga"] for x in v] for c, v in leggi(grezzi / "candidati.json").items()} == attesi
+    assert [r["code"] for r in leggi(grezzi / "biscotti.json")["righe"]] == codici_candidati(grezzi, "biscotti")
+
+
+def test_ripresa_con_un_candidato_non_trovato_nel_file_si_ferma(tmp_path, orologio, parquet):
+    grezzi = tmp_path / "grezzi"
+    esegui_scarica(grezzi, orologio, Fonte(parquet))
+    vecchi = {c: [{"code": x["code"]} for x in v] for c, v in leggi(grezzi / "candidati.json").items()}
+    vecchi["biscotti"][0]["code"] = "0000000000000"
+    ac._scrivi_json(grezzi / "candidati.json", vecchi)
+    for categoria in ORDINE:
+        (grezzi / f"{categoria}.json").unlink()
+
+    with pytest.raises(ErroreAcquisizione, match="0000000000000"):
+        esegui_scarica(grezzi, orologio, Fonte(parquet))
+
+
 def test_scrive_acquisizione_con_commit_e_parametri(tmp_path, orologio, parquet):
     esegui_scarica(tmp_path / "grezzi", orologio, Fonte(parquet, commit="abc123"))
 

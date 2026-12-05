@@ -14,7 +14,7 @@ La serie da usare per il rapporto è quella del **5 dicembre 2026** sul sistema 
 - **Modello:** LM Studio sull'host, `google/gemma-4-e4b`, contesto 8192, temperatura 0 (impostata dall'agente), raggiunto dai container su `host.docker.internal:1234`.
 - **Macchina:** portatile con Intel Core i7-1355U, 48 GB di RAM, grafica integrata Intel Iris Xe (nessuna GPU dedicata); Docker Desktop con 12 CPU e 25 GB assegnati.
 - **Metodo:** `POST http://localhost:8000/messaggio` con cronologia vuota, una richiesta alla volta, timeout del client 600 s. Tempo misurato dal client; chiamate al modello contate dalle righe `chat/completions` del log dell'agente (`docker compose logs agente`).
-- Risultati completi (corpo della risposta, traccia con i risultati degli strumenti) salvati fuori dal repository, nello scratchpad della sessione di prova (`casi_reali.json`, `casi_reali_extra.json`, `casi_senza_catalogo.json`).
+- Risultati completi (corpo della risposta, traccia con i risultati degli strumenti) versionati in [`risultati/2026-12-05/`](risultati/2026-12-05/): `casi_con_catalogo.json` (gli 8 casi), `caso_kombucha.json`, `casi_senza_catalogo.json`.
 
 Tutte le richieste hanno avuto HTTP 200, `limite_raggiunto` falso e `citazioni_scartate` vuoto.
 

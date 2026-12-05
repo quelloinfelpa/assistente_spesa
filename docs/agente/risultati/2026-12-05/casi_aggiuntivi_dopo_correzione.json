@@ -564,5 +564,206 @@
       "citazioni_scartate": [],
       "limite_raggiunto": false
     }
+  },
+  {
+    "caso": "c10_tracce",
+    "tipologia": "Quesito sui dati (allergene in tracce)",
+    "richiesta": "Gli Oreo contengono latte?",
+    "avvio": "2026-12-05T12:54:22",
+    "http": 200,
+    "secondi": 160.5,
+    "chiamate_modello": 5,
+    "fine": "2026-12-05T12:57:03",
+    "controlli_salute": 12,
+    "log_agente": [
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:50306 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:33448 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://host.docker.internal:1234/v1/chat/completions \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:45188 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     172.20.0.1:39688 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:48340 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://host.docker.internal:1234/v1/chat/completions \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:38888 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://host.docker.internal:1234/v1/chat/completions \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:55916 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:33722 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://host.docker.internal:1234/v1/chat/completions \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:51040 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:37834 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:46744 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:54036 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://host.docker.internal:1234/v1/chat/completions \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     172.20.0.1:53710 - \"POST /messaggio HTTP/1.1\" 200 OK"
+    ],
+    "risposta": "Sì, il prodotto Oreo Original (codice a barre 7622300336738) può contenere tracce di latte.\n\nTieni presente che i dati Open Food Facts sono inseriti da volontari e è sempre fondamentale verificare l'etichetta del prodotto.",
+    "fonti": [],
+    "strumenti": [
+      {
+        "nome": "cerca_prodotto",
+        "argomenti": {
+          "nome": "Oreo"
+        },
+        "esito": "ok",
+        "codice": null,
+        "durata_ms": 57
+      },
+      {
+        "nome": "verifica_allergeni",
+        "argomenti": {
+          "allergeni": [
+            "latte"
+          ],
+          "codice_a_barre": "7622300336738"
+        },
+        "esito": "ok",
+        "codice": null,
+        "durata_ms": 21
+      }
+    ],
+    "citazioni_scartate": [],
+    "limite_raggiunto": false,
+    "corpo_completo": {
+      "risposta": "Sì, il prodotto Oreo Original (codice a barre 7622300336738) può contenere tracce di latte.\n\nTieni presente che i dati Open Food Facts sono inseriti da volontari e è sempre fondamentale verificare l'etichetta del prodotto.",
+      "fonti": [],
+      "strumenti": [
+        {
+          "nome": "cerca_prodotto",
+          "argomenti": {
+            "nome": "Oreo"
+          },
+          "esito": "ok",
+          "codice": null,
+          "durata_ms": 57,
+          "risultato": {
+            "esito": "ok",
+            "dati": {
+              "prodotti": [
+                {
+                  "codice_a_barre": "7622300336738",
+                  "nome": "Oreo Original",
+                  "marca": "OREO",
+                  "categoria": "biscotti",
+                  "nutriscore": "e",
+                  "valori_100g": {
+                    "energia_kcal": 472.0,
+                    "energia_kj": 1960.4,
+                    "grassi_g": 19.0,
+                    "zuccheri_g": 35.0,
+                    "sale_g": 0.76,
+                    "proteine_g": 5.6
+                  },
+                  "non_verificabili": []
+                }
+              ],
+              "avviso": "Dati Open Food Facts inseriti da volontari: verificare sempre l'etichetta."
+            }
+          }
+        },
+        {
+          "nome": "verifica_allergeni",
+          "argomenti": {
+            "allergeni": [
+              "latte"
+            ],
+            "codice_a_barre": "7622300336738"
+          },
+          "esito": "ok",
+          "codice": null,
+          "durata_ms": 21,
+          "risultato": {
+            "esito": "ok",
+            "dati": {
+              "prodotto": {
+                "codice_a_barre": "7622300336738",
+                "nome": "Oreo Original",
+                "marca": "OREO"
+              },
+              "risultati": [
+                {
+                  "allergene": "latte",
+                  "categoria": "latte",
+                  "esito": "tracce",
+                  "campo": "traces_tags",
+                  "motivo": "en:milk presente tra le tracce dichiarate"
+                }
+              ],
+              "avviso": "Dati Open Food Facts inseriti da volontari: verificare sempre l'etichetta."
+            }
+          }
+        }
+      ],
+      "citazioni_scartate": [],
+      "limite_raggiunto": false
+    }
   }
 ]

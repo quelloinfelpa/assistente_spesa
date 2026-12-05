@@ -66,12 +66,13 @@ def leggi_impostazioni() -> Impostazioni:
         soglia_riassunto=_intero("SOGLIA_RIASSUNTO", 8, minimo=1),
         # Gli ultimi due scambi (utente + assistente) restano parola per parola.
         messaggi_recenti=_intero("MESSAGGI_RECENTI", 4, minimo=1),
-        # Misure del 2/12 (LM Studio, google/gemma-4-e4b su CPU): una chiamata al modello costa
-        # circa 50-70 s e il caso combinato ha impiegato 339 s con 5 chiamate. 480 s coprono il
-        # combinato misurato con circa il 40% di margine; un turno con un rimando del revisore
-        # (7 chiamate, 350-490 s) può ancora scadere nei casi più lenti. Il timeout dell'interfaccia
-        # deve restare più lungo (almeno 540 s).
-        tempo_massimo=_secondi("TEMPO_MASSIMO", 480.0),
+        # Misure del 5/12 (Compose, LM Studio con google/gemma-4-e4b su CPU, catalogo e indice veri):
+        # con i passaggi veri nel contesto una chiamata al modello costa circa 30-95 s e il caso
+        # combinato ha impiegato 466 s con 5 chiamate (il 2/12, con i server a dati fissi, 339 s).
+        # Con 480 s un solo rimando del revisore lo farebbe scadere; 600 s coprono il combinato
+        # misurato più una chiamata (circa 95 s) con un piccolo margine. Il timeout dell'interfaccia
+        # deve restare più lungo (almeno 660 s).
+        tempo_massimo=_secondi("TEMPO_MASSIMO", 600.0),
         # Con 1, POST /messaggio usa le risposte fisse dello scheletro (prove dell'interfaccia senza LM Studio).
         agente_finto=os.environ.get("AGENTE_FINTO", "0") == "1",
     )

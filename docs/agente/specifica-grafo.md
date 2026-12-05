@@ -169,7 +169,7 @@ Nuove variabili d'ambiente, oltre a quelle esistenti (`LMSTUDIO_URL`, `MODELLO`,
 | `MAX_RIMANDI` | 1 | ogni rimando costa da 20 a 130 secondi su CPU |
 | `SOGLIA_RIASSUNTO` | 8 | i casi di prova stanno sotto la soglia: nessuna chiamata in più |
 | `MESSAGGI_RECENTI` | 4 | gli ultimi due scambi restano parola per parola |
-| `TEMPO_MASSIMO` | 480 | secondi; i 90 indicativi di `messaggi.md` non bastano con fino a 7 chiamate. Era 240, portato a 480 dopo le misure del 2/12 (combinato 339 s, vedi "Tempi") |
+| `TEMPO_MASSIMO` | 600 | secondi; i 90 indicativi di `messaggi.md` non bastano con fino a 7 chiamate. Era 240, portato a 480 dopo le misure del 2/12 (combinato 339 s) e a 600 dopo quelle del 5/12 (combinato 466 s), vedi "Tempi" |
 | `AGENTE_FINTO` | 0 | con 1, `POST /messaggio` usa le risposte fisse dello scheletro (prove dell'interfaccia senza LM Studio) |
 
 La temperatura del modello è fissata a 0 nel codice, per casi di prova più ripetibili.
@@ -184,7 +184,9 @@ La temperatura del modello è fissata a 0 nel codice, per casi di prova più rip
 
 **Misure del 2/12** (LM Studio, `google/gemma-4-e4b` su CPU, contesto 8192, server MCP ancora scheletri): una chiamata al modello costa circa 50-70 s, più delle stime; fuori ambito 115 s (2 chiamate), quesito sui documenti 202 s (4), combinato 339 s (5). Dettaglio in [`casi-di-prova.md`](casi-di-prova.md).
 
-`TEMPO_MASSIMO` resta configurabile; dopo le misure il predefinito passa da 240 a **480 s**, circa il 40% di margine sul combinato misurato (un combinato con un rimando, 7 chiamate, può ancora scadere nei casi più lenti). Il timeout dell'interfaccia deve restare più lungo di quello dell'agente, **almeno 540 s** (`messaggi.md`, "Tempi"): va comunicato a Carlo con una Issue.
+`TEMPO_MASSIMO` resta configurabile; dopo le misure del 2/12 il predefinito è passato da 240 a 480 s.
+
+**Misure del 5/12** (Compose, catalogo di 80 prodotti e indice vero in Qdrant, stesso modello): con i passaggi veri, lunghi, nel contesto una chiamata costa circa 30-95 s; fuori ambito 111 s (2 chiamate), quesito sui documenti 318 s (4), combinato 466 s (5), a 14 s dal limite di 480 s: un solo rimando del revisore (circa 95 s) lo farebbe scadere. Il predefinito passa quindi a **600 s**, che coprono il combinato misurato più una chiamata. Il timeout dell'interfaccia deve restare più lungo di quello dell'agente, **almeno 660 s** (`messaggi.md`, "Tempi"): va comunicato a Carlo.
 
 ### 9. Struttura del codice
 
@@ -223,7 +225,7 @@ Le prove con LM Studio reale sono i casi di prova del rapporto (combinato, ambig
 ## Conseguenze
 
 - **agente:** nuove dipendenze `langgraph`, `langchain-openai` (0010); niente `langchain-mcp-adapters`, che richiede `mcp<2`: il client MCP è scritto con l'SDK `mcp` 2.x già presente (0014, accettata); le risposte fisse restano dietro `AGENTE_FINTO`; `/salute` non cambia in questa fase (`indice_non_pronto` resta un limite noto, gestito nel ciclo come errore dello strumento).
-- **Contratti:** nessun cambiamento di formato. `TEMPO_MASSIMO` predefinito a 480 secondi (240 prima delle misure del 2/12) rientra in "configurabile, da confermare dopo le prove" di `messaggi.md`, ma il timeout dell'interfaccia va riallineato (almeno 540 s): Issue a Carlo, insieme ad `AGENTE_FINTO` e alle nuove variabili per `.env.example` (Issue #18).
+- **Contratti:** nessun cambiamento di formato. `TEMPO_MASSIMO` predefinito a 600 secondi (240 prima delle misure del 2/12, 480 prima di quelle del 5/12) rientra in "configurabile, da confermare dopo le prove" di `messaggi.md`, ma il timeout dell'interfaccia va riallineato (almeno 660 s): Issue a Carlo, insieme ad `AGENTE_FINTO` e alle nuove variabili per `.env.example` (Issue #18).
 - **mcp_prodotti:** il grafo si prova con strumenti finti; il server vero non è un prerequisito.
 - **Più facile:** spiegare il grafo con lo schema della lezione; provare ogni nodo e ogni arco senza LM Studio; garantire nel codice fonti, traccia, dichiarazione dei server mancanti e invito sull'etichetta.
 - **Più difficile / limiti noti:**

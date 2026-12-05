@@ -31,7 +31,7 @@ IMPOSTAZIONI = Impostazioni(
     max_rimandi=1,
     soglia_riassunto=8,
     messaggi_recenti=4,
-    tempo_massimo=480.0,
+    tempo_massimo=600.0,
     agente_finto=False,
 )
 

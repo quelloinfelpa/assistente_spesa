@@ -56,7 +56,7 @@ Variabili d'ambiente:
 | `MAX_RIMANDI` | `1` | rimandi massimi del revisore (anche 0): ogni rimando costa da 20 a 130 s su CPU |
 | `SOGLIA_RIASSUNTO` | `8` | oltre questo numero di messaggi nella cronologia i più vecchi vengono riassunti; i casi di prova stanno sotto |
 | `MESSAGGI_RECENTI` | `4` | messaggi che restano parola per parola quando si riassume (gli ultimi due scambi) |
-| `TEMPO_MASSIMO` | `480` | secondi per l'intero turno. Misure del 2/12 con `google/gemma-4-e4b` su CPU: una chiamata al modello circa 50-70 s, caso combinato 339 s con 5 chiamate; 480 s gli lasciano circa il 40% di margine. **Il timeout dell'interfaccia verso `POST /messaggio` deve essere più lungo: almeno 540 s**, così arriva il 504 leggibile dell'agente invece di scadere prima |
+| `TEMPO_MASSIMO` | `600` | secondi per l'intero turno. Misure del 5/12 in Compose con `google/gemma-4-e4b` su CPU, catalogo e indice veri: con i passaggi veri nel contesto una chiamata al modello costa circa 30-95 s, il caso combinato 466 s con 5 chiamate. Con 480 s (il valore precedente) un solo rimando del revisore lo farebbe scadere; 600 s coprono il combinato più una chiamata. **Il timeout dell'interfaccia verso `POST /messaggio` deve essere più lungo: almeno 660 s**, così arriva il 504 leggibile dell'agente invece di scadere prima |
 | `AGENTE_FINTO` | `0` | con `1` `POST /messaggio` usa le risposte fisse (vedi sotto), senza LM Studio né server MCP |
 
 ## Risposte fisse per provare l'interfaccia (`AGENTE_FINTO=1`)

@@ -1,10 +1,52 @@
 # Assistente spesa
 
-Prototipo di assistente agentico per la scelta consapevole di prodotti alimentari confezionati. Specifica: [`consegna.md`](consegna.md). Decisioni di progetto: [`docs/decisioni/`](docs/decisioni/README.md).
+Prototipo di assistente agentico per la scelta consapevole di prodotti alimentari confezionati. Risponde a domande su prodotti, valori nutrizionali e allergeni (catalogo locale da Open Food Facts) e sulle *Linee guida per una sana alimentazione* del CREA, citando le fonti recuperate. Specifica: [`consegna.md`](consegna.md). Decisioni di progetto: [`docs/decisioni/`](docs/decisioni/README.md).
+
+> **Stato:** agente, due server MCP, Qdrant e Compose funzionano e sono stati provati insieme (casi di prova del 5/12). L'interfaccia web (`web/`) è da completare: fino ad allora l'agente si usa direttamente con `POST /messaggio`.
+
+## Architettura
+
+Un container per cartella, un responsabile per cartella (decisione [0002](docs/decisioni/0002-struttura-repository-e-responsabilita.md)); i due server MCP sono separati (decisione [0003](docs/decisioni/0003-server-mcp-separati.md)).
+
+| Servizio | Cartella | Porta | Cosa fa | Responsabile |
+|---|---|---|---|---|
+| `web` | `web/` | da completare con `web/` | interfaccia web, API e database delle conversazioni | Carlo Giacomini |
+| `agente` | [`agente/`](agente/README.md) | 8000 | API HTTP (`POST /messaggio`, `GET /salute`), grafo LangGraph con ciclo modello/strumenti e limite di iterazioni, client MCP verso i due server | Emanuele Oi |
+| `mcp_prodotti` | [`mcp_prodotti/`](mcp_prodotti/README.md) | 8001 (`/mcp`) | `cerca_prodotto`, `verifica_allergeni`, `confronta_prodotti` sul catalogo locale, tutto deterministico | Emanuele Oi |
+| `mcp_linee_guida` | [`mcp_linee_guida/`](mcp_linee_guida/README.md) | 8002 (`/mcp`) | `cerca_linee_guida`: ricerca semantica nel corpus CREA, con filtro per direttiva | Michele Molent |
+| `qdrant` | — | interna | database vettoriale dell'indice delle linee guida, con volume persistente; lo usa solo `mcp_linee_guida` | Michele Molent (indice) |
+
+Flusso: interfaccia web → agente → server MCP (streamable HTTP) → catalogo locale dei prodotti e indice in Qdrant. Il modello linguistico gira in **LM Studio sull'host**, non in un container: l'agente lo raggiunge con l'endpoint compatibile OpenAI su `host.docker.internal:1234`. Le citazioni, la traccia degli strumenti, gli esiti degli allergeni e i confronti sono costruiti dal codice, non dal modello (dettagli nei README dei componenti).
+
+## Prerequisiti
+
+- **Docker** con Docker Compose v2. Su Docker Desktop lasciare al motore almeno 6 GB di memoria: il solo `mcp_linee_guida` ne usa circa 2.
+- **[LM Studio](https://lmstudio.ai)** sull'host, con il server locale attivo sulla porta 1234 e il modello `google/gemma-4-e4b` caricato (o un altro, indicato in `MODELLO`).
+- **Rete al primo build**: `mcp_linee_guida` scarica il modello di embedding (~1,5 GB) e i PDF del corpus. Il catalogo dei prodotti è già nel repository: nessuna chiamata a Open Food Facts.
+- **Tempi indicativi su CPU** (portatile senza GPU dedicata): primo build qualche minuto; prima indicizzazione del corpus circa 21-28 minuti; una risposta dell'agente da circa 2 a 9 minuti, a seconda di quanti strumenti usa (misure in [`docs/agente/casi-di-prova.md`](docs/agente/casi-di-prova.md)).
+
+## Configurazione
+
+```bash
+cp .env.example .env
+```
+
+`.env.example` contiene i valori già adatti a Compose, commentati uno per uno; `.env` non si versiona e non contiene segreti (LM Studio locale non richiede chiavi). Una variabile tolta o commentata torna al predefinito del componente.
+
+| Variabile | Valore in `.env.example` | Significato |
+|---|---|---|
+| `LMSTUDIO_URL` | `http://host.docker.internal:1234/v1` | endpoint compatibile OpenAI di LM Studio sull'host |
+| `MODELLO` | `google/gemma-4-e4b` | identificativo del modello in LM Studio |
+| `MCP_PRODOTTI_URL`, `MCP_LINEE_GUIDA_URL` | `http://mcp_prodotti:8001/mcp`, `http://mcp_linee_guida:8002/mcp` | indirizzi dei server MCP dentro Compose |
+| `MAX_ITERAZIONI` | `6` | chiamate massime al nodo agente per turno; al limite l'agente lo dichiara |
+| `MAX_RIMANDI` | `1` | rimandi massimi del revisore all'agente |
+| `SOGLIA_RIASSUNTO`, `MESSAGGI_RECENTI` | `8`, `4` | oltre 8 messaggi i più vecchi vengono riassunti, gli ultimi 4 restano intatti |
+| `TEMPO_MASSIMO` | `600` | secondi massimi per un turno, poi 504 `tempo_scaduto`; il timeout dell'interfaccia verso l'agente deve essere di almeno 660 s |
+| `AGENTE_FINTO` | `0` | `1` = risposte fisse senza LM Studio né server MCP, per provare l'interfaccia |
+
+`mcp_prodotti` e `mcp_linee_guida` non richiedono variabili: le regolazioni facoltative di `mcp_linee_guida` (soglie, dimensione dei frammenti) sono descritte nel suo README. Le variabili di `web` sono da completare con `web/`.
 
 ## Avvio
-
-**Prerequisiti:** Docker con Docker Compose v2 (su Docker Desktop lasciare al motore almeno 6 GB di memoria: il solo `mcp_linee_guida` ne usa circa 2), [LM Studio](https://lmstudio.ai) sull'host con il server locale attivo sulla porta 1234 e il modello `google/gemma-4-e4b` caricato (o un altro, indicato in `MODELLO`).
 
 ```bash
 cp .env.example .env          # configurazione: valori già adatti a Compose, commentati nel file
@@ -13,13 +55,33 @@ docker compose ps             # stato e controlli di salute dei servizi
 ```
 
 - **Primo build:** qualche minuto e la rete; `mcp_linee_guida` scarica il modello di embedding (~1,5 GB) e i PDF del corpus, verificati con la loro impronta (decisione 0013).
-- **Indicizzazione automatica:** al primo avvio `mcp_linee_guida` indicizza da solo il corpus in Qdrant (~21 minuti su CPU); intanto `cerca_linee_guida` risponde `indice_non_pronto`. L'indice resta nel volume `assistente_spesa_qdrant_dati`: ai riavvii successivi il server è pronto in pochi secondi. Per reindicizzare a mano: `docker compose exec mcp_linee_guida mcp-linee-guida-indicizza --forza` (oppure `docker compose down -v`, che cancella il volume).
+- **Indicizzazione automatica:** al primo avvio `mcp_linee_guida` indicizza da solo il corpus in Qdrant (circa 21-28 minuti su CPU); intanto `cerca_linee_guida` risponde `indice_non_pronto`. L'indice resta nel volume `assistente_spesa_qdrant_dati`: ai riavvii successivi il server è pronto in pochi secondi. Per reindicizzare a mano: `docker compose exec mcp_linee_guida mcp-linee-guida-indicizza --forza` (oppure `docker compose down -v`, che cancella il volume).
 - **Catalogo prodotti:** è già nell'immagine di `mcp_prodotti`, nessuna chiamata a Open Food Facts all'avvio (decisione 0004).
 - **Indirizzi sull'host** (solo `127.0.0.1`, per le prove): agente `http://localhost:8000` (`GET /salute`, `POST /messaggio`), `mcp_prodotti` `http://localhost:8001/mcp`, `mcp_linee_guida` `http://localhost:8002/mcp`. Qdrant resta interno.
 - **Senza LM Studio** l'agente parte comunque (`/salute` risponde 200) e a ogni messaggio restituisce l'errore `modello_non_raggiungibile`; con `AGENTE_FINTO=1` in `.env` usa risposte fisse, utili per provare l'interfaccia.
 - **Arresto:** `docker compose down` (l'indice resta nel volume).
 
 L'interfaccia web (`web/`) non è ancora nel Compose: il segnaposto in `docker-compose.yml` indica cosa serve.
+
+Prova rapida dell'agente senza interfaccia (sistema avviato e indice pronto):
+
+```bash
+curl -s http://localhost:8000/salute
+curl -s -X POST http://localhost:8000/messaggio -H "Content-Type: application/json" \
+  -d '{"messaggio": "Quanti zuccheri hanno i Baiocchi?", "cronologia": []}'
+```
+
+## Indicizzazione dei documenti e catalogo dei prodotti
+
+- **Linee guida** (`mcp_linee_guida/`): scaricamento dei PDF, estrazione, frammenti, embedding e indice in Qdrant avvengono da soli al build e al primo avvio; l'indice si ricostruisce da solo se cambiano corpus, frammenti o modello (impronta, decisione [0013](docs/decisioni/0013-corpus-scaricato-e-indice-persistente.md)). Comandi per lanciarli a mano e scelte (modello di embedding, dimensione dei frammenti, soglie): [`mcp_linee_guida/README.md`](mcp_linee_guida/README.md).
+- **Catalogo prodotti** (`mcp_prodotti/`): 80 prodotti in 4 categorie (biscotti, cereali da colazione, snack salati, creme spalmabili), acquisiti una volta dall'export Parquet di Open Food Facts e versionati in `mcp_prodotti/data/` insieme ai dati grezzi (decisione [0004](docs/decisioni/0004-dati-versionati-e-indicizzazione-automatica.md)). Di norma non serve rifare nulla; il catalogo si rigenera senza rete dai dati grezzi:
+
+```bash
+cd mcp_prodotti
+uv run python scripts/acquisisci_catalogo.py costruisci   # senza rete: data/grezzi/ -> data/catalogo.json
+```
+
+Il passo che legge l'export (`scarica`, circa 260 MiB da Hugging Face) va rieseguito solo con il consenso del responsabile: comandi, costo misurato e riproducibilità in [`mcp_prodotti/README.md`](mcp_prodotti/README.md).
 
 ## Corpus documentale
 
@@ -40,6 +102,10 @@ Documenti del CREA scaricati dai siti ufficiali durante il build di `mcp_linee_g
 
 Criterio: le parti che riguardano la scelta di prodotti confezionati (zuccheri, grassi, sale, cereali, frequenze di consumo, etichetta, allergeni). Le Linee guida complete coprono comunque tutte le 13 direttive.
 
+## Dati dei prodotti
+
+I prodotti provengono da [Open Food Facts](https://world.openfoodfacts.org), base di dati aperta compilata da volontari, rilasciata con licenza [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/); i contenuti dei singoli prodotti sono sotto [Database Contents License (DbCL) 1.0](https://opendatacommons.org/licenses/dbcl/1-0/). © contributori di Open Food Facts. Il catalogo derivato (`mcp_prodotti/data/catalogo.json`) resta sotto la stessa licenza e ne riporta l'attribuzione. Poiché i dati sono inseriti da volontari, l'assistente invita sempre a verificare l'etichetta.
+
 ## Contratti tra componenti
 
 Formati concordati tra i componenti (decisione 0008). Ogni contratto sta in un file di `docs/contratti/`.
@@ -49,3 +115,53 @@ Formati concordati tra i componenti (decisione 0008). Ogni contratto sta in un f
 | Risultati di ricerca (`cerca_linee_guida`) | `mcp_linee_guida` → `agente`, `web` | [`docs/contratti/ricerca.md`](docs/contratti/ricerca.md) |
 | Prodotti e allergeni (`cerca_prodotto`, `verifica_allergeni`, `confronta_prodotti`) | `mcp_prodotti` → `agente`, `web` | [`docs/contratti/prodotti.md`](docs/contratti/prodotti.md) |
 | Messaggi tra interfaccia e agente | `web` ↔ `agente` | [`docs/contratti/messaggi.md`](docs/contratti/messaggi.md) |
+
+- **Ricerca:** per ogni passaggio testo, documento, direttiva, sezione, pagina e punteggio; errori come `nessun_risultato`, `direttiva_inesistente`, `indice_non_pronto`.
+- **Prodotti:** codice a barre, nome, marca, Nutri-Score e valori per 100 g; un dato mancante o dubbio è `null` ed elencato in `non_verificabili`; per gli allergeni `presente` / `tracce` / `assente` / `non verificabile` con il campo di origine.
+- **Messaggi:** `POST /messaggio` con messaggio e cronologia della conversazione; la risposta contiene testo, fonti recuperate, citazioni scartate, traccia degli strumenti (argomenti, esito, durata) e `limite_raggiunto`; errori HTTP con codice leggibile.
+
+## Casi di prova e valutazione
+
+- Casi di prova di agente e strumenti, con richiesta, strumenti invocati, risposta, esito e tempi misurati con LM Studio: [`docs/agente/casi-di-prova.md`](docs/agente/casi-di-prova.md); risultati grezzi in [`docs/agente/risultati/`](docs/agente/risultati/).
+- Il rapporto di valutazione, con la tabella completa dei casi e i limiti noti, andrà in `docs/valutazione/`.
+- Test automatici di ogni componente, con modello, server e catalogo finti: `uv run pytest` nella cartella del componente (per `mcp_linee_guida` i test che non richiedono PDF e modello sono `uv run pytest -m "not pdf and not lento"`; vedi i README dei componenti).
+
+## Limiti noti
+
+In breve; dettagli, casi di prova di riferimento e soluzioni tentate in [`docs/agente/appunti-presentazione.md`](docs/agente/appunti-presentazione.md) e nel rapporto.
+
+- **Tempi su CPU:** con `google/gemma-4-e4b` senza GPU una risposta richiede da circa 2 a 9 minuti; il caso combinato più lungo resta vicino a `TEMPO_MASSIMO`.
+- **Regole affidate al modello:** il codice verifica che ogni citazione sia tra i passaggi recuperati nel turno, non che il passaggio dica davvero ciò che la risposta gli attribuisce; anche la scelta degli strumenti e la completezza della risposta dipendono dal modello.
+- **Ricerca nelle linee guida:** con le soglie attuali `cerca_linee_guida` restituisce passaggi anche per domande senza evidenze; l'agente li ignora e dichiara l'assenza dell'informazione.
+- **Catalogo:** 80 prodotti, ricerca per sottostringa del nome; alcuni nomi sono in altre lingue e ci sono varianti dello stesso prodotto, lasciate come sono in Open Food Facts.
+- **Dati di Open Food Facts** inseriti da volontari: possono essere incompleti o non aggiornati; per questo un dato mancante è "non verificabile" e si invita sempre a leggere l'etichetta.
+- **Perimetro:** nessuna indicazione medica né dieta per patologie (rinvio al medico); niente autenticazione, utenti o deploy pubblico.
+
+## Struttura del repository
+
+```
+agente/            agente: API, grafo LangGraph, prompt, client MCP (Emanuele Oi)
+mcp_prodotti/      server MCP dei prodotti, catalogo e script di acquisizione (Emanuele Oi)
+mcp_linee_guida/   server MCP delle linee guida, corpus, indicizzazione (Michele Molent)
+web/               interfaccia web, da completare (Carlo Giacomini)
+docker-compose.yml avvio dell'intero sistema; .env.example configurazione
+docs/
+  contratti/       formati concordati tra i componenti
+  decisioni/       decisioni di progetto (indice nel README)
+  agente/, mcp_prodotti/, mcp_linee_guida/   specifiche, piani, casi di prova dei componenti
+  pianificazione.md  calendario fino alla consegna
+consegna.md        traccia del progetto
+```
+
+Responsabilità complete e compiti trasversali (README, casi di prova, rapporto) nella decisione [0002](docs/decisioni/0002-struttura-repository-e-responsabilita.md); regole di collaborazione e revisione nelle decisioni 0006-0008 e in [`docs/guida-pull-request.md`](docs/guida-pull-request.md).
+
+## Sviluppo dei singoli componenti
+
+`agente/`, `mcp_prodotti/` e `mcp_linee_guida/` sono progetti Python 3.14 gestiti con [uv](https://docs.astral.sh/uv/). Dalla cartella del componente:
+
+```bash
+uv sync          # ambiente con le dipendenze bloccate in uv.lock
+uv run pytest    # test; in mcp_linee_guida/ i soli test veloci: uv run pytest -m "not pdf and not lento"
+```
+
+Avvio fuori da Docker e altri comandi nei README dei componenti: fuori da Compose l'agente va avviato con gli indirizzi locali (per esempio `LMSTUDIO_URL=http://localhost:1234/v1`, `MCP_PRODOTTI_URL=http://localhost:8001/mcp`).

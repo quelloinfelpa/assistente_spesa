@@ -8,7 +8,7 @@ Prototipo di assistente agentico per la scelta consapevole di prodotti alimentar
 
 Lingua del progetto: italiano (documentazione, messaggi all'utente, nomi degli strumenti MCP). I nomi degli strumenti sono fissati dalla traccia e non vanno cambiati: `cerca_linee_guida`, `cerca_prodotto`, `verifica_allergeni`, `confronta_prodotti` (facoltativo).
 
-**Stato attuale:** esistono gli scheletri di `mcp_prodotti` (dati fissi) e `agente` (risposte fisse); i tre contratti in `docs/contratti/` sono uniti. Mancano catalogo prodotti, ciclo dell'agente, `mcp_linee_guida` e `web`. Quando una scelta viene presa, aggiornare questo file (sezioni "Comandi" e "Architettura") invece di lasciarla implicita nel codice.
+**Stato attuale (5/12):** `mcp_prodotti` con strumenti reali e catalogo di 80 prodotti, `agente` con il grafo LangGraph e il limite di iterazioni, `mcp_linee_guida` con indice Qdrant e indicizzazione automatica, Compose con questi servizi; i tre contratti in `docs/contratti/` sono uniti. Manca `web`. Quando una scelta viene presa, aggiornare questo file (sezioni "Comandi" e "Architettura") invece di lasciarla implicita nel codice.
 
 ## Procedura di lavoro (ogni sessione)
 
@@ -137,7 +137,14 @@ docker compose exec mcp_linee_guida mcp-linee-guida-indicizza --forza   # reindi
 docker compose down           # senza -v: l'indice resta nel volume assistente_spesa_qdrant_dati
 ```
 
-Da completare: servizio `web` (segnaposto in `docker-compose.yml`) e generazione del catalogo prodotti, appena esistono.
+Catalogo prodotti (in `mcp_prodotti/`; dettagli e costo nel README del componente). `data/catalogo.json` e `data/grezzi/` sono versionati: di norma non serve rifare nulla.
+
+```bash
+uv run python scripts/acquisisci_catalogo.py costruisci   # senza rete: data/grezzi/ -> data/catalogo.json
+uv run python scripts/acquisisci_catalogo.py scarica      # RETE (export Parquet su Hugging Face, ~260 MiB): solo con il consenso del responsabile
+```
+
+Da completare: servizio `web` (segnaposto in `docker-compose.yml`), appena esiste.
 
 ## Git
 

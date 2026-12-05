@@ -109,7 +109,7 @@ services:
   #   - porta pubblicata verso l'host (per esempio "127.0.0.1:8080:8080");
   #   - depends_on agente con condition: service_healthy (l'healthcheck dell'agente non dipende da LM Studio);
   #   - indirizzo dell'agente: http://agente:8000 (POST /messaggio, GET /salute);
-  #   - timeout verso l'agente di almeno 540 s: TEMPO_MASSIMO dell'agente passa a 480 s e l'interfaccia
+  #   - timeout verso l'agente di almeno 660 s: TEMPO_MASSIMO dell'agente è 600 s e l'interfaccia
   #     deve scadere dopo, così riceve l'errore leggibile tempo_scaduto (messaggi.md, "Tempi");
   #   - eventuale servizio e volume con nome per il database delle conversazioni.
   #

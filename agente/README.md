@@ -5,6 +5,7 @@ Agente dell'assistente spesa: API HTTP per l'interfaccia web, ciclo modello/stru
 - Formato di richieste, risposte ed errori: [`docs/contratti/messaggi.md`](../docs/contratti/messaggi.md) (decisione [0011](../docs/decisioni/0011-formato-messaggi-interfaccia-agente.md)).
 - Stack: Python 3.14, FastAPI, LangGraph, `langchain-openai` verso LM Studio, uv, pytest (decisione [0010](../docs/decisioni/0010-stack-agente-e-mcp-prodotti.md)); client MCP scritto con l'SDK `mcp` 2.x (decisione [0014](../docs/decisioni/0014-client-mcp-agente-sdk-mcp.md)).
 - Grafo, nodi, prompt e scelte: [`docs/agente/specifica-grafo.md`](../docs/agente/specifica-grafo.md); piano di implementazione: [`docs/agente/piano-grafo.md`](../docs/agente/piano-grafo.md).
+- Casi di prova dell'agente (richiesta, strumenti, risposta, esito, tempi misurati con LM Studio): [`docs/agente/casi-di-prova.md`](../docs/agente/casi-di-prova.md).
 
 ## Come risponde
 
@@ -30,7 +31,7 @@ START → riassunto → router ──fuori_ambito──→ rifiuto → END
 | `revisore` | controlla la risposta sui risultati degli strumenti; se non è coerente la rimanda all'agente con il motivo (al massimo `MAX_RIMANDI` volte) |
 | `limite` | testo fisso scritto dal codice quando le chiamate all'agente arrivano a `MAX_ITERAZIONI`; imposta `limite_raggiunto` |
 
-Dopo il grafo il **codice**, non il modello, costruisce il resto della risposta ([`servizio.py`](src/agente/servizio.py)): verifica le citazioni `[n]` sui passaggi restituiti da `cerca_linee_guida` nel turno (le altre finiscono in `citazioni_scartate`), costruisce le fonti, aggiunge la frase sui server MCP non disponibili e l'invito a verificare l'etichetta dopo gli strumenti dei prodotti, allega la traccia degli strumenti (nome, argomenti, esito, codice, durata, risultato).
+Dopo il grafo il **codice**, non il modello, costruisce il resto della risposta ([`servizio.py`](src/agente/servizio.py)): verifica le citazioni `[n]` sui passaggi restituiti da `cerca_linee_guida` nel turno (le altre finiscono in `citazioni_scartate`; sono citazioni solo i numeri di 1-3 cifre, così un codice a barre tra parentesi quadre resta nel testo), costruisce le fonti, aggiunge la frase sui server MCP non disponibili e l'invito a verificare l'etichetta dopo gli strumenti dei prodotti, allega la traccia degli strumenti (nome, argomenti, esito, codice, durata, risultato).
 
 Errori: LM Studio spento o senza il modello → 503 `modello_non_raggiungibile`; turno oltre `TEMPO_MASSIMO` → 504 `tempo_scaduto`; errore imprevisto → 500 `errore_interno`. Un server MCP che non risponde non è un errore: l'agente prosegue con l'altro e lo dichiara.
 
@@ -55,7 +56,7 @@ Variabili d'ambiente:
 | `MAX_RIMANDI` | `1` | rimandi massimi del revisore (anche 0): ogni rimando costa da 20 a 130 s su CPU |
 | `SOGLIA_RIASSUNTO` | `8` | oltre questo numero di messaggi nella cronologia i più vecchi vengono riassunti; i casi di prova stanno sotto |
 | `MESSAGGI_RECENTI` | `4` | messaggi che restano parola per parola quando si riassume (gli ultimi due scambi) |
-| `TEMPO_MASSIMO` | `240` | secondi per l'intero turno: fino a 7 chiamate al modello da 10-65 s su CPU; da confermare con le misure su LM Studio |
+| `TEMPO_MASSIMO` | `480` | secondi per l'intero turno. Misure del 2/12 con `google/gemma-4-e4b` su CPU: una chiamata al modello circa 50-70 s, caso combinato 339 s con 5 chiamate; 480 s gli lasciano circa il 40% di margine. **Il timeout dell'interfaccia verso `POST /messaggio` deve essere più lungo: almeno 540 s**, così arriva il 504 leggibile dell'agente invece di scadere prima |
 | `AGENTE_FINTO` | `0` | con `1` `POST /messaggio` usa le risposte fisse (vedi sotto), senza LM Studio né server MCP |
 
 ## Risposte fisse per provare l'interfaccia (`AGENTE_FINTO=1`)

@@ -1,0 +1,20 @@
+{
+  "data": "2026-12-04T11:50:28.453291+00:00",
+  "user_agent": "AssistenteSpesa/0.1 (progetto didattico)",
+  "dataset": "openfoodfacts/product-database",
+  "commit": "30a64a12701e4fe5567d256d6d5343e41ad34449",
+  "file": "food.parquet",
+  "url": "https://huggingface.co/datasets/openfoodfacts/product-database/resolve/30a64a12701e4fe5567d256d6d5343e41ad34449/food.parquet",
+  "parametri": {
+    "paese": "en:italy",
+    "ordine": "popularity_key decrescente, poi code crescente",
+    "candidati_per_categoria": 30,
+    "prodotti_per_categoria": 20
+  },
+  "categorie": {
+    "biscotti": "en:biscuits",
+    "cereali_colazione": "en:breakfast-cereals",
+    "snack_salati": "en:salty-snacks",
+    "creme_spalmabili": "en:sweet-spreads"
+  }
+}

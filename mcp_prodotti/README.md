@@ -5,7 +5,7 @@ Server MCP con gli strumenti `cerca_prodotto`, `verifica_allergeni` e `confronta
 - Formato di parametri, risultati ed errori: [`docs/contratti/prodotti.md`](../docs/contratti/prodotti.md) (decisione [0009](../docs/decisioni/0009-formato-strumenti-prodotti.md)).
 - Stack: Python 3.14, SDK ufficiale `mcp`, uv, pytest (decisione [0010](../docs/decisioni/0010-stack-agente-e-mcp-prodotti.md)).
 
-> **Stato:** strumenti definitivi, che leggono il catalogo locale `data/catalogo.json`. Il catalogo non è ancora stato acquisito (5/12: candidati scelti dall'export Parquet, righe dei prodotti da leggere; vedi "Dati"): finché manca, ogni strumento risponde `errore_interno` ("catalogo prodotti non disponibile"). Per provare il server in locale si può puntare `MCP_PRODOTTI_CATALOGO` al catalogo finto dei test: `MCP_PRODOTTI_CATALOGO=tests/dati/catalogo_finto.json uv run mcp-prodotti`.
+> **Stato:** strumenti definitivi sul catalogo locale `data/catalogo.json`: **80 prodotti** reali di Open Food Facts, 20 per categoria (biscotti, cereali da colazione, snack salati, creme spalmabili), acquisiti il 5/12/2026 dall'export Parquet (vedi "Dati"). Il catalogo è versionato ed è copiato nell'immagine Docker. Se manca o non è valido, ogni strumento risponde `errore_interno` ("catalogo prodotti non disponibile"). Per provare il server con il catalogo finto dei test: `MCP_PRODOTTI_CATALOGO=tests/dati/catalogo_finto.json uv run mcp-prodotti`.
 
 ## Regole applicate dal codice
 
@@ -85,7 +85,7 @@ Dal 2/12/2026 Open Food Facts risponde 503 a tutte le ricerche degli utenti anon
 Il catalogo si acquisisce **una sola volta** (decisione 0004) e si versiona insieme ai dati grezzi, così nessuno deve rifarlo. DuckDB serve solo allo script e ai test: sta nel gruppo `dev` di `pyproject.toml` (installato da `uv sync`, assente dall'immagine).
 
 ```bash
-uv run python scripts/acquisisci_catalogo.py scarica      # RETE (Hugging Face): circa 230 MB, una decina di minuti
+uv run python scripts/acquisisci_catalogo.py scarica      # RETE (Hugging Face): circa 260 MiB, meno di 10 minuti
 uv run python scripts/acquisisci_catalogo.py costruisci   # senza rete: data/grezzi/ -> data/catalogo.json
 ```
 
@@ -93,5 +93,6 @@ uv run python scripts/acquisisci_catalogo.py costruisci   # senza rete: data/gre
 - **Impostazioni di DuckDB** (in `IMPOSTAZIONI_DUCKDB`): con i valori predefiniti DuckDB unisce e allarga le letture remote e scarica molto più delle colonne chieste (prova del 5/12 su `beauty.parquet`: oltre 50 MiB per 1,5 MiB di colonne). Per questo sono disattivati il prefetching e la cache dei file remoti, ed è attiva la cache dei metadati: i soli metadati di `food.parquet` sono 103 MiB e con una connessione per tutta l'esecuzione si scaricano una volta.
 - **Passo 2 per posizione, non per codice:** il file non risulta ordinato per codice, quindi un filtro `code IN (...)` non permette a DuckDB di saltare blocchi e lo costringe a leggere tutte le colonne di tutto il file (prova del 5/12, interrotta). Il passo 1 salva perciò la posizione di ogni candidato (`file_row_number`) e il passo 2 legge solo quelle righe: DuckDB salta i blocchi che non le contengono.
 - **`costruisci`** è deterministico: riporta le righe nella forma dell'API (nome `main` → `product_name`, `it` → `product_name_it`; per i nutrienti il valore `100g`, già normalizzato da Open Food Facts), tiene per ogni categoria i primi 20 prodotti con codice e nome in ordine di popolarità, scarta i doppioni e non completa né corregge nulla. Si riesegue quando si vuole.
+- **Costo misurato** (5/12, log HTTP di DuckDB): passo 1 in 345 s, 209,5 MiB (103 di metadati + circa 107 di colonne), memoria massima 1,2 GB; ripresa con il passo 2 in circa 160 s, 183,7 MiB (103 di metadati, poi posizioni dei candidati dalla colonna `code` e righe dei 120 candidati), memoria massima 1,1 GB. Nessun errore HTTP. Un `scarica` da zero, con il passo 1 che salva già le posizioni, dovrebbe quindi costare circa 260 MiB (stima: le posizioni non vanno cercate a parte).
 - **Riproducibilità:** `data/grezzi/` e `data/catalogo.json` sono versionati; `costruisci` rigenera lo stesso catalogo senza rete, e `scarica` rilanciato da zero con il commit salvato rilegge gli stessi dati.
 - Entrambi accettano `--dati <cartella>` (predefinita `data/`). I test dello script usano un piccolo Parquet finto scritto in locale con DuckDB, un server HTTP locale e un orologio finto: nessuna rete e nessuna attesa reale.

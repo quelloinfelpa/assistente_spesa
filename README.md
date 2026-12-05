@@ -23,7 +23,8 @@ Flusso: interfaccia web → agente → server MCP (streamable HTTP) → catalogo
 - **Docker** con Docker Compose v2. Su Docker Desktop lasciare al motore almeno 6 GB di memoria: il solo `mcp_linee_guida` ne usa circa 2.
 - **[LM Studio](https://lmstudio.ai)** sull'host, con il server locale attivo sulla porta 1234 e il modello `google/gemma-4-e4b` caricato (o un altro, indicato in `MODELLO`).
 - **Rete al primo build**: `mcp_linee_guida` scarica il modello di embedding (~1,5 GB) e i PDF del corpus. Il catalogo dei prodotti è già nel repository: nessuna chiamata a Open Food Facts.
-- **Tempi indicativi su CPU** (portatile senza GPU dedicata): primo build qualche minuto; prima indicizzazione del corpus circa 21-28 minuti; una risposta dell'agente da circa 2 a 9 minuti, a seconda di quanti strumenti usa (misure in [`docs/agente/casi-di-prova.md`](docs/agente/casi-di-prova.md)).
+- **Spazio su disco**: le immagini costruite occupano circa 6 GB (circa 5 GB la sola `mcp_linee_guida`, per il modello di embedding e le sue librerie); prevedere almeno 8 GB liberi, più l'indice nel volume di Qdrant.
+- **Tempi indicativi su CPU** (portatile senza GPU dedicata): primo build circa 4-5 minuti con una rete veloce; prima indicizzazione del corpus circa 21-28 minuti; una risposta dell'agente da circa 2 a 9 minuti, a seconda di quanti strumenti usa (misure in [`docs/agente/casi-di-prova.md`](docs/agente/casi-di-prova.md)).
 
 ## Configurazione
 
@@ -54,8 +55,8 @@ docker compose up -d --build  # costruisce le immagini e avvia qdrant, mcp_linee
 docker compose ps             # stato e controlli di salute dei servizi
 ```
 
-- **Primo build:** qualche minuto e la rete; `mcp_linee_guida` scarica il modello di embedding (~1,5 GB) e i PDF del corpus, verificati con la loro impronta (decisione 0013).
-- **Indicizzazione automatica:** al primo avvio `mcp_linee_guida` indicizza da solo il corpus in Qdrant (circa 21-28 minuti su CPU); intanto `cerca_linee_guida` risponde `indice_non_pronto`. L'indice resta nel volume `assistente_spesa_qdrant_dati`: ai riavvii successivi il server è pronto in pochi secondi. Per reindicizzare a mano: `docker compose exec mcp_linee_guida mcp-linee-guida-indicizza --forza` (oppure `docker compose down -v`, che cancella il volume).
+- **Primo build:** circa 4-5 minuti con una rete veloce (misurato il 5/12 su un clone pulito, con le immagini di base di Python e Qdrant già scaricate); `mcp_linee_guida` scarica il modello di embedding (~1,5 GB) e i PDF del corpus, verificati con la loro impronta (decisione 0013).
+- **Indicizzazione automatica:** al primo avvio `mcp_linee_guida` indicizza da solo il corpus in Qdrant (circa 21-28 minuti su CPU); intanto `cerca_linee_guida` risponde `indice_non_pronto`. `docker compose ps` mostra `mcp_linee_guida` healthy già durante l'indicizzazione: l'indice è pronto quando nel log (`docker compose logs -f mcp_linee_guida`) compare la riga "Ricerca pronta". L'indice resta nel volume `assistente_spesa_qdrant_dati`: ai riavvii successivi il server è pronto in pochi secondi. Per reindicizzare a mano: `docker compose exec mcp_linee_guida mcp-linee-guida-indicizza --forza` (oppure `docker compose down -v`, che cancella il volume).
 - **Catalogo prodotti:** è già nell'immagine di `mcp_prodotti`, nessuna chiamata a Open Food Facts all'avvio (decisione 0004).
 - **Indirizzi sull'host** (solo `127.0.0.1`, per le prove): agente `http://localhost:8000` (`GET /salute`, `POST /messaggio`), `mcp_prodotti` `http://localhost:8001/mcp`, `mcp_linee_guida` `http://localhost:8002/mcp`. Qdrant resta interno.
 - **Senza LM Studio** l'agente parte comunque (`/salute` risponde 200) e a ogni messaggio restituisce l'errore `modello_non_raggiungibile`; con `AGENTE_FINTO=1` in `.env` usa risposte fisse, utili per provare l'interfaccia.
@@ -63,13 +64,22 @@ docker compose ps             # stato e controlli di salute dei servizi
 
 L'interfaccia web (`web/`) non è ancora nel Compose: il segnaposto in `docker-compose.yml` indica cosa serve.
 
-Prova rapida dell'agente senza interfaccia (sistema avviato e indice pronto):
+Prova rapida dell'agente senza interfaccia (sistema avviato e indice pronto). Da Git Bash, WSL, macOS o Linux:
 
 ```bash
 curl -s http://localhost:8000/salute
 curl -s -X POST http://localhost:8000/messaggio -H "Content-Type: application/json" \
   -d '{"messaggio": "Quanti zuccheri hanno i Baiocchi?", "cronologia": []}'
 ```
+
+Da Windows PowerShell (dove `curl` è un alias di `Invoke-WebRequest`):
+
+```powershell
+Invoke-RestMethod http://localhost:8000/salute
+Invoke-RestMethod -Method Post -Uri http://localhost:8000/messaggio -ContentType "application/json" -TimeoutSec 660 -Body '{"messaggio": "Quanti zuccheri hanno i Baiocchi?", "cronologia": []}'
+```
+
+La risposta può richiedere alcuni minuti (vedi "Tempi indicativi" nei prerequisiti). In Windows PowerShell 5.1 le lettere accentate della risposta compaiono alterate (per esempio "piÃ¹" invece di "più"): la risposta è UTF-8, ma `Invoke-RestMethod` di quella versione la decodifica male; con PowerShell 7 (`pwsh`) o da Git Bash il testo è corretto.
 
 ## Indicizzazione dei documenti e catalogo dei prodotti
 

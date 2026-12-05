@@ -1,0 +1,128 @@
+# Avvio dell'intero sistema con un solo comando (consegna 1.1.8):
+#   cp .env.example .env
+#   docker compose up -d --build
+# LM Studio gira sull'host, non qui: l'agente lo raggiunge su host.docker.internal.
+# Struttura e responsabilità: decisione 0002; due server MCP: 0003; indice persistente: 0013.
+
+# Nome fisso del progetto: volumi e rete si chiamano allo stesso modo qualunque sia il nome
+# della cartella clonata, così l'indice di Qdrant non va perso spostando o rinominando il repository.
+name: assistente_spesa
+
+services:
+  # Database vettoriale delle linee guida. Versione fissata (non latest): è quella con cui
+  # mcp_linee_guida è stato provato, compatibile con il client Python 1.20 (Issue #28).
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    restart: unless-stopped
+    volumes:
+      # Volume con nome (decisione 0013): l'indice sopravvive a down/up e alle ricostruzioni.
+      # Senza, ogni avvio rifarebbe la prima indicizzazione (~21 minuti su CPU).
+      - qdrant_dati:/qdrant/storage
+    # Nessun "ports": la 6333 serve solo a mcp_linee_guida, sulla rete interna di Compose.
+    healthcheck:
+      # Nell'immagine non ci sono curl né wget: bash apre una connessione TCP e chiede /readyz.
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/6333 && printf 'GET /readyz HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q ' 200 ' <&3"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+  # Server MCP con cerca_linee_guida (Michele Molent). Il build scarica il modello di embedding
+  # (~1,5 GB) e i PDF del corpus: il primo build richiede rete e qualche minuto.
+  mcp_linee_guida:
+    build: ./mcp_linee_guida
+    restart: unless-stopped
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      # Soglie e dimensione dei frammenti NON si elencano qui: una variabile senza valore, se manca
+      # in .env, cancellerebbe l'ENV dell'immagine. I valori stanno nel Dockerfile di mcp_linee_guida.
+    # Solo su 127.0.0.1: per le prove con curl dall'host, senza esporre il servizio alla rete dell'aula.
+    ports:
+      - "127.0.0.1:8002:8002"
+    healthcheck:
+      # Basta che la porta risponda: al primo avvio il server indicizza (~21 minuti) e intanto
+      # risponde indice_non_pronto, ma è vivo. Per questo nessuno aspetta l'indice pronto (Issue #28).
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost', 8002), 2)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # Server MCP con cerca_prodotto, verifica_allergeni, confronta_prodotti (Emanuele Oi).
+  # Il catalogo è dentro l'immagine (decisione 0004): nessun volume.
+  mcp_prodotti:
+    build: ./mcp_prodotti
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8001:8001"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost', 8001), 2)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # Agente: API FastAPI per l'interfaccia (contratto docs/contratti/messaggi.md), grafo LangGraph,
+  # client verso i due server MCP (Emanuele Oi).
+  agente:
+    build: ./agente
+    restart: unless-stopped
+    # service_started e non service_healthy: l'agente si collega ai server MCP a ogni messaggio
+    # e, se uno non risponde, prosegue con l'altro dichiarandolo. Aspettarli non serve.
+    depends_on:
+      mcp_prodotti:
+        condition: service_started
+      mcp_linee_guida:
+        condition: service_started
+    # host.docker.internal esiste già su Docker Desktop (Windows, macOS); su Linux va aggiunto.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # Variabili passate solo se definite in .env (o nella shell); se mancano valgono i predefiniti
+    # di agente/src/agente/config.py, già adatti a Compose. Significato di ciascuna in .env.example.
+    environment:
+      LMSTUDIO_URL:
+      MODELLO:
+      MCP_PRODOTTI_URL:
+      MCP_LINEE_GUIDA_URL:
+      MAX_ITERAZIONI:
+      MAX_RIMANDI:
+      SOGLIA_RIASSUNTO:
+      MESSAGGI_RECENTI:
+      TEMPO_MASSIMO:
+      AGENTE_FINTO:
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      # Nell'immagine non c'è curl. /salute risponde 200 anche con LM Studio spento (messaggi.md),
+      # quindi l'avvio non dipende dal modello; i suoi controlli interni durano al massimo 2 s.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/salute', timeout=5)"]
+      interval: 15s
+      timeout: 8s
+      retries: 5
+      start_period: 15s
+
+  # Interfaccia web, API delle conversazioni e loro database: di Carlo Giacomini (decisione 0002).
+  # Segnaposto da completare a cura di Carlo, quando esiste web/. Indicazioni:
+  #   - porta pubblicata verso l'host (per esempio "127.0.0.1:8080:8080");
+  #   - depends_on agente con condition: service_healthy (l'healthcheck dell'agente non dipende da LM Studio);
+  #   - indirizzo dell'agente: http://agente:8000 (POST /messaggio, GET /salute);
+  #   - timeout verso l'agente di almeno 540 s: TEMPO_MASSIMO dell'agente passa a 480 s e l'interfaccia
+  #     deve scadere dopo, così riceve l'errore leggibile tempo_scaduto (messaggi.md, "Tempi");
+  #   - eventuale servizio e volume con nome per il database delle conversazioni.
+  #
+  # web:
+  #   build: ./web
+  #   restart: unless-stopped
+  #   depends_on:
+  #     agente:
+  #       condition: service_healthy
+  #   environment:
+  #     AGENTE_URL: http://agente:8000
+  #   ports:
+  #     - "127.0.0.1:8080:8080"
+
+volumes:
+  qdrant_dati:

@@ -128,7 +128,16 @@ docker build -t <nome> .   # immagine del componente
 
 Fuori da Docker l'agente va avviato con gli indirizzi locali (per esempio `LMSTUDIO_URL=http://localhost:1234/v1`, `MCP_PRODOTTI_URL=http://localhost:8001/mcp`): i valori predefiniti valgono dentro Compose.
 
-Da completare: avvio completo (`docker compose up`), indicizzazione dei documenti e generazione del catalogo prodotti, appena esistono.
+Avvio completo, dalla radice (dettagli nella sezione "Avvio" del README):
+
+```bash
+cp .env.example .env          # una volta; non si versiona
+docker compose up -d --build  # qdrant, mcp_linee_guida (indicizza da solo al primo avvio), mcp_prodotti, agente
+docker compose exec mcp_linee_guida mcp-linee-guida-indicizza --forza   # reindicizzazione a mano
+docker compose down           # senza -v: l'indice resta nel volume assistente_spesa_qdrant_dati
+```
+
+Da completare: servizio `web` (segnaposto in `docker-compose.yml`) e generazione del catalogo prodotti, appena esistono.
 
 ## Git
 

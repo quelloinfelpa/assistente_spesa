@@ -2,7 +2,24 @@
 
 Prototipo di assistente agentico per la scelta consapevole di prodotti alimentari confezionati. Specifica: [`consegna.md`](consegna.md). Decisioni di progetto: [`docs/decisioni/`](docs/decisioni/README.md).
 
-<!-- Prerequisiti, configurazione, ingestion e avvio: sezioni da completare (vedi decisione 0002). -->
+## Avvio
+
+**Prerequisiti:** Docker con Docker Compose v2 (su Docker Desktop lasciare al motore almeno 6 GB di memoria: il solo `mcp_linee_guida` ne usa circa 2), [LM Studio](https://lmstudio.ai) sull'host con il server locale attivo sulla porta 1234 e il modello `google/gemma-4-e4b` caricato (o un altro, indicato in `MODELLO`).
+
+```bash
+cp .env.example .env          # configurazione: valori già adatti a Compose, commentati nel file
+docker compose up -d --build  # costruisce le immagini e avvia qdrant, mcp_linee_guida, mcp_prodotti, agente
+docker compose ps             # stato e controlli di salute dei servizi
+```
+
+- **Primo build:** qualche minuto e la rete; `mcp_linee_guida` scarica il modello di embedding (~1,5 GB) e i PDF del corpus, verificati con la loro impronta (decisione 0013).
+- **Indicizzazione automatica:** al primo avvio `mcp_linee_guida` indicizza da solo il corpus in Qdrant (~21 minuti su CPU); intanto `cerca_linee_guida` risponde `indice_non_pronto`. L'indice resta nel volume `assistente_spesa_qdrant_dati`: ai riavvii successivi il server è pronto in pochi secondi. Per reindicizzare a mano: `docker compose exec mcp_linee_guida mcp-linee-guida-indicizza --forza` (oppure `docker compose down -v`, che cancella il volume).
+- **Catalogo prodotti:** è già nell'immagine di `mcp_prodotti`, nessuna chiamata a Open Food Facts all'avvio (decisione 0004).
+- **Indirizzi sull'host** (solo `127.0.0.1`, per le prove): agente `http://localhost:8000` (`GET /salute`, `POST /messaggio`), `mcp_prodotti` `http://localhost:8001/mcp`, `mcp_linee_guida` `http://localhost:8002/mcp`. Qdrant resta interno.
+- **Senza LM Studio** l'agente parte comunque (`/salute` risponde 200) e a ogni messaggio restituisce l'errore `modello_non_raggiungibile`; con `AGENTE_FINTO=1` in `.env` usa risposte fisse, utili per provare l'interfaccia.
+- **Arresto:** `docker compose down` (l'indice resta nel volume).
+
+L'interfaccia web (`web/`) non è ancora nel Compose: il segnaposto in `docker-compose.yml` indica cosa serve.
 
 ## Corpus documentale
 

@@ -14,6 +14,9 @@ RUN uv sync --frozen --no-dev --no-install-project
 COPY README.md ./
 COPY src ./src
 RUN uv sync --frozen --no-dev
+# Il catalogo generato da `costruisci` (decisione sul catalogo, punto 5): il codice lo cerca in
+# /app/data/catalogo.json. I dati grezzi da cui deriva restano nel repository, non nell'immagine.
+COPY data/catalogo.json ./data/catalogo.json
 
 # Nel container il server ascolta su tutte le interfacce, così gli altri container lo raggiungono.
 ENV PATH="/app/.venv/bin:$PATH" \

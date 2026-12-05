@@ -1,0 +1,3479 @@
+{
+  "categoria": "creme_spalmabili",
+  "tag": "en:sweet-spreads",
+  "righe": [
+    {
+      "code": "80177173",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Nutella"
+        }
+      ],
+      "brands": "Ferrero",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 6.300000190734863,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.10999999940395355,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2227.89990234375,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 30.899999618530273,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 56.29999923706055,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 539.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:eggs",
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "SUGAR, PALM OIL, HAZELNUTS (13%), SKIMMED COW MILK POWDER (8.7%), LOW FAT COCOA POWDER (7.4%), EMULSIFIER (LECITHIN - INS 322), NATURE-IDENTICAL FLAVOURING SUBSTANCE-VANILLIN."
+        },
+        {
+          "lang": "it",
+          "text": "Zucchero, olio di palma, _NOCCIOLE_ (13%), _LATTE_ scremato in polvere (8,7%), cacao magro (7,4%), emulsionanti: lecitine (_SOIA_), vanillina."
+        },
+        {
+          "lang": "it",
+          "text": "Zucchero, olio di palma, <span class=\"allergen\">NOCCIOLE</span> (13%), <span class=\"allergen\">LATTE</span> scremato in polvere (8,7%), cacao magro (7,4%), emulsionanti: lecitine (<span class=\"allergen\">SOIA</span>), vanillina."
+        }
+      ],
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:pates-a-tartiner",
+        "en:hazelnut-spreads",
+        "en:chocolate-spreads",
+        "en:cocoa-and-hazelnuts-spreads",
+        "en:Hazelnut spread with cocoa"
+      ],
+      "countries_tags": [
+        "en:czech-republic",
+        "en:denmark",
+        "en:egypt",
+        "en:estonia",
+        "en:finland",
+        "en:france",
+        "en:georgia",
+        "en:germany",
+        "en:india",
+        "en:iraq",
+        "en:ireland",
+        "en:israel",
+        "en:italy",
+        "en:latvia",
+        "en:lebanon",
+        "en:libya",
+        "en:lithuania",
+        "en:mauritius",
+        "en:morocco",
+        "en:netherlands",
+        "en:norway",
+        "en:poland",
+        "en:portugal",
+        "en:reunion",
+        "en:romania",
+        "en:russia",
+        "en:saudi-arabia",
+        "en:senegal",
+        "en:slovakia",
+        "en:spain",
+        "en:sweden",
+        "en:tunisia",
+        "en:ukraine",
+        "en:united-arab-emirates",
+        "en:united-kingdom",
+        "en:uzbekistan"
+      ],
+      "last_modified_t": 1796316691
+    },
+    {
+      "code": "8000500426494",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Nutella Plant-Based"
+        },
+        {
+          "lang": "it",
+          "text": "Nutella senza lattosio e senza glutine"
+        }
+      ],
+      "brands": "Ferrero",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.07100000232458115,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 6.800000190734863,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 45.400001525878906,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 534.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 31.799999237060547,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2229.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:milk"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Zucker, Palmöl, HASELNÜSSE (13%), Kichererbsen, fettarmer Kakao (7,4 %), Reissirup Pulver, Emulgator Lecithine (SOJA), Salz, Aromen. Kann MILCH enthalten, da das Produkt in einem Betrieb hergestellt wird, in dem auch Milch verarbeitet wird."
+        },
+        {
+          "lang": "it",
+          "text": "Zucchero, olio di palma, <span class=\"allergen\">NOCCIOLE</span> (13%), ceci, cacao magro (7,4%), sciroppo di riso in polvere, emulsionanti: lecitine (<span class=\"allergen\">SOIA</span>), sale, aromi"
+        },
+        {
+          "lang": "it",
+          "text": "Zucchero, olio di palma, NOCCIOLE (13%), ceci, cacao magro (7,4%), sciroppo di riso in polvere, emulsionanti: lecitine (SOIA), sale, aromi"
+        }
+      ],
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:pates-a-tartiner",
+        "en:hazelnut-spreads",
+        "en:chocolate-spreads",
+        "en:cocoa-and-hazelnuts-spreads"
+      ],
+      "countries_tags": [
+        "en:austria",
+        "en:belgium",
+        "en:bulgaria",
+        "en:czech-republic",
+        "en:france",
+        "en:germany",
+        "en:greece",
+        "en:italy",
+        "en:morocco",
+        "en:netherlands",
+        "en:portugal",
+        "en:reunion",
+        "en:romania",
+        "en:serbia",
+        "en:spain",
+        "en:switzerland",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1796198018
+    },
+    {
+      "code": "3017620421006",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Pâte à tartiner Nutella noisettes et cacao - 750g"
+        }
+      ],
+      "brands": "Ferrero, Nutella",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 30.899999618530273,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 6.300000190734863,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2252.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 539.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 56.29999923706055,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.10700000077486038,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Sucre, huile de palme, NOISETTES 13%, LAIT écrémé en poudre 8,7%, cacao maigre 7,4%, émulsifiants : lécithines [ SOJA ] vanilline. Sans gluten."
+        }
+      ],
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:pates-a-tartiner",
+        "en:chocolate-spreads",
+        "en:hazelnut-spreads",
+        "en:cocoa-and-hazelnuts-spreads",
+        "en:confectionary-based-spreads"
+      ],
+      "countries_tags": [
+        "en:algeria",
+        "en:belgium",
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:luxembourg",
+        "en:morocco",
+        "en:spain",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1795640043
+    },
+    {
+      "code": "4056489721413",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Pistaziencreme"
+        },
+        {
+          "lang": "it",
+          "text": "crema al pistacchio"
+        }
+      ],
+      "brands": "Deluxe",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 599.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 8.100000381469727,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2494.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.0005750000127591193,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 45.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 42.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:milk",
+        "en:nuts"
+      ],
+      "traces_tags": [
+        "en:nuts",
+        "en:peanuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "45% Pistazienkerne, Zucker, Sonnenblumenöl, Palmfett, Magermilchpulver, Süßmolkenpulver, Laktose, Emulgator: Lecithine, natürliches Aroma, Kann Spuren von Soja, anderen Schalenfrüchten und Erdnüssen enthalten,"
+        },
+        {
+          "lang": "it",
+          "text": "Crema bianca (zucchero, olio di semi di girasole, grasso di palma, latte scremato in polvere, siero di latte in polvere, lattosio, emulsionante: lecitine di girasole; aroma naturale), 45% pistacchio, aroma naturale."
+        },
+        {
+          "lang": "it",
+          "text": "Crema bianca (zucchero, olio di semi di girasole, grasso di palma, latte scremato in polvere, siero di latte in polvere, <span class=\"allergen\">lattosio</span>, emulsionante: lecitine di girasole; aroma naturale), 45% pistacchio, aroma naturale."
+        }
+      ],
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:cremes-de-pistaches"
+      ],
+      "countries_tags": [
+        "en:bulgaria",
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:netherlands",
+        "en:poland",
+        "en:portugal",
+        "en:romania",
+        "en:serbia",
+        "en:spain",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1794920207
+    },
+    {
+      "code": "8000500398418",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Nutella"
+        },
+        {
+          "lang": "it",
+          "text": "Nutella"
+        }
+      ],
+      "brands": "FERRERO",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 30.899999618530273,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 533.3333129882812,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 6.300000190734863,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 56.29999923706055,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2227.89990234375,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.10700000077486038,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "ello cicla! ba (cn) halia ingredients: sugar, palm oil, hazelnuts (13%), skimmed milk powder (8,7%), low-fat cocoa (7,4%), emulsifiers: lecithins (soy), vanillin, gluten-free nutritional values energy carbohydrates of which sugars proteins salt fats of which saturated fatty acids (g) (kj 2252"
+        },
+        {
+          "lang": "it",
+          "text": "zucchero, olio di palma, <span class=\"allergen\">NOCCIOLE</span> (13%), <span class=\"allergen\">LATTE</span> scremato in polvere (8,7%), cacao magro (7,4%), emulsionanti: lecitine (<span class=\"allergen\">SOIA</span>), vanillina"
+        },
+        {
+          "lang": "it",
+          "text": "zucchero, olio di palma, _NOCCIOLE_ (13%), _LATTE_ scremato in polvere (8,7%), cacao magro (7,4%), emulsionanti: lecitine (_SOIA_), vanillina"
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-snacks",
+        "en:confectioneries",
+        "en:sweet-spreads",
+        "fr:pates-a-tartiner",
+        "en:hazelnut-spreads",
+        "en:chocolate-spreads",
+        "en:cocoa-and-hazelnuts-spreads"
+      ],
+      "countries_tags": [
+        "en:italy"
+      ],
+      "last_modified_t": 1795291543
+    },
+    {
+      "code": "5425600101370",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Miel"
+        }
+      ],
+      "brands": "BEE&CEE FOOD AND DRINKS BV",
+      "nutriscore_grade": "unknown",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 0.5,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 0.10000000149011612,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1360.300048828125,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 321.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.019999999552965164,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 79.30000305175781,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Mélange de miels originaires et non originaires de l'Union européenne"
+        }
+      ],
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "en:bee-products",
+        "en:farming-products",
+        "en:sweeteners",
+        "en:honeys",
+        "en:flower-honeys"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:morocco",
+        "en:netherlands",
+        "en:spain"
+      ],
+      "last_modified_t": 1795102872
+    },
+    {
+      "code": "80444916",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "La Crema spalmabile di soia"
+        },
+        {
+          "lang": "it",
+          "text": "La Crema spalmabile di soia"
+        }
+      ],
+      "brands": "",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 4.199999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 55.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 28.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 517.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2161.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.019999999552965164,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:nuts",
+        "en:peanuts",
+        "en:milk  en:nuts  en:peanuts"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Zucchero, oli e grassi vegetali (olio di girasole e burro di cacao), nocciole (14%), cacao magro in polvere (11%), fibra di soia (3%), emulsionante: lecitina di girasole, aromi. Può contenere tracce di arachidi e di altra frutta a guscio. La Crema Valsoia è senza glutine. Dichis 100da"
+        },
+        {
+          "lang": "it",
+          "text": "Zucchero, oli e grassi vegetali (olio di girasole e burro di cacao), nocciole (14%), cacao magro in polvere (11%), fibra di soia (3%), emulsionante: lecitina di girasole, aromi. Può contenere tracce di arachidi e di altra frutta a guscio. La Crema Valsoia è senza glutine. Dichis 100da"
+        },
+        {
+          "lang": "it",
+          "text": "Zucchero, oli e grassi vegetali (olio di girasole e burro di cacao), <span class=\"allergen\">nocciole</span> (14%), cacao magro in polvere (11%), fibra di soia (3%), emulsionante: lecitina di girasole, aromi. Può contenere tracce di <span class=\"allergen\">arachidi</span> e di altra <span class=\"allergen\">frutta a guscio</span>. La Crema Valsoia è senza glutine. Dichis 100da"
+        }
+      ],
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:pates-a-tartiner",
+        "en:chocolate-spreads",
+        "en:hazelnut-spreads",
+        "en:cocoa-and-hazelnuts-spreads"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:spain"
+      ],
+      "last_modified_t": 1795773555
+    },
+    {
+      "code": "80809180",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "nutella small"
+        },
+        {
+          "lang": "it",
+          "text": "Nutella"
+        }
+      ],
+      "brands": "Nutella, Ferrero S.p.A",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.10700000077486038,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 539.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 56.29999923706055,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2252.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 6.300000190734863,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 30.899999618530273,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "sugar, palm oil, hazelnuts 13%, skim milk powder 8,7%, lean cocoa\r\n7,4%, emulsifiers: lecithins [ soy ] vanillin,"
+        },
+        {
+          "lang": "it",
+          "text": "zucchero, olio di palma, <span class=\"allergen\">nocciole</span> 13%, latte scremato in polvere 8,7%, cacao magro 7,4%, emulsionanti: lecitine [<span class=\"allergen\">soia</span>] vanillina,"
+        },
+        {
+          "lang": "it",
+          "text": "zucchero, olio di palma, nocciole 13%, latte scremato in polvere 8,7%, cacao magro 7,4%, emulsionanti: lecitine [soia] vanillina,"
+        }
+      ],
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:pates-a-tartiner",
+        "en:chocolate-spreads",
+        "en:hazelnut-spreads",
+        "en:cocoa-and-hazelnuts-spreads",
+        "en:confectionary-based-spreads",
+        "en:Petit-déjeuners",
+        "en:Produits à tartiner",
+        "en:Produits à tartiner sucrés",
+        "en:Pâtes à tartiner",
+        "en:Pâtes à tartiner au chocolat",
+        "en:Pâtes à tartiner aux noisettes",
+        "en:Pâtes à tartiner aux noisettes et au cacao"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:bosnia-and-herzegovina",
+        "en:bulgaria",
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:morocco",
+        "en:spain"
+      ],
+      "last_modified_t": 1794925752
+    },
+    {
+      "code": "20003555",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Choco Duo"
+        },
+        {
+          "lang": "it",
+          "text": "Choco Creme"
+        }
+      ],
+      "brands": "Mister Choc",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 2.0999999046325684,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 58.70000076293945,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2390.699951171875,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.1274999976158142,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 573.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 36.29999923706055,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:milk",
+        "en:nuts"
+      ],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "sugar, rapeseed oil, palm oil, 5,5% skimmed milk powder, sweet whey powder, 2,5% low-fat cocoa powder, 1% hazelnuts, emulsifier: sunflower lecithins"
+        }
+      ],
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:pates-a-tartiner",
+        "en:hazelnut-spreads",
+        "en:chocolate-spreads",
+        "en:cocoa-and-hazelnuts-spreads"
+      ],
+      "countries_tags": [
+        "en:bulgaria",
+        "en:germany",
+        "en:italy",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1793285639
+    },
+    {
+      "code": "4056489523741",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Crema al latte e nocciole deluxe"
+        },
+        {
+          "lang": "it",
+          "text": "Crema spalmabile  al latte e nocciole"
+        }
+      ],
+      "brands": "ЛЕШНИКОВ КРЕМ С МЛЯКО",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2224.800048828125,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 5.699999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 542.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 32.70000076293945,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.26499998569488525,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 52.5,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:nuts"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Захар, палмово масло, 16% частично обезмаслено сухо мляко, 10% лешници, 6,5% сухо пълномаслено мляко, суроватка на прах, лакова, емулгатор; лецитини (соеви); ароматизант. Може да съдържа следи от други ядки. Неотворен най-добър до:/Партида: виж капачката."
+        }
+      ],
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:pates-a-tartiner",
+        "en:hazelnut-spreads",
+        "en:chocolate-spreads",
+        "en:cocoa-and-hazelnuts-spreads",
+        "bg:Лешников крем",
+        "bg:Лешников-крем"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1794920369
+    },
+    {
+      "code": "4056489917946",
+      "product_name": [
+        {
+          "lang": "it",
+          "text": "Crema proteica mandorla"
+        }
+      ],
+      "brands": "Mister Choc",
+      "nutriscore_grade": "b",
+      "nutriments": [
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2580.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 46.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.10000000149011612,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 23.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 1.7000000476837158,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 621.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:nuts",
+        "en:peanuts",
+        "en:sesame-seeds"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Hue tournesol, édulcorants : maltitols, glycosides de stéviol issus de Stéva; protéines de lactosérum (lait) en poudre, 11% pâte d'amandes, émulsifiant lecithines (soja); sel, arôme. *Haute teneur en protéines. Traces éventuelles d'autres fruits à coque, d'arachides et de graines de sésame. Une Latife Non ouvert,"
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:spreads",
+        "en:plant-based-spreads",
+        "en:sweet-spreads",
+        "en:nuts-and-their-products",
+        "en:oilseed-purees",
+        "en:nut-butters",
+        "fr:pates-a-tartiner",
+        "en:almond-spreads"
+      ],
+      "countries_tags": [
+        "en:austria",
+        "en:bulgaria",
+        "en:france",
+        "en:italy",
+        "en:slovakia"
+      ],
+      "last_modified_t": 1795175000
+    },
+    {
+      "code": "8002352304005",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Purée de noisettes grillées"
+        }
+      ],
+      "brands": "Damiano",
+      "nutriscore_grade": "a",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 66.9000015258789,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2902.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 16.899999618530273,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 3.5999999046325684,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 703.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:nuts"
+      ],
+      "traces_tags": [
+        "en:nuts"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "noisettes bio100%"
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:spreads",
+        "en:plant-based-spreads",
+        "en:sweet-spreads",
+        "en:nuts-and-their-products",
+        "en:nuts",
+        "en:oilseed-purees",
+        "en:hazelnuts",
+        "en:nut-butters",
+        "en:roasted-nuts",
+        "fr:pates-a-tartiner",
+        "en:roasted-hazelnuts",
+        "en:hazelnut-butters"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:italy"
+      ],
+      "last_modified_t": 1795157524
+    },
+    {
+      "code": "4335619007642",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "High Protein Peanut Spread"
+        }
+      ],
+      "brands": "Maribel",
+      "nutriscore_grade": "b",
+      "nutriments": [
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 2.799999952316284,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 42.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.29499998688697815,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 31.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2404.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 574.8087768554688,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": [],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:legumes-and-their-products",
+        "en:breakfasts",
+        "en:spreads",
+        "en:plant-based-spreads",
+        "en:sweet-spreads",
+        "en:oilseed-purees",
+        "en:legume-butters",
+        "en:peanut-butters",
+        "fr:pates-a-tartiner"
+      ],
+      "countries_tags": [
+        "en:bulgaria",
+        "en:italy",
+        "en:poland",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1793195931
+    },
+    {
+      "code": "8000080004358",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Marmellata Hero frutti di bosco"
+        },
+        {
+          "lang": "it",
+          "text": "Marmellata Hero frutti di bosco"
+        }
+      ],
+      "brands": "Hero",
+      "nutriscore_grade": "a",
+      "nutriments": [
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 166.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 0.30000001192092896,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 3.200000047683716,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 0.10000000149011612,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 40.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "mirtilli, fragole, succo di more da concentrato, lamponi, acqua edulcoranti (sciroppo di sorbitolo, glicosidi steviolici, sucralosio, acesulfame K), succO concentrato di limone, gelificante (pectina), conservante (sorbato di potassio), stabilizzante (cloruro di calcio)."
+        },
+        {
+          "lang": "it",
+          "text": "mirtilli, fragole, succo di more da concentrato, lamponi, acqua edulcoranti (sciroppo di sorbitolo, glicosidi steviolici, sucralosio, acesulfame K), succO concentrato di limone, gelificante (pectina), conservante (sorbato di potassio), stabilizzante (cloruro di calcio)."
+        },
+        {
+          "lang": "it",
+          "text": "mirtilli, fragole, succo di more da concentrato, lamponi, acqua edulcoranti (sciroppo di sorbitolo, glicosidi steviolici, sucralosio, acesulfame K), succO concentrato di limone, gelificante (pectina), conservante (sorbato di potassio), stabilizzante (cloruro di calcio)."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:fruit-based-foods-and-beverages",
+        "en:fruits-and-vegetables-based-foods",
+        "en:spreads",
+        "en:fruit-based-foods",
+        "en:plant-based-spreads",
+        "en:sweet-spreads",
+        "en:fruit-and-vegetable-preserves",
+        "en:fruit-preserves",
+        "en:jams",
+        "en:fruit-jams",
+        "en:mixed-jams",
+        "en:berry-jams",
+        "en:mixed-fruit-jams",
+        "en:mixed-berry-jams"
+      ],
+      "countries_tags": [
+        "en:italy",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1795029256
+    },
+    {
+      "code": "8076809581202",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Crema Pan di Stelle"
+        },
+        {
+          "lang": "it",
+          "text": "Crema Pan di Stelle"
+        }
+      ],
+      "brands": "Barilla, Mulino Bianco",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.0002800000074785203,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 51.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2225.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 533.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 7.300000190734863,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 31.200000762939453,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten",
+        "en:milk",
+        "en:mustard",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:mustard",
+        "en:nuts"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Crema alle nocciole e cacao 98% (zucchero, olio di girasole, nocciole italiane 12%, cacao magro 9,8%, latte scremato in polvere, burro di cacao, emulsionante: lecitina di soia, aroma vanillina), granella di biscotto Pan di Stelle 2% [farina di frumento, zucchero, olio di girasole, burro, latte fresco pastorizzato alta qualità, cacao, cioccolato (pasta di cacao zucchero, burro di cacao, aroma naturale vaniglia, emulsionante: lecitina di soia), uova fresche, miele, nocciole, amido di acido d'ammonio), sale, aromi, albume d'uovo in polvere, amido]. Può contenere: altra Frutta a guscio, Senape."
+        },
+        {
+          "lang": "it",
+          "text": "Crema alle nocciole e cacao 98% (zucchero, olio di girasole, nocciole italiane 12%, cacao magro 9,8%, latte scremato in polvere, burro di cacao, emulsionante: lecitina di soia, aroma vanillina), granella di biscotto Pan di Stelle 2% [<span class=\"allergen\">farina di frumento</span>, zucchero, olio di girasole, burro, latte fresco pastorizzato alta qualità, cacao, cioccolato (pasta di cacao zucchero, burro di cacao, aroma naturale vaniglia, emulsionante: lecitina di soia), uova fresche, miele, <span class=\"allergen\">nocciole</span>, amido di acido d'ammonio), sale, aromi, albume d'uovo in polvere, amido]. Può contenere<span class=\"allergen\">: altra Frutta a guscio</span>, <span class=\"allergen\">Senape</span>."
+        },
+        {
+          "lang": "it",
+          "text": "Crema alle nocciole e cacao 98% (zucchero, olio di girasole, nocciole italiane 12%, cacao magro 9,8%, latte scremato in polvere, burro di cacao, emulsionante: lecitina di soia, aroma vanillina), granella di biscotto Pan di Stelle 2% [farina di frumento, zucchero, olio di girasole, burro, latte fresco pastorizzato alta qualità, cacao, cioccolato (pasta di cacao zucchero, burro di cacao, aroma naturale vaniglia, emulsionante: lecitina di soia), uova fresche, miele, nocciole, amido di acido d'ammonio), sale, aromi, albume d'uovo in polvere, amido]. Può contenere: altra Frutta a guscio, Senape."
+        }
+      ],
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:pates-a-tartiner",
+        "en:chocolate-spreads"
+      ],
+      "countries_tags": [
+        "en:italy"
+      ],
+      "last_modified_t": 1792071088
+    },
+    {
+      "code": "5014271330426",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Wild Blueberry High Fruit Content Spread"
+        }
+      ],
+      "brands": "ST DALFOUR",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 203.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 0.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 0.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 765.2174072265625,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 48.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Moras salvajes (51%), jugo de frutas concentrado (48,2%), jugo de limón, pectina de la fruta"
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:fruit-based-foods-and-beverages",
+        "en:fruits-and-vegetables-based-foods",
+        "en:spreads",
+        "en:fruit-based-foods",
+        "en:plant-based-spreads",
+        "en:sweet-spreads",
+        "en:fruit-and-vegetable-preserves",
+        "en:fruit-preserves",
+        "en:jams",
+        "en:fruit-jams",
+        "en:berry-jams"
+      ],
+      "countries_tags": [
+        "en:italy",
+        "en:mexico",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1796160110
+    },
+    {
+      "code": "8017596133472",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Crema alla nocciola"
+        },
+        {
+          "lang": "it",
+          "text": "Crema Alla Nocciola"
+        }
+      ],
+      "brands": "Dolciando",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 34.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 551.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 5.300000190734863,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 53.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2286.89990234375,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.09749999642372131,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": [],
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:pates-a-tartiner",
+        "en:chocolate-spreads"
+      ],
+      "countries_tags": [
+        "en:italy"
+      ],
+      "last_modified_t": 1795255087
+    },
+    {
+      "code": "8001120450425",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Crema di arachidi"
+        },
+        {
+          "lang": "it",
+          "text": "Crema di arachidi"
+        }
+      ],
+      "brands": "Coop",
+      "nutriscore_grade": "b",
+      "nutriments": [
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 5.599999904632568,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 645.4545288085938,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 54.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.44999998807907104,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2675.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 24.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:peanuts"
+      ],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Arachidi tostate 93%, olio di girasole, sale. SENZA Può contenere noci. SENZA OLIO DI PALMA."
+        },
+        {
+          "lang": "it",
+          "text": "Arachidi tostate 93%, olio di girasole, sale. SENZA Può contenere noci. SENZA OLIO DI PALMA."
+        },
+        {
+          "lang": "it",
+          "text": "Arachidi tostate 93%, olio di girasole, sale. SENZA Può contenere noci. SENZA OLIO DI PALMA."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:legumes-and-their-products",
+        "en:breakfasts",
+        "en:spreads",
+        "en:plant-based-spreads",
+        "en:sweet-spreads",
+        "en:nuts-and-their-products",
+        "en:oilseed-purees",
+        "en:legume-butters",
+        "en:nut-butters",
+        "en:peanut-butters",
+        "fr:pates-a-tartiner"
+      ],
+      "countries_tags": [
+        "en:italy"
+      ],
+      "last_modified_t": 1776832723
+    },
+    {
+      "code": "8052575090087",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Confiture de fraise -70% de sucre"
+        }
+      ],
+      "brands": "Natù",
+      "nutriscore_grade": "unknown",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.07999999821186066,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 0.5,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 0.30000001192092896,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 85.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 356.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 12.600000381469727,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": [],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:fruit-based-foods-and-beverages",
+        "en:fruits-and-vegetables-based-foods",
+        "en:spreads",
+        "en:fruit-based-foods",
+        "en:plant-based-spreads",
+        "en:sweet-spreads",
+        "en:fruit-and-vegetable-preserves",
+        "en:fruit-preserves",
+        "en:jams",
+        "en:fruit-jams",
+        "en:berry-jams",
+        "en:low-sugar-fruit-jam",
+        "en:strawberry-jams"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy"
+      ],
+      "last_modified_t": 1788160751
+    },
+    {
+      "code": "8052575090438",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Nocciolata Bianca"
+        }
+      ],
+      "brands": "Rigono di Asiago",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.1899999976158142,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 14.5,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 43.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2272.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 545.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 33.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:nuts"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "pâte de noisettes, sucre brut, lait écrémé en poudre, huile de tournesol, beurre de cacao, émulsifiant lécithine de soja, extrait de vanille,"
+        }
+      ],
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:pates-a-tartiner",
+        "en:hazelnut-spreads"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:italy",
+        "en:netherlands"
+      ],
+      "last_modified_t": 1795361017
+    },
+    {
+      "code": "9001432048425",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Heidelbeere mit 80% Fruchtanteil"
+        }
+      ],
+      "brands": "Darbo, d'arbo, d'arbo   zuckerreduziert",
+      "nutriscore_grade": "c",
+      "nutriments": [
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 31.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 137.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 0.5,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 580.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 0.5,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "80% Heidelbeeren, Zucker, Geliermittel:  Pektin, Zitronensaftkonzentrat."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:frozen-foods",
+        "en:fruit-based-foods-and-beverages",
+        "en:fruits-and-vegetables-based-foods",
+        "en:spreads",
+        "en:fruit-based-foods",
+        "en:plant-based-spreads",
+        "en:sweet-spreads",
+        "en:fruit-and-vegetable-preserves",
+        "en:fruit-preserves",
+        "en:jams",
+        "en:fruit-jams",
+        "en:berry-jams",
+        "en:blueberry-jams",
+        "en:bilberry-jams"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:italy"
+      ],
+      "last_modified_t": 1793196035
+    },
+    {
+      "code": "80298403",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Marmelade Feige"
+        },
+        {
+          "lang": "it",
+          "text": "Fichi"
+        }
+      ],
+      "brands": "Zuegg",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 56.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.029999999329447746,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1023.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 241.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 0.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 0.5,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Feigen, Zucker, Zitronensaft, Geliermittel: Pektin,"
+        },
+        {
+          "lang": "it",
+          "text": "fichi, zucchero, succo di limone, gelificante: pectina di frutta. 60 grammi di frutta per 100 grammi."
+        },
+        {
+          "lang": "it",
+          "text": "fichi, zucchero, succo di limone, gelificante: pectina di frutta. 60 grammi di frutta per 100 grammi."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:fruit-based-foods-and-beverages",
+        "en:fruits-and-vegetables-based-foods",
+        "en:spreads",
+        "en:fruit-based-foods",
+        "en:plant-based-spreads",
+        "en:sweet-spreads",
+        "en:fruit-and-vegetable-preserves",
+        "en:fruits",
+        "en:fruit-preserves",
+        "en:jams",
+        "en:fruit-jams",
+        "en:figs",
+        "en:figs-jams"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:germany",
+        "en:italy"
+      ],
+      "last_modified_t": 1793257164
+    },
+    {
+      "code": "20000639",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "extra džem od marelice"
+        }
+      ],
+      "brands": "Lidl, Maribel",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 0.6666666865348816,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 55.33333206176758,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 987.3333129882812,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 0.6666666865348816,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 233.3333282470703,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.06666667014360428,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Ingrédients : Sucre, abricots, sirop de glucose-fructose, gélifiant : pectines (E440), acidifiant : acide citrique (E330).\nPréparée avec 50 g de fruits pour 100 g. Teneur totale en sucres : 60 g pour 100 g"
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:fruit-based-foods-and-beverages",
+        "en:fruits-and-vegetables-based-foods",
+        "en:spreads",
+        "en:fruit-based-foods",
+        "en:plant-based-spreads",
+        "en:sweet-spreads",
+        "en:fruit-and-vegetable-preserves",
+        "en:fruit-preserves",
+        "en:jams",
+        "en:fruit-jams",
+        "en:apricot-jams"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:croatia",
+        "en:czech-republic",
+        "en:france",
+        "en:germany",
+        "en:hungary",
+        "en:italy",
+        "en:slovenia"
+      ],
+      "last_modified_t": 1796244839
+    },
+    {
+      "code": "4335619167162",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Apricot Bio Fruit Spread"
+        }
+      ],
+      "brands": "Maribel",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 0.5,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 36.29999923706055,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 155.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 7.500000356230885e-05,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 0.10000000149011612,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 646.2999877929688,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "BE LU Pâte à tartiner its biologiques, pasteurisée. Préparée avec 50g de fruits pour 100g. Ingrédients: 50% abri Suede cannel, eau, gélifiant pectines; concentré de jus de citron'. 'issu de production biologique. En de des contibles effectués et malgré le soin apporté à l'élaboration, le produit peut contenir des résidus au de fruits. A conserver a l'abri de la chaleur, de l'humidité et de la lumière. Après ouverture Cover au réfrigérateur et durée de conservation limitée. Non ouvert, à consommer de préférence ava evor bad du couvercle, Bio Aprikosen-Fruchtaufstrich, pasteurisiert. Hergestellt aus 50g Früchten Waten: 50% Aprikosen, Rohrzucker', Wasser, Geliermittel: Netto gewicht:/Poids net Petronensaftkonzentrat. laus kontrolliert ökologischem Nettogewicht: 240ge Frusteine oder Teile davon enthalten sein. Vor Wärme, größter Sorgfalt bei der Herstellung können vereinzelt"
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:fruit-based-foods-and-beverages",
+        "en:fruits-and-vegetables-based-foods",
+        "en:spreads",
+        "en:fruit-based-foods",
+        "en:plant-based-spreads",
+        "en:sweet-spreads",
+        "en:fruit-and-vegetable-preserves",
+        "en:fruit-preserves",
+        "en:jams",
+        "en:fruit-jams",
+        "en:apricot-jams"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy"
+      ],
+      "last_modified_t": 1793196108
+    },
+    {
+      "code": "8000080004334",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Marmellata"
+        },
+        {
+          "lang": "it",
+          "text": "Marmellata"
+        }
+      ],
+      "brands": "Hero",
+      "nutriscore_grade": "a",
+      "nutriments": [
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 4.599999904632568,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 0.5,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 188.39999389648438,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 42.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 0.10000000149011612,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Pesca, acqua, edulcoranti (sciroppo di maltitolo, sucralosio), gelificante (pectina dalla frutta), correttore di acidità (acido citrico), conservante (sorbato di potassio), antiossidante (acido L-ascorbico) e stabilizzante (cloruro di calcio)."
+        },
+        {
+          "lang": "it",
+          "text": "Pesca, acqua, edulcoranti (sciroppo di maltitolo, sucralosio), gelificante (pectina dalla frutta), correttore di acidità (acido citrico), conservante (sorbato di potassio), antiossidante (acido L-ascorbico) e stabilizzante (cloruro di calcio)."
+        },
+        {
+          "lang": "it",
+          "text": "Pesca, acqua, edulcoranti (sciroppo di maltitolo, sucralosio), gelificante (pectina dalla frutta), correttore di acidità (acido citrico), conservante (sorbato di potassio), antiossidante (acido L-ascorbico) e stabilizzante (cloruro di calcio)."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:fruit-based-foods-and-beverages",
+        "en:fruits-and-vegetables-based-foods",
+        "en:spreads",
+        "en:fruit-based-foods",
+        "en:plant-based-spreads",
+        "en:sweet-spreads",
+        "en:fruit-and-vegetable-preserves",
+        "en:fruit-preserves",
+        "en:jams",
+        "en:fruit-jams",
+        "en:low-sugar-fruit-jam",
+        "en:peach-jams"
+      ],
+      "countries_tags": [
+        "en:italy"
+      ],
+      "last_modified_t": 1796291743
+    },
+    {
+      "code": "8001505002089",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Fior di frutta fragole e fragoline"
+        },
+        {
+          "lang": "it",
+          "text": "Fior di frutta fragole e fragoline"
+        }
+      ],
+      "brands": "Rigoni di Asiago",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 0.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 649.7999877929688,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 36.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 0.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.07000000029802322,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 155.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "fragole* 58,2% Succo di mela concentrato, fragoline di bosco* 1,8%, gelificante: pectina, *Biologico, Senza glutine,"
+        },
+        {
+          "lang": "it",
+          "text": "fragole* 58,2% Succo di mela concentrato, fragoline di bosco* 1,8%, gelificante: pectina, *Biologico, Senza glutine,"
+        },
+        {
+          "lang": "it",
+          "text": "fragole* 58,2% Succo di mela concentrato, fragoline di bosco* 1,8%, gelificante: pectina, *Biologico, Senza glutine,"
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:fruit-based-foods-and-beverages",
+        "en:fruits-and-vegetables-based-foods",
+        "en:spreads",
+        "en:fruit-based-foods",
+        "en:plant-based-spreads",
+        "en:sweet-spreads",
+        "en:fruit-and-vegetable-preserves",
+        "en:fruit-preserves",
+        "en:jams",
+        "en:fruit-jams",
+        "en:berry-jams",
+        "en:strawberry-jams"
+      ],
+      "countries_tags": [
+        "en:italy"
+      ],
+      "last_modified_t": 1787232766
+    },
+    {
+      "code": "8003170100879",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Pistaziencreme"
+        },
+        {
+          "lang": "it",
+          "text": "Crema Al Pistacchio"
+        }
+      ],
+      "brands": "Sapori Idee Conad",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 628.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 13.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 27.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2591.199951171875,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 7.500000356230885e-05,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 50.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": [],
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:cremes-de-pistaches"
+      ],
+      "countries_tags": [
+        "en:germany",
+        "en:italy"
+      ],
+      "last_modified_t": 1793196192
+    },
+    {
+      "code": "8006040660152",
+      "product_name": [],
+      "brands": "Santa Rosa",
+      "nutriscore_grade": "b",
+      "nutriments": [
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 233.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.009999999776482582,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 0.30000001192092896,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 55.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 8.5,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 0.699999988079071,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": [],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:fruit-based-foods-and-beverages",
+        "en:fruits-and-vegetables-based-foods",
+        "en:spreads",
+        "en:fruit-based-foods",
+        "en:plant-based-spreads",
+        "en:sweet-spreads",
+        "en:fruit-and-vegetable-preserves",
+        "en:fruit-preserves",
+        "en:jams",
+        "en:fruit-jams",
+        "en:citrus-jams",
+        "en:marmalades"
+      ],
+      "countries_tags": [
+        "en:italy"
+      ],
+      "last_modified_t": 1774921014
+    },
+    {
+      "code": "8000500131329",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "NUTELLA HAZELNUT SPREAD PAIL"
+        },
+        {
+          "lang": "it",
+          "text": "Nutella"
+        }
+      ],
+      "brands": "Nutella, Ferrero",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.10700000077486038,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 539.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2252.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 56.29999923706055,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 30.899999618530273,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 6.300000190734863,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Ferrero S.p.A P.le P. Ferrero 1 - 12051 Alba (CN) Italia, stabilimento Alba Non conservare in frigorifero - Tenere lontano da fonti di calore/ Da consumarsi preferibilmente entrO il: vedi parte bassa dell'eichera Distribué en France par Ferrero France Commerciale - CS 90058 - 76136 Mont Saint Aignan Cedex Distibué en Belgique par/ Verdeeld in België door Ferrero S.A./N.V. - Chaussée de la Hulpe / Terhulpsesteenweg, 187 - 1170 Bruxelles/Brusel Gedistribueerd in Nederland door Ferrero B.V. - Westbroek 58 - 4822 ZW Breda A conserver au sec et à l'abri de la chaleur - Ne pas mettre au froid/Droog en uit de warmte bewaren A consommer de préférence avant le : voir l'étiquette ci-dessous/Ten minste houdbaar tot: zie het onderstaande label. Ferrero 60624 Frankfurt am Main. FERRERO Osterreich, Sterzinger Str. 1, 6020 Innsbruck. / Ferrero (Schweiz) AG, 6300 Zug. Hergestellt in ltalien. Optimale Aufbewahrung zwischen 18°C und 24°C./ Mindestens haltbar bis: siehe Etikett unten FERRERO INTERNATIONAL S.A. GREECE MON. ENE: APTEMIAO1 3 T.K.15125, MAPOYEI, THA.2122223784, EMADA. ΔΙΑΝΟΜΕΙΣ ΓΙΑ ΤΗΝ ΚΥΠΡΟ: ΚΥΠΡΟΦΑΡM ΛΤΔ ΤΗΛ.22434699 ΛΕΥΚΩΣΙΑ Conservar en lugar fresco y seco / Conservar em lugar fresco e seco"
+        },
+        {
+          "lang": "it",
+          "text": "Zucchero, olio di palma, <span class=\"allergen\">NOCCIOLE</span> (13%), <span class=\"allergen\">LATTE</span> </span>scremato in polvere (8,7%), cacao magro (7,4%), emulsionanti: lecitine (<span class=\"allergen\">SOIA</span>), vanillina"
+        },
+        {
+          "lang": "it",
+          "text": "Zucchero, olio di palma, NOCCIOLE (13%), LATTE scremato in polvere (8,7%), cacao magro (7,4%), emulsionanti: lecitine (SOIA), vanillina"
+        }
+      ],
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:pates-a-tartiner",
+        "en:chocolate-spreads",
+        "en:hazelnut-spreads",
+        "en:cocoa-and-hazelnuts-spreads"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:morocco",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1790073203
+    },
+    {
+      "code": "4056489098898",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Marmellata di &quot;Limone di Siracusa I.G.P.&quot;"
+        },
+        {
+          "lang": "it",
+          "text": "Marmellata di &quot;Limone di Siracusa I.G.P.&quot;"
+        }
+      ],
+      "brands": "Italiamo, Lidl",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 0.10000000149011612,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 0.30000001192092896,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 996.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 56.400001525878906,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 234.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.03999999910593033,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "50,8% Limone di Siracusa I.G.P. con scorze, zucchero, gelificante: pectina da frutta: acidificante: acido citricó. SENZA GLUTINE. Frutta utilizzata: 55 g per 100 g. Zuccheri totali: 60 g per 100 g. Dopo l'apertura conservare in frigorifero oncumarsi"
+        },
+        {
+          "lang": "it",
+          "text": "50,8% Limone di Siracusa I.G.P. con scorze, zucchero, gelificante: pectina da frutta: acidificante: acido citricó. SENZA GLUTINE. Frutta utilizzata: 55 g per 100 g. Zuccheri totali: 60 g per 100 g. Dopo l'apertura conservare in frigorifero oncumarsi"
+        },
+        {
+          "lang": "it",
+          "text": "50,8% Limone di Siracusa I.G.P. con scorze, zucchero, gelificante: pectina da frutta: acidificante: acido citricó. SENZA GLUTINE. Frutta utilizzata: 55 g per 100 g. Zuccheri totali: 60 g per 100 g. Dopo l'apertura conservare in frigorifero oncumarsi"
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:fruit-based-foods-and-beverages",
+        "en:fruits-and-vegetables-based-foods",
+        "en:spreads",
+        "en:fruit-based-foods",
+        "en:plant-based-spreads",
+        "en:sweet-spreads",
+        "en:fruit-and-vegetable-preserves",
+        "en:fruit-preserves",
+        "en:jams",
+        "en:fruit-jams",
+        "en:tropical-fruit-jams"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy"
+      ],
+      "last_modified_t": 1773476207
+    }
+  ]
+}

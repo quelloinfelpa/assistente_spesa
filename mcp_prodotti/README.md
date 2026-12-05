@@ -5,7 +5,7 @@ Server MCP con gli strumenti `cerca_prodotto`, `verifica_allergeni` e `confronta
 - Formato di parametri, risultati ed errori: [`docs/contratti/prodotti.md`](../docs/contratti/prodotti.md) (decisione [0009](../docs/decisioni/0009-formato-strumenti-prodotti.md)).
 - Stack: Python 3.14, SDK ufficiale `mcp`, uv, pytest (decisione [0010](../docs/decisioni/0010-stack-agente-e-mcp-prodotti.md)).
 
-> **Stato:** strumenti definitivi, che leggono il catalogo locale `data/catalogo.json`. Il catalogo non è ancora stato acquisito: finché manca, ogni strumento risponde `errore_interno` ("catalogo prodotti non disponibile"). Per provare il server in locale si può puntare `MCP_PRODOTTI_CATALOGO` al catalogo finto dei test: `MCP_PRODOTTI_CATALOGO=tests/dati/catalogo_finto.json uv run mcp-prodotti`.
+> **Stato:** strumenti definitivi sul catalogo locale `data/catalogo.json`: **80 prodotti** reali di Open Food Facts, 20 per categoria (biscotti, cereali da colazione, snack salati, creme spalmabili), acquisiti il 5/12/2026 dall'export Parquet (vedi "Dati"). Il catalogo è versionato ed è copiato nell'immagine Docker. Se manca o non è valido, ogni strumento risponde `errore_interno` ("catalogo prodotti non disponibile"). Per provare il server con il catalogo finto dei test: `MCP_PRODOTTI_CATALOGO=tests/dati/catalogo_finto.json uv run mcp-prodotti`.
 
 ## Regole applicate dal codice
 
@@ -69,20 +69,30 @@ curl -s -X POST http://localhost:8001/mcp \
 | `src/mcp_prodotti/regole.py` | dal prodotto grezzo di Open Food Facts al prodotto del contratto: nome, marca, Nutri-Score, plausibilità dei valori |
 | `src/mcp_prodotti/allergeni.py` | tabella dei 14 allergeni con i sinonimi e regola dell'esito |
 | `src/mcp_prodotti/risposte.py` | struttura comune `esito` / `dati` / `errore` e avviso sull'etichetta |
-| `scripts/acquisisci_catalogo.py` | acquisizione una tantum del catalogo da Open Food Facts (`scarica` / `costruisci`), fuori dal pacchetto del server |
-| `tests/` | strumenti sul catalogo finto `tests/dati/catalogo_finto.json`, un prodotto per ogni caso (`test_strumenti.py`), tabella degli allergeni (`test_allergeni.py`), server visto da un client MCP e catalogo mancante (`test_server.py`), script di acquisizione con una finta Open Food Facts (`test_acquisizione.py`) |
+| `scripts/acquisisci_catalogo.py` | acquisizione una tantum del catalogo dall'export Parquet di Open Food Facts (`scarica` / `costruisci`), fuori dal pacchetto del server |
+| `tests/` | strumenti sul catalogo finto `tests/dati/catalogo_finto.json`, un prodotto per ogni caso (`test_strumenti.py`), tabella degli allergeni (`test_allergeni.py`), server visto da un client MCP e catalogo mancante (`test_server.py`), script di acquisizione su un piccolo Parquet finto, senza rete (`test_acquisizione.py`) |
 
 ## Dati
 
 I prodotti provengono da [Open Food Facts](https://world.openfoodfacts.org), base di dati aperta compilata da volontari. I dati sono rilasciati con licenza [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/) e i contenuti dei singoli prodotti con [Database Contents License (DbCL) 1.0](https://opendatacommons.org/licenses/dbcl/1-0/): © contributori di Open Food Facts. Il catalogo derivato (`data/catalogo.json`) resta sotto la stessa licenza e ne riporta l'attribuzione nel campo `meta`. I prodotti del catalogo finto dei test sono inventati.
 
-Il catalogo si acquisisce **una sola volta** (decisione 0004; formato, categorie e limiti in [`docs/mcp_prodotti/decisione-catalogo.md`](../docs/mcp_prodotti/decisione-catalogo.md)) e si versiona insieme alle risposte grezze, così nessuno deve rifarlo:
+### Fonte: l'export Parquet di Open Food Facts
+
+Dal 2/12/2026 Open Food Facts risponde 503 a tutte le ricerche degli utenti anonimi, quindi il catalogo non viene dall'API ma dall'**export ufficiale in Parquet** pubblicato da Open Food Facts su Hugging Face ([`openfoodfacts/product-database`](https://huggingface.co/datasets/openfoodfacts/product-database), file `food.parquet`, 7,2 GB, 4,8 milioni di prodotti, aggiornato ogni giorno). Lo script lo legge con [DuckDB](https://duckdb.org) via HTTP **senza scaricarlo**: chiede solo le colonne e i blocchi che servono. Nessuna richiesta all'API di Open Food Facts. Decisioni: [`decisione-catalogo.md`](../docs/mcp_prodotti/decisione-catalogo.md) (formato, categorie, contenuto) e [`decisione-catalogo-parquet.md`](../docs/mcp_prodotti/decisione-catalogo-parquet.md) (acquisizione dal Parquet, con l'esito delle prove).
+
+### Comandi
+
+Il catalogo si acquisisce **una sola volta** (decisione 0004) e si versiona insieme ai dati grezzi, così nessuno deve rifarlo. DuckDB serve solo allo script e ai test: sta nel gruppo `dev` di `pyproject.toml` (installato da `uv sync`, assente dall'immagine).
 
 ```bash
-uv run python scripts/acquisisci_catalogo.py scarica      # RETE: al massimo 8 ricerche, una ogni 7 s (circa 1 minuto)
+uv run python scripts/acquisisci_catalogo.py scarica      # RETE (Hugging Face): circa 260 MiB, meno di 10 minuti
 uv run python scripts/acquisisci_catalogo.py costruisci   # senza rete: data/grezzi/ -> data/catalogo.json
 ```
 
-- **`scarica` non va rilanciato** se `data/grezzi/` è già completa: l'aula condivide lo stesso indirizzo IP e Open Food Facts blocca chi supera 10 ricerche al minuto. Si esegue solo con il consenso del responsabile e mai durante le prove degli altri gruppi. User-Agent `AssistenteSpesa/0.1 (progetto didattico)`; su 429, 5xx o errori di rete attende 60 s e ritenta al massimo due volte, poi si ferma. Rilanciato, riprende saltando le pagine già salvate.
-- **`costruisci`** è deterministico: per ogni categoria tiene i primi 20 prodotti con codice e nome in ordine di popolarità, scarta i doppioni e conserva i campi grezzi di Open Food Facts senza completarli né correggerli. Si riesegue quando si vuole.
-- Entrambi accettano `--dati <cartella>` (predefinita `data/`). I test dello script usano una finta Open Food Facts e un orologio finto: nessuna rete e nessuna attesa reale.
+- **`scarica`** fissa la versione del dataset (commit salvato in `data/grezzi/acquisizione.json`), poi legge in due passi: le colonne di selezione di tutto il file per scegliere i 30 candidati più popolari per categoria tra i prodotti venduti in Italia (`grezzi/candidati.json`), e le righe dei soli candidati (`grezzi/<categoria>.json`, nella forma del Parquet). Rilanciato, riprende con lo stesso commit saltando i file già salvati; su un errore di rete attende 60 s e ritenta al massimo due volte. Si esegue solo con il consenso del responsabile e **non va rilanciato** se `data/grezzi/` è completa.
+- **Impostazioni di DuckDB** (in `IMPOSTAZIONI_DUCKDB`): con i valori predefiniti DuckDB unisce e allarga le letture remote e scarica molto più delle colonne chieste (prova del 5/12 su `beauty.parquet`: oltre 50 MiB per 1,5 MiB di colonne). Per questo sono disattivati il prefetching e la cache dei file remoti, ed è attiva la cache dei metadati: i soli metadati di `food.parquet` sono 103 MiB e con una connessione per tutta l'esecuzione si scaricano una volta.
+- **Passo 2 per posizione, non per codice:** il file non risulta ordinato per codice, quindi un filtro `code IN (...)` non permette a DuckDB di saltare blocchi e lo costringe a leggere tutte le colonne di tutto il file (prova del 5/12, interrotta). Il passo 1 salva perciò la posizione di ogni candidato (`file_row_number`) e il passo 2 legge solo quelle righe: DuckDB salta i blocchi che non le contengono.
+- **`costruisci`** è deterministico: riporta le righe nella forma dell'API (nome `main` → `product_name`, `it` → `product_name_it`; per i nutrienti il valore `100g`, già normalizzato da Open Food Facts), tiene per ogni categoria i primi 20 prodotti con codice e nome in ordine di popolarità, scarta i doppioni e non completa né corregge nulla. Si riesegue quando si vuole.
+- **Costo misurato** (5/12, log HTTP di DuckDB): passo 1 in 345 s, 209,5 MiB (103 di metadati + circa 107 di colonne), memoria massima 1,2 GB; ripresa con il passo 2 in circa 160 s, 183,7 MiB (103 di metadati, poi posizioni dei candidati dalla colonna `code` e righe dei 120 candidati), memoria massima 1,1 GB. Nessun errore HTTP. Un `scarica` da zero, con il passo 1 che salva già le posizioni, dovrebbe quindi costare circa 260 MiB (stima: le posizioni non vanno cercate a parte).
+- **Riproducibilità:** `data/grezzi/` e `data/catalogo.json` sono versionati; `costruisci` rigenera lo stesso catalogo senza rete, e `scarica` rilanciato da zero con il commit salvato rilegge gli stessi dati.
+- Entrambi accettano `--dati <cartella>` (predefinita `data/`). I test dello script usano un piccolo Parquet finto scritto in locale con DuckDB, un server HTTP locale e un orologio finto: nessuna rete e nessuna attesa reale.

@@ -1,0 +1,3657 @@
+{
+  "meta": {
+    "fonte": "Open Food Facts (https://world.openfoodfacts.org)",
+    "licenza": "Open Database License (ODbL) 1.0; contenuti dei singoli prodotti sotto Database Contents License (DbCL) 1.0",
+    "attribuzione": "Dati dei contributori di Open Food Facts, inseriti da volontari",
+    "data_acquisizione": "2026-12-04T11:50:28.453291+00:00",
+    "user_agent": "AssistenteSpesa/0.1 (progetto didattico)",
+    "sorgente": {
+      "dataset": "openfoodfacts/product-database",
+      "commit": "30a64a12701e4fe5567d256d6d5343e41ad34449",
+      "file": "food.parquet",
+      "url": "https://huggingface.co/datasets/openfoodfacts/product-database/resolve/30a64a12701e4fe5567d256d6d5343e41ad34449/food.parquet"
+    },
+    "parametri_selezione": {
+      "paese": "en:italy",
+      "ordine": "popularity_key decrescente, poi code crescente",
+      "candidati_per_categoria": 30,
+      "prodotti_per_categoria": 20
+    },
+    "prodotti_per_categoria": {
+      "biscotti": 20,
+      "cereali_colazione": 20,
+      "snack_salati": 20,
+      "creme_spalmabili": 20
+    },
+    "totale": 80
+  },
+  "prodotti": [
+    {
+      "categoria": "biscotti",
+      "code": "7622300336738",
+      "product_name": "OREO ORIGINAL",
+      "product_name_it": "Oreo Original",
+      "brands": "OREO",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "salt_100g": 0.76,
+        "sugars_100g": 35.0,
+        "proteins_100g": 5.6,
+        "energy-kj_100g": 1960.4,
+        "energy-kcal_100g": 472.0,
+        "fat_100g": 19.0
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:milk"
+      ],
+      "ingredients_text": "Farine de BLÉ, sucre, huiles végétales (palme, palmiste), cacao maigre en poudre 4,6 %, amidon de BLÉ, sirop de glucose-fructose, poudre à lever (carbonate acide de potassium, carbonate acide d'ammonium, carbonate acide de sodium), sel, émulsifiants (lécithine de SOJA, lécithine de tournesol), arôme (vanille),",
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:biscuits-cookies-shelf-stable"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:finland",
+        "en:france",
+        "en:germany",
+        "en:greece",
+        "en:italy",
+        "en:netherlands",
+        "en:sweden",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1795600803
+    },
+    {
+      "categoria": "biscotti",
+      "code": "7622210100917",
+      "product_name": "Milka galette choco",
+      "brands": "Mondelez Schweiz GmbH",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "sugars_100g": 35.0,
+        "proteins_100g": 5.7,
+        "energy-kcal_100g": 504.0,
+        "fat_100g": 24.0,
+        "energy-kj_100g": 2111.0,
+        "salt_100g": 0.6
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:soybeans"
+      ],
+      "traces_tags": [],
+      "ingredients_text": "Farine de BLE 42 %, sucre, huile de palme, chocolat au LAIT du pays alpin 6% (sucre, beurre de cacao, LAIT écrémé en poudre, pâte de cacao, lactoserum en poudre (de LAIT), BEURRE pâtissier, émulsifiant (lécithines de SOJA), arome), cacao maigre en poudre 3,2 %, lactosérum en poudre (de LAIT), sirop de glucose, sel, LAIT entier en poudre, poudres à lever (carbonates d'ammonium, carbonates de sodium), arome (contient LAIT), émulsifiants (lécithines de SOJA, lécithines de tournesol)",
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:cakes",
+        "en:chocolate-biscuits",
+        "en:filled-biscuits"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:morocco",
+        "en:spain"
+      ],
+      "last_modified_t": 1794920197
+    },
+    {
+      "categoria": "biscotti",
+      "code": "8076809573252",
+      "product_name": "Baiocchi nocciola & cacao",
+      "product_name_it": "Baiocchi",
+      "brands": "Barilla, Mulino Bianco",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "energy-kj_100g": 2130.0,
+        "sugars_100g": 23.0,
+        "proteins_100g": 8.0,
+        "fat_100g": 26.0,
+        "salt_100g": 0.6,
+        "energy-kcal_100g": 509.0
+      },
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten",
+        "en:milk",
+        "en:nuts"
+      ],
+      "traces_tags": [
+        "en:mustard",
+        "en:nuts",
+        "en:peanuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": "Biscuit: Farine de BLÉ 51,6%*, sucre, huile de tournesol, OEUFS, LAIT en poudre écrémé, LAIT entier pasteurisé, sel, poudres à lever (carbonate acide de sodium, tartrate monopotassique, carbonate acide d'ammonium), amidon de BLÉ, arôme. Fourrage aux NOISETTES et au cacao 28%*: sucre, graisses et huiles végétales (palme, karité, tournesol), NOISETTES 7,1%*, cacao 2,6%*, LAIT en poudre écrémé, amidon de BLÉ, arôme. *% exprimés sur le produit fini. Peut contenir des traces d'autres FRUITS A COQUE, MOUTARDE et SOJA.",
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:filled-biscuits",
+        "en:sandwich-biscuits",
+        "en:biscuits-cookies-shelf-stable"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:romania",
+        "en:spain",
+        "en:switzerland",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1796242014
+    },
+    {
+      "categoria": "biscotti",
+      "code": "8013355999143",
+      "product_name": "Gocciole classiche pav 500 gr",
+      "product_name_it": "Gocciole chocolate",
+      "brands": "Pavesi",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "salt_100g": 0.53,
+        "proteins_100g": 6.5,
+        "energy-kj_100g": 2045.0,
+        "energy-kcal_100g": 488.0,
+        "sugars_100g": 22.0,
+        "fat_100g": 22.0
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:eggs",
+        "en:mustard",
+        "en:nuts",
+        "en:sesame-seeds"
+      ],
+      "ingredients_text": "Farine de BLÉ, sucre, chocolat 14,6%* (sucre, pâte de cacao, beurre de cacao, cacao maigre, émulsifiant : lécithine de SOJA), huile de tournesol, BEURRE, sirop de glucose, amidon de BLÉ, poudres à lever (carbonate acide de sodium, carbonate acide d'ammonium), sel, arôme vanilline. *% exprimé sur le produit fini. Peut contenir des traces de FRUITS À COQUE, MOUTARDE, SÉSAME et OEUFS.",
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:chocolate-biscuits",
+        "en:biscuits-cookies-shelf-stable"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1796220352
+    },
+    {
+      "categoria": "biscotti",
+      "code": "8076809517706",
+      "product_name": "BAIOCCHI NOCCIOLA &CACAO SNACK 336g",
+      "brands": "Mulino Bianco",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "sugars_100g": 23.0,
+        "energy-kj_100g": 2130.0,
+        "fat_100g": 26.0,
+        "proteins_100g": 8.0,
+        "energy-kcal_100g": 509.0,
+        "salt_100g": 0.6
+      },
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten",
+        "en:milk",
+        "en:nuts"
+      ],
+      "traces_tags": [
+        "en:mustard",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": "Biscuit: Farine de BLÉ 51,6%*, sucre, huile de tournesol, OEUFS, LAIT en poudre écrémé, LAIT entier pasteurisé, sel, poudres à lever (carbonate acide de sodium, tartrate monopotassique, carbonate acide d'ammonium), amidon de BLÉ, arôme. Fourrage aux NOISETTES et au cacao 28%*: sucre, graisses et huiles végétales (palme, karité, tournesol), NOISETTES 7,1%*, cacao 2,6%*, LAIT en poudre écrémé, amidon de BLÉ, arôme. *% exprimé sur le produit fini. Peut contenir des traces d'autres FRUITS A COQUE, MOUTARDE et SOJA.",
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:chocolate-biscuits",
+        "en:filled-biscuits",
+        "en:biscuits-cookies-shelf-stable"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy"
+      ],
+      "last_modified_t": 1796242023
+    },
+    {
+      "categoria": "biscotti",
+      "code": "8000500269169",
+      "product_name": "Biscuits Fourrés KINDER Cards Lait et Cacao 2x5 - 128g",
+      "product_name_it": "Kinder Cards Confezione da 5",
+      "brands": "Kinder",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "salt_100g": 0.445,
+        "proteins_100g": 11.5,
+        "sugars_100g": 42.9,
+        "energy-kcal_100g": 510.0,
+        "fat_100g": 26.3,
+        "energy-kj_100g": 2135.0
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:nuts"
+      ],
+      "ingredients_text": "LAIT écrémé en poudre 28%, sucre, huile de palme, farine de FROMENT 15,5%, cacao maigre en poudre 4%, émulsifiants: lécithines [SOJA]; sel, poudre à lever: carbonate acide de sodium; vanilline.",
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:cocoa-and-its-products",
+        "en:biscuits",
+        "en:chocolates",
+        "en:biscuits-cookies-shelf-stable",
+        "nl:Koeken/Chocolade/Snoep"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:bulgaria",
+        "en:france",
+        "en:germany",
+        "en:greece",
+        "en:italy",
+        "en:netherlands",
+        "en:portugal",
+        "en:romania"
+      ],
+      "last_modified_t": 1796156291
+    },
+    {
+      "categoria": "biscotti",
+      "code": "8000500391228",
+      "product_name": "Kinder Kinderini",
+      "product_name_it": "Kinder Kinderini",
+      "brands": "Kinder",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "salt_100g": 0.34,
+        "sugars_100g": 28.8,
+        "proteins_100g": 6.0,
+        "energy-kj_100g": 2107.3,
+        "energy-kcal_100g": 504.0,
+        "fat_100g": 23.0
+      },
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten",
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:mustard"
+      ],
+      "ingredients_text": "Farine de BLE 44%, sucre, BEURRE concentré, graisses végétales (palme, karité), amidon de BLE, LAIT écrémé en poudre 2%, cacao maigre en poudre 1,3%, CREME en poudre 0,7%, LACTOSERUM en poudre, beurre de cacao, NOISETTES, sel, poudres à lever : carbonate acide d'ammonium, carbonate acide de sodium; émulsifiants: lecithines [SOJA], vanilline, pâte de cacao, blanc d'ŒUFS en poudre, Peut contenir MOUTARDE.",
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:pastries"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:bulgaria",
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:romania",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1795625798
+    },
+    {
+      "categoria": "biscotti",
+      "code": "8000500310397",
+      "product_name": "Nutella biscuits",
+      "product_name_it": "Nutella - Biscuits",
+      "brands": "Nutella, Ferrero, Nutella biscuits",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "energy-kj_100g": 2158.0,
+        "fat_100g": 24.8,
+        "salt_100g": 0.559,
+        "proteins_100g": 7.9,
+        "energy-kcal_100g": 515.0,
+        "sugars_100g": 35.8
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:nuts",
+        "en:soybeans",
+        "en:Fruits à coque",
+        "en:Lait"
+      ],
+      "traces_tags": [
+        "en:mustard"
+      ],
+      "ingredients_text": "hazelnut spread with cocoa 40% (sugar, palm oil, hazelnuts (13%), skimmed milk powder (8,7%), fat - reduced cocoa (7,4%), emulsifier: lecithins (soya), vanillin), wheat flour (32,5%), vegetable fats (palm, palm kernel, cane sugar (8,5%), lactose (milk), wheat bran, milk powder, honey, raising agents (disodium diphosphate, sodium bicarbonate, ammonium bicarbonate), malted barley flour, fat-reduced cocoa, salt, barley - malze malt extract,  wheat starch, emulsifier: lecithins (soya), vanillin.",
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:biscuits-cookies-shelf-stable",
+        "en:Koek",
+        "en:Koekjes met chocolade",
+        "en:chocolade",
+        "en:snoep"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:greece",
+        "en:italy",
+        "en:morocco",
+        "en:netherlands",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1795110081
+    },
+    {
+      "categoria": "biscotti",
+      "code": "8000500227848",
+      "product_name": "Biscuits NUTELLA B-ready Noisettes et Cacao x6 - 132g",
+      "product_name_it": "B-ready",
+      "brands": "Nutella, Nutella b-ready",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "proteins_100g": 7.2,
+        "fat_100g": 27.0,
+        "energy-kcal_100g": 521.0,
+        "salt_100g": 0.559,
+        "sugars_100g": 47.1,
+        "energy-kj_100g": 2177.0
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [],
+      "ingredients_text": "Pâte à tartiner aux NOISETTES et au cacao 81,5% (sucre, huile de palme, NOISETTES 13%**, LAIT écrémé en poudre 8,7%**, cacao maigre 7,4%**, émulsifiants: lécithines [SOJA]; vanilline), farine de FROMENT 16%, levure de bière, extrait de malt d'ORGE, sel, LAIT écrémé en poudre, émulsifiants : lécithines [SOJA]; protéines de FROMENT, protéines de LAIT. **Correspond à 10,6% de noisettes, 7% de lait écrémé en poudre et 6% de cacao maigre dans le produit fini.",
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:cocoa-and-its-products",
+        "en:confectioneries",
+        "en:biscuits",
+        "en:chocolate-candies",
+        "fr:Chocolade",
+        "fr:Koek",
+        "fr:Koekjes met chocolade",
+        "fr:Snoep"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:morocco",
+        "en:netherlands",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1796050612
+    },
+    {
+      "categoria": "biscotti",
+      "code": "8000500267103",
+      "product_name": "Kinder délice 10x",
+      "product_name_it": "Kinder délice",
+      "brands": "Kinder",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "salt_100g": 0.262,
+        "proteins_100g": 5.5,
+        "energy-kcal_100g": 455.0,
+        "fat_100g": 22.6,
+        "sugars_100g": 41.0,
+        "energy-kj_100g": 1901.0
+      },
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten",
+        "en:milk",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:mustard"
+      ],
+      "ingredients_text": "sugar, vegetable fats (palm, shea, sal), glucose-fructose syrup, humectant: glycerol, rehydrated milk powder 7%, wheat flour 6,5%, skimmed milk powder 5%, dextrose, lean cocoa 3%, cocoa 3%, egg 2,5%, whey powder, concentrated pear juice, wheat starch, milk powder 0,5%, emulsifiers (lecithins [soy], mono and diglycerides of fatty acids), baking powders (ammonium carbonate, sodium acid carbonate), lemon juice concentrate, flavourings, cocoa butter, salt, cocoa paste, concentrated butter",
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:biscuits-cookies-shelf-stable",
+        "nl:Koeken",
+        "nl:Koeken/Chocolade/Snoep"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:greece",
+        "en:italy",
+        "en:morocco"
+      ],
+      "last_modified_t": 1795941239
+    },
+    {
+      "categoria": "biscotti",
+      "code": "8076809581318",
+      "product_name": "Baiocchi pistacchio mb 168g",
+      "product_name_it": "Baiocchi, Pistacchio",
+      "brands": "Barilla, Mulino Bianco",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "fat_100g": 25.0,
+        "proteins_100g": 9.0,
+        "energy-kj_100g": 2108.0,
+        "sugars_100g": 23.0,
+        "energy-kcal_100g": 5054.0,
+        "salt_100g": 0.7
+      },
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten",
+        "en:milk",
+        "en:nuts"
+      ],
+      "traces_tags": [
+        "en:mustard",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": "Biscuit : farine de BLÉ 51,6%*, sucre, huile de tournesol, OEUFS, LAIT écrémé en poudre, LAIT frais pasteurisé, sel, poudres à lever (carbonate acide de sodium, tartrate monopotassique, carbonate acide d'ammonium), amidon de BLÉ, arôme. Fourrage à la PISTACHE 28%* : sucre, graisse végétale (palme), PISTACHES 7,6%*, LAIT écrémé en poudre, amidon de BLÉ. *% exprimés sur le produit fini. Peut contenir des traces d'autres FRUITS À COQUE, MOUTARDE et SOJA.",
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:biscuits-cookies-shelf-stable"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:italy"
+      ],
+      "last_modified_t": 1796242034
+    },
+    {
+      "categoria": "biscotti",
+      "code": "8410376043686",
+      "product_name": "Classico integrale con fiocchi di avena Cuor di Cereale",
+      "product_name_it": "Classico integrale con fiocchi di avena Cuor di Cereale",
+      "brands": "GALLETAS GULLON S.A.",
+      "nutriscore_grade": "b",
+      "nutriments": {
+        "energy-kcal_100g": 446.0,
+        "sugars_100g": 1.0,
+        "fat_100g": 14.0,
+        "proteins_100g": 7.8,
+        "energy-kj_100g": 1873.0,
+        "salt_100g": 0.65
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:soybeans"
+      ],
+      "traces_tags": [],
+      "ingredients_text": "Corn flakes 16% (corn, salt, sugar, BARLEY malt syrup), OAT flakes 15%, sugar, puffed rice 13% (rice flour, WHEAT flour, salt), vegetable oil (high oleic sunflower oil) 13%, WHEAT flour 11%, WHEAT malt flakes 3%, polydextrose, WWE starch, malt syrup (BARLEY, WHEAT, carbonate, ammonium hydrogen carbonate), emulsifier (SOYA lecithin), salt, flavour, antioxidant (tocopherol-rich extract).",
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:Biscuits et gâteaux",
+        "en:Snacks sucrés"
+      ],
+      "countries_tags": [
+        "en:bulgaria",
+        "en:france",
+        "en:greece",
+        "en:hungary",
+        "en:italy",
+        "en:libya",
+        "en:morocco",
+        "en:poland",
+        "en:romania",
+        "en:spain",
+        "en:tunisia",
+        "en:ukraine",
+        "en:En"
+      ],
+      "last_modified_t": 1794920284
+    },
+    {
+      "categoria": "biscotti",
+      "code": "3245413922465",
+      "product_name": "Vitality pépites de chocolat",
+      "product_name_it": "Vitality* Gocce di cioccolato",
+      "brands": "Carrefour",
+      "nutriscore_grade": "d",
+      "nutriments": {
+        "proteins_100g": 9.9,
+        "salt_100g": 0.39,
+        "energy-kj_100g": 1909.0,
+        "sugars_100g": 19.0,
+        "fat_100g": 16.0,
+        "energy-kcal_100g": 455.0
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:lupin",
+        "en:milk",
+        "en:mustard",
+        "en:nuts",
+        "en:sesame-seeds",
+        "en:Fruits à coque",
+        "en:Graines de sésame",
+        "en:Lait",
+        "en:Moutarde"
+      ],
+      "ingredients_text": "Farine de blé 49%, sucre roux de canne, huile de colza, pépites de chocolat 9,8%, germes de blé 9,8%, farine de seigle, farine de maïs, farine d'orge, poudres à lever: carbonates de sodium et acide citrique, farine de riz, arômes naturels, farine d'avoine, émulsifiant : lécithines, magnésium, sel, lactosérum en poudre, extrait de malt d'orge, amidon de blé, vitamines [B6, thiamine (B1), riboflavine (B2), acide folique (B9)].",
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:chocolate-biscuits",
+        "en:oatmeal-biscuits"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:french-polynesia",
+        "en:italy",
+        "en:spain"
+      ],
+      "last_modified_t": 1795942107
+    },
+    {
+      "categoria": "biscotti",
+      "code": "8008698005491",
+      "product_name": "CHOCO CHIP COOKIES - Biscuits aux pépites de chocolat",
+      "product_name_it": "Choco Chip Cookies",
+      "brands": "Schär",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "salt_100g": 0.55,
+        "proteins_100g": 4.3,
+        "sugars_100g": 21.0,
+        "energy-kcal_100g": 523.0,
+        "fat_100g": 28.0,
+        "energy-kj_100g": 2185.5
+      },
+      "allergens_tags": [
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:eggs"
+      ],
+      "ingredients_text": "maize starch/starch, palm oil/oil, maize flour/flour, chocolate chips 12% (sugar/sugar, cocoa mass*/ cocoa mass*, cocoa butter*, emulsifier/emulsifier: sunflower lecithin, natural flavouring), sugar/sugar, maltodextrin, soy flour/flour, coconut flakes/coconut flakes, modified tapioca starch/starch, baking powder/leavening agent: ammonium bicarbonate/ammonium hydrogen carbonate, sodium bicarbonate/sodium hydrogen carbonate, salt, natural flavouring,",
+      "categories_tags": [
+        "en:snacks",
+        "en:specific-products",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:products-for-specific-diets",
+        "en:biscuits",
+        "en:products-without-gluten",
+        "en:chocolate-biscuits",
+        "en:drop-cookies",
+        "en:chocolate-chip-cookies",
+        "en:gluten-free-biscuits"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:morocco",
+        "en:netherlands",
+        "en:poland",
+        "en:portugal",
+        "en:spain",
+        "en:switzerland",
+        "en:world"
+      ],
+      "last_modified_t": 1796196625
+    },
+    {
+      "categoria": "biscotti",
+      "code": "8076809571487",
+      "product_name": "Buongrano",
+      "product_name_it": "Buongrano Integrale",
+      "brands": "Mulino Bianco",
+      "nutriscore_grade": "c",
+      "nutriments": {
+        "salt_100g": 0.56,
+        "proteins_100g": 9.2,
+        "energy-kj_100g": 1889.0,
+        "energy-kcal_100g": 418.18,
+        "sugars_100g": 21.0,
+        "fat_100g": 16.0
+      },
+      "allergens_tags": [
+        "en:milk"
+      ],
+      "traces_tags": [
+        "en:nuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": "Buongrano con 180% Farina Integrale Frollini integrali con zucchero di canna e farro integrale crescante Ingredienti: farha integrale di grano tenero 62,8%, olio di semi di girasole, zucchero, zucchero di canna 7,2% farro (grano) integrale croccante 5,8% [farina integrale di farro (grano) 5,3%, zucchero, estratto di malto d'orzo, sale), latte fresco pastorizzato, uova fresche, estratto di mato d'orzo, agenti lievitant carbonato acido di sodio, carbonato acido d'ammonio), aromi (latte), sale. *% espresse sul prodotto finito. Può contenere tracce di frutta a guscio, senape e sola Conservare in un luogo fresco ed asciutto.",
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:shortbread-cookies"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:romania",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1796222658
+    },
+    {
+      "categoria": "biscotti",
+      "code": "3017760363396",
+      "product_name": "Mikado - Melkchocolade",
+      "product_name_it": "Mikado - Cioccolato al latte",
+      "brands": "MIKADO",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "fat_100g": 19.0,
+        "salt_100g": 0.85,
+        "energy-kj_100g": 1995.3,
+        "proteins_100g": 7.7,
+        "energy-kcal_100g": 477.0,
+        "sugars_100g": 34.0
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:nuts"
+      ],
+      "ingredients_text": "_Tarwebloem_, suiker, cacaoboter, cacaomassa, magere _melkpoeder_, plantaardige vetten (palm, kokos), glucosestroop, _melkvet_, weipoeder (van _melk_), zout, emulgator (_sojalecithinen_), rijsmiddel (E503), gist, aroma.",
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:chocolate-biscuits",
+        "en:milk-chocolate-biscuits",
+        "en:Chocolade",
+        "en:Koek",
+        "en:Koekbites",
+        "en:Snoep"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:italy",
+        "en:netherlands",
+        "en:spain",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1796047306
+    },
+    {
+      "categoria": "biscotti",
+      "code": "8000500426449",
+      "product_name": "Crunchy Cookies",
+      "brands": "Kinder",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "salt_100g": 0.37,
+        "proteins_100g": 6.2,
+        "energy-kj_100g": 2209.6,
+        "energy-kcal_100g": 535.29,
+        "sugars_100g": 34.6,
+        "fat_100g": 29.9
+      },
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten",
+        "en:milk",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:gluten",
+        "en:mustard",
+        "en:nuts"
+      ],
+      "ingredients_text": "Sucre, farine de BLE 26%, graisses végétales (palme, karité), LAIT écrémé en poudre 8,5%, BEURRE concentré, amidon de BLE, pâte de cacao 2,5%, beurre de cacao 0,7%, CREME en poudre, ŒUFS en poudre, poudres à lever : carbonate acide d'ammonium, carbonate acide de sodium; émulsifiants: lécithines [SOJA]; sel, vanilline; farine de BLE maltée. Peut contenir ORGE, NOISETTES, NOIX DE PECAN, NOIX DE MACADAMIA, MOUTARDE.",
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:chocolate-biscuits",
+        "en:drop-cookies",
+        "en:chocolate-chip-cookies"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:italy"
+      ],
+      "last_modified_t": 1796144904
+    },
+    {
+      "categoria": "biscotti",
+      "code": "8000500359358",
+      "product_name": "Biscuits Nutella x3 biscuits fourrés - 41,4g",
+      "brands": "Ferrero Technical Services Srl, Nutella biscuits",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "proteins_100g": 7.9,
+        "fat_100g": 24.8,
+        "energy-kcal_100g": 515.0,
+        "energy-kj_100g": 2158.0,
+        "sugars_100g": 35.8,
+        "salt_100g": 0.559
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:mustard"
+      ],
+      "ingredients_text": "Pâte à tartiner aux NISETTES etau cacao 40% (sucre, huile de palme, NOISETTES 12 écrémé en poudre 8,7%, cacao maigre 7,4%, émulsifiants:lécithines (SOJAI:vanilline), farine de FROMENT 32,5%, graisses vegétales (palme, palmiste), sucre de can3%. LA LACTOSE, son de BLE, LAIT entier en poudre, extrait en poudre de malt d'ORGE et de maïs, miel, poudres a lever (diphospháte disodique, carbonate acide d'ammonium carbonate acide de sodium), cacao maigre, sel, amidon de FROMENT farine d'ORGE malté, émulsifiants:lecithines [SOJA]; vanilline.",
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:biscuits-cookies-shelf-stable",
+        "fr:Botanas",
+        "fr:Galletas",
+        "fr:Galletas de chocolate",
+        "fr:Galletas rellenas",
+        "fr:Galletas y pasteles",
+        "fr:Snacks dulces"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:morocco",
+        "en:romania",
+        "en:spain",
+        "en:thailand"
+      ],
+      "last_modified_t": 1795922738
+    },
+    {
+      "categoria": "biscotti",
+      "code": "3245413922403",
+      "product_name": "Vitality* Sésame",
+      "product_name_it": "Vitality* Sesamo",
+      "brands": "Carrefour, Carrefour Sensation",
+      "nutriscore_grade": "d",
+      "nutriments": {
+        "sugars_100g": 17.0,
+        "fat_100g": 21.0,
+        "energy-kcal_100g": 488.0,
+        "proteins_100g": 10.0,
+        "energy-kj_100g": 2046.0,
+        "salt_100g": 0.51
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:sesame-seeds",
+        "fr:Avoine",
+        "fr:avoine"
+      ],
+      "traces_tags": [
+        "en:lupin",
+        "en:mustard",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": "Farine de _blé_ 55,9%, sucre, huile de colza, _graines de sésame_ toastées 11,1%, germes de _blé_ 5,5%, farine de riz, farine d'_avoine_, poudres à lever : carbonates de sodium et acide citrique, arôme naturel, farine de _seigle_, sel, émulsifiant : lécithines, farine de maïs, magnésium, _lactosérum_ en poudre, extrait de malt d'_orge_, amidon de _blé_, vitamines [thiamine (B1), riboflavine (B2), B6, acide folique (B9)]. Peut contenir des traces de fruits à coque, de lupin, de moutarde et de soja.",
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "fr:Biscuits sésames"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:spain"
+      ],
+      "last_modified_t": 1795942140
+    },
+    {
+      "categoria": "biscotti",
+      "code": "8002190006147",
+      "product_name": "Gran saraceno",
+      "product_name_it": "Gran saraceno",
+      "brands": "Galbusera",
+      "nutriscore_grade": "d",
+      "nutriments": {
+        "sugars_100g": 25.0,
+        "proteins_100g": 7.6,
+        "fat_100g": 20.4,
+        "energy-kj_100g": 1995.0,
+        "salt_100g": 0.58,
+        "energy-kcal_100g": 476.0
+      },
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten",
+        "en:milk",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:mustard",
+        "en:nuts"
+      ],
+      "ingredients_text": "Farine e fiocchi di cereali 49% (grano tenero tipo 2 31%, grano tenero integrale macinato a pietra 11,5%, avena 6,5%), gocce di cioccolato extra fondente 12% (zucchero, pasta di cacao, burro di cacao, emulsionante (lecitina di soia), aromi naturali), olio di girasole alto oleico, zucchero di canna, zucchero, farina di grano saraceno 6%, burro, latte intero in polvere, latte intero fresco pastorizzato di Alta Qualità, uova fresche, fibra alimentare (inulina), melasso, agenti lievitanti (carbonato acido di sodio, carbonato acido di ammonio, tartrato monopotassico), emulsionante: lecitina, sale marino integrale, aromi. Può contenere: senape, nocciole, altra frutta a guscio.",
+      "categories_tags": [
+        "en:snacks",
+        "en:breakfasts",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:dry-biscuits",
+        "en:shortbread-cookies",
+        "en:breakfast-biscuit"
+      ],
+      "countries_tags": [
+        "en:italy"
+      ],
+      "last_modified_t": 1795029278
+    },
+    {
+      "categoria": "cereali_colazione",
+      "code": "3168930010265",
+      "product_name": "cruesly mélange de noix",
+      "brands": "Quaker, Cruesli",
+      "nutriscore_grade": "b",
+      "nutriments": {
+        "energy-kj_100g": 1913.0,
+        "proteins_100g": 8.5,
+        "salt_100g": 0.0,
+        "fat_100g": 19.0,
+        "energy-kcal_100g": 462.0,
+        "sugars_100g": 12.0
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:nuts",
+        "fr:avoine"
+      ],
+      "traces_tags": [
+        "en:milk",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": "_avoine_ complète (32%), _blé_ complet (18%), sirop de glucose, huile de tournesol, sucre, _amandes_ grillées (4,2%), _noisettes_ (4%), oligofructose, _noix de Pécan_ (1,5%), farine de _blé_, farine de riz, _noix du Brésil_ (1%), miel, arômes naturels, antioxydant (tocophérol).",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:mueslis",
+        "en:cereals-with-nuts",
+        "en:crunchy-cereal-clusters",
+        "en:cereal-clusters-with-nuts"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:french-polynesia",
+        "en:germany",
+        "en:guadeloupe",
+        "en:italy",
+        "en:luxembourg",
+        "en:martinique",
+        "en:netherlands",
+        "en:reunion",
+        "en:slovenia",
+        "en:spain",
+        "en:switzerland",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1794921346
+    },
+    {
+      "categoria": "cereali_colazione",
+      "code": "20003166",
+      "product_name": "FLOCONS D'AVOINE",
+      "product_name_it": "Fiocchi d'avena",
+      "brands": "Crownfield",
+      "nutriscore_grade": "a",
+      "nutriments": {
+        "fat_100g": 7.0,
+        "energy-kj_100g": 1566.0,
+        "sugars_100g": 0.7,
+        "salt_100g": 0.02,
+        "proteins_100g": 13.5,
+        "energy-kcal_100g": 372.0
+      },
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [
+        "en:gluten"
+      ],
+      "ingredients_text": "100% flocons d'avoine complets.",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:flakes",
+        "en:cereal-flakes",
+        "en:extruded-flakes",
+        "en:rolled-flakes",
+        "en:rolled-oats",
+        "en:flocons d'avoine",
+        "ro:Cereale"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:luxembourg",
+        "en:netherlands",
+        "en:spain",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1795762935
+    },
+    {
+      "categoria": "cereali_colazione",
+      "code": "5010477348678",
+      "product_name": "Special Muesli 30% fruits & noix",
+      "brands": "The Jordans & Ryvita Company Limited - A Division of ABF Grain Products Limited",
+      "nutriscore_grade": "a",
+      "nutriments": {
+        "fat_100g": 7.2,
+        "proteins_100g": 10.0,
+        "salt_100g": 0.03,
+        "energy-kcal_100g": 360.0,
+        "sugars_100g": 17.0,
+        "energy-kj_100g": 1523.0
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:nuts",
+        "fr:Avoine",
+        "fr:avoine"
+      ],
+      "traces_tags": [
+        "en:gluten",
+        "en:nuts"
+      ],
+      "ingredients_text": "Céréales complètes (59%) (flocons d'_avoine_, flocons de _blé_, flocons de _blé_ grillés), fruits secs (30%)  (raisins secs, raisins de sultane, abricots secs hachés, tranches de pommes séchées, éclats de noix de coco grillés, _noisettes_ hachées grillées, _amandes_ effilées), flocons d'_orge_, graines de tournesol.",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:cereals-with-fruits",
+        "en:mueslis",
+        "en:mueslis-with-fruits"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:french-polynesia",
+        "en:germany",
+        "en:italy",
+        "en:martinique",
+        "en:monaco",
+        "en:reunion",
+        "en:spain",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1791661836
+    },
+    {
+      "categoria": "cereali_colazione",
+      "code": "5900020043481",
+      "product_name": "Nestle fitness protein cocoa 0% added sugar",
+      "brands": "Nestlé",
+      "nutriscore_grade": "a",
+      "nutriments": {
+        "proteins_100g": 12.1,
+        "sugars_100g": 0.8,
+        "fat_100g": 5.1,
+        "energy-kcal_100g": 351.0,
+        "energy-kj_100g": 1477.0,
+        "salt_100g": 0.89
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "es:avena"
+      ],
+      "traces_tags": [
+        "en:milk",
+        "en:nuts"
+      ],
+      "ingredients_text": "Harina de _trigo_ integral 65%, jarabe de maltitol, harina de _avena_ integral 8.2%, cacao en polvo 6.2%, harina de quinoa integral 5%, _gluten_ de _trigo_, fructooligosacáridos, aceite de girasol, aromas naturales, sal, bicarbonato de sodio, lecitinas, extracto rico en tocoferoles",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:chocolate-cereals",
+        "en:extruded-cereals"
+      ],
+      "countries_tags": [
+        "en:austria",
+        "en:belgium",
+        "en:bulgaria",
+        "en:croatia",
+        "en:cyprus",
+        "en:czech-republic",
+        "en:germany",
+        "en:greece",
+        "en:hungary",
+        "en:italy",
+        "en:portugal",
+        "en:spain"
+      ],
+      "last_modified_t": 1795916743
+    },
+    {
+      "categoria": "cereali_colazione",
+      "code": "8010265640202",
+      "product_name": "Corn Flakes",
+      "product_name_it": "Corn Flakes",
+      "brands": "Kellogg Italia SpA",
+      "nutriscore_grade": "d",
+      "nutriments": {
+        "sugars_100g": 8.0,
+        "proteins_100g": 7.0,
+        "fat_100g": 0.9,
+        "energy-kcal_100g": 378.0,
+        "energy-kj_100g": 1604.3,
+        "salt_100g": 1.1
+      },
+      "allergens_tags": [],
+      "traces_tags": [
+        "en:gluten"
+      ],
+      "ingredients_text": "corn 98%, sugar, barley malt aroma, salt",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:flakes",
+        "en:cereal-flakes",
+        "en:extruded-cereals",
+        "en:extruded-flakes",
+        "en:corn-flakes"
+      ],
+      "countries_tags": [
+        "en:cyprus",
+        "en:france",
+        "en:greece",
+        "en:italy",
+        "en:portugal",
+        "en:spain"
+      ],
+      "last_modified_t": 1795029292
+    },
+    {
+      "categoria": "cereali_colazione",
+      "code": "3560071407711",
+      "product_name": "Croustillant tout chocolat",
+      "product_name_it": "Croccante Cioccolato",
+      "brands": "Carrefour, Carrefour BIO",
+      "nutriscore_grade": "d",
+      "nutriments": {
+        "proteins_100g": 9.4,
+        "fat_100g": 16.0,
+        "energy-kcal_100g": 447.0,
+        "salt_100g": 0.02,
+        "sugars_100g": 20.0,
+        "energy-kj_100g": 1873.0
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "fr:Avoine",
+        "fr:avoine"
+      ],
+      "traces_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": "Flocons d'_avoine_* complets 34.3%, flocons de _blé_* complets 17.1%, sucre de canne*, riz* complet 9.9%, chocolat noir* 9,5% (pâte de cacao*, sucre de canne*, beurre de cacao*), huile de tournesol*, noix de coco* râpée, cacao* maigre en poudre 2,4%.\r\n*biologique.\r\nPeut contenir des traces de lait, soja, fruits à coques et graines de sésame.",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:chocolate-cereals",
+        "en:mueslis",
+        "en:mueslis-with-chocolate",
+        "en:crunchy-cereal-clusters",
+        "en:cereal-clusters-with-chocolate"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:spain"
+      ],
+      "last_modified_t": 1796081153
+    },
+    {
+      "categoria": "cereali_colazione",
+      "code": "3560070792368",
+      "product_name": "Croustillant Nature",
+      "product_name_it": "Croccante Semplici",
+      "brands": "Carrefour BIO",
+      "nutriscore_grade": "c",
+      "nutriments": {
+        "salt_100g": 0.01,
+        "proteins_100g": 8.0,
+        "sugars_100g": 20.0,
+        "energy-kcal_100g": 447.0,
+        "fat_100g": 13.0,
+        "energy-kj_100g": 1880.0
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "fr:Avoine",
+        "fr:avoine"
+      ],
+      "traces_tags": [
+        "en:lupin",
+        "en:milk",
+        "en:mustard",
+        "en:nuts",
+        "en:peanuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": "Flocons d'_avoine_ complets* 53%, flocons d'_orge_ complets* 16%, sucre de canne*, huile de tournesol*, farine de _blé_* 6.9%, billettes de _blé_* 4,7%, miel*.\n*ingrédients issus de l'agriculture biologique.\nPeut contenir des traces de fruits à coque, de soja, de graines de sésame, de lait, d'arachides, de moutarde et de lupin.",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:flakes",
+        "en:mueslis",
+        "en:cereal-flakes",
+        "en:crunchy-mueslis",
+        "en:crunchy-cereal-clusters",
+        "en:crunchy-mueslis-without-fruits"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:italy",
+        "en:martinique",
+        "en:spain"
+      ],
+      "last_modified_t": 1796174794
+    },
+    {
+      "categoria": "cereali_colazione",
+      "code": "3560071407803",
+      "product_name": "Croustillant Chocolat",
+      "product_name_it": "Croccante Cioccolato",
+      "brands": "Carrefour, Carrefour BIO",
+      "nutriscore_grade": "c",
+      "nutriments": {
+        "fat_100g": 16.0,
+        "salt_100g": 0.0,
+        "energy-kj_100g": 1882.0,
+        "proteins_100g": 10.0,
+        "energy-kcal_100g": 449.0,
+        "sugars_100g": 15.0
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "fr:Avoine",
+        "fr:avoine"
+      ],
+      "traces_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": "Flocons d'_avoine_* complets 35,2%, flocons de _blé_* complets 17,1%, sucre de canne*, chocolat noir* 10% (pâte de cacao*, sucre de canne*, beurre de cacao*), riz* complet 9,8%, huile de tournesol*, farine de _blé_* 4.2%, graines de lin* 3,5%, noix de coco* râpée.\r\n*biologique.\r\nPeut contenir des traces de lait, de soja, de fruits à coque et de graines de sésame.",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:chocolate-cereals",
+        "en:crunchy-cereal-clusters",
+        "en:cereal-clusters-with-chocolate"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:spain"
+      ],
+      "last_modified_t": 1796079486
+    },
+    {
+      "categoria": "cereali_colazione",
+      "code": "5010477348630",
+      "product_name": "Muesli 36% fruits noix & graines",
+      "brands": "The Jordans & Ryvita Company Limited - A Division of ABF Grain Products Limited",
+      "nutriscore_grade": "c",
+      "nutriments": {
+        "proteins_100g": 9.3,
+        "energy-kj_100g": 1569.0,
+        "energy-kcal_100g": 373.0,
+        "sugars_100g": 18.9,
+        "salt_100g": 0.03,
+        "fat_100g": 8.4
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:nuts",
+        "fr:Avoine"
+      ],
+      "traces_tags": [
+        "en:gluten",
+        "en:nuts"
+      ],
+      "ingredients_text": "Céréales complètes (64%) (flocons de blé, flocons d'avoine, pétales de blé grillé (13%)), raisins de sultane (16%), raisins secs (11%), copeaux de noix de coco (3,5%), noisettes grillées entières (3%), graines de tournesol (2,5%)",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:cereals-with-fruits",
+        "en:mueslis",
+        "en:mueslis-with-fruits"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:french-polynesia",
+        "en:italy",
+        "en:luxembourg",
+        "en:spain",
+        "en:switzerland",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1794485883
+    },
+    {
+      "categoria": "cereali_colazione",
+      "code": "5000108478119",
+      "product_name": "Quaker White Oats",
+      "product_name_it": "Fiocchi d'Avena",
+      "brands": "Quaker",
+      "nutriscore_grade": "a",
+      "nutriments": {
+        "proteins_100g": 11.0,
+        "fat_100g": 8.0,
+        "energy-kcal_100g": 374.0,
+        "sugars_100g": 1.1,
+        "energy-kj_100g": 1565.0,
+        "salt_100g": 1.0
+      },
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": "100% flocons d'avoine",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:flakes",
+        "en:cereal-flakes",
+        "en:rolled-flakes",
+        "en:rolled-oats"
+      ],
+      "countries_tags": [
+        "en:cote-d-ivoire",
+        "en:cyprus",
+        "en:france",
+        "en:gabon",
+        "en:india",
+        "en:italy",
+        "en:reunion",
+        "en:saudi-arabia",
+        "en:senegal",
+        "en:spain"
+      ],
+      "last_modified_t": 1795249939
+    },
+    {
+      "categoria": "cereali_colazione",
+      "code": "5059319035987",
+      "product_name": "High Protein cocoa hazelnut",
+      "brands": "Special K",
+      "nutriscore_grade": "a",
+      "nutriments": {
+        "proteins_100g": 21.0,
+        "sugars_100g": 13.0,
+        "fat_100g": 2.6,
+        "energy-kcal_100g": 379.0,
+        "energy-kj_100g": 1602.0,
+        "salt_100g": 0.26
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:soybeans"
+      ],
+      "traces_tags": [],
+      "ingredients_text": "Granenmeel (62%) (mais, tarwe, haver), tarwegluten, suiker, cacaopoeder met verlaagd vetgehalte (10%), glucosesiroop, oligofructose, zout, natuurlijke aroma's, niacine, ijzer, vitamine B6, riboflavine, thiamine, foliumzuur, vitamine D, vitamine B12.",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:extruded-cereals"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:greece",
+        "en:italy",
+        "en:netherlands",
+        "en:portugal",
+        "en:spain",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1795862037
+    },
+    {
+      "categoria": "cereali_colazione",
+      "code": "7613035619456",
+      "product_name": "Granola Miele",
+      "product_name_it": "Granola Miele",
+      "brands": "Nestlé",
+      "nutriscore_grade": "d",
+      "nutriments": {
+        "salt_100g": 0.2175,
+        "energy-kcal_100g": 428.0,
+        "proteins_100g": 8.7,
+        "energy-kj_100g": 1766.9,
+        "sugars_100g": 17.9,
+        "fat_100g": 13.2
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk"
+      ],
+      "traces_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": "Cereales (65%) (copos de avena integral (44,5%), harina integral de avena (13,3% ),harina de arroz (5,3%), harina de trigo (1,9%), azucar, aceite de girasol, isomaltulosa,quot,,jarabe de azucar invertido,jarabe de glucosa deshidratado, copos de trigo (trigo integral (2,6%), azúcar, sal, extracto de malta de cebada, emulgente (monoglicéridos y diglicéridos de ácidos grasos), miel (2,2% ), minerales (carbonato cálcico,hierro), sal, extracto de malta de cebada, coco, aroma natural, gasificante (carbonatos de sodio), antioxidante (extracto rico en tocoferoles",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:mueslis"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:bulgaria",
+        "en:croatia",
+        "en:france",
+        "en:greece",
+        "en:italy",
+        "en:lithuania",
+        "en:portugal",
+        "en:romania",
+        "en:spain"
+      ],
+      "last_modified_t": 1795593597
+    },
+    {
+      "categoria": "cereali_colazione",
+      "code": "3560071013042",
+      "product_name": "Muesly croustillant cruchy chocolat noir intense",
+      "product_name_it": "Crunchy cioccolato fondente",
+      "brands": "CARREFOUR FRANCE, Carrefour",
+      "nutriscore_grade": "c",
+      "nutriments": {
+        "salt_100g": 0.1,
+        "energy-kcal_100g": 441.0,
+        "sugars_100g": 19.0,
+        "fat_100g": 15.0,
+        "energy-kj_100g": 1851.0,
+        "proteins_100g": 10.0
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "fr:Avoine",
+        "fr:avoine"
+      ],
+      "traces_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:peanuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": "Flocons d'_avoine_ complète 52%, flocons de _blé_ complet 12%, sucre, carrés de chocolat noir 12% (pâte de cacao, sucre, émulsifiant : lécithines, arôme naturel de vanille), huile de tournesol (huile de tournesol, antioxydant : extrait riche en tocophérols), farine de _blé_ 6,4%, sirop de glucose, semoule de riz 1,3%, noix de coco en poudre, caramel (sucre, eau), arôme, sel, farine de malt de _blé_, sucre caramélisé en poudre. Peut contenir des traces de soja, de produits laitiers et de fruits à coque.",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:chocolate-cereals",
+        "en:mueslis",
+        "en:mueslis-with-chocolate"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:guadeloupe",
+        "en:italy",
+        "en:poland",
+        "en:spain"
+      ],
+      "last_modified_t": 1796326011
+    },
+    {
+      "categoria": "cereali_colazione",
+      "code": "3560071016074",
+      "product_name": "Corn flakes",
+      "product_name_it": "Corn flakes",
+      "brands": "Carrefour",
+      "nutriscore_grade": "c",
+      "nutriments": {
+        "salt_100g": 0.51,
+        "proteins_100g": 8.0,
+        "sugars_100g": 7.2,
+        "energy-kcal_100g": 383.0,
+        "fat_100g": 1.2,
+        "energy-kj_100g": 1625.0
+      },
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [
+        "en:lupin",
+        "en:milk",
+        "en:mustard",
+        "en:nuts",
+        "en:peanuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": "Maïs 92 %, sucre, sel, extrait de malt d'_orge_.\nPeut contenir des traces d'arachides, de fruits à coque, de lait, de soja, de graines de sésame, de moutarde et de lupin",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:flakes",
+        "en:cereal-flakes",
+        "en:extruded-cereals",
+        "en:extruded-flakes",
+        "en:corn-flakes"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:italy",
+        "en:morocco",
+        "en:poland",
+        "en:spain"
+      ],
+      "last_modified_t": 1796175749
+    },
+    {
+      "categoria": "cereali_colazione",
+      "code": "3560071417208",
+      "product_name": "Croustillant avoine chocolat",
+      "product_name_it": "Croccante Avena Cioccolato",
+      "brands": "Carrefour",
+      "nutriscore_grade": "c",
+      "nutriments": {
+        "proteins_100g": 11.0,
+        "fat_100g": 18.0,
+        "energy-kcal_100g": 450.0,
+        "salt_100g": 0.04,
+        "sugars_100g": 15.0,
+        "energy-kj_100g": 1883.0
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:lupin",
+        "en:milk",
+        "en:mustard",
+        "en:peanuts",
+        "en:sesame-seeds",
+        "fr:Avoine",
+        "fr:avoine"
+      ],
+      "traces_tags": [
+        "en:gluten",
+        "en:lupin",
+        "en:milk",
+        "en:mustard",
+        "en:nuts",
+        "en:peanuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": "Flocons d'_avoine_ complets* 57%, chocolat noir en morceaux* 10% (masse de cacao*, beurre de cacao*, sucre de canne*), sucre de canne*, huile de tournesol*, billettes de riz* 6,9% (riz*, sel ), farine de _blé_* 5,6%, son d'_avoine_* 4,7%, miel* 3,5%, noix de coco* 0,9%.\r\n* ingrédient issu de l'agriculture biologique.\r\nPeut contenir des traces d'autres céréales contenant du gluten, de fruits à coque, de lait, de soja, de graines de sésame, d'arachides, de moutarde et de lupin.",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:chocolate-cereals",
+        "en:crunchy-cereal-clusters",
+        "en:cereal-clusters-with-chocolate"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:spain"
+      ],
+      "last_modified_t": 1796083962
+    },
+    {
+      "categoria": "cereali_colazione",
+      "code": "3560071090821",
+      "product_name": "Choco Bollz",
+      "product_name_it": "Choco Bollz",
+      "brands": "CARREFOUR FRANCE",
+      "nutriscore_grade": "d",
+      "nutriments": {
+        "salt_100g": 0.48,
+        "proteins_100g": 8.7,
+        "energy-kj_100g": 1607.0,
+        "energy-kcal_100g": 380.0,
+        "sugars_100g": 28.0,
+        "fat_100g": 2.4
+      },
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [
+        "en:lupin",
+        "en:milk",
+        "en:mustard",
+        "en:nuts",
+        "en:peanuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": "Semoule de maïs 33%, farine de _blé_ complet 22%, chocolat en poudre 18% (sucre, cacao en poudre), farine de _blé_ 14%, sucre, sirop de glucose, fructo-oligosaccharides, sel, arôme naturel. Peut contenir des traces d'arachides, de fruits à coque, de lait, de soja, de graines de sésame, de moutarde et de lupin.",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:puffed-grains",
+        "en:chocolate-cereals",
+        "en:extruded-cereals",
+        "en:puffed-cereals",
+        "en:chocolate-cereal-balls"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:italy",
+        "en:morocco",
+        "en:poland",
+        "en:romania",
+        "en:spain"
+      ],
+      "last_modified_t": 1796178063
+    },
+    {
+      "categoria": "cereali_colazione",
+      "code": "5059319021157",
+      "product_name": "Special K Classic",
+      "product_name_it": "Special K Classic",
+      "brands": "Special K",
+      "nutriscore_grade": "c",
+      "nutriments": {
+        "salt_100g": 0.84,
+        "energy-kcal_100g": 393.3333,
+        "sugars_100g": 15.0,
+        "energy-kj_100g": 1660.0,
+        "proteins_100g": 8.0,
+        "fat_100g": 1.3
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk"
+      ],
+      "traces_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:soybeans"
+      ],
+      "ingredients_text": "Riso 47%, frumento integrale 37%, zucchero, orzo 5%, farina di malto d'orzo, sale, estratto di malto d'orzo, niacina, ferro, riboflavina, tiammina, vitamina B6, acido folico, vitamina D, vitamina B12. Può contenere: glutine, latte, soia.",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:flakes",
+        "en:cereal-flakes",
+        "en:extruded-cereals",
+        "en:extruded-flakes",
+        "en:mixed-cereal-flakes"
+      ],
+      "countries_tags": [
+        "en:cyprus",
+        "en:italy"
+      ],
+      "last_modified_t": 1795014791
+    },
+    {
+      "categoria": "cereali_colazione",
+      "code": "5059319002323",
+      "product_name": "Krave choco nut flavour",
+      "product_name_it": "Krave choco nut flavour",
+      "brands": "Kellogg's",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "proteins_100g": 7.1,
+        "energy-kj_100g": 1914.5,
+        "fat_100g": 16.0,
+        "energy-kcal_100g": 456.0,
+        "salt_100g": 0.94,
+        "sugars_100g": 26.0
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:nuts"
+      ],
+      "traces_tags": [
+        "en:gluten",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": "Farine di cereali (53%) (frumento, avena, riso), ripieno al cioccolato e nocciole (oli vegetali {palma sostenibile certificato, colza} in proporzione variabile, zucchero, sciroppo di glucosio, cioccolato (3.5%) {zucchero, massa di cacao^}, cacao magro in polvere^, siero di latte in polvere, latte scremato in polvere, nocciole (1%), emulsionante {lecitine}, aroma naturale), zucchero, sale, coloranti (norbissina di annatto, caroteni), riboflavina, tiammina, vitamina B6, vitamina B12, antiossidanti (palmitato di ascorbile, alfa-tocoferolo).",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:chocolate-cereals",
+        "en:extruded-cereals",
+        "en:filled-cereals"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:greece",
+        "en:italy",
+        "en:portugal",
+        "en:spain"
+      ],
+      "last_modified_t": 1795099920
+    },
+    {
+      "categoria": "cereali_colazione",
+      "code": "3560070519309",
+      "product_name": "Muesli 5 céréales nature",
+      "product_name_it": "MUESLI 5 cereali nature",
+      "brands": "Carrefour BIO, CARREFOUR FRANCE, Carrefour",
+      "nutriscore_grade": "a",
+      "nutriments": {
+        "salt_100g": 0.01,
+        "proteins_100g": 9.7,
+        "sugars_100g": 1.0,
+        "energy-kcal_100g": 347.0,
+        "fat_100g": 3.3,
+        "energy-kj_100g": 1466.0
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "fr:avoine"
+      ],
+      "traces_tags": [
+        "en:lupin",
+        "en:milk",
+        "en:mustard",
+        "en:nuts",
+        "en:peanuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": "Flocons d'_avoine_* 22,4%, flocons de _blé_* 22,4%, flocons de _seigle_* 22,4%, flocons d'_orge_* 22,4%, flocons de riz* 10,4%. *biologiques.\nPeut contenir des traces de fruits à coque, de soja, de graines de sésame, de lait, d'arachides, de moutarde et de lupin.",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:flakes",
+        "en:mueslis",
+        "en:bircher-style-mueslis",
+        "en:cereal-flakes",
+        "en:rolled-flakes",
+        "en:blend-of-rolled-cereal-flakes"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:italy",
+        "en:kenya",
+        "en:spain"
+      ],
+      "last_modified_t": 1796198903
+    },
+    {
+      "categoria": "cereali_colazione",
+      "code": "4021700900021",
+      "product_name": "Puffreis mit Schokolade",
+      "product_name_it": "Nippon",
+      "brands": "kosta",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "salt_100g": 0.22,
+        "energy-kcal_100g": 533.0,
+        "proteins_100g": 5.6,
+        "energy-kj_100g": 2208.2,
+        "sugars_100g": 40.0,
+        "fat_100g": 30.0
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:lupin",
+        "en:milk",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:nuts",
+        "en:peanuts"
+      ],
+      "ingredients_text": "Zucker, pflanzliche Fette (Palmkern, Palm), Puffreis, Kakaobutter, Traubenzucker, Vollmilchpulver, Kakaomasse, Süßmolkenpulver, Maisgrieß, Süßlupinenmehl, Reisgrieß, Weizenmehl, fettarmes Kakaopulver dav 2% Sheabutter, Milchzucker, Emulgator: Lecithine (Soja), E476; Salz, Gerstenmalzmehl, Gerstenmalzextrakt, Aroma. Kann Spuren von Schalenfrüchten und Erdnüssen enthalten.",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:snacks",
+        "en:cereals-and-their-products",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:cocoa-and-its-products",
+        "en:confectioneries",
+        "en:biscuits",
+        "en:breakfast-cereals",
+        "en:chocolate-candies",
+        "en:puffed-grains",
+        "en:bars",
+        "en:chocolate-cereals",
+        "en:puffed-cereals",
+        "en:candy-chocolate-bars",
+        "en:chocolate-biscuits",
+        "en:puffed-rice",
+        "en:chocolate-puffed-rice",
+        "en:milk-chocolate-biscuits",
+        "en:candy-chocolate-bars-filled-with-milk-and-cereals"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1795595057
+    },
+    {
+      "categoria": "snack_salati",
+      "code": "7300400481595",
+      "product_name": "AUTHENTIQUE",
+      "brands": "wasa, Barilla Sverige AB",
+      "nutriscore_grade": "a",
+      "nutriments": {
+        "fat_100g": 1.5,
+        "energy-kcal_100g": 336.0,
+        "sugars_100g": 1.0,
+        "proteins_100g": 9.0,
+        "salt_100g": 1.0,
+        "energy-kj_100g": 1415.0
+      },
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [
+        "en:lupin",
+        "en:milk",
+        "en:mustard",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": "Farine complète de SEIGLE 77 g*, farine de SEIGLE 28 g*, levure, sel. *en g pour 100 g de produit. Peut contenir des traces de LUPIN, LAIT, MOUTARDE, GRAINES DE SÉSAME et SOJA.",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:snacks",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:chips-and-fries",
+        "en:breads",
+        "en:crisps",
+        "en:crispbreads",
+        "en:crispbreads-wholemeal",
+        "en:rusks",
+        "en:rye-crispbreads",
+        "en:wholemeal-rye-crispbreads",
+        "fr:Pain croquant"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:italy",
+        "en:reunion",
+        "en:spain",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1796242029
+    },
+    {
+      "categoria": "snack_salati",
+      "code": "5410041001204",
+      "product_name": "Tuc Original",
+      "product_name_it": "Tuc Original",
+      "brands": "Mondelēz",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "proteins_100g": 8.3,
+        "fat_100g": 19.0,
+        "energy-kcal_100g": 482.0,
+        "salt_100g": 1.7,
+        "sugars_100g": 7.1,
+        "energy-kj_100g": 2002.3
+      },
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten",
+        "it:Metabisolfito"
+      ],
+      "traces_tags": [
+        "en:milk",
+        "en:soybeans"
+      ],
+      "ingredients_text": "wheat  flour, palm oil, glucose syrup,  barley  malt extract, raising agents (ammonium carbonates, sodium carbonates), salt,  eggs , flavouring, flour treatment agent (sodium  metabisulfite ),",
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:crackers-appetizers"
+      ],
+      "countries_tags": [
+        "en:austria",
+        "en:belgium",
+        "en:france",
+        "en:germany",
+        "en:greece",
+        "en:italy",
+        "en:morocco",
+        "en:netherlands",
+        "en:portugal",
+        "en:spain",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1796047850
+    },
+    {
+      "categoria": "snack_salati",
+      "code": "5410041435702",
+      "product_name": "098230 TUC Original",
+      "brands": "Tuc",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "proteins_100g": 8.3,
+        "sugars_100g": 7.1,
+        "fat_100g": 19.0,
+        "energy-kcal_100g": 480.0,
+        "energy-kj_100g": 2002.3,
+        "salt_100g": 1.7
+      },
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten"
+      ],
+      "traces_tags": [
+        "en:milk",
+        "en:sesame-seeds",
+        "en:soybeans",
+        "en:\u001fen:eggs\u001f"
+      ],
+      "ingredients_text": "wheat flour, sunflower oil, glucose-fructose syrup, barley malt, ammonium carbonate, sodium carbonate, salt, eggs, flavor, sodium metabisulfite, traces of soy, sesame seeds",
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:crackers-appetizers"
+      ],
+      "countries_tags": [
+        "en:bulgaria",
+        "en:france",
+        "en:hungary",
+        "en:italy",
+        "en:latvia",
+        "en:lithuania",
+        "en:romania",
+        "en:serbia"
+      ],
+      "last_modified_t": 1795910666
+    },
+    {
+      "categoria": "snack_salati",
+      "code": "5053990155941",
+      "product_name": "Pringles Hot & Spicy",
+      "product_name_it": "Hot & Spicy",
+      "brands": "Pringles",
+      "nutriscore_grade": "d",
+      "nutriments": {
+        "proteins_100g": 6.6,
+        "fat_100g": 30.0,
+        "energy-kj_100g": 2175.0,
+        "energy-kcal_100g": 521.0,
+        "salt_100g": 1.1,
+        "sugars_100g": 2.4
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk"
+      ],
+      "traces_tags": [
+        "en:soybeans"
+      ],
+      "ingredients_text": "Pommes de terre déshydratées, huiles végétales (huile de tournesol, huile de palme, huile de maïs), farine de _blé_, farine de maïs, farine de riz, épices (sucre, tomate en poudre, exhausteurs de goût (glutamate monosodique, guanylate disodique, inosinate disodique), amidon de _blé_, bouillon en granulés (sel, protéine végétale hydrolysée, huile de tournesol), dextrose, huile de tournesol, lactosérum en poudre (_lait_), amidon de maïs modifié, extrait de levure, arômes, correcteurs d'acidité (diacétate de sodium, lactate de calcium), sauce au piment en poudre (poivrons rouges, vinaigre, ail), sel, acidifiants (acide citrique, acide lactique), maltodextrine, herbes, colorant (extrait de paprika), sirop de glucose, protéines de _lait_), maltodextrine, émulsifiant (E471), sel, colorant (norbixine de rocou).",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:snacks",
+        "en:cereals-and-potatoes",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:chips-and-fries",
+        "en:potatoes-and-their-products",
+        "en:crisps",
+        "en:salty-snacks-made-from-potato",
+        "en:stacked-extruded-potato-crisps",
+        "en:Apéritif",
+        "en:Snacks-salés",
+        "en:Tuiles-salées"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:portugal"
+      ],
+      "last_modified_t": 1795084324
+    },
+    {
+      "categoria": "snack_salati",
+      "code": "8013355501278",
+      "product_name": "Le Sfoglie",
+      "product_name_it": "Le Sfoglie",
+      "brands": "Gran Pavesi",
+      "nutriscore_grade": "d",
+      "nutriments": {
+        "fat_100g": 13.0,
+        "salt_100g": 1.8,
+        "energy-kj_100g": 1833.0,
+        "proteins_100g": 9.0,
+        "energy-kcal_100g": 436.0,
+        "sugars_100g": 13.0
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk"
+      ],
+      "traces_tags": [],
+      "ingredients_text": "farine de blé, amidon de pomme de terre, huile de tournesol, falt écrémé en poudre, huile d'olive 6,6%, amidon modifié de maïs, sirop de glucose, babeurre (lait) en poudre, sel marin 2%*, sel, poudre à lever : carbonate acide d'ammonium",
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:crackers-appetizers"
+      ],
+      "countries_tags": [
+        "en:italy",
+        "en:netherlands",
+        "en:portugal",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1796060341
+    },
+    {
+      "categoria": "snack_salati",
+      "code": "8076809520003",
+      "product_name": "Fiori d'acqua",
+      "product_name_it": "Fiori d'acqua",
+      "brands": "Mulino Bianco",
+      "nutriscore_grade": "c",
+      "nutriments": {
+        "proteins_100g": 11.0,
+        "sugars_100g": 2.5,
+        "energy-kj_100g": 1726.0,
+        "fat_100g": 7.0,
+        "energy-kcal_100g": 409.0,
+        "salt_100g": 1.3
+      },
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [
+        "en:eggs",
+        "en:milk",
+        "en:mustard",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": "Farina di frumento, acqua, olio di oliva 5.8%, estratto di malto d'orzo e mais, sale, carbonato acido di sodio.",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:snacks",
+        "en:cereals-and-potatoes",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:cereals-and-their-products",
+        "en:breads",
+        "en:crackers-appetizers",
+        "en:breadsticks"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy"
+      ],
+      "last_modified_t": 1795029401
+    },
+    {
+      "categoria": "snack_salati",
+      "code": "4056489530091",
+      "product_name": "Vegetable Crisps with Sea Salt",
+      "product_name_it": "Vegetable chips",
+      "brands": "Deluxe",
+      "nutriscore_grade": "d",
+      "nutriments": {
+        "proteins_100g": 4.7,
+        "sugars_100g": 27.0,
+        "fat_100g": 36.0,
+        "energy-kcal_100g": 525.0,
+        "energy-kj_100g": 2180.0,
+        "salt_100g": 1.4
+      },
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": "62% Vegetables in Varying Proportions (Parsnip, Sweet Potato, Beetroot), 37% Sunflower Oil, Sea Salt.",
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:chips-and-fries",
+        "en:crisps",
+        "en:vegetable-crisps"
+      ],
+      "countries_tags": [
+        "en:bulgaria",
+        "en:czech-republic",
+        "en:greece",
+        "en:italy",
+        "en:romania",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1795858622
+    },
+    {
+      "categoria": "snack_salati",
+      "code": "8013355501506",
+      "product_name": "Gpav cracker salato pav 560 gr",
+      "product_name_it": "Cracker",
+      "brands": "Gran Pavesi, Pavesi",
+      "nutriscore_grade": "d",
+      "nutriments": {
+        "proteins_100g": 11.0,
+        "energy-kcal_100g": 436.0,
+        "sugars_100g": 3.2,
+        "energy-kj_100g": 1835.0,
+        "fat_100g": 14.0,
+        "salt_100g": 2.2
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:eggs",
+        "en:milk",
+        "en:mustard",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": "Farine de BLÉ 94g*, huile de soja, extrait de malt d'ORGE et de maïs, sel 1,7g*, correcteur d'acidité : carbonate acide de sodium, farine d'ORGE maltée, levure. *Pour 100 grammes de produit fini. Peut contenir des traces d'OEUFS, SOJA, LAIT, FRUITS À COQUE, MOUTARDE.",
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:chips-and-fries",
+        "en:crisps",
+        "en:crackers-appetizers"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:portugal"
+      ],
+      "last_modified_t": 1796242040
+    },
+    {
+      "categoria": "snack_salati",
+      "code": "8719979201470",
+      "product_name": "Cracker Mix Classic",
+      "brands": "Happy Creations",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "salt_100g": 3.5,
+        "proteins_100g": 7.9,
+        "sugars_100g": 6.0,
+        "energy-kcal_100g": 507.0,
+        "fat_100g": 27.0,
+        "energy-kj_100g": 2120.0
+      },
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [],
+      "ingredients_text": "wheat flour, palm fat, corn starch, raising agents (ammonium carbonates sodium carbonates), sugar, salt, invert sugar syrup, emulsifier (sunflower lecithin), flavouring,",
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:crackers-appetizers"
+      ],
+      "countries_tags": [
+        "en:czech-republic",
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:morocco",
+        "en:netherlands",
+        "en:poland",
+        "en:romania",
+        "en:slovakia",
+        "en:spain",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1796234505
+    },
+    {
+      "categoria": "snack_salati",
+      "code": "8076809527033",
+      "product_name": "Granetti integrali",
+      "product_name_it": "Granetti integrali",
+      "brands": "Mulino Bianco",
+      "nutriscore_grade": "c",
+      "nutriments": {
+        "salt_100g": 1.13,
+        "proteins_100g": 11.0,
+        "sugars_100g": 4.7,
+        "energy-kcal_100g": 410.0,
+        "fat_100g": 11.0,
+        "energy-kj_100g": 1731.0
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:nuts"
+      ],
+      "traces_tags": [
+        "en:eggs",
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": "farina integrale 95g - olio di girasole 9.6g - lievito - zucchero - sale - farina. Può contenere tracce di: frutta a guscio, latte, soia, uova.",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:snacks",
+        "en:cereals-and-potatoes",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:cereals-and-their-products",
+        "en:breads",
+        "en:crackers-appetizers",
+        "en:breadsticks",
+        "it:sostitutivo-del-pane"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:romania"
+      ],
+      "last_modified_t": 1796199432
+    },
+    {
+      "categoria": "snack_salati",
+      "code": "3560070223145",
+      "product_name": "Pistaches grillées",
+      "product_name_it": "Pistacchi tostati",
+      "brands": "Carrefour",
+      "nutriscore_grade": "a",
+      "nutriments": {
+        "sugars_100g": 8.9,
+        "energy-kj_100g": 2573.0,
+        "energy-kcal_100g": 622.0,
+        "fat_100g": 52.0,
+        "proteins_100g": 24.0,
+        "salt_100g": 0.01
+      },
+      "allergens_tags": [
+        "en:nuts"
+      ],
+      "traces_tags": [
+        "en:celery",
+        "en:gluten",
+        "en:nuts",
+        "en:peanuts"
+      ],
+      "ingredients_text": "Peut contenir des traces d'autres fruits à coque, d'arachides, de céréales contenant du gluten et de céleri",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:snacks",
+        "en:salty-snacks",
+        "en:nuts-and-their-products",
+        "en:nuts",
+        "en:pistachios",
+        "en:roasted-pistachios",
+        "en:salted-nuts",
+        "en:salted-pistachios",
+        "en:unsalted-pistachios",
+        "en:unshelled-pistachios"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:italy",
+        "en:poland",
+        "en:spain"
+      ],
+      "last_modified_t": 1792650068
+    },
+    {
+      "categoria": "snack_salati",
+      "code": "8076809516648",
+      "product_name": "Cracker Salati, senza granelli di sale in superficie",
+      "product_name_it": "Cracker Salati, senza granelli di sale in superficie",
+      "brands": "Mulino Bianco",
+      "nutriscore_grade": "d",
+      "nutriments": {
+        "proteins_100g": 10.0,
+        "fat_100g": 13.0,
+        "energy-kcal_100g": 439.0,
+        "salt_100g": 1.9675,
+        "sugars_100g": 2.5,
+        "energy-kj_100g": 1845.4
+      },
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [
+        "en:eggs",
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": "Farina di _frumento 96 olio di semi di girasole, estratto di malto d’orzo e mais, sale, correttore di acidità: carbonato acido di sodio, farina di orzo maltato, lievito madre grano 0,5%, lievito.",
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:crackers-appetizers"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:guadeloupe",
+        "en:italy"
+      ],
+      "last_modified_t": 1796141487
+    },
+    {
+      "categoria": "snack_salati",
+      "code": "3270190155584",
+      "product_name": "Pétales",
+      "product_name_it": "Crackster",
+      "brands": "Carrefour",
+      "nutriscore_grade": "d",
+      "nutriments": {
+        "salt_100g": 1.6,
+        "energy-kcal_100g": 507.0,
+        "sugars_100g": 0.8,
+        "energy-kj_100g": 2117.0,
+        "proteins_100g": 3.3,
+        "fat_100g": 28.0
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:sulphur-dioxide-and-sulphites"
+      ],
+      "traces_tags": [
+        "en:crustaceans",
+        "en:gluten",
+        "en:milk",
+        "en:peanuts"
+      ],
+      "ingredients_text": "Pomme de terre déshydratée 37%, amidon de pomme de terre, huile de tournesol, sel 1,5%, curcuma et paprika déshydratés.\nPeut contenir des traces de gluten, de crustacés, de lait et d'arachides.",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:snacks",
+        "en:cereals-and-potatoes",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:chips-and-fries",
+        "en:potatoes-and-their-products",
+        "en:salty-snacks-made-from-potato",
+        "en:crackers-appetizers",
+        "en:puffed-salty-snacks",
+        "en:puffed-salty-snacks-made-from-potato",
+        "en:puffed-salty-snacks-made-from-potato-and-soy"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:italy",
+        "en:spain"
+      ],
+      "last_modified_t": 1794994633
+    },
+    {
+      "categoria": "snack_salati",
+      "code": "4335619014480",
+      "product_name": "Californian Pistachios roasred & salted",
+      "product_name_it": "Pistacchi Californiani",
+      "brands": "LIDL",
+      "nutriscore_grade": "c",
+      "nutriments": {
+        "proteins_100g": 23.6,
+        "fat_100g": 51.6,
+        "salt_100g": 1.5,
+        "energy-kj_100g": 2540.0,
+        "sugars_100g": 7.7,
+        "energy-kcal_100g": 613.33
+      },
+      "allergens_tags": [
+        "en:nuts"
+      ],
+      "traces_tags": [
+        "en:nuts",
+        "en:peanuts"
+      ],
+      "ingredients_text": "98,5% pistaches, 1.5% sel",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:fruit-based-foods-and-beverages",
+        "en:fruits-and-vegetables-based-foods",
+        "en:snacks",
+        "en:fruit-based-foods",
+        "en:salty-snacks",
+        "en:dried-products",
+        "en:nuts-and-their-products",
+        "en:dried-plant-based-foods",
+        "en:nuts",
+        "en:dried-fruits",
+        "en:pistachios",
+        "en:roasted-nuts",
+        "en:roasted-pistachios",
+        "en:salted-nuts",
+        "en:salted-pistachios"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:morocco",
+        "en:romania",
+        "en:spain",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1793195919
+    },
+    {
+      "categoria": "snack_salati",
+      "code": "8711299020540",
+      "product_name": "Wasabi peanuts",
+      "brands": "Snacks of The World",
+      "nutriscore_grade": "d",
+      "nutriments": {
+        "salt_100g": 1.3,
+        "sugars_100g": 20.6,
+        "proteins_100g": 9.1,
+        "energy-kj_100g": 1860.0,
+        "energy-kcal_100g": 442.0,
+        "fat_100g": 14.7
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:mustard",
+        "en:peanuts"
+      ],
+      "traces_tags": [
+        "en:nuts",
+        "en:sesame-seeds"
+      ],
+      "ingredients_text": "32% _cacahuète_, amidon de mais modifié, amidon de maïs, farine de _blé_, sucre, dextrine, sel, huile de coco, 0,4 % mélange wasabi (raifort, glucose, dextrine), 0,1% wasabi japonica en poudre, algue marine, colorant (E141i).",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:legumes-and-their-products",
+        "en:snacks",
+        "en:legumes",
+        "en:salty-snacks",
+        "en:nuts-and-their-products",
+        "en:nuts",
+        "en:peanuts",
+        "en:coated-peanuts",
+        "fr:Cacahuètes au wasabi"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:czech-republic",
+        "en:france",
+        "en:italy",
+        "en:netherlands",
+        "en:poland"
+      ],
+      "last_modified_t": 1795606152
+    },
+    {
+      "categoria": "snack_salati",
+      "code": "4056489097990",
+      "product_name": "Cialde di riso e mais bio",
+      "product_name_it": "Cialde di riso e mais bio",
+      "brands": "Certossa",
+      "nutriscore_grade": "c",
+      "nutriments": {
+        "proteins_100g": 6.8,
+        "fat_100g": 1.4,
+        "energy-kcal_100g": 365.0,
+        "sugars_100g": 0.6,
+        "energy-kj_100g": 1529.1,
+        "salt_100g": 1.0
+      },
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": "50% farina di riso, 49% farina di mais, 1% sale marino,",
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:crackers-appetizers"
+      ],
+      "countries_tags": [
+        "en:italy"
+      ],
+      "last_modified_t": 1795248335
+    },
+    {
+      "categoria": "snack_salati",
+      "code": "3560071083991",
+      "product_name": "Noix de cajou",
+      "product_name_it": "Anacardi",
+      "brands": "Carrefour",
+      "nutriscore_grade": "c",
+      "nutriments": {
+        "salt_100g": 0.8,
+        "energy-kcal_100g": 615.0,
+        "energy-kj_100g": 2550.0,
+        "sugars_100g": 5.4,
+        "fat_100g": 49.0,
+        "proteins_100g": 19.0
+      },
+      "allergens_tags": [
+        "en:nuts"
+      ],
+      "traces_tags": [
+        "en:peanuts"
+      ],
+      "ingredients_text": "_Noix de cajou_ 94,6% (origine Vietnam ou Cambodge ou Bénin), huile de tournesol 4,5%, sel 0,9%. \nPeut contenir des traces d'arachides.",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:snacks",
+        "en:salty-snacks",
+        "en:nuts-and-their-products",
+        "en:nuts",
+        "en:cashew-nuts",
+        "en:roasted-nuts",
+        "en:salted-nuts",
+        "en:roasted-cashew-nuts",
+        "en:salted-cashews"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:italy",
+        "en:poland",
+        "en:romania",
+        "en:spain"
+      ],
+      "last_modified_t": 1771770714
+    },
+    {
+      "categoria": "snack_salati",
+      "code": "8410199021045",
+      "product_name": "Doritos tex-mex",
+      "product_name_it": "Doritos tex-mex",
+      "brands": "Doritos",
+      "nutriscore_grade": "c",
+      "nutriments": {
+        "proteins_100g": 6.8,
+        "sugars_100g": 3.7,
+        "fat_100g": 22.0,
+        "energy-kcal_100g": 480.0,
+        "energy-kj_100g": 2009.0,
+        "salt_100g": 0.89
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk"
+      ],
+      "traces_tags": [
+        "en:gluten",
+        "en:soybeans",
+        "it:Cereali"
+      ],
+      "ingredients_text": "Snack di mais al gusto formaggio\nIngredienti: mais, olio di colza [olio di colza, antiossidanti (estratti di rosmarino, acido ascorbico, estratto ricco in tocoferolo, acido citrico)], siero di latte in polvere, aromi (contiene latte), sale, latticello in polvere da latte, formaggio in polvere da latte, pomodoro in polvere, cipolla in polvere, cloruro di potassio, zucchero, aglio in polvere, correttori di acidità (acido citrico, acido lattico), coloranti (bissina di annatto, caramello semplice, estratto di paprika), proteine del latte, spezie, latte scremato in polvere, esaltatore di sapidità (5'-ribonucleotidi di sodio). Può contenere soia, grano e altri cereali contenenti glutine. La composizione del prodotto può variare nella UE, visita www.yoursnacksinfo.eu\nper maggiori dettagli.",
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:chips-and-fries",
+        "en:crisps",
+        "en:corn-chips",
+        "en:flavoured-corn-crisps"
+      ],
+      "countries_tags": [
+        "en:european-union",
+        "en:italy",
+        "en:spain"
+      ],
+      "last_modified_t": 1795880155
+    },
+    {
+      "categoria": "snack_salati",
+      "code": "7310130010354",
+      "product_name": "Finn Crisp Snacks",
+      "product_name_it": "Finn Crisp Snacks",
+      "brands": "Finn Crisp, Landmännen",
+      "nutriscore_grade": "c",
+      "nutriments": {
+        "sugars_100g": 3.4,
+        "proteins_100g": 9.2,
+        "fat_100g": 12.0,
+        "energy-kj_100g": 1671.0,
+        "salt_100g": 1.4,
+        "energy-kcal_100g": 399.0
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk"
+      ],
+      "traces_tags": [
+        "en:sesame-seeds"
+      ],
+      "ingredients_text": "Farina di segale 79%, olio di semi di girasole, miscela di condimenti [maltodestrina, sale, destrosio, cipolla essiccata, aroma naturale, lievito in polvere, prezzemolo essiccato, estratto di lievito, panna acida in polvere (latte), regolatori di acidità (acido lattico, lattato di calcio), aglio essiccato, antiossidante (estratto di rosmarino)], acqua, lievito. Può contenere semi di sesamo.",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:snacks",
+        "en:cereals-and-potatoes",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:chips-and-fries",
+        "en:crisps"
+      ],
+      "countries_tags": [
+        "en:germany",
+        "en:italy",
+        "en:sweden",
+        "en:switzerland",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1795029138
+    },
+    {
+      "categoria": "snack_salati",
+      "code": "8002590065072",
+      "product_name": "Crackers Integrali Barbabietola e Carota Nera",
+      "product_name_it": "Crackers integrali con barbabietola e carota nera",
+      "brands": "Misura",
+      "nutriscore_grade": "d",
+      "nutriments": {
+        "proteins_100g": 11.0,
+        "fat_100g": 9.9,
+        "energy-kcal_100g": 412.5,
+        "sugars_100g": 9.7,
+        "energy-kj_100g": 1710.3,
+        "salt_100g": 1.7
+      },
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [
+        "en:milk",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": "whole wheat flour 80% - dehydrated vegetables 9% (beetroot 8,2%, black carrot 0,8%)- sunflower oil - barley and corn malt extract - oat fiber 2% - wheat fiber 1% - oiled salt (salt, potassium iodate)-leavening agent carbonate ammonium acid - brewer's yeast - carrot and blueberry concentrate,",
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:crackers-appetizers",
+        "it:crackers-integrali-con-verdure"
+      ],
+      "countries_tags": [
+        "en:italy"
+      ],
+      "last_modified_t": 1775043181
+    },
+    {
+      "categoria": "creme_spalmabili",
+      "code": "80177173",
+      "product_name": "Nutella",
+      "brands": "Ferrero",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "proteins_100g": 6.3,
+        "salt_100g": 0.11,
+        "energy-kj_100g": 2227.9,
+        "fat_100g": 30.9,
+        "sugars_100g": 56.3,
+        "energy-kcal_100g": 539.0
+      },
+      "allergens_tags": [
+        "en:eggs",
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": "SUGAR, PALM OIL, HAZELNUTS (13%), SKIMMED COW MILK POWDER (8.7%), LOW FAT COCOA POWDER (7.4%), EMULSIFIER (LECITHIN - INS 322), NATURE-IDENTICAL FLAVOURING SUBSTANCE-VANILLIN.",
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:pates-a-tartiner",
+        "en:hazelnut-spreads",
+        "en:chocolate-spreads",
+        "en:cocoa-and-hazelnuts-spreads",
+        "en:Hazelnut spread with cocoa"
+      ],
+      "countries_tags": [
+        "en:czech-republic",
+        "en:denmark",
+        "en:egypt",
+        "en:estonia",
+        "en:finland",
+        "en:france",
+        "en:georgia",
+        "en:germany",
+        "en:india",
+        "en:iraq",
+        "en:ireland",
+        "en:israel",
+        "en:italy",
+        "en:latvia",
+        "en:lebanon",
+        "en:libya",
+        "en:lithuania",
+        "en:mauritius",
+        "en:morocco",
+        "en:netherlands",
+        "en:norway",
+        "en:poland",
+        "en:portugal",
+        "en:reunion",
+        "en:romania",
+        "en:russia",
+        "en:saudi-arabia",
+        "en:senegal",
+        "en:slovakia",
+        "en:spain",
+        "en:sweden",
+        "en:tunisia",
+        "en:ukraine",
+        "en:united-arab-emirates",
+        "en:united-kingdom",
+        "en:uzbekistan"
+      ],
+      "last_modified_t": 1796316691
+    },
+    {
+      "categoria": "creme_spalmabili",
+      "code": "8000500426494",
+      "product_name": "Nutella Plant-Based",
+      "product_name_it": "Nutella senza lattosio e senza glutine",
+      "brands": "Ferrero",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "salt_100g": 0.071,
+        "proteins_100g": 6.8,
+        "sugars_100g": 45.4,
+        "energy-kcal_100g": 534.0,
+        "fat_100g": 31.8,
+        "energy-kj_100g": 2229.0
+      },
+      "allergens_tags": [
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:milk"
+      ],
+      "ingredients_text": "Zucker, Palmöl, HASELNÜSSE (13%), Kichererbsen, fettarmer Kakao (7,4 %), Reissirup Pulver, Emulgator Lecithine (SOJA), Salz, Aromen. Kann MILCH enthalten, da das Produkt in einem Betrieb hergestellt wird, in dem auch Milch verarbeitet wird.",
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:pates-a-tartiner",
+        "en:hazelnut-spreads",
+        "en:chocolate-spreads",
+        "en:cocoa-and-hazelnuts-spreads"
+      ],
+      "countries_tags": [
+        "en:austria",
+        "en:belgium",
+        "en:bulgaria",
+        "en:czech-republic",
+        "en:france",
+        "en:germany",
+        "en:greece",
+        "en:italy",
+        "en:morocco",
+        "en:netherlands",
+        "en:portugal",
+        "en:reunion",
+        "en:romania",
+        "en:serbia",
+        "en:spain",
+        "en:switzerland",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1796198018
+    },
+    {
+      "categoria": "creme_spalmabili",
+      "code": "3017620421006",
+      "product_name": "Pâte à tartiner Nutella noisettes et cacao - 750g",
+      "brands": "Ferrero, Nutella",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "fat_100g": 30.9,
+        "proteins_100g": 6.3,
+        "energy-kj_100g": 2252.0,
+        "energy-kcal_100g": 539.0,
+        "sugars_100g": 56.3,
+        "salt_100g": 0.107
+      },
+      "allergens_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [],
+      "ingredients_text": "Sucre, huile de palme, NOISETTES 13%, LAIT écrémé en poudre 8,7%, cacao maigre 7,4%, émulsifiants : lécithines [ SOJA ] vanilline. Sans gluten.",
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:pates-a-tartiner",
+        "en:chocolate-spreads",
+        "en:hazelnut-spreads",
+        "en:cocoa-and-hazelnuts-spreads",
+        "en:confectionary-based-spreads"
+      ],
+      "countries_tags": [
+        "en:algeria",
+        "en:belgium",
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:luxembourg",
+        "en:morocco",
+        "en:spain",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1795640043
+    },
+    {
+      "categoria": "creme_spalmabili",
+      "code": "4056489721413",
+      "product_name": "Pistaziencreme",
+      "product_name_it": "crema al pistacchio",
+      "brands": "Deluxe",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "energy-kcal_100g": 599.0,
+        "proteins_100g": 8.1,
+        "energy-kj_100g": 2494.0,
+        "salt_100g": 0.000575,
+        "sugars_100g": 45.0,
+        "fat_100g": 42.0
+      },
+      "allergens_tags": [
+        "en:milk",
+        "en:nuts"
+      ],
+      "traces_tags": [
+        "en:nuts",
+        "en:peanuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": "45% Pistazienkerne, Zucker, Sonnenblumenöl, Palmfett, Magermilchpulver, Süßmolkenpulver, Laktose, Emulgator: Lecithine, natürliches Aroma, Kann Spuren von Soja, anderen Schalenfrüchten und Erdnüssen enthalten,",
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:cremes-de-pistaches"
+      ],
+      "countries_tags": [
+        "en:bulgaria",
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:netherlands",
+        "en:poland",
+        "en:portugal",
+        "en:romania",
+        "en:serbia",
+        "en:spain",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1794920207
+    },
+    {
+      "categoria": "creme_spalmabili",
+      "code": "8000500398418",
+      "product_name": "Nutella",
+      "product_name_it": "Nutella",
+      "brands": "FERRERO",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "fat_100g": 30.9,
+        "energy-kcal_100g": 533.3333,
+        "proteins_100g": 6.3,
+        "sugars_100g": 56.3,
+        "energy-kj_100g": 2227.9,
+        "salt_100g": 0.107
+      },
+      "allergens_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [],
+      "ingredients_text": "ello cicla! ba (cn) halia ingredients: sugar, palm oil, hazelnuts (13%), skimmed milk powder (8,7%), low-fat cocoa (7,4%), emulsifiers: lecithins (soy), vanillin, gluten-free nutritional values energy carbohydrates of which sugars proteins salt fats of which saturated fatty acids (g) (kj 2252",
+      "categories_tags": [
+        "en:snacks",
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-snacks",
+        "en:confectioneries",
+        "en:sweet-spreads",
+        "fr:pates-a-tartiner",
+        "en:hazelnut-spreads",
+        "en:chocolate-spreads",
+        "en:cocoa-and-hazelnuts-spreads"
+      ],
+      "countries_tags": [
+        "en:italy"
+      ],
+      "last_modified_t": 1795291543
+    },
+    {
+      "categoria": "creme_spalmabili",
+      "code": "5425600101370",
+      "product_name": "Miel",
+      "brands": "BEE&CEE FOOD AND DRINKS BV",
+      "nutriscore_grade": "unknown",
+      "nutriments": {
+        "proteins_100g": 0.5,
+        "fat_100g": 0.1,
+        "energy-kj_100g": 1360.3,
+        "energy-kcal_100g": 321.0,
+        "salt_100g": 0.02,
+        "sugars_100g": 79.3
+      },
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": "Mélange de miels originaires et non originaires de l'Union européenne",
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "en:bee-products",
+        "en:farming-products",
+        "en:sweeteners",
+        "en:honeys",
+        "en:flower-honeys"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:morocco",
+        "en:netherlands",
+        "en:spain"
+      ],
+      "last_modified_t": 1795102872
+    },
+    {
+      "categoria": "creme_spalmabili",
+      "code": "80444916",
+      "product_name": "La Crema spalmabile di soia",
+      "product_name_it": "La Crema spalmabile di soia",
+      "brands": "",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "proteins_100g": 4.2,
+        "sugars_100g": 55.0,
+        "fat_100g": 28.0,
+        "energy-kcal_100g": 517.0,
+        "energy-kj_100g": 2161.0,
+        "salt_100g": 0.02
+      },
+      "allergens_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:nuts",
+        "en:peanuts",
+        "en:milk  en:nuts  en:peanuts"
+      ],
+      "ingredients_text": "Zucchero, oli e grassi vegetali (olio di girasole e burro di cacao), nocciole (14%), cacao magro in polvere (11%), fibra di soia (3%), emulsionante: lecitina di girasole, aromi. Può contenere tracce di arachidi e di altra frutta a guscio. La Crema Valsoia è senza glutine. Dichis 100da",
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:pates-a-tartiner",
+        "en:chocolate-spreads",
+        "en:hazelnut-spreads",
+        "en:cocoa-and-hazelnuts-spreads"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:spain"
+      ],
+      "last_modified_t": 1795773555
+    },
+    {
+      "categoria": "creme_spalmabili",
+      "code": "80809180",
+      "product_name": "nutella small",
+      "product_name_it": "Nutella",
+      "brands": "Nutella, Ferrero S.p.A",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "salt_100g": 0.107,
+        "energy-kcal_100g": 539.0,
+        "sugars_100g": 56.3,
+        "energy-kj_100g": 2252.0,
+        "proteins_100g": 6.3,
+        "fat_100g": 30.9
+      },
+      "allergens_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [],
+      "ingredients_text": "sugar, palm oil, hazelnuts 13%, skim milk powder 8,7%, lean cocoa\r\n7,4%, emulsifiers: lecithins [ soy ] vanillin,",
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:pates-a-tartiner",
+        "en:chocolate-spreads",
+        "en:hazelnut-spreads",
+        "en:cocoa-and-hazelnuts-spreads",
+        "en:confectionary-based-spreads",
+        "en:Petit-déjeuners",
+        "en:Produits à tartiner",
+        "en:Produits à tartiner sucrés",
+        "en:Pâtes à tartiner",
+        "en:Pâtes à tartiner au chocolat",
+        "en:Pâtes à tartiner aux noisettes",
+        "en:Pâtes à tartiner aux noisettes et au cacao"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:bosnia-and-herzegovina",
+        "en:bulgaria",
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:morocco",
+        "en:spain"
+      ],
+      "last_modified_t": 1794925752
+    },
+    {
+      "categoria": "creme_spalmabili",
+      "code": "20003555",
+      "product_name": "Choco Duo",
+      "product_name_it": "Choco Creme",
+      "brands": "Mister Choc",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "proteins_100g": 2.1,
+        "sugars_100g": 58.7,
+        "energy-kj_100g": 2390.7,
+        "salt_100g": 0.1275,
+        "energy-kcal_100g": 573.0,
+        "fat_100g": 36.3
+      },
+      "allergens_tags": [
+        "en:milk",
+        "en:nuts"
+      ],
+      "traces_tags": [],
+      "ingredients_text": "sugar, rapeseed oil, palm oil, 5,5% skimmed milk powder, sweet whey powder, 2,5% low-fat cocoa powder, 1% hazelnuts, emulsifier: sunflower lecithins",
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:pates-a-tartiner",
+        "en:hazelnut-spreads",
+        "en:chocolate-spreads",
+        "en:cocoa-and-hazelnuts-spreads"
+      ],
+      "countries_tags": [
+        "en:bulgaria",
+        "en:germany",
+        "en:italy",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1793285639
+    },
+    {
+      "categoria": "creme_spalmabili",
+      "code": "4056489523741",
+      "product_name": "Crema al latte e nocciole deluxe",
+      "product_name_it": "Crema spalmabile  al latte e nocciole",
+      "brands": "ЛЕШНИКОВ КРЕМ С МЛЯКО",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "energy-kj_100g": 2224.8,
+        "proteins_100g": 5.7,
+        "energy-kcal_100g": 542.0,
+        "fat_100g": 32.7,
+        "salt_100g": 0.265,
+        "sugars_100g": 52.5
+      },
+      "allergens_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:nuts"
+      ],
+      "ingredients_text": "Захар, палмово масло, 16% частично обезмаслено сухо мляко, 10% лешници, 6,5% сухо пълномаслено мляко, суроватка на прах, лакова, емулгатор; лецитини (соеви); ароматизант. Може да съдържа следи от други ядки. Неотворен най-добър до:/Партида: виж капачката.",
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:pates-a-tartiner",
+        "en:hazelnut-spreads",
+        "en:chocolate-spreads",
+        "en:cocoa-and-hazelnuts-spreads",
+        "bg:Лешников крем",
+        "bg:Лешников-крем"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1794920369
+    },
+    {
+      "categoria": "creme_spalmabili",
+      "code": "4056489917946",
+      "product_name_it": "Crema proteica mandorla",
+      "brands": "Mister Choc",
+      "nutriscore_grade": "b",
+      "nutriments": {
+        "energy-kj_100g": 2580.0,
+        "fat_100g": 46.0,
+        "salt_100g": 0.1,
+        "proteins_100g": 23.0,
+        "sugars_100g": 1.7,
+        "energy-kcal_100g": 621.0
+      },
+      "allergens_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:nuts",
+        "en:peanuts",
+        "en:sesame-seeds"
+      ],
+      "ingredients_text": "Hue tournesol, édulcorants : maltitols, glycosides de stéviol issus de Stéva; protéines de lactosérum (lait) en poudre, 11% pâte d'amandes, émulsifiant lecithines (soja); sel, arôme. *Haute teneur en protéines. Traces éventuelles d'autres fruits à coque, d'arachides et de graines de sésame. Une Latife Non ouvert,",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:spreads",
+        "en:plant-based-spreads",
+        "en:sweet-spreads",
+        "en:nuts-and-their-products",
+        "en:oilseed-purees",
+        "en:nut-butters",
+        "fr:pates-a-tartiner",
+        "en:almond-spreads"
+      ],
+      "countries_tags": [
+        "en:austria",
+        "en:bulgaria",
+        "en:france",
+        "en:italy",
+        "en:slovakia"
+      ],
+      "last_modified_t": 1795175000
+    },
+    {
+      "categoria": "creme_spalmabili",
+      "code": "8002352304005",
+      "product_name": "Purée de noisettes grillées",
+      "brands": "Damiano",
+      "nutriscore_grade": "a",
+      "nutriments": {
+        "salt_100g": 0.0,
+        "fat_100g": 66.9,
+        "energy-kj_100g": 2902.0,
+        "proteins_100g": 16.9,
+        "sugars_100g": 3.6,
+        "energy-kcal_100g": 703.0
+      },
+      "allergens_tags": [
+        "en:nuts"
+      ],
+      "traces_tags": [
+        "en:nuts"
+      ],
+      "ingredients_text": "noisettes bio100%",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:spreads",
+        "en:plant-based-spreads",
+        "en:sweet-spreads",
+        "en:nuts-and-their-products",
+        "en:nuts",
+        "en:oilseed-purees",
+        "en:hazelnuts",
+        "en:nut-butters",
+        "en:roasted-nuts",
+        "fr:pates-a-tartiner",
+        "en:roasted-hazelnuts",
+        "en:hazelnut-butters"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:italy"
+      ],
+      "last_modified_t": 1795157524
+    },
+    {
+      "categoria": "creme_spalmabili",
+      "code": "4335619007642",
+      "product_name": "High Protein Peanut Spread",
+      "brands": "Maribel",
+      "nutriscore_grade": "b",
+      "nutriments": {
+        "sugars_100g": 2.8,
+        "fat_100g": 42.0,
+        "salt_100g": 0.295,
+        "proteins_100g": 31.0,
+        "energy-kj_100g": 2404.0,
+        "energy-kcal_100g": 574.8088
+      },
+      "allergens_tags": [],
+      "traces_tags": [],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:legumes-and-their-products",
+        "en:breakfasts",
+        "en:spreads",
+        "en:plant-based-spreads",
+        "en:sweet-spreads",
+        "en:oilseed-purees",
+        "en:legume-butters",
+        "en:peanut-butters",
+        "fr:pates-a-tartiner"
+      ],
+      "countries_tags": [
+        "en:bulgaria",
+        "en:italy",
+        "en:poland",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1793195931
+    },
+    {
+      "categoria": "creme_spalmabili",
+      "code": "8000080004358",
+      "product_name": "Marmellata Hero frutti di bosco",
+      "product_name_it": "Marmellata Hero frutti di bosco",
+      "brands": "Hero",
+      "nutriscore_grade": "a",
+      "nutriments": {
+        "energy-kj_100g": 166.0,
+        "proteins_100g": 0.3,
+        "sugars_100g": 3.2,
+        "fat_100g": 0.1,
+        "salt_100g": 0.0,
+        "energy-kcal_100g": 40.0
+      },
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": "mirtilli, fragole, succo di more da concentrato, lamponi, acqua edulcoranti (sciroppo di sorbitolo, glicosidi steviolici, sucralosio, acesulfame K), succO concentrato di limone, gelificante (pectina), conservante (sorbato di potassio), stabilizzante (cloruro di calcio).",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:fruit-based-foods-and-beverages",
+        "en:fruits-and-vegetables-based-foods",
+        "en:spreads",
+        "en:fruit-based-foods",
+        "en:plant-based-spreads",
+        "en:sweet-spreads",
+        "en:fruit-and-vegetable-preserves",
+        "en:fruit-preserves",
+        "en:jams",
+        "en:fruit-jams",
+        "en:mixed-jams",
+        "en:berry-jams",
+        "en:mixed-fruit-jams",
+        "en:mixed-berry-jams"
+      ],
+      "countries_tags": [
+        "en:italy",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1795029256
+    },
+    {
+      "categoria": "creme_spalmabili",
+      "code": "8076809581202",
+      "product_name": "Crema Pan di Stelle",
+      "product_name_it": "Crema Pan di Stelle",
+      "brands": "Barilla, Mulino Bianco",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "salt_100g": 0.00028,
+        "sugars_100g": 51.0,
+        "energy-kj_100g": 2225.0,
+        "energy-kcal_100g": 533.0,
+        "proteins_100g": 7.3,
+        "fat_100g": 31.2
+      },
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten",
+        "en:milk",
+        "en:mustard",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:mustard",
+        "en:nuts"
+      ],
+      "ingredients_text": "Crema alle nocciole e cacao 98% (zucchero, olio di girasole, nocciole italiane 12%, cacao magro 9,8%, latte scremato in polvere, burro di cacao, emulsionante: lecitina di soia, aroma vanillina), granella di biscotto Pan di Stelle 2% [farina di frumento, zucchero, olio di girasole, burro, latte fresco pastorizzato alta qualità, cacao, cioccolato (pasta di cacao zucchero, burro di cacao, aroma naturale vaniglia, emulsionante: lecitina di soia), uova fresche, miele, nocciole, amido di acido d'ammonio), sale, aromi, albume d'uovo in polvere, amido]. Può contenere: altra Frutta a guscio, Senape.",
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:pates-a-tartiner",
+        "en:chocolate-spreads"
+      ],
+      "countries_tags": [
+        "en:italy"
+      ],
+      "last_modified_t": 1792071088
+    },
+    {
+      "categoria": "creme_spalmabili",
+      "code": "5014271330426",
+      "product_name": "Wild Blueberry High Fruit Content Spread",
+      "brands": "ST DALFOUR",
+      "nutriscore_grade": "d",
+      "nutriments": {
+        "salt_100g": 0.0,
+        "energy-kcal_100g": 203.0,
+        "fat_100g": 0.0,
+        "proteins_100g": 0.0,
+        "energy-kj_100g": 765.2174,
+        "sugars_100g": 48.0
+      },
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": "Moras salvajes (51%), jugo de frutas concentrado (48,2%), jugo de limón, pectina de la fruta",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:fruit-based-foods-and-beverages",
+        "en:fruits-and-vegetables-based-foods",
+        "en:spreads",
+        "en:fruit-based-foods",
+        "en:plant-based-spreads",
+        "en:sweet-spreads",
+        "en:fruit-and-vegetable-preserves",
+        "en:fruit-preserves",
+        "en:jams",
+        "en:fruit-jams",
+        "en:berry-jams"
+      ],
+      "countries_tags": [
+        "en:italy",
+        "en:mexico",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1796160110
+    },
+    {
+      "categoria": "creme_spalmabili",
+      "code": "8017596133472",
+      "product_name": "Crema alla nocciola",
+      "product_name_it": "Crema Alla Nocciola",
+      "brands": "Dolciando",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "fat_100g": 34.0,
+        "energy-kcal_100g": 551.0,
+        "proteins_100g": 5.3,
+        "sugars_100g": 53.0,
+        "energy-kj_100g": 2286.9,
+        "salt_100g": 0.0975
+      },
+      "allergens_tags": [],
+      "traces_tags": [],
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:pates-a-tartiner",
+        "en:chocolate-spreads"
+      ],
+      "countries_tags": [
+        "en:italy"
+      ],
+      "last_modified_t": 1795255087
+    },
+    {
+      "categoria": "creme_spalmabili",
+      "code": "8001120450425",
+      "product_name": "Crema di arachidi",
+      "product_name_it": "Crema di arachidi",
+      "brands": "Coop",
+      "nutriscore_grade": "b",
+      "nutriments": {
+        "sugars_100g": 5.6,
+        "energy-kcal_100g": 645.4545,
+        "fat_100g": 54.0,
+        "salt_100g": 0.45,
+        "energy-kj_100g": 2675.0,
+        "proteins_100g": 24.0
+      },
+      "allergens_tags": [
+        "en:peanuts"
+      ],
+      "traces_tags": [],
+      "ingredients_text": "Arachidi tostate 93%, olio di girasole, sale. SENZA Può contenere noci. SENZA OLIO DI PALMA.",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:legumes-and-their-products",
+        "en:breakfasts",
+        "en:spreads",
+        "en:plant-based-spreads",
+        "en:sweet-spreads",
+        "en:nuts-and-their-products",
+        "en:oilseed-purees",
+        "en:legume-butters",
+        "en:nut-butters",
+        "en:peanut-butters",
+        "fr:pates-a-tartiner"
+      ],
+      "countries_tags": [
+        "en:italy"
+      ],
+      "last_modified_t": 1776832723
+    },
+    {
+      "categoria": "creme_spalmabili",
+      "code": "8052575090087",
+      "product_name": "Confiture de fraise -70% de sucre",
+      "brands": "Natù",
+      "nutriscore_grade": "unknown",
+      "nutriments": {
+        "salt_100g": 0.08,
+        "proteins_100g": 0.5,
+        "fat_100g": 0.3,
+        "energy-kcal_100g": 85.0,
+        "energy-kj_100g": 356.0,
+        "sugars_100g": 12.6
+      },
+      "allergens_tags": [],
+      "traces_tags": [],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:fruit-based-foods-and-beverages",
+        "en:fruits-and-vegetables-based-foods",
+        "en:spreads",
+        "en:fruit-based-foods",
+        "en:plant-based-spreads",
+        "en:sweet-spreads",
+        "en:fruit-and-vegetable-preserves",
+        "en:fruit-preserves",
+        "en:jams",
+        "en:fruit-jams",
+        "en:berry-jams",
+        "en:low-sugar-fruit-jam",
+        "en:strawberry-jams"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy"
+      ],
+      "last_modified_t": 1788160751
+    },
+    {
+      "categoria": "creme_spalmabili",
+      "code": "8052575090438",
+      "product_name": "Nocciolata Bianca",
+      "brands": "Rigono di Asiago",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "salt_100g": 0.19,
+        "proteins_100g": 14.5,
+        "sugars_100g": 43.0,
+        "energy-kj_100g": 2272.0,
+        "energy-kcal_100g": 545.0,
+        "fat_100g": 33.0
+      },
+      "allergens_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:nuts"
+      ],
+      "ingredients_text": "pâte de noisettes, sucre brut, lait écrémé en poudre, huile de tournesol, beurre de cacao, émulsifiant lécithine de soja, extrait de vanille,",
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:pates-a-tartiner",
+        "en:hazelnut-spreads"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:italy",
+        "en:netherlands"
+      ],
+      "last_modified_t": 1795361017
+    }
+  ]
+}

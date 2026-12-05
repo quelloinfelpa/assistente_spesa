@@ -1,0 +1,3691 @@
+{
+  "categoria": "biscotti",
+  "tag": "en:biscuits",
+  "righe": [
+    {
+      "code": "7622300336738",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "OREO ORIGINAL"
+        },
+        {
+          "lang": "it",
+          "text": "Oreo Original"
+        }
+      ],
+      "brands": "OREO",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.7599999904632568,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 35.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 5.599999904632568,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1960.4000244140625,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 472.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 19.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:milk"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Farine de BLÉ, sucre, huiles végétales (palme, palmiste), cacao maigre en poudre 4,6 %, amidon de BLÉ, sirop de glucose-fructose, poudre à lever (carbonate acide de potassium, carbonate acide d'ammonium, carbonate acide de sodium), sel, émulsifiants (lécithine de SOJA, lécithine de tournesol), arôme (vanille),"
+        },
+        {
+          "lang": "it",
+          "text": "Farina di FRUMENTO, zucchero, olio di palma, olio di colza, cacao magro in polvere 4,3%, amido di FRUMENTO, sciroppo di glucosie-fruttosio, agenti lievitanti (carbonati di ammonio, carbonati di pota carbonati di sodio), sale, emulsionante (lecitine di SOIA), correttore E midità lin) aroma"
+        },
+        {
+          "lang": "it",
+          "text": "Farina di <span class=\"allergen\">FRUMENTO</span>, zucchero, olio di palma, olio di colza, cacao magro in polvere 4,3%, amido di <span class=\"allergen\">FRUMENTO</span>, sciroppo di glucosie-fruttosio, agenti lievitanti (carbonati di ammonio, carbonati di pota carbonati di sodio), sale, emulsionante (lecitine di <span class=\"allergen\">SOIA</span>), correttore E midità lin) aroma"
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:biscuits-cookies-shelf-stable"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:finland",
+        "en:france",
+        "en:germany",
+        "en:greece",
+        "en:italy",
+        "en:netherlands",
+        "en:sweden",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1795600803
+    },
+    {
+      "code": "7622210100917",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Milka galette choco"
+        }
+      ],
+      "brands": "Mondelez Schweiz GmbH",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 35.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 5.699999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 504.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 24.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2111.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.6000000238418579,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:soybeans"
+      ],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Farine de BLE 42 %, sucre, huile de palme, chocolat au LAIT du pays alpin 6% (sucre, beurre de cacao, LAIT écrémé en poudre, pâte de cacao, lactoserum en poudre (de LAIT), BEURRE pâtissier, émulsifiant (lécithines de SOJA), arome), cacao maigre en poudre 3,2 %, lactosérum en poudre (de LAIT), sirop de glucose, sel, LAIT entier en poudre, poudres à lever (carbonates d'ammonium, carbonates de sodium), arome (contient LAIT), émulsifiants (lécithines de SOJA, lécithines de tournesol)"
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:cakes",
+        "en:chocolate-biscuits",
+        "en:filled-biscuits"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:morocco",
+        "en:spain"
+      ],
+      "last_modified_t": 1794920197
+    },
+    {
+      "code": "8076809573252",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Baiocchi nocciola & cacao"
+        },
+        {
+          "lang": "it",
+          "text": "Baiocchi"
+        }
+      ],
+      "brands": "Barilla, Mulino Bianco",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2130.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 23.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 8.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 26.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.6000000238418579,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 509.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten",
+        "en:milk",
+        "en:nuts"
+      ],
+      "traces_tags": [
+        "en:mustard",
+        "en:nuts",
+        "en:peanuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Biscuit: Farine de BLÉ 51,6%*, sucre, huile de tournesol, OEUFS, LAIT en poudre écrémé, LAIT entier pasteurisé, sel, poudres à lever (carbonate acide de sodium, tartrate monopotassique, carbonate acide d'ammonium), amidon de BLÉ, arôme. Fourrage aux NOISETTES et au cacao 28%*: sucre, graisses et huiles végétales (palme, karité, tournesol), NOISETTES 7,1%*, cacao 2,6%*, LAIT en poudre écrémé, amidon de BLÉ, arôme. *% exprimés sur le produit fini. Peut contenir des traces d'autres FRUITS A COQUE, MOUTARDE et SOJA."
+        },
+        {
+          "lang": "it",
+          "text": "Biscotto (farina di frumento, zucchero, olio di girasole, uova fresche, latte scremato in polvere, latte fresco pastorizzato, agenti lievitanti (carbonato acido di ammonio, carbonato acido di sodio, tartrato monopotassico), sale, amido di frumento, aroria). Crema alla nocciola e cacao 26,5% (zucchero, grassi ed oli vegetali (karité, cocco, cacao), nocciole 6,4% sul prodotto finito, cacao 2,7% sul prodotto finito, latte scremato in polvere, amido di frumento, aroma). Può contenere tracce di arachidi, altra frutta a guscio, sesamo e soia."
+        },
+        {
+          "lang": "it",
+          "text": "Biscotto (<span class=\"allergen\">farina di frumento</span>, zucchero, olio di girasole, uova fresche, latte scremato in polvere, latte fresco pastorizzato, agenti lievitanti (carbonato acido di ammonio, carbonato acido di sodio, tartrato monopotassico), sale, amido di frumento, aroria). Crema alla nocciola e cacao 26,5% (zucchero, grassi ed oli vegetali (karité, cocco, cacao), <span class=\"allergen\">nocciole</span> 6,4% sul prodotto finito, cacao 2,7% sul prodotto finito, latte scremato in polvere, amido di frumento, aroma). Può contenere tracce di <span class=\"allergen\">arachidi</span>, altra <span class=\"allergen\">frutta a guscio</span>, <span class=\"allergen\">sesamo</span> e <span class=\"allergen\">soia</span>."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:filled-biscuits",
+        "en:sandwich-biscuits",
+        "en:biscuits-cookies-shelf-stable"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:romania",
+        "en:spain",
+        "en:switzerland",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1796242014
+    },
+    {
+      "code": "8013355999143",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Gocciole classiche pav 500 gr"
+        },
+        {
+          "lang": "it",
+          "text": "Gocciole chocolate"
+        }
+      ],
+      "brands": "Pavesi",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.5299999713897705,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 6.5,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2045.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 488.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 22.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 22.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:eggs",
+        "en:mustard",
+        "en:nuts",
+        "en:sesame-seeds"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Farine de BLÉ, sucre, chocolat 14,6%* (sucre, pâte de cacao, beurre de cacao, cacao maigre, émulsifiant : lécithine de SOJA), huile de tournesol, BEURRE, sirop de glucose, amidon de BLÉ, poudres à lever (carbonate acide de sodium, carbonate acide d'ammonium), sel, arôme vanilline. *% exprimé sur le produit fini. Peut contenir des traces de FRUITS À COQUE, MOUTARDE, SÉSAME et OEUFS."
+        },
+        {
+          "lang": "it",
+          "text": "Farina di grano tenero, zucchero, cioccolato 14.6% [zucchero, pasta di cacao, burro di cacao, cacao magro, emulsionante: lecitine (<span class=\"allergen\">soia</span>)], olio di semi di girasole, burro, sciroppo di glucosio, amido di frumento, agenti lievitanti (carbonato acido di sodio, carbonato acido d'ammonio), sale, aroma vaniglia. Può contenere tracce di <span class=\"allergen\">frutta a guscio</span>, <span class=\"allergen\">senape</span>, semi di <span class=\"allergen\">sesamo</span> e <span class=\"allergen\">uovo</span>."
+        },
+        {
+          "lang": "it",
+          "text": "Farina di grano tenero, zucchero, cioccolato 14.6% [zucchero, pasta di cacao, burro di cacao, cacao magro, emulsionante: lecitine (soia)], olio di semi di girasole, burro, sciroppo di glucosio, amido di frumento, agenti lievitanti (carbonato acido di sodio, carbonato acido d'ammonio), sale, aroma vaniglia. Può contenere tracce di frutta a guscio, senape, semi di sesamo e uovo."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:chocolate-biscuits",
+        "en:biscuits-cookies-shelf-stable"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1796220352
+    },
+    {
+      "code": "8076809517706",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "BAIOCCHI NOCCIOLA &CACAO SNACK 336g"
+        }
+      ],
+      "brands": "Mulino Bianco",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 23.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2130.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 26.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 8.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 509.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.6000000238418579,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten",
+        "en:milk",
+        "en:nuts"
+      ],
+      "traces_tags": [
+        "en:mustard",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Biscuit: Farine de BLÉ 51,6%*, sucre, huile de tournesol, OEUFS, LAIT en poudre écrémé, LAIT entier pasteurisé, sel, poudres à lever (carbonate acide de sodium, tartrate monopotassique, carbonate acide d'ammonium), amidon de BLÉ, arôme. Fourrage aux NOISETTES et au cacao 28%*: sucre, graisses et huiles végétales (palme, karité, tournesol), NOISETTES 7,1%*, cacao 2,6%*, LAIT en poudre écrémé, amidon de BLÉ, arôme. *% exprimé sur le produit fini. Peut contenir des traces d'autres FRUITS A COQUE, MOUTARDE et SOJA."
+        },
+        {
+          "lang": "it",
+          "text": "biscotto"
+        },
+        {
+          "lang": "it",
+          "text": "biscotto"
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:chocolate-biscuits",
+        "en:filled-biscuits",
+        "en:biscuits-cookies-shelf-stable"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy"
+      ],
+      "last_modified_t": 1796242023
+    },
+    {
+      "code": "8000500269169",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Biscuits Fourrés KINDER Cards Lait et Cacao 2x5 - 128g"
+        },
+        {
+          "lang": "it",
+          "text": "Kinder Cards Confezione da 5"
+        }
+      ],
+      "brands": "Kinder",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.4449999928474426,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 11.5,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 42.900001525878906,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 510.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 26.299999237060547,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2135.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:nuts"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "LAIT écrémé en poudre 28%, sucre, huile de palme, farine de FROMENT 15,5%, cacao maigre en poudre 4%, émulsifiants: lécithines [SOJA]; sel, poudre à lever: carbonate acide de sodium; vanilline."
+        },
+        {
+          "lang": "it",
+          "text": "<span class=\"allergen\">LATTE</span> scremato in polvere (28%), zucchero, olio di palma, farina di <span class=\"allergen\">FRUMENTO</span> (15,5%), cacao magro (4%), emulsionanti: lecitine (<span class=\"allergen\">SOIA</span>); sale, agente lievitante (carbonato acido di sodio), vanillina."
+        },
+        {
+          "lang": "it",
+          "text": "_LATTE_ scremato in polvere (28%), zucchero, olio di palma, farina di _FRUMENTO_ (15,5%), cacao magro (4%), emulsionanti: lecitine (_SOIA_); sale, agente lievitante (carbonato acido di sodio), vanillina."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:cocoa-and-its-products",
+        "en:biscuits",
+        "en:chocolates",
+        "en:biscuits-cookies-shelf-stable",
+        "nl:Koeken/Chocolade/Snoep"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:bulgaria",
+        "en:france",
+        "en:germany",
+        "en:greece",
+        "en:italy",
+        "en:netherlands",
+        "en:portugal",
+        "en:romania"
+      ],
+      "last_modified_t": 1796156291
+    },
+    {
+      "code": "8000500391228",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Kinder Kinderini"
+        },
+        {
+          "lang": "it",
+          "text": "Kinder Kinderini"
+        }
+      ],
+      "brands": "Kinder",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.3400000035762787,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 28.799999237060547,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 6.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2107.300048828125,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 504.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 23.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten",
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:mustard"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Farine de BLE 44%, sucre, BEURRE concentré, graisses végétales (palme, karité), amidon de BLE, LAIT écrémé en poudre 2%, cacao maigre en poudre 1,3%, CREME en poudre 0,7%, LACTOSERUM en poudre, beurre de cacao, NOISETTES, sel, poudres à lever : carbonate acide d'ammonium, carbonate acide de sodium; émulsifiants: lecithines [SOJA], vanilline, pâte de cacao, blanc d'ŒUFS en poudre, Peut contenir MOUTARDE."
+        },
+        {
+          "lang": "it",
+          "text": "Farina (44%), zucchero, burro concentrato (LATTE), olio vegetale (palma), amido di FRUMENTO , LATTE scremato in polvere (2%), cacao magro (1,3 %), CREMA in polvere (0,7%), siero di LATTE in polvere, burro di cacao, NOCCIOLE, sale, agenti lievitanti: bicarbonato di ammonio, bicarbonato di sodio; emulsionante: lecitina di SOIA, vanillina, massa di cacao, albume d'UOVO in polvere. Può contenere tracce di senape."
+        },
+        {
+          "lang": "it",
+          "text": "Farina (44%), zucchero, burro concentrato (<span class=\"allergen\">LATTE</span>), olio vegetale (palma), amido di <span class=\"allergen\">FRUMENTO</span> , <span class=\"allergen\">LATTE</span> </span>scremato in polvere (2%), cacao magro (1,3 %), CREMA in polvere (0,7%), siero di <span class=\"allergen\">LATTE</span> </span>in polvere, burro di cacao, <span class=\"allergen\">NOCCIOLE</span>, sale, agenti lievitanti: bicarbonato di ammonio, bicarbonato di sodio; emulsionante: lecitina di <span class=\"allergen\">SOIA</span>, vanillina, massa di cacao, albume d'<span class=\"allergen\">UOVO</span> </span>in polvere. Può contenere tracce di <span class=\"allergen\">senape</span>."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:pastries"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:bulgaria",
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:romania",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1795625798
+    },
+    {
+      "code": "8000500310397",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Nutella biscuits"
+        },
+        {
+          "lang": "it",
+          "text": "Nutella - Biscuits"
+        }
+      ],
+      "brands": "Nutella, Ferrero, Nutella biscuits",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2158.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 24.799999237060547,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.5590000152587891,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 7.900000095367432,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 515.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 35.79999923706055,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:nuts",
+        "en:soybeans",
+        "en:Fruits à coque",
+        "en:Lait"
+      ],
+      "traces_tags": [
+        "en:mustard"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "hazelnut spread with cocoa 40% (sugar, palm oil, hazelnuts (13%), skimmed milk powder (8,7%), fat - reduced cocoa (7,4%), emulsifier: lecithins (soya), vanillin), wheat flour (32,5%), vegetable fats (palm, palm kernel, cane sugar (8,5%), lactose (milk), wheat bran, milk powder, honey, raising agents (disodium diphosphate, sodium bicarbonate, ammonium bicarbonate), malted barley flour, fat-reduced cocoa, salt, barley - malze malt extract,  wheat starch, emulsifier: lecithins (soya), vanillin."
+        },
+        {
+          "lang": "it",
+          "text": "Crema alle <span class=\"allergen\">NOCCIOLE</span> </span>e al cacao 40% (zucchero, olio di palma, <span class=\"allergen\">NOCCIOLE</span> </span>13%, <span class=\"allergen\">LATTE</span> </span>scremato in polvere 8,7%**, cacao magro 7,4%**, emulsionanti: lecitine (<span class=\"allergen\">SOIA</span>); vanillina), farina di <span class=\"allergen\">FRUMENTO</span> (32,5%), grassi vegetall (palma, palmisto), zucchero di canna (contiene <span class=\"allergen\">FRUMENTO</span>) (8,5%), <span class=\"allergen\">LATTOSIO</span>, crusca di <span class=\"allergen\">FRUMENTO</span>, <span class=\"allergen\">LATTE</span> </span>intero in polvere, miele, agenti lievitanti (difosfato disodico, carbonato acido di sodio, carbonato acido di ammonio), farina d'<span class=\"allergen\">ORZO</span> </span>maltata, cacao magro, sale, estratto in polvere di malto d'<span class=\"allergen\">ORZO</span> </span>e mais, amido di <span class=\"allergen\">FRUMENTO</span>, emulsionanti: lecitine (SOLA), vanillina."
+        },
+        {
+          "lang": "it",
+          "text": "Crema alle NOCCIOLE e al cacao 40% (zucchero, olio di palma, NOCCIOLE 13%, LATTE scremato in polvere 8,7%**, cacao magro 7,4%**, emulsionanti: lecitine (SOIA); vanillina), farina di FRUMENTO (32,5%), grassi vegetall (palma, palmisto), zucchero di canna (contiene FRUMENTO) (8,5%), LATTOSIO, crusca di FRUMENTO, LATTE intero in polvere, miele, agenti lievitanti (difosfato disodico, carbonato acido di sodio, carbonato acido di ammonio), farina d'ORZO maltata, cacao magro, sale, estratto in polvere di malto d'ORZO e mais, amido di FRUMENTO, emulsionanti: lecitine (SOLA), vanillina."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:biscuits-cookies-shelf-stable",
+        "en:Koek",
+        "en:Koekjes met chocolade",
+        "en:chocolade",
+        "en:snoep"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:greece",
+        "en:italy",
+        "en:morocco",
+        "en:netherlands",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1795110081
+    },
+    {
+      "code": "8000500227848",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Biscuits NUTELLA B-ready Noisettes et Cacao x6 - 132g"
+        },
+        {
+          "lang": "it",
+          "text": "B-ready"
+        }
+      ],
+      "brands": "Nutella, Nutella b-ready",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 7.199999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 27.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 521.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.5590000152587891,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 47.099998474121094,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2177.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Pâte à tartiner aux NOISETTES et au cacao 81,5% (sucre, huile de palme, NOISETTES 13%**, LAIT écrémé en poudre 8,7%**, cacao maigre 7,4%**, émulsifiants: lécithines [SOJA]; vanilline), farine de FROMENT 16%, levure de bière, extrait de malt d'ORGE, sel, LAIT écrémé en poudre, émulsifiants : lécithines [SOJA]; protéines de FROMENT, protéines de LAIT. **Correspond à 10,6% de noisettes, 7% de lait écrémé en poudre et 6% de cacao maigre dans le produit fini."
+        },
+        {
+          "lang": "it",
+          "text": "Crema alle NOCCIOLE e al cacao 81,5% (zucchero, olio di palma, NOCCIOLE 13%**, LATTE scremato in polvere 8,7%**, cacao magro 7,4%**, emulsionanti: lecitine (SOIA); vanillina), farina di GRANO tenero tipo &quot;00&quot; 16%, lievito di birra, estratto di malto d'ORZO, sale, LATTE scremato in polvere, emulsionanti: lecitine (SOIA); proteine di FRUMENTO, proteine del LATTE."
+        },
+        {
+          "lang": "it",
+          "text": "Crema alle <span class=\"allergen\">NOCCIOLE</span> </span>e al cacao 81,5% (zucchero, olio di palma, <span class=\"allergen\">NOCCIOLE</span> </span>13%**, <span class=\"allergen\">LATTE</span> </span>scremato in polvere 8,7%**, cacao magro 7,4%**, emulsionanti: lecitine (<span class=\"allergen\">SOIA</span>); vanillina), farina di <span class=\"allergen\">GRANO</span> </span>tenero tipo \"00\" 16%, lievito di birra, estratto di malto d'<span class=\"allergen\">ORZO</span>, sale, <span class=\"allergen\">LATTE</span> </span>scremato in polvere, emulsionanti: lecitine (<span class=\"allergen\">SOIA</span>); proteine di <span class=\"allergen\">FRUMENTO</span>, proteine del <span class=\"allergen\">LATTE</span>."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:cocoa-and-its-products",
+        "en:confectioneries",
+        "en:biscuits",
+        "en:chocolate-candies",
+        "fr:Chocolade",
+        "fr:Koek",
+        "fr:Koekjes met chocolade",
+        "fr:Snoep"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:morocco",
+        "en:netherlands",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1796050612
+    },
+    {
+      "code": "8000500267103",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Kinder délice 10x"
+        },
+        {
+          "lang": "it",
+          "text": "Kinder délice"
+        }
+      ],
+      "brands": "Kinder",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.2619999945163727,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 5.5,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 455.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 22.600000381469727,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 41.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1901.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten",
+        "en:milk",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:mustard"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "sugar, vegetable fats (palm, shea, sal), glucose-fructose syrup, humectant: glycerol, rehydrated milk powder 7%, wheat flour 6,5%, skimmed milk powder 5%, dextrose, lean cocoa 3%, cocoa 3%, egg 2,5%, whey powder, concentrated pear juice, wheat starch, milk powder 0,5%, emulsifiers (lecithins [soy], mono and diglycerides of fatty acids), baking powders (ammonium carbonate, sodium acid carbonate), lemon juice concentrate, flavourings, cocoa butter, salt, cocoa paste, concentrated butter"
+        },
+        {
+          "lang": "it",
+          "text": "zucchero, grassi vegetall (palma, karité), sciroppo di glucosio-fruttosio, umidificante (glicerolo), <span class=\"allergen\">LATTE</span> </span>in polvere reidratato (7%), farina di <span class=\"allergen\">FRUMENTO</span> (6.5%), cacao magro (5.5%), <span class=\"allergen\">LATTE</span> </span>scremato in polvere (5,5%), destrosio, <span class=\"allergen\">UOVA</span> (2.5%), siero di <span class=\"allergen\">LATTE</span> </span>in polvere. succo di pera concentrato, amido di <span class=\"allergen\">FRUMENTO</span>, <span class=\"allergen\">LATTE</span> </span>intero in polvere (0.5%), emulsionanti mono e digliceridi degli acidi grassi, lecitine (<span class=\"allergen\">SOIA</span>), agenti lievitanti (carbonato d'ammonio. carbonato acido di sodio, succo di limone concentrato, aromi, burro di cacao, sale, pasta di cacao, BURRO anidro. Può contenere <span class=\"allergen\">SENAPE</span>."
+        },
+        {
+          "lang": "it",
+          "text": "zucchero, grassi vegetall (palma, karité), sciroppo di glucosio-fruttosio, umidificante (glicerolo), LATTE in polvere reidratato (7%), farina di FRUMENTO (6.5%), cacao magro (5.5%), LATTE scremato in polvere (5,5%), destrosio, UOVA (2.5%), siero di LATTE in polvere. succo di pera concentrato, amido di FRUMENTO, LATTE intero in polvere (0.5%), emulsionanti mono e digliceridi degli acidi grassi, lecitine (SOIA), agenti lievitanti (carbonato d'ammonio. carbonato acido di sodio, succo di limone concentrato, aromi, burro di cacao, sale, pasta di cacao, BURRO anidro. Può contenere SENAPE."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:biscuits-cookies-shelf-stable",
+        "nl:Koeken",
+        "nl:Koeken/Chocolade/Snoep"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:greece",
+        "en:italy",
+        "en:morocco"
+      ],
+      "last_modified_t": 1795941239
+    },
+    {
+      "code": "8076809581318",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Baiocchi pistacchio mb 168g"
+        },
+        {
+          "lang": "it",
+          "text": "Baiocchi, Pistacchio"
+        }
+      ],
+      "brands": "Barilla, Mulino Bianco",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 25.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 9.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2108.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 23.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 5054.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.699999988079071,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten",
+        "en:milk",
+        "en:nuts"
+      ],
+      "traces_tags": [
+        "en:mustard",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Biscuit : farine de BLÉ 51,6%*, sucre, huile de tournesol, OEUFS, LAIT écrémé en poudre, LAIT frais pasteurisé, sel, poudres à lever (carbonate acide de sodium, tartrate monopotassique, carbonate acide d'ammonium), amidon de BLÉ, arôme. Fourrage à la PISTACHE 28%* : sucre, graisse végétale (palme), PISTACHES 7,6%*, LAIT écrémé en poudre, amidon de BLÉ. *% exprimés sur le produit fini. Peut contenir des traces d'autres FRUITS À COQUE, MOUTARDE et SOJA."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:biscuits-cookies-shelf-stable"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:italy"
+      ],
+      "last_modified_t": 1796242034
+    },
+    {
+      "code": "8410376043686",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Classico integrale con fiocchi di avena Cuor di Cereale"
+        },
+        {
+          "lang": "it",
+          "text": "Classico integrale con fiocchi di avena Cuor di Cereale"
+        }
+      ],
+      "brands": "GALLETAS GULLON S.A.",
+      "nutriscore_grade": "b",
+      "nutriments": [
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 446.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 1.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 14.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 7.800000190734863,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1873.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.6499999761581421,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:soybeans"
+      ],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Corn flakes 16% (corn, salt, sugar, BARLEY malt syrup), OAT flakes 15%, sugar, puffed rice 13% (rice flour, WHEAT flour, salt), vegetable oil (high oleic sunflower oil) 13%, WHEAT flour 11%, WHEAT malt flakes 3%, polydextrose, WWE starch, malt syrup (BARLEY, WHEAT, carbonate, ammonium hydrogen carbonate), emulsifier (SOYA lecithin), salt, flavour, antioxidant (tocopherol-rich extract)."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:Biscuits et gâteaux",
+        "en:Snacks sucrés"
+      ],
+      "countries_tags": [
+        "en:bulgaria",
+        "en:france",
+        "en:greece",
+        "en:hungary",
+        "en:italy",
+        "en:libya",
+        "en:morocco",
+        "en:poland",
+        "en:romania",
+        "en:spain",
+        "en:tunisia",
+        "en:ukraine",
+        "en:En"
+      ],
+      "last_modified_t": 1794920284
+    },
+    {
+      "code": "3245413922465",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Vitality pépites de chocolat"
+        },
+        {
+          "lang": "it",
+          "text": "Vitality* Gocce di cioccolato"
+        }
+      ],
+      "brands": "Carrefour",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 9.899999618530273,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.38999998569488525,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1909.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 19.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 16.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 455.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:lupin",
+        "en:milk",
+        "en:mustard",
+        "en:nuts",
+        "en:sesame-seeds",
+        "en:Fruits à coque",
+        "en:Graines de sésame",
+        "en:Lait",
+        "en:Moutarde"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Farine de blé 49%, sucre roux de canne, huile de colza, pépites de chocolat 9,8%, germes de blé 9,8%, farine de seigle, farine de maïs, farine d'orge, poudres à lever: carbonates de sodium et acide citrique, farine de riz, arômes naturels, farine d'avoine, émulsifiant : lécithines, magnésium, sel, lactosérum en poudre, extrait de malt d'orge, amidon de blé, vitamines [B6, thiamine (B1), riboflavine (B2), acide folique (B9)]."
+        },
+        {
+          "lang": "it",
+          "text": "Farina di _frumento_ 48,8%, zucchero, olio di colza, gocce di cioccolato 9,9% [pasta di cacao, zucchero, burro di cacao, emulsionante: lecitine (_soia_)], germi di _grano_ 9%, farina di _frumento_ integrale 7,9%, farina di mais 4,6%, aromi naturali, emulsionanti: lecitine, succo concentrato di limone, agenti lievitanti: carbonati di sodio, magnesio, sale marino, vitamine [B6, tiamina (B1), riboflavina (B2), acido folico (B9)]. Può contenere frutta a guscio, latte, lupini, senape e semi di sesamo."
+        },
+        {
+          "lang": "it",
+          "text": "Farina di <span class=\"allergen\">frumento</span> 48,8%, zucchero, olio di colza, gocce di cioccolato 9,9% [pasta di cacao, zucchero, burro di cacao, emulsionante: lecitine (<span class=\"allergen\">soia</span>)], germi di <span class=\"allergen\">grano</span> 9%, farina di <span class=\"allergen\">frumento</span> integrale 7,9%, farina di mais 4,6%, aromi naturali, emulsionanti: lecitine, succo concentrato di limone, agenti lievitanti: carbonati di sodio, magnesio, sale marino, vitamine [B6, tiamina (B1), riboflavina (B2), acido folico (B9)]. Può contenere <span class=\"allergen\">frutta a guscio</span>, <span class=\"allergen\">latte</span>, <span class=\"allergen\">lupini</span>, <span class=\"allergen\">senape</span> e semi di <span class=\"allergen\">sesamo</span>."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:chocolate-biscuits",
+        "en:oatmeal-biscuits"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:french-polynesia",
+        "en:italy",
+        "en:spain"
+      ],
+      "last_modified_t": 1795942107
+    },
+    {
+      "code": "8008698005491",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "CHOCO CHIP COOKIES - Biscuits aux pépites de chocolat"
+        },
+        {
+          "lang": "it",
+          "text": "Choco Chip Cookies"
+        }
+      ],
+      "brands": "Schär",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.550000011920929,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 4.300000190734863,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 21.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 523.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 28.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2185.5,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:eggs"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "maize starch/starch, palm oil/oil, maize flour/flour, chocolate chips 12% (sugar/sugar, cocoa mass*/ cocoa mass*, cocoa butter*, emulsifier/emulsifier: sunflower lecithin, natural flavouring), sugar/sugar, maltodextrin, soy flour/flour, coconut flakes/coconut flakes, modified tapioca starch/starch, baking powder/leavening agent: ammonium bicarbonate/ammonium hydrogen carbonate, sodium bicarbonate/sodium hydrogen carbonate, salt, natural flavouring,"
+        },
+        {
+          "lang": "it",
+          "text": "amido di mais, grasso di palma, farina di mais, gocce di cioccolato 12% (zucchero, pasta di cacao 33% burro di cacao, emulsionante: lecitina di soia, aroma naturale), zucchero, maltodestrine, farina di soia, fiocchi di cocco, amido di tapioca modificato, agenti lievitanti: carbonato acido di ammonio, carbonato acido di sodio; sale, aroma naturale."
+        },
+        {
+          "lang": "it",
+          "text": "amido di mais, grasso di palma, farina di mais, gocce di cioccolato 12% (zucchero, pasta di cacao 33% burro di cacao, emulsionante: lecitina di soia, aroma naturale), zucchero, maltodestrine, farina di soia, fiocchi di cocco, amido di tapioca modificato, agenti lievitanti: carbonato acido di ammonio, carbonato acido di sodio; sale, aroma naturale."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:specific-products",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:products-for-specific-diets",
+        "en:biscuits",
+        "en:products-without-gluten",
+        "en:chocolate-biscuits",
+        "en:drop-cookies",
+        "en:chocolate-chip-cookies",
+        "en:gluten-free-biscuits"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:morocco",
+        "en:netherlands",
+        "en:poland",
+        "en:portugal",
+        "en:spain",
+        "en:switzerland",
+        "en:world"
+      ],
+      "last_modified_t": 1796196625
+    },
+    {
+      "code": "8076809571487",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Buongrano"
+        },
+        {
+          "lang": "it",
+          "text": "Buongrano Integrale"
+        }
+      ],
+      "brands": "Mulino Bianco",
+      "nutriscore_grade": "c",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.5600000023841858,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 9.199999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1889.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 418.17999267578125,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 21.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 16.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:milk"
+      ],
+      "traces_tags": [
+        "en:nuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Buongrano con 180% Farina Integrale Frollini integrali con zucchero di canna e farro integrale crescante Ingredienti: farha integrale di grano tenero 62,8%, olio di semi di girasole, zucchero, zucchero di canna 7,2% farro (grano) integrale croccante 5,8% [farina integrale di farro (grano) 5,3%, zucchero, estratto di malto d'orzo, sale), latte fresco pastorizzato, uova fresche, estratto di mato d'orzo, agenti lievitant carbonato acido di sodio, carbonato acido d'ammonio), aromi (latte), sale. *% espresse sul prodotto finito. Può contenere tracce di frutta a guscio, senape e sola Conservare in un luogo fresco ed asciutto."
+        },
+        {
+          "lang": "it",
+          "text": "Farina integrale di frumento 68,8%, olio di girasole, zucchero, zucchero di canna 7,3%, miele 1,9%, latte fresco pastorizzato, uova fresche, estratto di malto d'orzo, agenti lievitanti (carbonato acido di sodi carbonato acido d'ammonio), aromi (<span class=\"allergen\">latte</span>), sale. Può contenere tracce di: frutta a quscio e <span class=\"allergen\">soia</span>"
+        },
+        {
+          "lang": "it",
+          "text": "Farina integrale di frumento 68,8%, olio di girasole, zucchero, zucchero di canna 7,3%, miele 1,9%, latte fresco pastorizzato, uova fresche, estratto di malto d'orzo, agenti lievitanti (carbonato acido di sodi carbonato acido d'ammonio), aromi (latte), sale. Può contenere tracce di: frutta a quscio e soia"
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:shortbread-cookies"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:romania",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1796222658
+    },
+    {
+      "code": "3017760363396",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Mikado - Melkchocolade"
+        },
+        {
+          "lang": "it",
+          "text": "Mikado - Cioccolato al latte"
+        }
+      ],
+      "brands": "MIKADO",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 19.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.8500000238418579,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1995.300048828125,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 7.699999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 477.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 34.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:nuts"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "_Tarwebloem_, suiker, cacaoboter, cacaomassa, magere _melkpoeder_, plantaardige vetten (palm, kokos), glucosestroop, _melkvet_, weipoeder (van _melk_), zout, emulgator (_sojalecithinen_), rijsmiddel (E503), gist, aroma."
+        },
+        {
+          "lang": "it",
+          "text": "Farina di _frumento_, zucchero, burro di cacao, pasta di cacao, _latte_ scremato in polvere, grassi vegetali (palma, cocco), sciroppo di glucosio, grasso del _latte_, siero di _latte_ in polvere, sale, emulsionante (lecitine di _şoia_), agente lievitante (E503), lievito, aroma."
+        },
+        {
+          "lang": "it",
+          "text": "Farina di <span class=\"allergen\">frumento</span>, zucchero, burro di cacao, pasta di cacao, <span class=\"allergen\">latte</span> scremato in polvere, grassi vegetali (palma, cocco), sciroppo di glucosio, grasso del <span class=\"allergen\">latte</span>, siero di <span class=\"allergen\">latte</span> in polvere, sale, emulsionante (lecitine di <span class=\"allergen\">şoia</span>), agente lievitante (E503), lievito, aroma."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:chocolate-biscuits",
+        "en:milk-chocolate-biscuits",
+        "en:Chocolade",
+        "en:Koek",
+        "en:Koekbites",
+        "en:Snoep"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:italy",
+        "en:netherlands",
+        "en:spain",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1796047306
+    },
+    {
+      "code": "8000500426449",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Crunchy Cookies"
+        }
+      ],
+      "brands": "Kinder",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.3700000047683716,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 6.199999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2209.60009765625,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 535.2899780273438,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 34.599998474121094,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 29.899999618530273,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten",
+        "en:milk",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:gluten",
+        "en:mustard",
+        "en:nuts"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Sucre, farine de BLE 26%, graisses végétales (palme, karité), LAIT écrémé en poudre 8,5%, BEURRE concentré, amidon de BLE, pâte de cacao 2,5%, beurre de cacao 0,7%, CREME en poudre, ŒUFS en poudre, poudres à lever : carbonate acide d'ammonium, carbonate acide de sodium; émulsifiants: lécithines [SOJA]; sel, vanilline; farine de BLE maltée. Peut contenir ORGE, NOISETTES, NOIX DE PECAN, NOIX DE MACADAMIA, MOUTARDE."
+        },
+        {
+          "lang": "it",
+          "text": "Zucchero, farina di <span class=\"allergen\">FRUMENTO</span> (26%), grassi vegetali (palma, karitè), <span class=\"allergen\">LATTE</span> </span>scremato in polvere (8,5%), BURRO anidro, amido di <span class=\"allergen\">FRUMENTO</span>, pasta di cacao (2,5%), burro di cacao (0,7%), <span class=\"allergen\">LATTE</span> </span>in polvere ricco di materia grassa, <span class=\"allergen\">UOVO</span> </span>in polvere, agenti lievitanti (carbonato acido di ammonio, carbonato acido di sodio), emulsionanti: lecitine (<span class=\"allergen\">SOIA</span>), sale, vanillina, farina di <span class=\"allergen\">FRUMENTO</span> </span>maltato. Può contenere <span class=\"allergen\">ORZO</span>, <span class=\"allergen\">NOCCIOLE</span>, <span class=\"allergen\">NOCI DI PECAN</span>, <span class=\"allergen\">NOCI MACADAMIA</span>, <span class=\"allergen\">SENAPE</span>."
+        },
+        {
+          "lang": "it",
+          "text": "Zucchero, farina di FRUMENTO (26%), grassi vegetali (palma, karitè), LATTE scremato in polvere (8,5%), BURRO anidro, amido di FRUMENTO, pasta di cacao (2,5%), burro di cacao (0,7%), LATTE in polvere ricco di materia grassa, UOVO in polvere, agenti lievitanti (carbonato acido di ammonio, carbonato acido di sodio), emulsionanti: lecitine (SOIA), sale, vanillina, farina di FRUMENTO maltato. Può contenere ORZO, NOCCIOLE, NOCI DI PECAN, NOCI MACADAMIA, SENAPE."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:chocolate-biscuits",
+        "en:drop-cookies",
+        "en:chocolate-chip-cookies"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:italy"
+      ],
+      "last_modified_t": 1796144904
+    },
+    {
+      "code": "8000500359358",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Biscuits Nutella x3 biscuits fourrés - 41,4g"
+        }
+      ],
+      "brands": "Ferrero Technical Services Srl, Nutella biscuits",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 7.900000095367432,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 24.799999237060547,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 515.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2158.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 35.79999923706055,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.5590000152587891,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:mustard"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Pâte à tartiner aux NISETTES etau cacao 40% (sucre, huile de palme, NOISETTES 12 écrémé en poudre 8,7%, cacao maigre 7,4%, émulsifiants:lécithines (SOJAI:vanilline), farine de FROMENT 32,5%, graisses vegétales (palme, palmiste), sucre de can3%. LA LACTOSE, son de BLE, LAIT entier en poudre, extrait en poudre de malt d'ORGE et de maïs, miel, poudres a lever (diphospháte disodique, carbonate acide d'ammonium carbonate acide de sodium), cacao maigre, sel, amidon de FROMENT farine d'ORGE malté, émulsifiants:lecithines [SOJA]; vanilline."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:biscuits-cookies-shelf-stable",
+        "fr:Botanas",
+        "fr:Galletas",
+        "fr:Galletas de chocolate",
+        "fr:Galletas rellenas",
+        "fr:Galletas y pasteles",
+        "fr:Snacks dulces"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:morocco",
+        "en:romania",
+        "en:spain",
+        "en:thailand"
+      ],
+      "last_modified_t": 1795922738
+    },
+    {
+      "code": "3245413922403",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Vitality* Sésame"
+        },
+        {
+          "lang": "it",
+          "text": "Vitality* Sesamo"
+        }
+      ],
+      "brands": "Carrefour, Carrefour Sensation",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 17.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 21.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 488.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 10.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2046.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.5099999904632568,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:sesame-seeds",
+        "fr:Avoine",
+        "fr:avoine"
+      ],
+      "traces_tags": [
+        "en:lupin",
+        "en:mustard",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Farine de _blé_ 55,9%, sucre, huile de colza, _graines de sésame_ toastées 11,1%, germes de _blé_ 5,5%, farine de riz, farine d'_avoine_, poudres à lever : carbonates de sodium et acide citrique, arôme naturel, farine de _seigle_, sel, émulsifiant : lécithines, farine de maïs, magnésium, _lactosérum_ en poudre, extrait de malt d'_orge_, amidon de _blé_, vitamines [thiamine (B1), riboflavine (B2), B6, acide folique (B9)]. Peut contenir des traces de fruits à coque, de lupin, de moutarde et de soja."
+        },
+        {
+          "lang": "it",
+          "text": "Farina di <span class=\"allergen\">frumento</span> 55,9%, zucchero, olio di colza, <span class=\"allergen\">semi di sesamo</span> tostati 11,1%, germe di <span class=\"allergen\">grano</span> 5,5%, farina di riso, farina di <span class=\"allergen\">avena</span>, agenti lievitanti: carbonato di sodio e acido citrico, aroma naturale, farina di <span class=\"allergen\">segale</span>, sale, emulsionante : lecitine, farina di mais, magnesio, siero di <span class=\"allergen\">latte</span> in polvere, estratto di malto d'orzo, amido di <span class=\"allergen\">frumento</span>, vitamine [tiamina (B1), riboflavina (B2), B6, acido folico (B9)]. Può contenere <span class=\"allergen\">frutta a guscio</span>, <span class=\"allergen\">lupini</span>, <span class=\"allergen\">senape</span> e <span class=\"allergen\">soia</span>."
+        },
+        {
+          "lang": "it",
+          "text": "Farina di _frumento_ 55,9%, zucchero, olio di colza, _semi di sesamo_ tostati 11,1%, germe di _grano_ 5,5%, farina di riso, farina di _avena_, agenti lievitanti: carbonato di sodio e acido citrico, aroma naturale, farina di _segale_, sale, emulsionante : lecitine, farina di mais, magnesio, siero di _latte_ in polvere, estratto di malto d'orzo, amido di _frumento_, vitamine [tiamina (B1), riboflavina (B2), B6, acido folico (B9)]. Può contenere frutta a guscio, lupini, senape e soia."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "fr:Biscuits sésames"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:spain"
+      ],
+      "last_modified_t": 1795942140
+    },
+    {
+      "code": "8002190006147",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Gran saraceno"
+        },
+        {
+          "lang": "it",
+          "text": "Gran saraceno"
+        }
+      ],
+      "brands": "Galbusera",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 25.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 7.599999904632568,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 20.399999618530273,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1995.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.5799999833106995,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 476.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten",
+        "en:milk",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:mustard",
+        "en:nuts"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Farine e fiocchi di cereali 49% (grano tenero tipo 2 31%, grano tenero integrale macinato a pietra 11,5%, avena 6,5%), gocce di cioccolato extra fondente 12% (zucchero, pasta di cacao, burro di cacao, emulsionante (lecitina di soia), aromi naturali), olio di girasole alto oleico, zucchero di canna, zucchero, farina di grano saraceno 6%, burro, latte intero in polvere, latte intero fresco pastorizzato di Alta Qualità, uova fresche, fibra alimentare (inulina), melasso, agenti lievitanti (carbonato acido di sodio, carbonato acido di ammonio, tartrato monopotassico), emulsionante: lecitina, sale marino integrale, aromi. Può contenere: senape, nocciole, altra frutta a guscio."
+        },
+        {
+          "lang": "it",
+          "text": "Farine e fiocchi di cereali 49% (grano tenero tipo 2 31%, grano tenero integrale macinato a pietra 11,5%, avena 6,5%), gocce di cioccolato extra fondente 12% (zucchero, pasta di cacao, burro di cacao, emulsionante (<span class=\"allergen\">lecitina di soia</span>), aromi naturali), olio di girasole alto oleico, zucchero di canna, zucchero, farina di grano saraceno 6%, burro, latte intero in polvere, latte intero fresco pastorizzato di Alta Qualità, uova fresche, fibra alimentare (inulina), melasso, agenti lievitanti (carbonato acido di sodio, carbonato acido di ammonio, tartrato monopotassico), emulsionante: lecitina, sale marino integrale, aromi. Può contenere<span class=\"allergen\">: senape</span>, <span class=\"allergen\">nocciole</span>, altra <span class=\"allergen\">frutta a guscio</span>."
+        },
+        {
+          "lang": "it",
+          "text": "Farine e fiocchi di cereali 49% (grano tenero tipo 2 31%, grano tenero integrale macinato a pietra 11,5%, avena 6,5%), gocce di cioccolato extra fondente 12% (zucchero, pasta di cacao, burro di cacao, emulsionante (lecitina di soia), aromi naturali), olio di girasole alto oleico, zucchero di canna, zucchero, farina di grano saraceno 6%, burro, latte intero in polvere, latte intero fresco pastorizzato di Alta Qualità, uova fresche, fibra alimentare (inulina), melasso, agenti lievitanti (carbonato acido di sodio, carbonato acido di ammonio, tartrato monopotassico), emulsionante: lecitina, sale marino integrale, aromi. Può contenere: senape, nocciole, altra frutta a guscio."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:breakfasts",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:dry-biscuits",
+        "en:shortbread-cookies",
+        "en:breakfast-biscuit"
+      ],
+      "countries_tags": [
+        "en:italy"
+      ],
+      "last_modified_t": 1795029278
+    },
+    {
+      "code": "8076809572828",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Tarallucci mb 350g int. eu"
+        },
+        {
+          "lang": "it",
+          "text": "Tarallucci"
+        }
+      ],
+      "brands": "Mulino Bianco",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 17.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1962.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 23.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.6800000071525574,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 7.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 467.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten",
+        "en:milk"
+      ],
+      "traces_tags": [
+        "en:mustard",
+        "en:nuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Farine de BLÉ 65,4%*, sucre, huile de tournesol, OEUFS 5%*, poudres à lever (carbonate acide de sodium, carbonate acide d'ammonium, tartrates de potassium), LAIT entier, sel, protéines de LAIT, arôme, miel. *% exprimés par rapport au produit fini. Peut contenir des traces de FRUITS À COQUE, MOUTARDE, GRAINES DE SÉSAME et SOJA."
+        },
+        {
+          "lang": "it",
+          "text": "Farina di _frumento_ 67,9%, zucchero, Biscotti frollini con uova fresche ollo di girasole, _uova_ fresche 5,2%, agenti lievitanti (carbonato acido di sodio,carbonato acido d'ammonio), _latte_ fresco pastorizzato alta qualità, sale, proteine del _latte_, miele,"
+        },
+        {
+          "lang": "it",
+          "text": "Farina di <span class=\"allergen\">frumento</span> 67,9%, zucchero, Biscotti frollini con uova fresche ollo di girasole, <span class=\"allergen\">uova</span> fresche 5,2%, agenti lievitanti (carbonato acido di sodio,carbonato acido d'ammonio), <span class=\"allergen\">latte</span> fresco pastorizzato alta qualità, sale, proteine del <span class=\"allergen\">latte</span>, miele,"
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:biscuits-cookies-shelf-stable"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:croatia",
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:romania",
+        "en:russia",
+        "en:slovenia",
+        "en:spain"
+      ],
+      "last_modified_t": 1795972481
+    },
+    {
+      "code": "8076809580748",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Biscotti Pan di Stelle"
+        },
+        {
+          "lang": "it",
+          "text": "Biscotti Pan di Stelle"
+        }
+      ],
+      "brands": "Barilla G. e R. Fratelli SpA",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 7.800000190734863,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 21.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 485.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.4399999976158142,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 24.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2031.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten",
+        "en:milk",
+        "en:mustard",
+        "en:nuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:mustard",
+        "en:nuts",
+        "en:sesame-seeds"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Farina di frumento, zucchero, olio di girasole, burro, latte fresco pastorizzato alta qualità 7%, cacao 3,6%, cioccolato 3,5% (pasta di cacao, zucchero, burro di cacao, emulsionante (lecitine (soia)), aroma naturale vaniglia), granelli di zucchero 2%, uova fresche, miele, nocciole 0,8%, amido di frumento, agenti lievitanti (carbonato acido di sodio, carbonato acido d'ammonio), sale, aromi, albume d'uovo in polvere, amido di mais. Può contenere tracce di altra frutta a guscio, senape e sesamo."
+        },
+        {
+          "lang": "it",
+          "text": "Farina di frumento, zucchero, olio di girasole, burro, latte fresco pastorizzato alta qualità 7%, cacao 3,6%, cioccolato 3,5% (pasta di cacao, zucchero, burro di cacao, emulsionante (lecitine (soia)), aroma naturale vaniglia), granelli di zucchero 2%, uova fresche, miele, nocciole 0,8%, amido di frumento, agenti lievitanti (carbonato acido di sodio, carbonato acido d'ammonio), sale, aromi, albume d'uovo in polvere, amido di mais. Può contenere tracce di altra frutta a guscio, senape e sesamo."
+        },
+        {
+          "lang": "it",
+          "text": "<span class=\"allergen\">Farina di frumento</span>, zucchero, olio di girasole, burro, latte fresco pastorizzato alta qualità 7%, cacao 3,6%, cioccolato 3,5% (pasta di cacao, zucchero, burro di cacao, emulsionante (lecitine (<span class=\"allergen\">soia</span>)), aroma naturale vaniglia), granelli di zucchero 2%, uova fresche, miele, <span class=\"allergen\">nocciole</span> 0,8%, amido di frumento, agenti lievitanti (carbonato acido di sodio, carbonato acido d'ammonio), sale, aromi, albume d'uovo in polvere, amido di mais. Può contenere tracce di altra <span class=\"allergen\">frutta a guscio</span>, <span class=\"allergen\">senape</span> e <span class=\"allergen\">sesamo</span>."
+        }
+      ],
+      "categories_tags": [
+        "en:breakfasts",
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:chocolate-biscuits",
+        "en:dry-biscuits"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:spain"
+      ],
+      "last_modified_t": 1796104791
+    },
+    {
+      "code": "3270190178897",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Barquettes chocolat noisette"
+        },
+        {
+          "lang": "it",
+          "text": "Le barchette cioccolato-nocciola"
+        }
+      ],
+      "brands": "Carrefour",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 24.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 488.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 7.900000095367432,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 43.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2044.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.2800000011920929,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten",
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:nuts"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Sucre, farine de _blé_ 21,8% (origine France), _œufs_ 18,9%, huile de colza, chocolat en poudre 12% (sucre, cacao en poudre), pâte de _noisettes_ 6,5%, _lait_ écrémé en poudre, sirop de sucre inverti, poudre à lever : carbonates de sodium, arôme naturel de _noisettes_, acidifiant : acide citrique, émulsifiant : lécithines (_soja_).\r\nPeut contenir des traces d'autres fruits à coque."
+        },
+        {
+          "lang": "it",
+          "text": "Zucchero, farina di <span class=\"allergen\">frumento</span> 21,8% (origine Francia), <span class=\"allergen\">uova</span> 18,9%, olio di colza, cioccolato in polvere 12% (zucchero, cacao in polvere), pasta di <span class=\"allergen\">nocciole</span> 6,5%, <span class=\"allergen\">latte</span> scremato in polvere, sciroppo di zucchero invertito, agente lievitante: carbonati di sodio, aroma naturale di <span class=\"allergen\">nocciole</span>, acidificante: acido citrico, emulsionante: lecitine (<span class=\"allergen\">soia</span>).\r\nPuò contenere altra <span class=\"allergen\">frutta a guscio</span>."
+        },
+        {
+          "lang": "it",
+          "text": "Zucchero, farina di _frumento_ 21,8% (origine Francia), _uova_ 18,9%, olio di colza, cioccolato in polvere 12% (zucchero, cacao in polvere), pasta di _nocciole_ 6,5%, _latte_ scremato in polvere, sciroppo di zucchero invertito, agente lievitante: carbonati di sodio, aroma naturale di _nocciole_, acidificante: acido citrico, emulsionante: lecitine (_soia_).\r\nPuò contenere altra frutta a guscio."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:chocolate-biscuits",
+        "fr:barquettes",
+        "fr:barquettes-au-chocolat"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:morocco",
+        "en:spain"
+      ],
+      "last_modified_t": 1795261827
+    },
+    {
+      "code": "8076809579568",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Abbracci"
+        },
+        {
+          "lang": "it",
+          "text": "Abbracci"
+        }
+      ],
+      "brands": "Barilla, Mulino Bianco",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.6299999952316284,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2012.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 21.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 480.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 7.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 24.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten",
+        "en:milk"
+      ],
+      "traces_tags": [
+        "en:mustard",
+        "en:nuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Farina di frumento 57,3%, zucchero, burro, olio di girasole, uova fresche, latte fresco pastorizzato alta qualità 4,3%, cacao 2,5%, panna fresca pastorizzata 2,2%, miele, sale, agenti lievitanti (carbonato acido di sodio, carbonato acido d'ammonio), aroma vanillina. Può contenere tracce di: frutta a guscio, senape, soia."
+        },
+        {
+          "lang": "it",
+          "text": "Farina di frumento 57,3%, zucchero, burro, olio di girasole, uova fresche, latte fresco pastorizzato alta qualità 4,3%, cacao 2,5%, panna fresca pastorizzata 2,2%, miele, sale, agenti lievitanti (carbonato acido di sodio, carbonato acido d'ammonio), aroma vanillina. Può contenere tracce di: frutta a guscio, senape, soia."
+        },
+        {
+          "lang": "it",
+          "text": "<span class=\"allergen\">Farina di frumento</span> 57,3%, zucchero, burro, olio di girasole, uova fresche, latte fresco pastorizzato alta qualità 4,3%, cacao 2,5%, panna fresca pastorizzata 2,2%, miele, sale, agenti lievitanti (carbonato acido di sodio, carbonato acido d'ammonio), aroma vanillina. Può contenere tracce di: frutta a guscio, <span class=\"allergen\">senape</span>, <span class=\"allergen\">soia</span>."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:dry-biscuits"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1794920364
+    },
+    {
+      "code": "7622210406354",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Galletas Choco Sticks"
+        }
+      ],
+      "brands": "Milka, Mondelez",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.4724999964237213,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 35.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 7.699999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2110.699951171875,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 505.0191345214844,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 24.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:eggs"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Harina de _trigo_, azúcar, grasa de palma, manteca de cacao, pasta de cacao, _leche_ desnatada en polvo, suero de _leche_ en polvo, grasa ed _leche_, jarabe de glucosa, emulgentes (lecitinas de _soja_, E476), sal, gasificantes (carbonatos de sodio, carbonatos de amonio, difosfatos), aromas, pasta de _avellana_."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:chocolate-biscuits",
+        "en:stick-biscuits-covered-with-chocolate"
+      ],
+      "countries_tags": [
+        "en:bulgaria",
+        "en:canada",
+        "en:croatia",
+        "en:france",
+        "en:italy",
+        "en:morocco",
+        "en:poland",
+        "en:spain"
+      ],
+      "last_modified_t": 1795605154
+    },
+    {
+      "code": "5410126006339",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Biscoff"
+        }
+      ],
+      "brands": "Lotus",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 1.5080645084381104,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 18.70967674255371,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2034.8387451171875,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 5.161290168762207,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 61.290321350097656,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 485.7213439941406,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:soybeans"
+      ],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "caramelized biscuit - ingredients: wheat flour, sugar, vegetable ceites (palm oil from sustainable and certified plantations, rapeseed oil), brown sugar syrup, polyo yeast (sodium bicarbonate), soybean meal, salt, cinnamon, energy value fats/lipi"
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:speculoos"
+      ],
+      "countries_tags": [
+        "en:australia",
+        "en:austria",
+        "en:bulgaria",
+        "en:france",
+        "en:italy",
+        "en:morocco",
+        "en:new-zealand",
+        "en:portugal",
+        "en:spain"
+      ],
+      "last_modified_t": 1793195914
+    },
+    {
+      "code": "4021700900021",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Puffreis mit Schokolade"
+        },
+        {
+          "lang": "it",
+          "text": "Nippon"
+        }
+      ],
+      "brands": "kosta",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.2199999988079071,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 533.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 5.599999904632568,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2208.199951171875,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 40.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 30.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:lupin",
+        "en:milk",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:nuts",
+        "en:peanuts"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Zucker, pflanzliche Fette (Palmkern, Palm), Puffreis, Kakaobutter, Traubenzucker, Vollmilchpulver, Kakaomasse, Süßmolkenpulver, Maisgrieß, Süßlupinenmehl, Reisgrieß, Weizenmehl, fettarmes Kakaopulver dav 2% Sheabutter, Milchzucker, Emulgator: Lecithine (Soja), E476; Salz, Gerstenmalzmehl, Gerstenmalzextrakt, Aroma. Kann Spuren von Schalenfrüchten und Erdnüssen enthalten."
+        },
+        {
+          "lang": "it",
+          "text": "Zucchero, grassi vegetali (palmisto, palma), riso soffiato, glucosio, burro di cacao, latte intero in polvere, pasta di cacao, semola di mais, farina di lupini dolci, semola di riso, farina di frumento, cacao magro in polvere (2%), burro di karitè, lattosio, emulsionante: lecitine (soia), E476; farina d'orzo maltato, estratto di malto d'orzo, sale, aroma."
+        },
+        {
+          "lang": "it",
+          "text": "Zucchero, grassi vegetali (palmisto, palma), riso soffiato, glucosio, burro di cacao, latte intero in polvere, pasta di cacao, semola di mais, farina di lupini dolci, semola di riso, <span class=\"allergen\">farina di frumento</span>, cacao magro in polvere (2%), burro di karitè, <span class=\"allergen\">lattosio</span>, emulsionante: lecitine (<span class=\"allergen\">soia</span>), E476; farina d'orzo maltato, estratto di malto d'orzo, sale, aroma."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:snacks",
+        "en:cereals-and-their-products",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:cocoa-and-its-products",
+        "en:confectioneries",
+        "en:biscuits",
+        "en:breakfast-cereals",
+        "en:chocolate-candies",
+        "en:puffed-grains",
+        "en:bars",
+        "en:chocolate-cereals",
+        "en:puffed-cereals",
+        "en:candy-chocolate-bars",
+        "en:chocolate-biscuits",
+        "en:puffed-rice",
+        "en:chocolate-puffed-rice",
+        "en:milk-chocolate-biscuits",
+        "en:candy-chocolate-bars-filled-with-milk-and-cereals"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1795595057
+    },
+    {
+      "code": "8002190001449",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Magretti"
+        },
+        {
+          "lang": "it",
+          "text": "Magretti"
+        }
+      ],
+      "brands": "Galbusera",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.8199999928474426,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 6.849999904632568,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1830.75,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 438.3599853515625,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 21.920000076293945,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 10.960000038146973,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten"
+      ],
+      "traces_tags": [
+        "en:nuts",
+        "it:Il prodotto può contenere anche soia",
+        "it:quindi non è idoneo al consumo da parte di soggetti allergici a tali sostanze."
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "common wheat flour type 2 63%, sugar, cereal flour 10% (corn 5%, barley 5 %, on the finished product), high oleic sunflower oil 10%, honey, extract of barley malt and corn, leavening agents (ammonium acid carbonate, disodium diphosphate, sodium acid carbonate), dietary fiber, integral sea salt 0,5%, emulsifier: sunflower lecithin, aromas, allergy warning: our recipe does not contain milk and eggs,  it cannot be excluded that there are any traces of such allergens, however to a size less than 5mg/kg,"
+        },
+        {
+          "lang": "it",
+          "text": "farina di grano tenero tipo 2 63% , zucchero, farine di cereali 10% (mais 5%, <span class=\"allergen\">orzo</span> 5 % , sul prodotto finito), olio di girasole alto oleico 10%, miele, estratto di malto d'orzo e mais, agenti lievitanti (carbonato acido di ammonio, difosfato disodico, carbonato acido di sodio), fibra alimentare, sale marino integrale 0,5%, emulsionante: lecitina di girasole, aromi, AVVERTENZA PER ALLERGICI: la nostra ricetta non contiene latte e <span class=\"allergen\">uova</span>, non si puo escludere che siano presenti eventuali tracce di tali allergeni, comunque in misura inferiore a 5mg/Kg,"
+        },
+        {
+          "lang": "it",
+          "text": "farina di grano tenero tipo 2 63% , zucchero, farine di cereali 10% (mais 5%, orzo 5 % , sul prodotto finito), olio di girasole alto oleico 10%, miele, estratto di malto d'orzo e mais, agenti lievitanti (carbonato acido di ammonio, difosfato disodico, carbonato acido di sodio), fibra alimentare, sale marino integrale 0,5%, emulsionante: lecitina di girasole, aromi, AVVERTENZA PER ALLERGICI: la nostra ricetta non contiene latte e uova, non si puo escludere che siano presenti eventuali tracce di tali allergeni, comunque in misura inferiore a 5mg/Kg,"
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits"
+      ],
+      "countries_tags": [
+        "en:germany",
+        "en:italy"
+      ],
+      "last_modified_t": 1796175879
+    },
+    {
+      "code": "7622210954008",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Grano Fondente"
+        },
+        {
+          "lang": "it",
+          "text": "Grano Fondente"
+        }
+      ],
+      "brands": "Oro Saiwa",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 8.100000381469727,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 28.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 14.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 448.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1828.699951171875,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.7599999904632568,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:soybeans"
+      ],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "farina di FRUMENTO, farina di FRUMENTO integrale 23 %, zucchero, cioccolato in gocce 10 % [zucchero, pasta di cacao, burro di cacao, destrosio, emulsionante (lecitine di SOIA)], olio di girasole 10 %, siero di LATTE in polvere, sciroppo di glucosio-frutto - sio, agenti lievitanti (carbonati di ammonio, carbonati di sodio), cacao magro in polvere, sale, emulsionanti (lecitine di SOIA), aroma"
+        },
+        {
+          "lang": "it",
+          "text": "farina di FRUMENTO, farina di FRUMENTO integrale 23 %, zucchero, cioccolato in gocce 10 % [zucchero, pasta di cacao, burro di cacao, destrosio, emulsionante (lecitine di SOIA)], olio di girasole 10 %, siero di LATTE in polvere, sciroppo di glucosio-frutto - sio, agenti lievitanti (carbonati di ammonio, carbonati di sodio), cacao magro in polvere, sale, emulsionanti (lecitine di SOIA), aroma"
+        },
+        {
+          "lang": "it",
+          "text": "farina di <span class=\"allergen\">FRUMENTO</span>, farina di <span class=\"allergen\">FRUMENTO</span> </span>integrale 23 %, zucchero, cioccolato in gocce 10 % [zucchero, pasta di cacao, burro di cacao, destrosio, emulsionante (lecitine di <span class=\"allergen\">SOIA</span>)], olio di girasole 10 %, siero di <span class=\"allergen\">LATTE</span> </span>in polvere, sciroppo di glucosio-frutto - sio, agenti lievitanti (carbonati di ammonio, carbonati di sodio), cacao magro in polvere, sale, emulsionanti (lecitine di <span class=\"allergen\">SOIA</span>), aroma"
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:chocolate-biscuits"
+      ],
+      "countries_tags": [
+        "en:italy"
+      ],
+      "last_modified_t": 1795967206
+    },
+    {
+      "code": "8076809580670",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Cuor di Mela – jabolčni piškoti z marmelado"
+        },
+        {
+          "lang": "it",
+          "text": "Cuor di Mela Mulino Bianco"
+        }
+      ],
+      "brands": "Mulino Bianco",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1712.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 13.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 5.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 31.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.2750000059604645,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 409.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten",
+        "en:milk",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:mustard",
+        "en:nuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "pšenična moka 43 %, jabolčna marmelada 23,2 % (jabolčni pire 18 %, glukozno-fruktozni sirup, dekstroza, jabolčni sok 2,8 %, sladkor, želirno sredstvo: pektin, regulator kislosti: citronska kislina), sladkor, rastlinska olja (sončnično, koruzno, repično, sojino), glukozni sirup, jabolka 2,8 %, maslo, sveža jajca, posneto mleko v prahu, fruktozno-glukozni sirup, modificiran škrob, sredstva za vzhajanje (amonijev hidrogenkarbonat, natrijev hidrogenkarbonat, monokalijev tartrat), jabolčni kis, sol, arome, cimet"
+        },
+        {
+          "lang": "it",
+          "text": "<span class=\"allergen\">Farina di frumento</span> 43%, confettura di mela 23,2% (purea di mele 18%, sciroppo di glucosio-fruttosio, destrosio, succo di mela 2,8%, zucchero, gelificante: pectina, correttore di acidità: acid citrico), zucchero, oli vegetali (girasole, mais, colza, <span class=\"allergen\">soia</span>), sciroppo di glucosio, mela 2,8%, burro, uova fresche, latte scremato in polvere, sciroppo di fruttosio-glucosio, amido modificato, agenti lievitanti (carbonato acido d'ammonio, carbonato acido di sodio, tartrato monopotassico), aceto di mele, sale, aromi, cannella, Può contenere tracce di <span class=\"allergen\">Frutta a guscio</span>, <span class=\"allergen\">Senape</span>, <span class=\"allergen\">Sesamo</span> e <span class=\"allergen\">Soia</span>,"
+        },
+        {
+          "lang": "it",
+          "text": "Farina di frumento 43%, confettura di mela 23,2% (purea di mele 18%, sciroppo di glucosio-fruttosio, destrosio, succo di mela 2,8%, zucchero, gelificante: pectina, correttore di acidità: acid citrico), zucchero, oli vegetali (girasole, mais, colza, soia), sciroppo di glucosio, mela 2,8%, burro, uova fresche, latte scremato in polvere, sciroppo di fruttosio-glucosio, amido modificato, agenti lievitanti (carbonato acido d'ammonio, carbonato acido di sodio, tartrato monopotassico), aceto di mele, sale, aromi, cannella, Può contenere tracce di Frutta a guscio, Senape, Sesamo e Soia,"
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:filled-biscuits"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:italy"
+      ],
+      "last_modified_t": 1796274680
+    }
+  ]
+}

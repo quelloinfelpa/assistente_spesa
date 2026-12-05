@@ -43,12 +43,12 @@ Casi che la specifica implica ma che nessun gruppo di test copre di per sé; ogn
 **Interfacce:**
 - Produce: `Impostazioni` con i campi nuovi `max_iterazioni: int`, `max_rimandi: int`, `soglia_riassunto: int`, `messaggi_recenti: int`, `tempo_massimo: float`, `agente_finto: bool`; `leggi_impostazioni()` li legge da `MAX_ITERAZIONI`, `MAX_RIMANDI`, `SOGLIA_RIASSUNTO`, `MESSAGGI_RECENTI`, `TEMPO_MASSIMO`, `AGENTE_FINTO`.
 
-- [ ] **Passo 1: aggiungere le dipendenze**
+- [x] **Passo 1: aggiungere le dipendenze**
 
 Run: `uv add "langgraph>=1.2" "langchain-openai>=1.8"`
 Atteso: `uv.lock` aggiornato, nessun conflitto (in particolare `mcp>=2.3.0` resta).
 
-- [ ] **Passo 2: scrivere i test**
+- [x] **Passo 2: scrivere i test**
 
 ```python
 def test_valori_predefiniti(monkeypatch):
@@ -70,13 +70,13 @@ def test_valori_non_validi(monkeypatch, nome, valore):
         leggi_impostazioni()
 ```
 
-- [ ] **Passo 3: verificare che falliscano** — `uv run pytest tests/test_config.py -v` → FAIL (`AttributeError` sui campi nuovi).
+- [x] **Passo 3: verificare che falliscano** — `uv run pytest tests/test_config.py -v` → FAIL (`AttributeError` sui campi nuovi).
 
-- [ ] **Passo 4: implementare** in `config.py`: `MAX_RIMANDI` ammette 0, gli altri interi devono essere ≥ 1, `TEMPO_MASSIMO` > 0; `AGENTE_FINTO` vero solo per `"1"`. Il messaggio di `ValueError` nomina la variabile. Commento accanto a ogni predefinito con il motivo (specifica, punto 7).
+- [x] **Passo 4: implementare** in `config.py`: `MAX_RIMANDI` ammette 0, gli altri interi devono essere ≥ 1, `TEMPO_MASSIMO` > 0; `AGENTE_FINTO` vero solo per `"1"`. Il messaggio di `ValueError` nomina la variabile. Commento accanto a ogni predefinito con il motivo (specifica, punto 7).
 
-- [ ] **Passo 5: verificare** — `uv run pytest -v` → tutti PASS (compresi i 29 test esistenti).
+- [x] **Passo 5: verificare** — `uv run pytest -v` → tutti PASS (compresi i 29 test esistenti).
 
-- [ ] **Passo 6: commit** — `feat(agente): dipendenze LangGraph e impostazioni del grafo`
+- [x] **Passo 6: commit** — `feat(agente): dipendenze LangGraph e impostazioni del grafo`
 
 ---
 
@@ -94,11 +94,11 @@ def test_valori_non_validi(monkeypatch, nome, valore):
   - Attributi: `chiamate: list[tuple[str, list[BaseMessage]]]` con tipo `"testo"`, `"strumenti"` o `"strutturata"`; `strumenti_collegati: list[str]` (nomi passati a `bind_tools`); `ritardo: float = 0` (secondi di `asyncio.sleep` prima di rispondere).
 - Produce: `chiamata(nome: str, argomenti: dict, id: str = "c1") -> AIMessage` (messaggio con una `tool_call`).
 
-- [ ] **Passo 1: test** — `test_consuma_le_risposte_in_ordine` (testo, poi strutturata, poi eccezione), `test_registra_tipo_e_messaggi`, `test_bind_tools_registra_i_nomi`, `test_dict_non_valido_solleva_validation_error`, `test_risposte_esaurite_solleva_assertion_error`.
-- [ ] **Passo 2: FAIL** — `uv run pytest tests/test_finti.py -v`.
-- [ ] **Passo 3: implementare** `FintoModello` (`_generate` per il testo; `bind_tools` restituisce un oggetto che segna il tipo `"strumenti"`; `with_structured_output` restituisce un `RunnableLambda` asincrono).
-- [ ] **Passo 4: PASS** — `uv run pytest tests/test_finti.py -v`.
-- [ ] **Passo 5: commit** — `test(agente): modello finto con risposte preparate`
+- [x] **Passo 1: test** — `test_consuma_le_risposte_in_ordine` (testo, poi strutturata, poi eccezione), `test_registra_tipo_e_messaggi`, `test_bind_tools_registra_i_nomi`, `test_dict_non_valido_solleva_validation_error`, `test_risposte_esaurite_solleva_assertion_error`.
+- [x] **Passo 2: FAIL** — `uv run pytest tests/test_finti.py -v`.
+- [x] **Passo 3: implementare** `FintoModello` (`_generate` per il testo; `bind_tools` restituisce un oggetto che segna il tipo `"strumenti"`; `with_structured_output` restituisce un `RunnableLambda` asincrono).
+- [x] **Passo 4: PASS** — `uv run pytest tests/test_finti.py -v`.
+- [x] **Passo 5: commit** — `test(agente): modello finto con risposte preparate`
 
 ---
 
@@ -123,7 +123,7 @@ def test_valori_non_validi(monkeypatch, nome, valore):
   - `applica_citazioni(testo: str, registro: Registro) -> tuple[str, list[Fonte], list[int]]`: testo ripulito, fonti in ordine di numero, citazioni scartate in ordine di apparizione senza doppioni.
   - `LUNGHEZZA_ESTRATTO = 200`.
 
-- [ ] **Passo 1: test**
+- [x] **Passo 1: test**
 
 ```python
 def test_numera_da_1_e_riusa_il_numero_per_lo_stesso_id(): ...
@@ -143,10 +143,10 @@ def test_direttiva_null_resta_null(): ...
 def test_testo_senza_citazioni_invariato(): ...
 ```
 
-- [ ] **Passo 2: FAIL** — `uv run pytest tests/test_fonti.py -v`.
-- [ ] **Passo 3: implementare.** Citazioni con l'espressione `(\s*)\[(\d+(?:\s*,\s*\d+)*)\]`: se restano numeri validi si sostituisce con lo spazio originale più `[n, m]`; se non ne resta nessuno si toglie anche lo spazio che precede.
-- [ ] **Passo 4: PASS.**
-- [ ] **Passo 5: commit** — `feat(agente): registro del turno e verifica delle citazioni`
+- [x] **Passo 2: FAIL** — `uv run pytest tests/test_fonti.py -v`.
+- [x] **Passo 3: implementare.** Citazioni con l'espressione `(\s*)\[(\d+(?:\s*,\s*\d+)*)\]`: se restano numeri validi si sostituisce con lo spazio originale più `[n, m]`; se non ne resta nessuno si toglie anche lo spazio che precede.
+- [x] **Passo 4: PASS.**
+- [x] **Passo 5: commit** — `feat(agente): registro del turno e verifica delle citazioni`
 
 ---
 
@@ -165,7 +165,7 @@ def test_testo_senza_citazioni_invariato(): ...
   - `avvolgi(nome: str, descrizione: str, schema: dict[str, Any], chiama: Chiamata, registro: Registro) -> StructuredTool`.
   - `STRUMENTI_PRODOTTI = frozenset({"cerca_prodotto", "verifica_allergeni", "confronta_prodotti"})`.
 
-- [ ] **Passo 1: test**
+- [x] **Passo 1: test**
 
 ```python
 @pytest.mark.parametrize("risultato,atteso", [
@@ -191,10 +191,10 @@ def test_schema_json_arriva_al_formato_openai():
     # convert_to_openai_tool(avvolgi(...))["function"]["parameters"] == schema  (verifica della 0014)
 ```
 
-- [ ] **Passo 2: FAIL** — `uv run pytest tests/test_involucro.py -v`.
-- [ ] **Passo 3: implementare `avvolgi`.** `StructuredTool(name=..., description=..., args_schema=schema, coroutine=esegui)`; `esegui(**argomenti)` misura con `time.perf_counter()`, intercetta `ServerNonDisponibile`, registra in `registro.traccia`, numera i passaggi solo per `cerca_linee_guida` con esito `ok`, restituisce `json.dumps(..., ensure_ascii=False)`. Al modello, per il server mancante: `{"esito": "errore", "errore": {"codice": "strumento_non_disponibile", "messaggio": "Il server dello strumento non risponde: dichiaralo all'utente senza inventare il dato."}}`. Se `StructuredTool` non accetta lo schema `dict`, convertirlo in un modello Pydantic con `pydantic.create_model` (limite noto della 0014).
-- [ ] **Passo 4: PASS.**
-- [ ] **Passo 5: commit** — `feat(agente): involucro degli strumenti con traccia e numerazione`
+- [x] **Passo 2: FAIL** — `uv run pytest tests/test_involucro.py -v`.
+- [x] **Passo 3: implementare `avvolgi`.** `StructuredTool(name=..., description=..., args_schema=schema, coroutine=esegui)`; `esegui(**argomenti)` misura con `time.perf_counter()`, intercetta `ServerNonDisponibile`, registra in `registro.traccia`, numera i passaggi solo per `cerca_linee_guida` con esito `ok`, restituisce `json.dumps(..., ensure_ascii=False)`. Al modello, per il server mancante: `{"esito": "errore", "errore": {"codice": "strumento_non_disponibile", "messaggio": "Il server dello strumento non risponde: dichiaralo all'utente senza inventare il dato."}}`. Se `StructuredTool` non accetta lo schema `dict`, convertirlo in un modello Pydantic con `pydantic.create_model` (limite noto della 0014).
+- [x] **Passo 4: PASS.**
+- [x] **Passo 5: commit** — `feat(agente): involucro degli strumenti con traccia e numerazione`
 
 ---
 
@@ -224,7 +224,7 @@ Comportamento dei nodi e degli archi: specifica, punti 1 e 2. Dettagli che il pi
 - Descrizioni dei server per la nota: `mcp_prodotti` → `ricerca e verifica dei prodotti`, `mcp_linee_guida` → `ricerca nelle linee guida`.
 - Contenuto dei prompt: specifica, punto 4 (agente) e tabella dei nodi (router, rifiuto, revisore, riassunto).
 
-- [ ] **Passo 1: test di instradamento e riassunto**
+- [x] **Passo 1: test di instradamento e riassunto**
 
 ```python
 async def test_fuori_ambito_va_al_rifiuto_senza_strumenti(): ...
@@ -236,7 +236,7 @@ async def test_oltre_la_soglia_riassunto_e_ultimi_messaggi_intatti(): ...
     # 9 messaggi: prima chiamata "testo" (riassunto); messaggi passati al router = SystemMessage(riassunto) + ultimi 4 + domanda
 ```
 
-- [ ] **Passo 2: test del ciclo e del limite**
+- [x] **Passo 2: test del ciclo e del limite**
 
 ```python
 async def test_si_ferma_quando_il_modello_non_chiede_strumenti(): ...
@@ -249,7 +249,7 @@ async def test_strumento_inesistente_non_interrompe_il_ciclo(): ...
 async def test_nota_server_non_disponibili_nel_prompt_dell_agente(): ...
 ```
 
-- [ ] **Passo 3: test del revisore**
+- [x] **Passo 3: test del revisore**
 
 ```python
 async def test_non_coerente_rimanda_una_volta_con_il_motivo_poi_passa():
@@ -261,10 +261,10 @@ async def test_le_chiamate_dopo_il_rimando_contano_nel_limite(): ...
 async def test_errore_di_connessione_del_modello_risale(): ...   # openai.APIConnectionError non viene inghiottito da chiedi_strutturato
 ```
 
-- [ ] **Passo 4: FAIL** — `uv run pytest tests/test_grafo.py -v`.
-- [ ] **Passo 5: implementare** `stato.py`, `nodi.py`, `grafo.py` e i cinque prompt.
-- [ ] **Passo 6: PASS** — `uv run pytest -v`.
-- [ ] **Passo 7: commit** — `feat(agente): grafo LangGraph con riassunto, router, revisore e limite`
+- [x] **Passo 4: FAIL** — `uv run pytest tests/test_grafo.py -v`.
+- [x] **Passo 5: implementare** `stato.py`, `nodi.py`, `grafo.py` e i cinque prompt.
+- [x] **Passo 6: PASS** — `uv run pytest -v`.
+- [x] **Passo 7: commit** — `feat(agente): grafo LangGraph con riassunto, router, revisore e limite`
 
 ---
 
@@ -283,7 +283,7 @@ async def test_errore_di_connessione_del_modello_risale(): ...   # openai.APICon
 
 Ordine: registro → `caricatore(registro)` → grafo → `asyncio.timeout(tempo_massimo)` attorno a `ainvoke(..., config={"recursion_limit": limite_ricorsione(...)})` → testo (`risposta` dello stato, altrimenti contenuto dell'ultimo `AIMessage`; se vuoto, `RISPOSTA_VUOTA`) → `applica_citazioni` → frase sui server (solo se `iterazioni > 0`) → avviso sull'etichetta (se in traccia c'è uno strumento di `STRUMENTI_PRODOTTI` e `"etichetta"` non è nel testo, senza distinguere maiuscole) → `Risposta`. Errori: `openai.APIConnectionError` e `openai.NotFoundError` → `modello_non_raggiungibile()`; `TimeoutError` → `tempo_scaduto()`; il resto risale (500 da `app.py`).
 
-- [ ] **Passo 1: test**
+- [x] **Passo 1: test**
 
 ```python
 async def test_risposta_completa_con_fonti_traccia_e_citazioni_scartate(): ...
@@ -299,10 +299,10 @@ async def test_tempo_scaduto_diventa_504(): ...             # FintoModello(ritar
 async def test_cronologia_convertita_in_messaggi(): ...     # utente -> HumanMessage, assistente -> AIMessage, in ordine
 ```
 
-- [ ] **Passo 2: FAIL** — `uv run pytest tests/test_servizio.py -v`.
-- [ ] **Passo 3: implementare** `servizio.py`.
-- [ ] **Passo 4: PASS** — `uv run pytest -v`.
-- [ ] **Passo 5: commit** — `feat(agente): costruzione della risposta del contratto dopo il grafo`
+- [x] **Passo 2: FAIL** — `uv run pytest tests/test_servizio.py -v`.
+- [x] **Passo 3: implementare** `servizio.py`.
+- [x] **Passo 4: PASS** — `uv run pytest -v`.
+- [x] **Passo 5: commit** — `feat(agente): costruzione della risposta del contratto dopo il grafo`
 
 ---
 
@@ -318,15 +318,15 @@ async def test_cronologia_convertita_in_messaggi(): ...     # utente -> HumanMes
 
 Caricamento in parallelo con un gruppo di task `anyio`; per ogni server `anyio.fail_after(timeout_s)` attorno a `Client(server).list_tools()`; in caso di qualunque eccezione il nome va in `registro.server_non_disponibili` (in ordine di `server`, non di completamento). Ogni strumento diventa `avvolgi(tool.name, tool.description or "", tool.input_schema, chiama, registro)`; `chiama` apre un `Client` per chiamata (i server sono senza sessione), usa `anyio.fail_after(TIMEOUT_CHIAMATA_S)`, decodifica il JSON dal primo contenuto testuale di `call_tool` e trasforma ogni eccezione di connessione o di timeout in `ServerNonDisponibile`; un testo non JSON viene restituito così com'è (l'involucro lo registra come `errore_interno`).
 
-- [ ] **Passo 1: test** con due `MCPServer` in memoria (`cerca_prodotto` che restituisce il JSON d'esempio di `prodotti.md`; `cerca_linee_guida` con due passaggi):
+- [x] **Passo 1: test** con due `MCPServer` in memoria (`cerca_prodotto` che restituisce il JSON d'esempio di `prodotti.md`; `cerca_linee_guida` con due passaggi):
   - `test_carica_gli_strumenti_di_entrambi_i_server_con_nome_descrizione_e_schema`;
   - `test_chiamata_passa_dal_server_e_finisce_nella_traccia`;
   - `test_server_che_non_risponde_va_in_server_non_disponibili` (URL `http://127.0.0.1:9/mcp`, `timeout_s=0.5`): gli strumenti dell'altro server ci sono;
   - `test_server_che_cade_durante_la_chiamata_da_strumento_non_disponibile`: strumento costruito con lo schema di un server in memoria e chiamata verso `http://127.0.0.1:9/mcp`.
-- [ ] **Passo 2: FAIL** — `uv run pytest tests/test_client_mcp.py -v`.
-- [ ] **Passo 3: implementare** `carica_strumenti`.
-- [ ] **Passo 4: PASS** — `uv run pytest -v`.
-- [ ] **Passo 5: commit** — `feat(agente): client MCP con l'SDK mcp 2.x (0014)`
+- [x] **Passo 2: FAIL** — `uv run pytest tests/test_client_mcp.py -v`.
+- [x] **Passo 3: implementare** `carica_strumenti`.
+- [x] **Passo 4: PASS** — `uv run pytest -v`.
+- [x] **Passo 5: commit** — `feat(agente): client MCP con l'SDK mcp 2.x (0014)`
 
 ---
 
@@ -342,15 +342,15 @@ Caricamento in parallelo con un gruppo di task `anyio`; per ogni server `anyio.f
 - Consuma: `rispondi`, `Caricatore` (Task 6), `carica_strumenti` (Task 7).
 - Produce in `app.py`: `crea_modello(impostazioni: Impostazioni) -> BaseChatModel` = `ChatOpenAI(base_url=lmstudio_url, api_key="lm-studio", model=modello, temperature=0, timeout=tempo_massimo, max_retries=0)`; `crea_caricatore(impostazioni: Impostazioni) -> Caricatore`. `POST /messaggio` usa `risposte_fisse.rispondi` se `agente_finto`, altrimenti `servizio.rispondi`.
 
-- [ ] **Passo 1: test** in `test_api_grafo.py`, con `monkeypatch` su `agente.app.crea_modello` (modello finto) e `agente.app.crea_caricatore` (server in memoria):
+- [x] **Passo 1: test** in `test_api_grafo.py`, con `monkeypatch` su `agente.app.crea_modello` (modello finto) e `agente.app.crea_caricatore` (server in memoria):
   - `test_post_messaggio_da_capo_a_fondo` (200, campi del contratto, fonti e traccia);
   - `test_modello_irraggiungibile_503_nel_formato_del_contratto`;
   - `test_agente_finto_usa_le_risposte_fisse` (`AGENTE_FINTO=1`, parola chiave `#limite` → `limite_raggiunto` true).
-- [ ] **Passo 2: FAIL** — `uv run pytest tests/test_api_grafo.py -v`.
-- [ ] **Passo 3: implementare** l'integrazione in `app.py` e la fixture in `test_messaggio.py`.
-- [ ] **Passo 4: PASS** — `uv run pytest -v`; `docker build -t agente .` riuscito (immagine con LangGraph su `python:3.14-slim`, limite noto della 0010).
-- [ ] **Passo 5: documentazione.** README di `agente/`: grafo (schema della specifica), tabella delle variabili nuove con il motivo dei predefiniti, `AGENTE_FINTO`, struttura dei file. Appunti per la presentazione: domande probabili su grafo, limite di iterazioni, revisore e client MCP; limite noto sui tempi.
-- [ ] **Passo 6: commit** — `feat(agente): POST /messaggio con il grafo, risposte fisse dietro AGENTE_FINTO`
+- [x] **Passo 2: FAIL** — `uv run pytest tests/test_api_grafo.py -v`.
+- [x] **Passo 3: implementare** l'integrazione in `app.py` e la fixture in `test_messaggio.py`.
+- [x] **Passo 4: PASS** — `uv run pytest -v`; `docker build -t agente .` riuscito (immagine con LangGraph su `python:3.14-slim`, limite noto della 0010).
+- [x] **Passo 5: documentazione.** README di `agente/`: grafo (schema della specifica), tabella delle variabili nuove con il motivo dei predefiniti, `AGENTE_FINTO`, struttura dei file. Appunti per la presentazione: domande probabili su grafo, limite di iterazioni, revisore e client MCP; limite noto sui tempi.
+- [x] **Passo 6: commit** — `feat(agente): POST /messaggio con il grafo, risposte fisse dietro AGENTE_FINTO`
 
 ---
 
@@ -358,8 +358,10 @@ Caricamento in parallelo con un gruppo di task `anyio`; per ogni server `anyio.f
 
 Non automatizzato: richiede LM Studio acceso con `google/gemma-4-e4b` e il server `mcp_prodotti` dello scheletro (`uv run mcp-prodotti` in `mcp_prodotti/`).
 
-- [ ] **Passo 1: avvio** — in `agente/`: `LMSTUDIO_URL=http://localhost:1234/v1 MCP_PRODOTTI_URL=http://localhost:8001/mcp MCP_LINEE_GUIDA_URL=http://localhost:8002/mcp uv run agente`.
-- [ ] **Passo 2: uscite strutturate** — una domanda fuori ambito ("Che tempo fa a Roma?") e una in ambito: nel log nessun avviso di uscita non valida di router e revisore. Se Gemma non rispetta lo schema, passare in `chiedi_strutturato` alla lettura del JSON dal testo (specifica, punto 6) con un test che lo copra.
-- [ ] **Passo 3: misure** — per i casi fuori ambito, prodotto (scheletro di `mcp_prodotti`), linee guida non disponibili (server spento → frase fissa): tempo totale e numero di chiamate al modello, annotati in `docs/agente/appunti-presentazione.md` ("Limiti noti").
-- [ ] **Passo 4: passaggi verso Carlo** — commento sulla Issue #18 (o Issue nuova assegnata a `Giacooo`): variabili nuove per `.env.example`, `AGENTE_FINTO=1` per provare l'interfaccia senza LM Studio, `TEMPO_MASSIMO` misurato e timeout dell'interfaccia da tenere più lungo.
-- [ ] **Passo 5: `CLAUDE.md`** — sezione "Stack e indirizzi" (variabili dell'agente, niente `langchain-mcp-adapters`) in una PR `docs/…` separata, che richiede l'approvazione di uno degli altri due.
+> **Esito (5/12).** Task 1-8 uniti con la PR #36. Task 9: misure del 2/12 in `docs/agente/casi-di-prova.md`; correzioni che ne sono derivate (citazioni di 1-3 cifre, `TEMPO_MASSIMO` 480 s) unite con la PR #38. Il passo 4 è stato fatto con `.env.example` e `docker-compose.yml` nella PR #39 (che chiude la #18) invece che con un commento; per il passo 5, "Stack e indirizzi" di `CLAUDE.md` riporta già il client con l'SDK `mcp` 2.x (PR #35) e le variabili del grafo sono documentate nel README di `agente/` e in `.env.example`.
+
+- [x] **Passo 1: avvio** — in `agente/`: `LMSTUDIO_URL=http://localhost:1234/v1 MCP_PRODOTTI_URL=http://localhost:8001/mcp MCP_LINEE_GUIDA_URL=http://localhost:8002/mcp uv run agente`.
+- [x] **Passo 2: uscite strutturate** — una domanda fuori ambito ("Che tempo fa a Roma?") e una in ambito: nel log nessun avviso di uscita non valida di router e revisore. Se Gemma non rispetta lo schema, passare in `chiedi_strutturato` alla lettura del JSON dal testo (specifica, punto 6) con un test che lo copra.
+- [x] **Passo 3: misure** — per i casi fuori ambito, prodotto (scheletro di `mcp_prodotti`), linee guida non disponibili (server spento → frase fissa): tempo totale e numero di chiamate al modello, annotati in `docs/agente/appunti-presentazione.md` ("Limiti noti").
+- [x] **Passo 4: passaggi verso Carlo** — commento sulla Issue #18 (o Issue nuova assegnata a `Giacooo`): variabili nuove per `.env.example`, `AGENTE_FINTO=1` per provare l'interfaccia senza LM Studio, `TEMPO_MASSIMO` misurato e timeout dell'interfaccia da tenere più lungo.
+- [x] **Passo 5: `CLAUDE.md`** — sezione "Stack e indirizzi" (variabili dell'agente, niente `langchain-mcp-adapters`) in una PR `docs/…` separata, che richiede l'approvazione di uno degli altri due.

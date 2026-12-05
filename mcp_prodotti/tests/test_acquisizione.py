@@ -181,6 +181,49 @@ def test_duckdb_usa_lo_user_agent_del_progetto_e_accetta_l_asterisco_della_firma
     assert con.execute("SELECT current_setting('allow_asterisks_in_http_paths')").fetchone()[0] is True
 
 
+def test_duckdb_legge_solo_i_byte_delle_colonne_e_tiene_in_memoria_i_metadati():
+    # Misurato il 5/12 su beauty.parquet: senza queste impostazioni oltre 50 MiB per 1,5 MiB di colonne.
+    con = ac.connetti()
+    impostazione = lambda nome: con.execute(f"SELECT current_setting('{nome}')").fetchone()[0]  # noqa: E731
+    assert impostazione("disable_parquet_prefetching") is True
+    assert impostazione("enable_external_file_cache") is False
+    assert impostazione("parquet_metadata_cache") is True
+    assert impostazione("memory_limit") == "953.6 MiB"  # 1 GB
+
+
+def test_il_lettore_usa_una_sola_connessione_per_tutte_le_query():
+    lettore = ac.LettoreDuckDB()
+    try:
+        lettore("CREATE TEMP TABLE prova AS SELECT 42 AS x", {})
+        assert lettore("SELECT x FROM prova WHERE x = $v", {"v": 42}) == [{"x": 42}]
+    finally:
+        lettore.chiudi()
+
+
+def test_scarica_senza_lettore_ne_crea_uno_e_lo_chiude(tmp_path, orologio, parquet, monkeypatch):
+    creati = []
+
+    class LettoreRegistrato(ac.LettoreDuckDB):
+        def __init__(self):
+            super().__init__()
+            self.chiuso = False
+            creati.append(self)
+
+        def chiudi(self):
+            self.chiuso = True
+            super().chiudi()
+
+    monkeypatch.setattr(ac, "LettoreDuckDB", LettoreRegistrato)
+    fonte = Fonte(parquet)
+    ac.scarica(
+        tmp_path / "grezzi", commit_attuale=fonte.commit_attuale, indirizzo=fonte.indirizzo,
+        risolvi=lambda url: url, dormi=orologio.dormi, adesso=lambda: ADESSO,
+    )
+
+    assert len(creati) == 1 and creati[0].chiuso
+    assert (tmp_path / "grezzi" / "creme_spalmabili.json").exists()
+
+
 # --- indirizzo del CDN ----------------------------------------------------------------
 
 

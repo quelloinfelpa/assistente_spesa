@@ -150,23 +150,64 @@ def risolvi_cdn(url: str) -> str:
         raise
 
 
+# Impostazioni per leggere solo i byte delle colonne chieste. Misurate il 5/12 su beauty.parquet
+# (stesso dataset e stesso CDN, 80 blocchi): con i valori predefiniti DuckDB ha superato 50 MiB
+# ricevuti in 4 secondi per leggere quattro colonne da 1,5 MiB (unisce letture vicine e le allarga
+# ai blocchi della sua cache dei file remoti, tenuta in memoria); con queste ha ricevuto 0,64 MiB
+# di colonne più 1,1 MiB di metadati, con meno di 100 MiB di memoria.
+IMPOSTAZIONI_DUCKDB = {
+    "disable_parquet_prefetching": "true",  # niente letture anticipate e unite tra colonne vicine
+    "enable_external_file_cache": "false",  # niente copia in memoria dei pezzi di file letti
+    # I metadati di food.parquet (il "footer") sono 103 MiB: letti una volta per connessione e
+    # tenuti in memoria, così le cinque query di `scarica` non li riscaricano.
+    "parquet_metadata_cache": "true",
+    "memory_limit": "'1GB'",
+}
+
+
 def connetti() -> duckdb.DuckDBPyConnection:
     # L'estensione httpfs per leggere via HTTP si carica da sola alla prima lettura di un URL.
     con = duckdb.connect(config={"custom_user_agent": USER_AGENT})
     # L'indirizzo firmato del CDN contiene "*": è parte della firma, non un modello di nomi di file.
     con.execute("SET allow_asterisks_in_http_paths = true")
+    for nome, valore in IMPOSTAZIONI_DUCKDB.items():
+        con.execute(f"SET {nome} = {valore}")
     return con
 
 
-def esegui_duckdb(sql: str, parametri: dict) -> list[dict]:
-    """Esegue una query e restituisce le righe come dizionari (elenchi e struct diventano list e dict)."""
-    con = connetti()
-    try:
-        cursore = con.execute(sql, parametri)
+class LettoreDuckDB:
+    """Esegue le query di `scarica` su una sola connessione, aperta alla prima query.
+
+    Una connessione per tutta l'esecuzione: i 103 MiB di metadati del file si scaricano una volta
+    sola invece che a ogni query. Le righe tornano come dizionari (elenchi e struct diventano
+    list e dict).
+    """
+
+    def __init__(self) -> None:
+        self._con: duckdb.DuckDBPyConnection | None = None
+
+    def __call__(self, sql: str, parametri: dict) -> list[dict]:
+        if self._con is None:
+            self._con = connetti()
+        cursore = self._con.execute(sql, parametri)
+        if cursore.description is None:  # istruzioni senza risultato
+            return []
         nomi = [colonna[0] for colonna in cursore.description]
         return [dict(zip(nomi, riga)) for riga in cursore.fetchall()]
+
+    def chiudi(self) -> None:
+        if self._con is not None:
+            self._con.close()
+            self._con = None
+
+
+def esegui_duckdb(sql: str, parametri: dict) -> list[dict]:
+    """Una query su una connessione nuova, chiusa subito dopo."""
+    lettore = LettoreDuckDB()
+    try:
+        return lettore(sql, parametri)
     finally:
-        con.close()
+        lettore.chiudi()
 
 
 # Passo 1: i primi candidati per categoria tra i prodotti venduti in Italia. Una sola lettura
@@ -304,11 +345,23 @@ def scarica(
     commit_attuale: Callable[[], str] = leggi_commit,
     indirizzo: Callable[[str], str] = indirizzo_parquet,
     risolvi: Callable[[str], str] = risolvi_cdn,
-    esegui: Callable[[str, dict], list[dict]] = esegui_duckdb,
+    esegui: Callable[[str, dict], list[dict]] | None = None,
     dormi: Callable[[float], None] = time.sleep,
     adesso: Callable[[], datetime] = lambda: datetime.now(UTC),
 ) -> int:
-    """Salva in `grezzi` candidati e righe del Parquet; restituisce il numero di letture fatte."""
+    """Salva in `grezzi` candidati e righe del Parquet; restituisce il numero di letture fatte.
+
+    Senza `esegui` tutte le query passano da un solo LettoreDuckDB, chiuso alla fine.
+    """
+    lettore = LettoreDuckDB() if esegui is None else None
+    try:
+        return _scarica(grezzi, commit_attuale, indirizzo, risolvi, esegui or lettore, dormi, adesso)
+    finally:
+        if lettore is not None:
+            lettore.chiudi()
+
+
+def _scarica(grezzi, commit_attuale, indirizzo, risolvi, esegui, dormi, adesso) -> int:
     grezzi.mkdir(parents=True, exist_ok=True)
     file_acquisizione = grezzi / FILE_ACQUISIZIONE
     file_candidati = grezzi / FILE_CANDIDATI

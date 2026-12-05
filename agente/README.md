@@ -5,6 +5,7 @@ Agente dell'assistente spesa: API HTTP per l'interfaccia web, ciclo modello/stru
 - Formato di richieste, risposte ed errori: [`docs/contratti/messaggi.md`](../docs/contratti/messaggi.md) (decisione [0011](../docs/decisioni/0011-formato-messaggi-interfaccia-agente.md)).
 - Stack: Python 3.14, FastAPI, LangGraph, `langchain-openai` verso LM Studio, uv, pytest (decisione [0010](../docs/decisioni/0010-stack-agente-e-mcp-prodotti.md)); client MCP scritto con l'SDK `mcp` 2.x (decisione [0014](../docs/decisioni/0014-client-mcp-agente-sdk-mcp.md)).
 - Grafo, nodi, prompt e scelte: [`docs/agente/specifica-grafo.md`](../docs/agente/specifica-grafo.md); piano di implementazione: [`docs/agente/piano-grafo.md`](../docs/agente/piano-grafo.md).
+- Casi di prova dell'agente (richiesta, strumenti, risposta, esito, tempi misurati con LM Studio): [`docs/agente/casi-di-prova.md`](../docs/agente/casi-di-prova.md).
 
 ## Come risponde
 

@@ -53,9 +53,9 @@ OFF pubblica su Hugging Face un export ufficiale in Parquet (`openfoodfacts/prod
   - il primo passo legge circa 110 MB su 4.831 blocchi, quindi richiede qualche minuto.
 - **Decisione sul catalogo:** cambia solo la riga di stato, con il rimando a questa.
 
-## Esito delle prove (4/12, verifica in corso)
+## Esito delle prove (4-5/12, verifica in corso)
 
-Il catalogo non è ancora stato acquisito. Fatti verificati durante le prove, da cui dipende se questa strada resta valida:
+Il catalogo non è ancora stato acquisito (5/12: passo 1 fatto, passo 2 da rilanciare). Fatti verificati durante le prove, da cui dipende se questa strada resta valida:
 
 - **Limite di Hugging Face su `/resolve/`:** al massimo 3.000 richieste ogni 5 minuti per IP da anonimi, 5.000 con un token (intestazioni `RateLimit-Policy`). DuckDB legge il Parquet con migliaia di richieste a pezzi: il primo `scarica` ha ricevuto 429 nel passo 1. Lo script ora chiede `/resolve/` una sola volta e legge dall'indirizzo firmato del CDN (`risolvi_cdn`).
 - **Il CDN accetta letture a pezzi:** `HEAD` 200 con `accept-ranges: bytes` e `content-length` (7.757.660.979 byte); `Range` di 1 KB → 206 con i primi byte `PAR1`.
@@ -63,3 +63,15 @@ Il catalogo non è ancora stato acquisito. Fatti verificati durante le prove, da
 - **Dataset Viewer (`/filter`) scartato salvo conferma:** la documentazione ammette in `where` solo confronti e `AND`/`OR`/`NOT` (nessuna funzione sulle liste documentata) e sopra i 5 GB indicizza solo i primi 5 GB; il file sembra ordinato per codice, quindi i codici italiani (80-83) cadrebbero probabilmente nella parte esclusa.
 
 Se nessuna verifica regge, la strada di riserva è l'elenco fisso di codici con la lettura v3 dei singoli prodotti, da registrare con una nuova decisione che sostituisca questa.
+
+### Prove del 5/12
+
+Misure dal log HTTP di DuckDB 2.0.1 (somma dei `content-length` delle risposte), con un processo di sorveglianza che ferma tutto oltre un tetto di byte e di memoria. Nessuna richiesta a Open Food Facts.
+
+- **I metadati di `food.parquet` sono 103 MiB** (footer di 108.473.858 byte, letto con una richiesta da 8 byte). Ogni connessione DuckDB li scarica prima di qualunque lettura: la stima di partenza (110 + 13 MB) non li contava.
+- **Prova su `beauty.parquet`** (stesso dataset e stesso CDN, 70 MB, 80 blocchi), lettura delle quattro colonne del passo 1 (1,46 MiB secondo i metadati):
+  - impostazioni predefinite: oltre 50 MiB in 4 secondi, interrotta dal tetto. DuckDB unisce le letture vicine e le allarga ai blocchi della sua cache dei file remoti;
+  - con `disable_parquet_prefetching = true`, `enable_external_file_cache = false`, `parquet_metadata_cache = true`, `memory_limit = '1GB'`: 1,1 MiB di metadati + 0,64 MiB di colonne, 962 richieste, meno di 100 MiB di memoria. Impostazioni portate nello script (`IMPOSTAZIONI_DUCKDB`), con una sola connessione per tutta l'esecuzione di `scarica`.
+- **Passo 1 su `food.parquet` riuscito:** 345 s, circa 70.000 richieste al CDN senza errori, 209,5 MiB ricevuti (103 di metadati + circa 107 di colonne, in linea con la stima), memoria massima 1,2 GB. `grezzi/candidati.json`: 30 candidati per ciascuna delle quattro categorie, quindi i tag delle categorie e di `en:italy` sono corretti.
+- **Passo 2 interrotto:** con `WHERE code IN (...)` DuckDB non ha saltato blocchi e leggeva tutte le colonne chieste di tutto il file. Fermato a mano dopo 92 MiB per la sola prima categoria (301,3 MiB in totale), sotto il tetto di 400 MiB ma già oltre il budget concordato (circa 250 MB). Una prova locale (Parquet di 200 blocchi servito da un server HTTP su 127.0.0.1) conferma il comportamento: con `code IN` di 30 codici DuckDB salta i blocchi solo se il file è ordinato per codice (1,2 MB letti su 3,9), altrimenti legge quasi tutto il file (4,7 MB su 4,7); con un filtro su `file_row_number` salta sempre i blocchi senza le righe chieste (5 righe con 20 richieste, 0,2 MB).
+- **Correzione nello script, non ancora provata sul file vero:** il passo 1 salva la posizione di ogni candidato (`file_row_number`, colonna virtuale senza costo) e il passo 2 legge per posizione. Per i candidati già salvati senza posizione, la ripresa fa una lettura della sola colonna `code` per tutte le categorie. Costo previsto della ripresa: 103 MiB di metadati + la colonna `code` (dimensione non misurata) + al massimo 120 blocchi per il passo 2. Va rilanciata solo con un nuovo consenso del responsabile.

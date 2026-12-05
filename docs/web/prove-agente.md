@@ -65,4 +65,45 @@ Branch `feature/web-interfaccia` (da `dev` a `f703d61`), Docker 29.2.0, progetto
 
 - Attesa vera di 660 s: l'agente con risposte fisse risponde subito, e il caso `#tempo-scaduto` restituisce l'errore senza aspettare. Solo i valori nei container sono controllati.
 - In Firefox una richiesta senza risposta si interrompe di norma dopo 300 s (`network.http.response.timeout`): con il modello vero una domanda lunga potrebbe mostrare un errore di collegamento prima della risposta; il back-end la salva comunque e dovrebbe comparire ricaricando la chat. Non provato: il browser integrato è Chromium.
-- Sistema intero con `qdrant` e `mcp_linee_guida` (immagine da scaricare), LM Studio e modello veri.
+- Sistema intero con `qdrant` e `mcp_linee_guida` (immagine da scaricare), LM Studio e modello veri. Provato nella sezione seguente.
+
+## 5 dicembre 2026, pomeriggio: sistema intero con modello e indice veri
+
+Dopo l'apertura della PR #54, sullo stesso branch (`7bf6b74`). Il sistema è avviato con `docker compose up -d` dal `.env` locale di Carlo, senza modificarlo, più `AGENTE_TIMEOUT=660` passato solo per quell'avvio, perché il suo `.env` ha ancora 120. Tutti i 7 servizi sono risultati pronti in 25 s.
+
+Componenti:
+- **Qdrant:** `v1.20.3`. L'indice è stato costruito da capo: 1210 frammenti in circa 25 minuti, dalle 16:05 alle 16:30.
+- **Modello:** LM Studio sull'host con `google/gemma-4-e4b` (Q4_K_M, 6,33 GB), contesto 8192 come nelle prove di Emanuele, su CPU.
+- **Controllo dell'agente:** il `/salute` dell'agente dava il modello raggiungibile e i due server MCP attivi.
+
+### Eseguite
+
+Le prime cinque domande sono passate dal front-end (`http://127.0.0.1:8080/api/...`), come fa la pagina, con un client Python e un timeout di 760 s.
+
+| Chat | Domanda | HTTP | Tempo | Strumenti | Risposta |
+|---|---|---|---|---|---|
+| A | "Quanto sale al giorno consigliano le linee guida?" | 200 | 302 s | `cerca_linee_guida` | meno di 5 g al giorno, 4 fonti CREA con pagina |
+| A | "E per gli anziani vale lo stesso limite?" | 200 | 260 s | `cerca_linee_guida` | 4 g al giorno: la domanda è stata capita grazie alla cronologia |
+| B | "Quanti zuccheri hanno i Baiocchi?" | 200 | 179 s | `cerca_prodotto` | 3 prodotti da 23 g/100 g; chiede quale si intende |
+| C | domanda combinata (allergia alla frutta a guscio e zuccheri) | 200 | 591 s | `cerca_prodotto`, `cerca_linee_guida`, `verifica_allergeni` | frutta a guscio presente; 3 fonti |
+| D | "Che tempo fa a Roma?" | 200 | 94 s | nessuno | rifiuto motivato: fuori ambito |
+| E (pagina) | "Quante porzioni di frutta e verdura al giorno consigliano le linee guida?" | 200 | circa 264 s | `cerca_linee_guida` | almeno 5 porzioni (2 di verdura, 3 di frutta), 3 fonti |
+| E (pagina) | domanda combinata, come secondo messaggio della chat | 200 | circa 571 s | 3 strumenti | 2 Baiocchi con frutta a guscio, regola del 10% citata |
+
+Le ultime due domande della tabella sono state fatte dalla pagina, nel browser integrato (Chromium).
+
+Altri controlli:
+- **Attesa lunga nel browser:** la pagina è rimasta su "Elaborazione in corso" per circa 571 s senza interrompersi. Poi ha mostrato la risposta, e la voce della chat nell'elenco è passata da "in attesa di risposta…" all'ora.
+- **Fonti e strumenti:** fonti con documento, sezione, pagina ed estratto; riquadro "Strumenti utilizzati" con il numero giusto.
+- **Log:** in nessun servizio compaiono la password del database o il testo delle domande. Nell'agente ci sono solo 67 avvisi "LM Studio non raggiungibile", tutti precedenti alle 16:22, quando il modello non era ancora caricato.
+
+### Osservato
+
+- **Margine dei tempi.** Il combinato ha impiegato 591 s, cioè 9 s sotto `TEMPO_MASSIMO` (600). Con un rimando del revisore scadrebbe con 504 `tempo_scaduto`. È il limite noto annotato da Emanuele in `docs/agente/appunti-presentazione.md`. L'interfaccia aspetta 660 s, quindi riceverebbe l'errore leggibile dell'agente.
+- **Clic veloce su "Nuova conversazione".** Con l'automazione del browser, scrivere e premere Invio subito dopo il clic ha mandato la domanda nella chat ancora aperta, la E. La nuova conversazione non era ancora stata creata. Una persona difficilmente è così veloce, ma la casella resta attiva mentre la chat nuova si crea. Per ora è solo annotato, senza correzione.
+- **Dati lasciati sul PC.** Le chat di prova (A-E e una vuota) restano nel volume `assistente_spesa_postgres_dati` di Carlo, l'indice nel volume `assistente_spesa_qdrant_dati`.
+
+### Non verificato
+
+- **Firefox:** la prova lunga è stata fatta solo in Chromium, non in Firefox, che di norma interrompe una richiesta dopo 300 s.
+- **Errore di tempo scaduto:** non si è mai arrivati a 660 s, quindi il 504 `tempo_scaduto` vero dell'agente non è stato visto con il modello vero.

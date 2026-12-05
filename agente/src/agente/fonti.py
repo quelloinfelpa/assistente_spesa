@@ -36,11 +36,15 @@ NOMI_NON_CITAZIONI = frozenset({
     "direttiva_inesistente", "nessun_risultato", "indice_non_pronto", "errore_interno",
     # messaggi.md
     "strumento_non_disponibile", "richiesta_non_valida", "modello_non_raggiungibile", "tempo_scaduto",
+    # esiti di verifica_allergeni (prodotti.md); caso 10 del 5/12: "[tracce]" scritto come citazione
+    "presente", "tracce", "assente", "non verificabile",
 })
 
-# [verifica_allergeni], [`nessun_risultato`] oppure [cerca_prodotto, verifica_allergeni]: sono solo
-# candidati, tolti se ogni elemento è in NOMI_NON_CITAZIONI.
-_RIFERIMENTO_NOME = re.compile(r"(\s*)\[(`?[a-z_]+`?(?:\s*,\s*`?[a-z_]+`?)*)\]")
+# [verifica_allergeni], [`nessun_risultato`], [non verificabile] oppure [cerca_prodotto, tracce]:
+# sono solo candidati, tolti se ogni elemento è in NOMI_NON_CITAZIONI (uno spazio interno è ammesso
+# per "non verificabile"; "[verifica allergeni]" resta perché non è nell'elenco).
+_NOME = r"`?[a-z_]+(?: [a-z_]+)?`?"
+_RIFERIMENTO_NOME = re.compile(rf"(\s*)\[({_NOME}(?:\s*,\s*{_NOME})*)\]")
 
 
 def numera_passaggi(registro: Registro, risultato: dict[str, Any]) -> dict[str, Any]:

@@ -213,6 +213,17 @@ def test_tutti_i_nomi_di_strumenti_e_i_codici_dei_contratti_tolti():
         assert applica_citazioni(f"Testo [{nome}].", Registro()) == ("Testo.", [], []), nome
 
 
+# 5/12, caso 10 ("Gli Oreo contengono latte?"): il modello ha scritto "[tracce]" come se fosse una
+# citazione. Gli esiti di verifica_allergeni (prodotti.md) si tolgono come i codici di esito.
+
+
+def test_esiti_degli_allergeni_tra_parentesi_tolti():
+    for esito in ["presente", "tracce", "assente", "non verificabile"]:
+        assert applica_citazioni(f"Latte: può contenere tracce [{esito}].", Registro()) == (
+            "Latte: può contenere tracce.", [], [],
+        ), esito
+
+
 def test_elenco_di_nomi_e_nome_tra_apici_inversi_tolti():
     testo = "Ho cercato [cerca_prodotto, verifica_allergeni] e [`nessun_prodotto`]."
 

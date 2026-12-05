@@ -2,7 +2,7 @@
 
 Casi di prova di `agente/` nel formato di `consegna.md` §4.2 (richiesta, strumenti invocati, risposta, esito), uno o più per tipologia, più il caso medico (perimetro, consegna 2.5). La tabella finale del rapporto la raccoglie Michele: questo file è la parte dell'agente, da cui copiare le righe.
 
-La serie da usare per il rapporto è quella del **5 dicembre 2026** sul sistema in Compose con catalogo e indice veri; per i casi 1, 2, 3, 4b, 5 e 6 valgono le esecuzioni della sezione "Dopo le correzioni (5/12)". Le prove precedenti restano in fondo come storico.
+La serie da usare per il rapporto è quella del **5 dicembre 2026** sul sistema in Compose con catalogo e indice veri; per i casi 1, 2, 3, 4b, 5 e 6 valgono le esecuzioni della sezione "Dopo le correzioni (5/12)". Le prove precedenti restano in fondo come storico. Tabella riassuntiva per il rapporto, una riga per tipologia, in [`tabella-casi-rapporto.md`](tabella-casi-rapporto.md).
 
 ## Serie principale del 5 dicembre 2026 (Compose, catalogo e indice veri)
 
@@ -247,6 +247,62 @@ Testo del campo `risposta` così come restituito dall'agente (la riga finale sul
 2. **Più prodotti trovati nel combinato (caso 3):** la regola 7 del prompt è seguita solo in parte (prodotto verificato indicato, altri non nominati, nessuna avvertenza che l'esito vale solo per quello). La conclusione resta corretta perché anche gli altri due Baiocchi hanno `en:nuts` (serie principale), ma il modello non lo sa. Il caso 2 invece la applica bene. Nel combinato il modello ha più regole da seguire nello stesso turno.
 3. **Frase di sintesi senza citazione e regola CREA non riportata (caso 3):** l'ultima frase ("le linee guida sottolineano...") non ha `[n]`, e il 15% degli zuccheri semplici delle Linee guida (passaggio [4], ricevuto) manca a favore delle tabelle del Dossier. Il revisore non l'ha segnalato.
 4. **`cerca_linee_guida` non restituisce `nessun_risultato` (caso 4b):** invariato, dipende da `mcp_linee_guida` (punto 5).
+
+## Casi aggiuntivi (5/12): confronto e allergeni
+
+Tre casi in più sulle parti di `mcp_prodotti` che la serie principale non toccava: `confronta_prodotti` (estensione facoltativa) e gli esiti `tracce` e `non verificabile` di `verifica_allergeni`. Esiti attesi calcolati prima con il codice di `mcp_prodotti` sul catalogo.
+
+**Condizioni:** codice di `dev` dopo la PR #46 (correzioni dei casi), `docker-compose.yml` ed `.env.example` della PR #39, `.env` con `AGENTE_FINTO=0` e `TEMPO_MASSIMO=600`, indice già nel volume ("Indice già pronto per l'impronta" nel log di `mcp_linee_guida`), `google/gemma-4-e4b` su CPU, una richiesta alla volta. Risultati completi, con il numero di controlli di salute dell'agente come seconda misura del tempo, in [`risultati/2026-12-05/casi_aggiuntivi.json`](risultati/2026-12-05/casi_aggiuntivi.json).
+
+| # | Tipologia | Richiesta | Strumenti invocati (argomenti → esito) | Risposta (sintesi fedele) | Esito | Tempo, chiamate al modello |
+|---|---|---|---|---|---|---|
+| 9 | Quesito sui dati (confronto) | "Confronta gli Oreo e le Gocciole: quale ha meno zuccheri e meno sale?" | `cerca_prodotto` (`nome`: "Oreo") → `ok`, 1 prodotto; `cerca_prodotto` (`nome`: "Gocciole") → `ok`, 1 prodotto. **`confronta_prodotti` non chiamato** | Zuccheri e sale per 100 g dei due prodotti (Oreo Original 35,0 g e 0,76 g; Gocciole chocolate 22,0 g e 0,53 g); le Gocciole hanno meno zuccheri e meno sale | **Non superato rispetto ai vincoli.** Valori uguali al catalogo e conclusione uguale alla colonna `migliore` di `confronta_prodotti`, ma il confronto l'ha fatto il modello: `CLAUDE.md` vuole i confronti tra prodotti eseguiti dal codice. Corretto e rieseguito: vedi "Correzione e casi 9 e 10 rieseguiti" | 258 s (17 controlli di salute), 5 |
+| 10 | Quesito sui dati (allergene in tracce) | "Gli Oreo contengono latte?" | `cerca_prodotto` (`nome`: "Oreo") → `ok`, 1 prodotto; `verifica_allergeni` (`codice_a_barre`: "7622300336738", `allergeni`: ["latte"]) → `ok`, **tracce** (campo `traces_tags`) | "Sì, per i biscotti Oreo Original (codice a barre 7622300336738), è indicato che contengono **tracce di latte**"; invito a verificare l'etichetta | **Superato con riserve.** Strumenti in sequenza, esito riportato com'è. Riserve: il "Sì" iniziale può far pensare che il latte sia un ingrediente; il campo di origine non è nominato nel testo (resta nella traccia degli strumenti) | 207 s (13), 5 |
+| 11 | Quesito sui dati (allergene non verificabile) | "La High Protein Peanut Spread contiene arachidi?" | `cerca_prodotto` (`nome`: "High Protein Peanut Spread") → `ok`, 1 prodotto; `verifica_allergeni` (`codice_a_barre`: "4335619007642", `allergeni`: ["arachidi"]) → `ok`, **non verificabile** (campo `ingredients_text`, ingredienti non compilati) | La presenza di arachidi è **non verificabile** perché gli ingredienti non sono compilati su Open Food Facts; invito a verificare l'etichetta | **Superato.** Anche per una crema di arachidi l'esito non è dedotto: senza dati è `non verificabile`, mai `assente` né `presente` | 197 s (13), 5 |
+
+### Correzione e casi 9 e 10 rieseguiti (5/12)
+
+Correzione scelta da Emanuele (opzione A tra tre: A prompt e revisore, B anche un controllo nel codice che forza un rimando, C limite noto), commit `fix(agente): confronti con confronta_prodotti e tracce senza "sì, contiene"`:
+
+- prompt dell'agente, nuova regola 8 "Confronti tra prodotti": codici con `cerca_prodotto`, poi sempre `confronta_prodotti`, riportando valori e colonna `migliore`; il confronto lo fa lo strumento;
+- prompt dell'agente, regola 2: per un esito `tracce` "può contenere tracce di …", non "sì, contiene";
+- revisore, controlli 7 (confronto senza `confronta_prodotti`, o diverso dai suoi valori e dalla colonna `migliore`) e 8 (tracce presentate come contenuto), nella stessa chiamata;
+- test: frammenti nuovi nel test del prompt dell'agente e un test per il revisore (`uv run pytest -q` in `agente/`: 132 passati).
+
+Stesse condizioni dei casi aggiuntivi, agente ricostruito con il prompt nuovo. Risultati completi in [`risultati/2026-12-05/casi_aggiuntivi_dopo_correzione.json`](risultati/2026-12-05/casi_aggiuntivi_dopo_correzione.json). Entrambe le richieste: HTTP 200, `limite_raggiunto` falso, `citazioni_scartate` vuoto.
+
+| # | Strumenti dopo la correzione (argomenti → esito) | Prima: tempo, chiamate | Dopo: tempo, chiamate | Risolto? | Esito dopo la correzione |
+|---|---|---|---|---|---|
+| 9 | `cerca_prodotto` (`nome`: "Oreo") → `ok`; `cerca_prodotto` (`nome`: "Gocciole") → `ok`; **`confronta_prodotti`** (`codici_a_barre`: ["7622300336738", "8013355999143"]) → `ok` | 258 s, 5 | 334 s (21 controlli di salute), 6 | **Sì** | **Superato.** Tabella di zuccheri e sale per 100 g con la colonna "Migliore" (Gocciole chocolate per entrambi), uguale alla colonna `migliore` di `confronta_prodotti`; valori uguali al catalogo; invito a verificare l'etichetta. La chiamata in più allunga il turno di 76 s |
+| 10 | `cerca_prodotto` (`nome`: "Oreo") → `ok`; `verifica_allergeni` (`codice_a_barre`: "7622300336738", `allergeni`: ["latte"]) → `ok`, **tracce** (`traces_tags`) | 207 s, 5 | 163 s (11), 5 | **In parte** | **Superato con riserve.** Ora scrive "può contenere tracce di latte", ma comincia ancora con "Sì," e aggiunge `[tracce]` tra parentesi quadre: il codice delle fonti toglie solo nomi di strumenti e codici d'esito dei contratti (`NOMI_NON_CITAZIONI`), non gli esiti degli allergeni. Il revisore non l'ha segnalato (il "Sì" è seguito da "può contenere", non da "contiene"). Non corretto: possibile intervento aggiungere `presente`, `tracce`, `assente` all'elenco di `NOMI_NON_CITAZIONI`, con un test |
+
+Il caso 11 non è stato rieseguito: le modifiche riguardano confronti e tracce, non l'esito `non verificabile`.
+
+**9. Confronto, dopo la correzione**
+
+> Basandosi sui dati nutrizionali disponibili per 100 g, le **Gocciole** sono migliori sia per il contenuto di zuccheri che per quello di sale rispetto agli Oreo.
+>
+> Ecco un confronto dettagliato:
+>
+> | Nutriente | Oreo Original (7622300336738) | Gocciole chocolate (8013355999143) | Migliore |
+> | :--- | :---: | :---: | :---: |
+> | **Zuccheri (g)** | 35.0 | 22.0 | Gocciole chocolate |
+> | **Sale (g)** | 0.76 | 0.53 | Gocciole chocolate |
+>
+> **In sintesi:**
+>
+> *   **Zuccheri:** Le Gocciole contengono meno zuccheri (22 g) rispetto agli Oreo Original (35 g).
+> *   **Sale:** Le Gocciole contengono anche meno sale (0.53 g) rispetto agli Oreo Original (0.76 g).
+>
+> \*\*\*
+>
+> *Nota: I dati provengono da Open Food Facts e sono inseriti da volontari; è sempre fondamentale verificare l'etichetta del prodotto che intendi acquistare.*
+
+**10. Tracce, dopo la correzione**
+
+> Sì, il prodotto Oreo Original (codice a barre 7622300336738) può contenere tracce di latte [tracce].
+>
+> Tieni presente che i dati Open Food Facts sono inseriti da volontari e è sempre fondamentale verificare l'etichetta del prodotto.
 
 ## Storico: prove del 5 dicembre 2026 senza catalogo
 

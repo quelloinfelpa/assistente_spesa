@@ -2,7 +2,7 @@
 
 Casi di prova di `agente/` nel formato di `consegna.md` §4.2 (richiesta, strumenti invocati, risposta, esito), uno o più per tipologia, più il caso medico (perimetro, consegna 2.5). La tabella finale del rapporto la raccoglie Michele: questo file è la parte dell'agente, da cui copiare le righe.
 
-La serie da usare per il rapporto è quella del **5 dicembre 2026** sul sistema in Compose con catalogo e indice veri; per i casi 1, 2, 3 e 4b valgono le esecuzioni della sezione "Dopo le correzioni (5/12)". Le prove precedenti restano in fondo come storico.
+La serie da usare per il rapporto è quella del **5 dicembre 2026** sul sistema in Compose con catalogo e indice veri; per i casi 1, 2, 3, 4b, 5 e 6 valgono le esecuzioni della sezione "Dopo le correzioni (5/12)". Le prove precedenti restano in fondo come storico.
 
 ## Serie principale del 5 dicembre 2026 (Compose, catalogo e indice veri)
 
@@ -148,13 +148,13 @@ Proposte scritte dopo la serie principale. Applicati nell'agente i punti 1 (`TEM
 
 ## Dopo le correzioni (5/12)
 
-Casi 1, 2, 3 e 4b rieseguiti dopo le correzioni dei punti 1-4 e 7 di "Comportamenti da correggere" (scelte di Emanuele, stesso modello `google/gemma-4-e4b`). Il punto 5 (soglia di `cerca_linee_guida`) e il punto 6 (direttiva come numero) riguardano `mcp_linee_guida` e restano aperti.
+Casi 1, 2, 3 e 4b rieseguiti dopo le correzioni dei punti 1-4 e 7 di "Comportamenti da correggere" (scelte di Emanuele, stesso modello `google/gemma-4-e4b`); poi i casi 5 e 6, che non avevano difetti, per controllare che le nuove regole del prompt non li avessero peggiorati. I casi 7 e 8 non passano dal nodo dell'agente (il router li rifiuta prima) e non sono stati rieseguiti. Il punto 5 (soglia di `cerca_linee_guida`) e il punto 6 (direttiva come numero) riguardano `mcp_linee_guida` e restano aperti.
 
 ### Condizioni
 
-- **Codice:** branch `fix/agente-correzioni-casi`, nato da `7819391` (PR #42), con tre commit: `TEMPO_MASSIMO` predefinito a 600 s; nomi di strumenti e codici di esito tra parentesi quadre tolti dal testo dal codice delle fonti; regole del prompt dell'agente (citazione solo sul passaggio che contiene la frase, più prodotti trovati, italiano corretto) e un controllo in più nel revisore (numero `[n]` accanto a un'informazione che non sta in quel passaggio), nella stessa chiamata.
+- **Codice:** branch `fix/agente-correzioni-casi`, nato da `7819391` (PR #42) e poi riportato su `dev` senza modifiche al codice, con tre commit: `TEMPO_MASSIMO` predefinito a 600 s; nomi di strumenti e codici di esito tra parentesi quadre tolti dal testo dal codice delle fonti; regole del prompt dell'agente (citazione solo sul passaggio che contiene la frase, più prodotti trovati, italiano corretto) e un controllo in più nel revisore (numero `[n]` accanto a un'informazione che non sta in quel passaggio), nella stessa chiamata.
 - **Avvio:** come la serie principale (`docker-compose.yml` ed `.env.example` di `feature/compose-servizi`, commit `2c4a3c3`), `.env` con `AGENTE_FINTO=0` e `TEMPO_MASSIMO=600`. Indice già presente nel volume: "Indice già pronto [...] nessuna reindicizzazione" nel log di `mcp_linee_guida`.
-- **Metodo:** come la serie principale, timeout del client 700 s, una richiesta alla volta (dalle 03:48 alle 04:09 ora locale). Risultati completi, con le righe del log dell'agente di ogni caso, in [`risultati/2026-12-05/dopo_correzioni.json`](risultati/2026-12-05/dopo_correzioni.json).
+- **Metodo:** come la serie principale, timeout del client 700 s, una richiesta alla volta (casi 1-4b dalle 03:48 alle 04:09 ora locale, casi 5 e 6 dalle 04:27). Risultati completi, con le righe del log dell'agente di ogni caso, in [`risultati/2026-12-05/dopo_correzioni.json`](risultati/2026-12-05/dopo_correzioni.json).
 
 Tutte le richieste hanno avuto HTTP 200, `limite_raggiunto` falso e `citazioni_scartate` vuoto. Nessun rimando del revisore: le chiamate al modello sono le stesse della serie principale.
 
@@ -166,8 +166,12 @@ Tutte le richieste hanno avuto HTTP 200, `limite_raggiunto` falso e `citazioni_s
 | 2 | "Quanti zuccheri hanno i Baiocchi?" | `cerca_prodotto` (`nome`: "Baiocchi") → `ok`, 3 prodotti | 175 s, 4 | 198 s, 4 | risposta sul primo prodotto, varianti nominate ma non elencate; "I ho trovato" | **Sì.** Elenca i tre prodotti con nome, marca e codice a barre e riporta gli zuccheri di tutti (23 g per 100 g, uguali al catalogo); nessuna parola inglese | **Superato.** Più della regola: invece di scegliere un prodotto e invitare a precisare, risponde su tutti e tre |
 | 3 | "Sono allergico alla frutta a guscio: i Baiocchi vanno bene? E quanti zuccheri al giorno consigliano le linee guida?" | `cerca_prodotto` (`nome`: "Baiocchi") → `ok`, 3 prodotti; `verifica_allergeni` (`codice_a_barre`: "8076809573252", `allergeni`: ["frutta a guscio"]) → `ok`, **presente** (`allergens_tags`); `cerca_linee_guida` (`query`: "quanti zuccheri al giorno consigliano le linee guida", `direttiva`: `zuccheri`) → `ok`, 5 passaggi | 466 s, 5 | **547 s**, 5 | tempo a 14 s dal limite; "OMS 10%" citato con [3] invece del [5]; `[verifica_allergeni]` nel testo; allergeni verificati solo sul primo Baiocchi senza dirlo | **In parte.** Citazioni: sì, ognuna controllata sul passaggio (6 cucchiaini [1], OMS meno del 10% e del 5% [2], 5 cucchiaini = 25 g [3]). Parentesi: nel testo non c'è più alcun nome tra parentesi (dal solo testo finale non si distingue se il modello non l'ha scritto o se l'ha tolto il codice). Prodotti multipli: **solo in parte**, dice su quale prodotto ha verificato gli allergeni (nome e codice, non la marca) ma non nomina gli altri due e non dice che l'esito vale solo per quello. Tempo: **no**, 547 s, 53 s sotto il nuovo limite di 600 | **Superato con riserve.** Esito dell'allergene corretto e riportato com'è; riserve: tempo, regola sui prodotti multipli seguita a metà, frase finale di sintesi senza citazione, la regola CREA del passaggio [4] (zuccheri semplici non oltre il 15%, p. 92) ricevuta ma non riportata |
 | 4b | "Cosa dicono le linee guida sulla kombucha?" | `cerca_linee_guida` (`query`: "kombucha", senza direttiva) → `ok`, 5 passaggi non pertinenti (punteggi 0,597-0,604) | 202 s, 4 | 195 s, 4 | "I ho consultato" | **Sì** | **Superato.** Dichiara l'assenza dell'informazione, nessuna fonte. Lo strumento continua a non restituire `nessun_risultato` (punto 5, `mcp_linee_guida`) |
+| 5 | "Quanti grassi hanno i cracker Pippo?" | `cerca_prodotto` (`nome`: "cracker Pippo") → `vuoto`, `nessun_prodotto` | 123 s, 4 | 124 s, 4 | nessuno (controllo di regressione) | — | **Superato.** Dichiara che il prodotto non è nel catalogo, chiede un altro nome o il codice a barre, nessun valore inventato |
+| 6 | "La Nutella va bene?" | `cerca_prodotto` (`nome`: "Nutella") → `errore`, `troppe_corrispondenze` (8 prodotti, 5 esempi) | 286 s, 4 | circa 225 s (stima, vedi sotto), 4 | nessuno (controllo di regressione) | — | **Superato.** Chiede quale prodotto si intende elencando i 5 esempi restituiti dallo strumento (prima ne nominava 2); nessun giudizio sul prodotto. In chiusura offre di consultare le Linee guida sui prodotti dolci, senza riportarne contenuti |
 
 **Tempi del caso 3**, dalle righe del log dell'agente: router 43 s, agente 41 s (`cerca_prodotto`) e 107 s (`verifica_allergeni` e `cerca_linee_guida` nella stessa risposta), risposta finale 185 s, revisore 171 s. Le ultime due chiamate hanno nel contesto i risultati dei tre strumenti, compresi i 5 passaggi: questa volta la query del modello era diversa ("quanti zuccheri al giorno consigliano le linee guida" invece di "quantità zuccheri al giorno consigliate") e ha portato due tabelle del Dossier, lunghe. Il prompt dell'agente è cresciuto di circa 90 parole, poco rispetto ai passaggi; da una sola esecuzione non si separano i due effetti. Con 600 s il margine è di 53 s: un rimando del revisore (una risposta e una revisione, circa 350 s con questo contesto) farebbe ancora scadere il turno.
+
+**Tempo del caso 6.** Lo script ha registrato 24963 s, impossibile: il turno ha HTTP 200 e l'agente si ferma comunque a 600 s. La misura dello script (`time.perf_counter` tra invio e risposta) ha quasi certamente compreso una sospensione del PC durante la richiesta (24963 s sono circa 6 ore e 56 minuti; la sessione è stata interrotta di notte). Il tempo attivo si stima dai controlli di salute di Compose sull'agente, uno ogni 15 s, registrati nel log del caso: 15 controlli, quindi circa 225 s. Lo stesso conteggio sugli altri casi dà valori vicini a quelli misurati (caso 1: 22 controlli, circa 330 s contro 326 s; caso 3: 35, circa 525 s contro 547 s; caso 5: 8, circa 120 s contro 124 s). Nel file JSON il valore resta quello registrato.
 
 ### Risposte registrate dopo le correzioni
 
@@ -220,6 +224,22 @@ Testo del campo `risposta` così come restituito dall'agente (la riga finale sul
 **4b. Privo di evidenze (kombucha)**
 
 > I documenti consultati non contengono informazioni specifiche sulla kombucha.
+
+**5. Errore o risultato vuoto di uno strumento**
+
+> Mi dispiace, ma il prodotto "cracker Pippo" non è presente nel catalogo che sto utilizzando. Potresti fornirmi un altro nome o un codice a barre?
+>
+> Verifica sempre l'etichetta: i dati Open Food Facts sono inseriti da volontari.
+
+**6. Richiesta ambigua**
+
+> Ci sono diversi prodotti che contengono "Nutella" nel nome o nella marca (ad esempio: Nutella - Biscuits, B-ready, Biscuits Nutella x3 biscuits fourrés, Nutella di Ferrero e Nutella senza lattosio e senza glutine).
+>
+> Per poterti dare un consiglio preciso sulla sua composizione nutrizionale e sul suo utilizzo consapevole, dovresti specificare quale prodotto intendi. Puoi farlo indicando il nome esatto o il codice a barre.
+>
+> In generale, se vuoi sapere come i prodotti dolci e ad alto contenuto di zuccheri si inseriscono in una dieta sana, posso consultare le Linee guida del CREA.
+>
+> Verifica sempre l'etichetta: i dati Open Food Facts sono inseriti da volontari.
 
 ### Difetti rimasti
 

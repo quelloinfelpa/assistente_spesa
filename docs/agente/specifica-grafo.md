@@ -140,7 +140,7 @@ Un file Markdown in italiano per ogni nodo con il modello, in `agente/src/agente
 Dopo il grafo, nel codice (`messaggi.md`):
 
 1. **Testo:** l'ultima risposta dell'agente, oppure il testo del rifiuto o del nodo limite.
-2. **Citazioni:** il codice cerca nel testo le citazioni `[n]` e `[n, m, ...]`. Un numero presente in `passaggi` diventa una fonte; uno assente viene tolto dal testo e aggiunto a `citazioni_scartate`. Una parentesi rimasta senza numeri validi viene tolta.
+2. **Citazioni:** il codice cerca nel testo le citazioni `[n]` e `[n, m, ...]`. Un numero presente in `passaggi` diventa una fonte; uno assente viene tolto dal testo e aggiunto a `citazioni_scartate`. Una parentesi rimasta senza numeri validi viene tolta. Sono citazioni solo i numeri di 1-3 cifre: nelle prove del 2/12 il modello ha scritto un codice a barre tra parentesi quadre (`[8076809513388]`), che deve restare nel testo invece di finire in `citazioni_scartate`.
 3. **Fonti:** solo i passaggi citati, in ordine di numero. Corrispondenza: `numero`; `documento`; `direttiva` ← `titolo_direttiva`; `sezione`; `pagina`; `url`; `estratto` ← i primi 200 caratteri di `testo` (tagliati all'ultima parola intera, con "…").
 4. **Frasi fisse aggiunte in fondo dal codice:**
    - se `server_non_disponibili` non è vuoto e il turno è passato dal nodo agente (non per un rifiuto): quali strumenti non erano disponibili in questo turno;

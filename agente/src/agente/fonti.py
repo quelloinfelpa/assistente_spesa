@@ -16,7 +16,10 @@ from agente.registro import Registro
 LUNGHEZZA_ESTRATTO = 200
 
 # [3] oppure [1, 2]; il gruppo 1 è lo spazio prima della parentesi, tolto se la citazione sparisce.
-_CITAZIONE = re.compile(r"(\s*)\[(\d+(?:\s*,\s*\d+)*)\]")
+# Solo numeri di 1-3 cifre: in un turno i passaggi sono al massimo qualche decina, mentre un numero
+# più lungo tra parentesi (per esempio un codice a barre [8076809513388], scritto così dal modello
+# nelle prove del 2/12) non è una citazione e resta nel testo invariato.
+_CITAZIONE = re.compile(r"(\s*)\[(\d{1,3}(?:\s*,\s*\d{1,3})*)\]")
 
 
 def numera_passaggi(registro: Registro, risultato: dict[str, Any]) -> dict[str, Any]:

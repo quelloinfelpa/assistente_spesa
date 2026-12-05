@@ -30,7 +30,7 @@ START → riassunto → router ──fuori_ambito──→ rifiuto → END
 | `revisore` | controlla la risposta sui risultati degli strumenti; se non è coerente la rimanda all'agente con il motivo (al massimo `MAX_RIMANDI` volte) |
 | `limite` | testo fisso scritto dal codice quando le chiamate all'agente arrivano a `MAX_ITERAZIONI`; imposta `limite_raggiunto` |
 
-Dopo il grafo il **codice**, non il modello, costruisce il resto della risposta ([`servizio.py`](src/agente/servizio.py)): verifica le citazioni `[n]` sui passaggi restituiti da `cerca_linee_guida` nel turno (le altre finiscono in `citazioni_scartate`), costruisce le fonti, aggiunge la frase sui server MCP non disponibili e l'invito a verificare l'etichetta dopo gli strumenti dei prodotti, allega la traccia degli strumenti (nome, argomenti, esito, codice, durata, risultato).
+Dopo il grafo il **codice**, non il modello, costruisce il resto della risposta ([`servizio.py`](src/agente/servizio.py)): verifica le citazioni `[n]` sui passaggi restituiti da `cerca_linee_guida` nel turno (le altre finiscono in `citazioni_scartate`; sono citazioni solo i numeri di 1-3 cifre, così un codice a barre tra parentesi quadre resta nel testo), costruisce le fonti, aggiunge la frase sui server MCP non disponibili e l'invito a verificare l'etichetta dopo gli strumenti dei prodotti, allega la traccia degli strumenti (nome, argomenti, esito, codice, durata, risultato).
 
 Errori: LM Studio spento o senza il modello → 503 `modello_non_raggiungibile`; turno oltre `TEMPO_MASSIMO` → 504 `tempo_scaduto`; errore imprevisto → 500 `errore_interno`. Un server MCP che non risponde non è un errore: l'agente prosegue con l'altro e lo dichiara.
 

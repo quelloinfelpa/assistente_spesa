@@ -132,3 +132,50 @@ def test_testo_senza_citazioni_invariato():
     testo = "Nessuna fonte qui, solo [testo] tra parentesi."
 
     assert applica_citazioni(testo, registro_con(passaggio("A"))) == (testo, [], [])
+
+
+# Citazioni solo con numeri di 1-3 cifre (correzione dopo le prove del 2/12 con LM Studio: il modello
+# aveva scritto il codice a barre tra parentesi quadre, finito per errore in citazioni_scartate).
+
+
+def test_codice_a_barre_tra_parentesi_resta_nel_testo_e_non_e_scartato():
+    testo = "Biscotti frollini [8076809513388]: frutta a guscio non verificabile."
+
+    assert applica_citazioni(testo, registro_con(passaggio("A"))) == (testo, [], [])
+
+
+def test_numero_di_quattro_cifre_non_e_una_citazione():
+    testo = "Vedi il lotto [1234]."
+
+    assert applica_citazioni(testo, registro_con(passaggio("A"))) == (testo, [], [])
+
+
+def test_citazione_di_due_cifre_valida():
+    registro = registro_con(*[passaggio(f"P{i}") for i in range(12)])
+
+    testo, fonti, scartate = applica_citazioni("Meno zuccheri [12].", registro)
+
+    assert testo == "Meno zuccheri [12]."
+    assert [f.numero for f in fonti] == [12]
+    assert scartate == []
+
+
+def test_citazione_di_tre_cifre_inesistente_scartata():
+    testo, fonti, scartate = applica_citazioni("Limita gli zuccheri [999].", registro_con(passaggio("A")))
+
+    assert testo == "Limita gli zuccheri."
+    assert fonti == []
+    assert scartate == [999]
+
+
+def test_caso_misto_codice_a_barre_citazioni_valide_e_non_valide():
+    registro = registro_con(passaggio("A"), passaggio("B"), passaggio("C"))
+
+    testo, fonti, scartate = applica_citazioni(
+        "Il prodotto [8076809513388] ha molti zuccheri [1]. Le linee guida [2, 3] consigliano meno [999].",
+        registro,
+    )
+
+    assert testo == "Il prodotto [8076809513388] ha molti zuccheri [1]. Le linee guida [2, 3] consigliano meno."
+    assert [f.numero for f in fonti] == [1, 2, 3]
+    assert scartate == [999]

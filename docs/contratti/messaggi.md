@@ -153,7 +153,7 @@ Quando l'agente non può produrre una risposta, restituisce un codice HTTP di er
 | 504 | `tempo_scaduto` | la risposta richiede più del tempo massimo dell'agente |
 | 500 | `errore_interno` | errore imprevisto dell'agente |
 
-**Tempi:** l'agente risponde, o restituisce `tempo_scaduto`, entro il suo tempo massimo (configurabile, indicativamente 90 secondi). L'interfaccia usa un timeout più lungo (indicativamente 120 secondi), così di norma riceve l'errore leggibile dell'agente invece di scadere per prima. I valori si confermano dopo le prove con il modello.
+**Tempi:** l'agente risponde, o restituisce `tempo_scaduto`, entro il suo tempo massimo (`TEMPO_MASSIMO`, configurabile, predefinito 600 secondi). L'interfaccia usa un timeout più lungo (almeno 660 secondi), così di norma riceve l'errore leggibile dell'agente invece di scadere per prima. Valori dalle prove del 5/12 con `google/gemma-4-e4b` su CPU sul sistema in Compose: 30-95 secondi per chiamata al modello, 111-547 secondi per domanda (il caso combinato è il più lungo); dettagli in `docs/agente/casi-di-prova.md`.
 
 ## `GET /salute`
 

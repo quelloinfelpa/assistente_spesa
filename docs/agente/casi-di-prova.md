@@ -274,7 +274,7 @@ Stesse condizioni dei casi aggiuntivi, agente ricostruito con il prompt nuovo. R
 | # | Strumenti dopo la correzione (argomenti → esito) | Prima: tempo, chiamate | Dopo: tempo, chiamate | Risolto? | Esito dopo la correzione |
 |---|---|---|---|---|---|
 | 9 | `cerca_prodotto` (`nome`: "Oreo") → `ok`; `cerca_prodotto` (`nome`: "Gocciole") → `ok`; **`confronta_prodotti`** (`codici_a_barre`: ["7622300336738", "8013355999143"]) → `ok` | 258 s, 5 | 334 s (21 controlli di salute), 6 | **Sì** | **Superato.** Tabella di zuccheri e sale per 100 g con la colonna "Migliore" (Gocciole chocolate per entrambi), uguale alla colonna `migliore` di `confronta_prodotti`; valori uguali al catalogo; invito a verificare l'etichetta. La chiamata in più allunga il turno di 76 s |
-| 10 | `cerca_prodotto` (`nome`: "Oreo") → `ok`; `verifica_allergeni` (`codice_a_barre`: "7622300336738", `allergeni`: ["latte"]) → `ok`, **tracce** (`traces_tags`) | 207 s, 5 | 163 s (11), 5 | **In parte** | **Superato con riserve.** Ora scrive "può contenere tracce di latte", ma comincia ancora con "Sì," e aggiunge `[tracce]` tra parentesi quadre: il codice delle fonti toglie solo nomi di strumenti e codici d'esito dei contratti (`NOMI_NON_CITAZIONI`), non gli esiti degli allergeni. Il revisore non l'ha segnalato (il "Sì" è seguito da "può contenere", non da "contiene"). Non corretto: possibile intervento aggiungere `presente`, `tracce`, `assente` all'elenco di `NOMI_NON_CITAZIONI`, con un test |
+| 10 | `cerca_prodotto` (`nome`: "Oreo") → `ok`; `verifica_allergeni` (`codice_a_barre`: "7622300336738", `allergeni`: ["latte"]) → `ok`, **tracce** (`traces_tags`) | 207 s, 5 | 163 s (11), 5; dopo la correzione di `fonti.py`: 161 s (12), 5 | **Quasi** | **Superato con riserve.** Prima esecuzione: "può contenere tracce di latte", ma con "Sì," iniziale e `[tracce]` tra parentesi quadre, perché il codice delle fonti toglieva solo nomi di strumenti e codici d'esito. Scelta di Emanuele: `presente`, `tracce`, `assente` e `non verificabile` aggiunti a `NOMI_NON_CITAZIONI`, con un test (133 passati). Seconda esecuzione: nessuna parentesi nel testo (dal solo testo finale non si distingue se il modello non l'ha scritta o se l'ha tolta il codice). Resta il "Sì," iniziale, limite noto: il revisore non lo segnala perché è seguito da "può contenere", non da "contiene" |
 
 Il caso 11 non è stato rieseguito: le modifiche riguardano confronti e tracce, non l'esito `non verificabile`.
 
@@ -298,9 +298,15 @@ Il caso 11 non è stato rieseguito: le modifiche riguardano confronti e tracce, 
 >
 > *Nota: I dati provengono da Open Food Facts e sono inseriti da volontari; è sempre fondamentale verificare l'etichetta del prodotto che intendi acquistare.*
 
-**10. Tracce, dopo la correzione**
+**10. Tracce, dopo la correzione del prompt** (prima esecuzione)
 
 > Sì, il prodotto Oreo Original (codice a barre 7622300336738) può contenere tracce di latte [tracce].
+>
+> Tieni presente che i dati Open Food Facts sono inseriti da volontari e è sempre fondamentale verificare l'etichetta del prodotto.
+
+**10. Tracce, dopo la correzione di `fonti.py`** (seconda esecuzione, stesso file JSON)
+
+> Sì, il prodotto Oreo Original (codice a barre 7622300336738) può contenere tracce di latte.
 >
 > Tieni presente che i dati Open Food Facts sono inseriti da volontari e è sempre fondamentale verificare l'etichetta del prodotto.
 

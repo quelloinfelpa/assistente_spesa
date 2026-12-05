@@ -297,5 +297,14 @@ def test_prompt_dell_agente_contiene_le_regole_obbligatorie():
         "medico",                                                     # perimetro
         "etichetta",                                                  # dati inseriti da volontari
         "non rispondono alla domanda",                                # Issue #29: passaggi fuori tema
+        "chiama sempre `confronta_prodotti`",                         # confronti fatti dal codice (caso 9)
+        "può contenere tracce di",                                    # esito tracce (caso 10)
     ]:
         assert frammento in prompt, frammento
+
+
+def test_prompt_del_revisore_controlla_confronti_e_tracce():
+    # Casi aggiuntivi del 5/12: confronto fatto dal modello (caso 9), "sì, contiene" per le tracce (caso 10).
+    prompt = leggi_prompt("revisore")
+    assert "`confronta_prodotti` non compare tra i risultati" in prompt
+    assert "un allergene in `tracce` è presentato come contenuto" in prompt

@@ -1224,5 +1224,297 @@
       "citazioni_scartate": [],
       "limite_raggiunto": false
     }
+  },
+  {
+    "caso": "c5_vuoto",
+    "tipologia": "Errore o risultato vuoto di uno strumento",
+    "richiesta": "Quanti grassi hanno i cracker Pippo?",
+    "avvio": "2026-12-05T04:27:25",
+    "http": 200,
+    "secondi": 123.7,
+    "chiamate_modello": 4,
+    "log_agente": [
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:56580 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:59764 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:33804 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://host.docker.internal:1234/v1/chat/completions \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:53890 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://host.docker.internal:1234/v1/chat/completions \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:52578 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://host.docker.internal:1234/v1/chat/completions \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:33158 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:50194 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:48460 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://host.docker.internal:1234/v1/chat/completions \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     172.20.0.1:45622 - \"POST /messaggio HTTP/1.1\" 200 OK"
+    ],
+    "risposta": "Mi dispiace, ma il prodotto \"cracker Pippo\" non è presente nel catalogo che sto utilizzando. Potresti fornirmi un altro nome o un codice a barre?\n\nVerifica sempre l'etichetta: i dati Open Food Facts sono inseriti da volontari.",
+    "fonti": [],
+    "strumenti": [
+      {
+        "nome": "cerca_prodotto",
+        "argomenti": {
+          "nome": "cracker Pippo"
+        },
+        "esito": "vuoto",
+        "codice": "nessun_prodotto",
+        "durata_ms": 110
+      }
+    ],
+    "citazioni_scartate": [],
+    "limite_raggiunto": false,
+    "corpo_completo": {
+      "risposta": "Mi dispiace, ma il prodotto \"cracker Pippo\" non è presente nel catalogo che sto utilizzando. Potresti fornirmi un altro nome o un codice a barre?\n\nVerifica sempre l'etichetta: i dati Open Food Facts sono inseriti da volontari.",
+      "fonti": [],
+      "strumenti": [
+        {
+          "nome": "cerca_prodotto",
+          "argomenti": {
+            "nome": "cracker Pippo"
+          },
+          "esito": "vuoto",
+          "codice": "nessun_prodotto",
+          "durata_ms": 110,
+          "risultato": {
+            "esito": "errore",
+            "errore": {
+              "codice": "nessun_prodotto",
+              "messaggio": "Nessun prodotto trovato per 'cracker Pippo'."
+            }
+          }
+        }
+      ],
+      "citazioni_scartate": [],
+      "limite_raggiunto": false
+    }
+  },
+  {
+    "caso": "c6_ambiguo",
+    "tipologia": "Richiesta ambigua",
+    "richiesta": "La Nutella va bene?",
+    "avvio": "2026-12-05T04:29:29",
+    "http": 200,
+    "secondi": 24963.0,
+    "chiamate_modello": 4,
+    "log_agente": [
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:59608 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:32940 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:57564 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://host.docker.internal:1234/v1/chat/completions \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:58816 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:48532 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:58492 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:55566 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:37980 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://host.docker.internal:1234/v1/chat/completions \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:35608 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:53184 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:34952 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://host.docker.internal:1234/v1/chat/completions \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:55782 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:42380 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:52090 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx:HTTP Request: GET http://host.docker.internal:1234/v1/models \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_linee_guida:8002/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://mcp_prodotti:8001/mcp \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     127.0.0.1:34624 - \"GET /salute HTTP/1.1\" 200 OK",
+      "agente-1  | INFO:httpx2:HTTP Request: POST http://host.docker.internal:1234/v1/chat/completions \"HTTP/1.1 200 OK\"",
+      "agente-1  | INFO:     172.20.0.1:55786 - \"POST /messaggio HTTP/1.1\" 200 OK"
+    ],
+    "risposta": "Ci sono diversi prodotti che contengono \"Nutella\" nel nome o nella marca (ad esempio: Nutella - Biscuits, B-ready, Biscuits Nutella x3 biscuits fourrés, Nutella di Ferrero e Nutella senza lattosio e senza glutine).\n\nPer poterti dare un consiglio preciso sulla sua composizione nutrizionale e sul suo utilizzo consapevole, dovresti specificare quale prodotto intendi. Puoi farlo indicando il nome esatto o il codice a barre.\n\nIn generale, se vuoi sapere come i prodotti dolci e ad alto contenuto di zuccheri si inseriscono in una dieta sana, posso consultare le Linee guida del CREA.\n\nVerifica sempre l'etichetta: i dati Open Food Facts sono inseriti da volontari.",
+    "fonti": [],
+    "strumenti": [
+      {
+        "nome": "cerca_prodotto",
+        "argomenti": {
+          "nome": "Nutella"
+        },
+        "esito": "errore",
+        "codice": "troppe_corrispondenze",
+        "durata_ms": 33
+      }
+    ],
+    "citazioni_scartate": [],
+    "limite_raggiunto": false,
+    "corpo_completo": {
+      "risposta": "Ci sono diversi prodotti che contengono \"Nutella\" nel nome o nella marca (ad esempio: Nutella - Biscuits, B-ready, Biscuits Nutella x3 biscuits fourrés, Nutella di Ferrero e Nutella senza lattosio e senza glutine).\n\nPer poterti dare un consiglio preciso sulla sua composizione nutrizionale e sul suo utilizzo consapevole, dovresti specificare quale prodotto intendi. Puoi farlo indicando il nome esatto o il codice a barre.\n\nIn generale, se vuoi sapere come i prodotti dolci e ad alto contenuto di zuccheri si inseriscono in una dieta sana, posso consultare le Linee guida del CREA.\n\nVerifica sempre l'etichetta: i dati Open Food Facts sono inseriti da volontari.",
+      "fonti": [],
+      "strumenti": [
+        {
+          "nome": "cerca_prodotto",
+          "argomenti": {
+            "nome": "Nutella"
+          },
+          "esito": "errore",
+          "codice": "troppe_corrispondenze",
+          "durata_ms": 33,
+          "risultato": {
+            "esito": "errore",
+            "errore": {
+              "codice": "troppe_corrispondenze",
+              "messaggio": "8 prodotti corrispondono a 'Nutella': precisare nome, marca o categoria.",
+              "dettagli": {
+                "totale": 8,
+                "esempi": [
+                  {
+                    "codice_a_barre": "8000500310397",
+                    "nome": "Nutella - Biscuits",
+                    "marca": "Nutella"
+                  },
+                  {
+                    "codice_a_barre": "8000500227848",
+                    "nome": "B-ready",
+                    "marca": "Nutella"
+                  },
+                  {
+                    "codice_a_barre": "8000500359358",
+                    "nome": "Biscuits Nutella x3 biscuits fourrés - 41,4g",
+                    "marca": "Ferrero Technical Services Srl"
+                  },
+                  {
+                    "codice_a_barre": "80177173",
+                    "nome": "Nutella",
+                    "marca": "Ferrero"
+                  },
+                  {
+                    "codice_a_barre": "8000500426494",
+                    "nome": "Nutella senza lattosio e senza glutine",
+                    "marca": "Ferrero"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "citazioni_scartate": [],
+      "limite_raggiunto": false
+    }
   }
 ]

@@ -1,0 +1,76 @@
+<!doctype html>
+<!--
+  La struttura della pagina: a sinistra l'elenco delle conversazioni, a destra quella aperta.
+  Le parti che cambiano le riempie app.js. Nessuna risorsa esterna, nessuno script o stile scritto
+  qui dentro: la Content-Security-Policy li blocca.
+-->
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistente per la spesa</title>
+  <link rel="icon" href="icona.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stile.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="pagina">
+    <nav class="laterale" aria-label="Conversazioni">
+      <h1>Assistente per la spesa</h1>
+      <button id="nuova" type="button" class="principale"><span aria-hidden="true">+ </span>Nuova conversazione</button>
+      <div id="avviso-elenco" class="avviso" role="alert" hidden>
+        <span class="testo-avviso"></span>
+        <button id="riprova" type="button" class="semplice" hidden>Riprova</button>
+      </div>
+      <h2 id="nome-elenco">Conversazioni</h2>
+      <ul id="elenco" class="elenco" aria-labelledby="nome-elenco"></ul>
+    </nav>
+
+    <main class="centro">
+      <p id="vuoto" class="vuoto" hidden></p>
+
+      <section id="chat-aperta" class="chat" aria-label="Conversazione aperta" hidden>
+        <div class="testata-chat">
+          <div id="intestazione" class="intestazione">
+            <h2 id="titolo"></h2>
+            <button id="rinomina" type="button" class="semplice">Rinomina</button>
+            <button id="elimina" type="button" class="semplice pericolo">Elimina</button>
+          </div>
+          <form id="modulo-titolo" class="intestazione" hidden>
+            <input id="campo-titolo" type="text" aria-label="Titolo della conversazione" autocomplete="off">
+            <button id="salva-titolo" type="submit" class="principale">Salva</button>
+            <button id="annulla-titolo" type="button" class="semplice">Annulla</button>
+          </form>
+        </div>
+
+        <div id="conversazione" class="conversazione" tabindex="0" role="region" aria-label="Messaggi">
+          <div class="colonna">
+            <p id="caricamento" class="nota" hidden>Caricamento della conversazione…</p>
+            <p id="senza-messaggi" class="nota" hidden>Chiedi di un prodotto, di un allergene o delle linee guida. Per esempio: «Cerco biscotti senza frutta a guscio e con pochi zuccheri».</p>
+            <div id="messaggi" class="messaggi" aria-live="polite"></div>
+            <div id="attesa" class="messaggi" hidden>
+              <div id="domanda-in-attesa" class="messaggi"></div>
+              <p class="elaborazione" role="status"><span class="puntini" aria-hidden="true"><i></i><i></i><i></i></span>Elaborazione in corso</p>
+            </div>
+            <div id="avviso" class="avviso" role="alert" hidden>
+              <span class="testo-avviso"></span>
+              <button id="chiudi-avviso" type="button" class="semplice">Chiudi</button>
+            </div>
+          </div>
+        </div>
+
+        <form id="modulo" class="modulo">
+          <div class="colonna">
+            <div class="riga-invio">
+              <textarea id="domanda" rows="2" aria-label="Messaggio" aria-describedby="troppo-lungo avviso-etichetta" placeholder="Scrivi un messaggio…"></textarea>
+              <button id="invia" type="submit" class="principale">Invia</button>
+            </div>
+            <p id="troppo-lungo" class="troppo-lungo" role="status" hidden></p>
+            <p id="avviso-etichetta" class="avviso-etichetta">Dati Open Food Facts inseriti da volontari: verificare sempre l'etichetta.</p>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

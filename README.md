@@ -133,6 +133,7 @@ Formati concordati tra i componenti (decisione 0008). Ogni contratto sta in un f
 ## Casi di prova e valutazione
 
 - Casi di prova di agente e strumenti, con richiesta, strumenti invocati, risposta, esito e tempi misurati con LM Studio: [`docs/agente/casi-di-prova.md`](docs/agente/casi-di-prova.md); risultati grezzi in [`docs/agente/risultati/`](docs/agente/risultati/).
+- Tabella riassuntiva per il rapporto, una riga per tipologia della consegna con i limiti noti collegati ai casi: [`docs/agente/tabella-casi-rapporto.md`](docs/agente/tabella-casi-rapporto.md).
 - Il rapporto di valutazione, con la tabella completa dei casi e i limiti noti, andrà in `docs/valutazione/`.
 - Test automatici di ogni componente, con modello, server e catalogo finti: `uv run pytest` nella cartella del componente (per `mcp_linee_guida` i test che non richiedono PDF e modello sono `uv run pytest -m "not pdf and not lento"`; vedi i README dei componenti).
 

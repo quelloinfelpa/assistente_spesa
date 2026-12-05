@@ -49,7 +49,7 @@ Il risultato va anche spiegato alla presentazione: a parità di funzione si sceg
 ```
 browser ──HTTP──> frontend ──HTTP──> backend ──HTTP──> agente ──> LM Studio (sul PC)
                   pagina e proxy     API e chat        (finto)    e server MCP
-                  porta 8002         porta 8001        porta 8000   (agente vero)
+                  porta 8080         porta 8081        porta 8000   (agente vero)
                                         │
                                         └──> db (PostgreSQL, volume)
 ```
@@ -160,7 +160,7 @@ Rispetto al progetto della lezione 6 il punto 4 cambia: lì la domanda non veniv
 
 Se il back-end si ferma durante una risposta, al riavvio libera le chat occupate e vi aggiunge un messaggio di errore ("risposta interrotta"). Se invece, con il back-end acceso, il salvataggio finale fallisce, l'occupazione scade da sola 60 secondi dopo il tempo massimo dell'agente. Ogni turno ha un identificativo: una risposta arrivata dopo la scadenza non sovrascrive il turno successivo.
 
-Tempo massimo per l'agente: `AGENTE_TIMEOUT`, predefinito 120 secondi [G]; l'agente si ferma prima, a circa 90. Valori da confermare con il modello vero: basta cambiare `.env`. Il proxy aspetta 30 secondi in più.
+Tempo massimo per l'agente: `AGENTE_TIMEOUT`, predefinito 660 secondi: il contratto (`messaggi.md`, "Tempi") chiede almeno 660, perché l'agente si ferma da solo a `TEMPO_MASSIMO` (600) e risponde `tempo_scaduto`. Si cambia in `.env`. Il proxy aspetta 30 secondi in più, l'occupazione della chat scade 60 secondi dopo.
 
 ### 7.4 Un solo punto di contatto
 
@@ -228,16 +228,16 @@ Segue la sezione 6 e serve a sviluppo e test, con errori e ritardi a comando. Qu
 
 | Servizio | Costruzione | Porte sul PC | Dipende da |
 |---|---|---|---|
-| `frontend` | `web/frontend/Dockerfile` | `127.0.0.1:8002` | `backend` pronto |
-| `backend` | `web/backend/Dockerfile` | `127.0.0.1:8001` (per consultare `/docs`) | `db` pronto, `agente` avviato |
-| `agente` | `agente/Dockerfile` (di Emanuele) | nessuna (8000 interna) | |
-| `mcp_prodotti` | `mcp_prodotti/Dockerfile` (di Emanuele, già in `dev`) | nessuna (8001 interna) | |
-| `db` | `postgres:17.12-alpine` | nessuna | volume `dati-postgres` |
+| `frontend` | `web/frontend/Dockerfile` | `127.0.0.1:8080` | `backend` pronto |
+| `backend` | `web/backend/Dockerfile` | `127.0.0.1:8081` (per consultare `/docs`) | `db` pronto, `agente` pronto |
+| `db` | `postgres:17.12-alpine` | nessuna | volume `postgres_dati` |
+| `agente`, `mcp_prodotti`, `mcp_linee_guida`, `qdrant` | dei compagni (Compose di Emanuele, PR #39 e #48) | 8000, 8001, 8002 su `127.0.0.1`; `qdrant` nessuna | |
 
-- Il back-end **non** aspetta che l'agente sia pronto: la pagina deve aprirsi anche senza agente o modello [T].
+- Il back-end aspetta che l'agente sia **pronto** (`service_healthy`, consiglio di Emanuele): il `/salute` dell'agente risponde anche con LM Studio spento e l'agente non aspetta i server MCP, quindi l'attesa dura pochi secondi e la pagina si apre anche senza modello. Se l'agente si ferma dopo, la pagina resta aperta e dice che l'assistente non è raggiungibile.
+- Tutti i servizi hanno `restart: unless-stopped`, come quelli dei compagni. Nome del progetto `assistente_spesa` (scelto da Emanuele per l'indice di Qdrant): il volume delle chat è `assistente_spesa_postgres_dati`.
 - `agente` ha `host.docker.internal` configurato, anche su Linux.
 - Credenziali solo in `.env`, escluso da Git; senza `.env` il Compose si ferma e dice di copiare `.env.example`. La prima PR che tocca il Compose aggiunge `.env` al `.gitignore`.
-- `mcp_linee_guida` e `qdrant` si aggiungono quando arrivano, con porta, volumi e variabili scritti nel loro README. Il trasporto è deciso (0010: streamable HTTP su `/mcp`). Nessun ordine di avvio rigido: l'agente si collega ai server MCP a ogni messaggio.
+- `mcp_linee_guida` e `qdrant` sono arrivati il 5/12 con il Compose di Emanuele, che è la base del file. L'agente si collega ai server MCP a ogni messaggio.
 - Agente di Emanuele collegato (Issue #18): `build: ./agente` e variabili `LMSTUDIO_URL`, `MODELLO`, `MCP_PRODOTTI_URL`, `MCP_LINEE_GUIDA_URL`, con i nomi del suo codice. Limite di iterazioni e tempo massimo si aggiungono quando li aggiunge lui. L'agente finto resta solo per i test.
 
 Variabili di `.env.example`: `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `AGENTE_TIMEOUT`, `LOG_LEVEL` e le quattro dell'agente.
@@ -252,7 +252,7 @@ Variabili di `.env.example`: `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`
 
 | Prova | Esito atteso |
 |---|---|
-| `docker compose up` da una copia pulita, seguendo il README | i servizi risultano attivi; pagina su `http://localhost:8002` |
+| `docker compose up` da una copia pulita, seguendo il README | i servizi risultano attivi; pagina su `http://localhost:8080` |
 | Conversazione con fonte, tabella e strumenti | tutto visibile come nella sezione 8 |
 | Due conversazioni alternate | contenuti e turni separati |
 | `docker compose down`, poi `up` | conversazioni ancora presenti |
@@ -304,3 +304,10 @@ Modifiche del 2026-11-30 dopo le risposte di Emanuele. Carlo ha chiesto di proce
 - errori dell'agente con codice e messaggio; tempo massimo 120 s;
 - contratto di Emanuele unito (PR #14): aggiunti `citazioni_scartate` e i codici `422`, `504`, `500`; campi allora provvisori trattati con tolleranza (definitivi dal 2026-12-01, PR #24);
 - `mcp_prodotti` nel Compose fin dall'inizio; prova dell'allergia in una chat lunga.
+
+Modifiche del 2026-12-05, all'unione con il lavoro dei compagni (`dev` a `f703d61`). Dove contraddicono le voci precedenti, valgono queste.
+
+- porte: pagina 8080 e back-end 8081, perché 8000, 8001 e 8002 sono ora pubblicate da agente e server MCP;
+- `AGENTE_TIMEOUT` 660 s (contratto, "Tempi"); proxy 690 s, scadenza del turno 720 s;
+- il back-end aspetta che l'agente sia pronto; `restart: unless-stopped`; nome del progetto `assistente_spesa`, volume `postgres_dati`;
+- il controllo di salute dell'agente nel Compose ignora un eventuale proxy di Docker, come quelli di `frontend` e `backend` (prima usava `urlopen` su `localhost`).

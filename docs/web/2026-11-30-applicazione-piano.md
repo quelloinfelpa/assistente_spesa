@@ -20,10 +20,11 @@
 - **Autonomia** (Carlo, 2026-11-30): i dettagli li decide chi sviluppa e li scrive qui; i compagni si sentono solo per un blocco vero.
 - Autore dei commit: indirizzo `noreply` di GitHub, come nel progetto della lezione 3, perché il repository è pubblico.
 - Branch locali in catena: `docs/web-specifica` → `feature/web-backend` → `feature/web-frontend` → `feature/compose-avvio` → `feature/compose-agente` (che contiene anche un'unione locale di `dev`), ciascuno dal precedente. Alla pubblicazione, dopo ogni unione con squash, si riporta il successivo su `dev` con `git rebase --onto origin/dev <punta del branch precedente>`.
+- **Pubblicazione (2026-12-05):** la catena non si pubblica. Al suo posto un solo branch, `feature/web-interfaccia`, nato da `origin/dev` a `f703d61`, con `web/` e `docs/web/` presi da `feature/compose-agente` e i file condivisi uniti a mano partendo dalla versione di Emanuele; una sola PR verso `dev`. Motivo: dopo 23 PR dei compagni la catena con i rebase sarebbe stata lenta e piena di conflitti.
 - Base da copiare e adattare, in sola lettura, detta **L6**: il progetto della lezione 6, `assistente-laboratorio` (fuori da questo repository).
 - Versioni: `fastapi==0.163.1`, `uvicorn==0.54.0`, `httpx==0.28.1`, `pg8000==1.31.6`, `python-dotenv==1.2.4`, `pytest==9.1.1`, `PyYAML==6.0.3` e `jsdom==31.0.1` solo per i test, `marked` 18.2.0, `DOMPurify` 3.4.18, immagini `python:3.13-slim` e `postgres:17.12-alpine`.
-- Porte: agente 8000 (non esposta), back-end `127.0.0.1:8001`, front-end `127.0.0.1:8002`, PostgreSQL non esposto.
-- Valori: messaggio 1-4000 caratteri; titolo 1-100; titolo automatico 50; `AGENTE_TIMEOUT` 120 s; proxy +30 s; scadenza del turno +60 s; ricontrollo della pagina ogni 3 s.
+- Porte (dal 2026-12-05): front-end `127.0.0.1:8080`, back-end `127.0.0.1:8081`, PostgreSQL non esposto; 8000, 8001 e 8002 sono di agente e server MCP, pubblicate su `127.0.0.1` da Emanuele. Prima erano back-end 8001 e front-end 8002.
+- Valori: messaggio 1-4000 caratteri; titolo 1-100; titolo automatico 50; `AGENTE_TIMEOUT` 660 s (dal 2026-12-05, contratto "Tempi"; prima 120); proxy +30 s; scadenza del turno +60 s; ricontrollo della pagina ogni 3 s.
 - Errori HTTP di back-end e front-end sempre `{"errore": "testo"}`; quelli dell'agente hanno `{"errore": {"codice", "messaggio"}}`. Mai traceback al browser.
 - I test non usano mai LM Studio, la rete o il database delle conversazioni.
 - Comandi Python dei test da `web/`, con l'ambiente `web/.venv` (Python 3.13, escluso da `web/.gitignore`). Si crea all'inizio dell'attività 2; scaricare pacchetti richiede il sì di Carlo, una volta per tutte le librerie elencate.
@@ -447,26 +448,19 @@ Le date 1-2/12 valgono se Carlo dà il via. Pubblicazione dello scheletro propos
 
 ## In attesa di
 
-Da ricontrollare all'inizio di ogni sessione (`git fetch`, `gh pr list`, `gh issue list`). Aggiornato al 2026-12-01: `origin/dev` a `1561831` (unite anche le PR #21, #22, #23, #24 e #25), nessuna PR aperta, aperta solo la Issue #18. Il branch locale contiene `dev` fino a `1561831`. Le decisioni 0012 e 0013 sono `accettata`.
+Da ricontrollare all'inizio di ogni sessione (`git fetch`, `gh pr list`, `gh issue list`). Aggiornato al 2026-12-05: `origin/dev` a `f703d61` (23 PR unite dopo il 1/12, quasi tutte di Emanuele), nessuna PR aperta; aperte solo le Issue #44 e #47, per Michele. Le Issue #18 e #28 (per Carlo) sono state chiuse dalla PR #39 di Emanuele, che ha scritto il Compose dei suoi servizi e di quelli di Michele. Il branch `feature/web-interfaccia` nasce da `f703d61`.
 
 | Da chi | Cosa | Stato | Blocca |
 |---|---|---|---|
-| Carlo | via al codice in locale e sì al download delle librerie | **dato il 30/11** | nulla |
-| Carlo | Docker Desktop acceso | **acceso il 30/11** | prove con PostgreSQL e Compose (attività 4, 5, 9, 10) |
-| Emanuele | contratto dei messaggi | **arrivato**, PR #14 unita | nulla |
-| Emanuele | decisione 0011 `accettata` | **arrivata**, PR #15 unita | nulla |
-| Emanuele | scheletro di `agente` (`POST /messaggio`, `GET /salute`) | **arrivato**, PR #17 unita: risposte fisse, parole chiave con `#` (`#limite`, `#errore-modello`...). **Provato il 1/12**, conforme | nulla |
-| Carlo | Issue #18 di Emanuele: servizio `agente` nel Compose e `.env.example` | **fatta in locale il 1/12**, branch `feature/compose-agente`; da pubblicare entro il 4/12 se Carlo dà il via. La Issue resta aperta | nulla |
-| Emanuele | agente vero | proposto entro il 4/12, integrazione entro il 7/12 | attività 11 |
-| Emanuele | `mcp_prodotti`: scheletro | **arrivato**, PR #13 unita; dati finti. Manca `GET /salute`, che ha proposto di aggiungere | attività 11 |
-| Emanuele | catalogo vero e regola degli allergeni | formato da decidere, catalogo entro il 4/12 | prove finali |
-| Emanuele | decisione sul modello `google/gemma-4-e4b` e prova del tool calling | entro il 4/12; dati del PC di Carlo pronti da comunicare; modello da scaricare | attività 11 |
-| Michele | contratto della ricerca e decisione 0012 | **arrivati**: PR #16 e #23 unite, 0012 `accettata`; `messaggi.md` allineato (PR #24), campi delle fonti definitivi, `direttiva` testo o `null`. Prova di conformità adeguata il 1/12 e ripetuta sull'agente aggiornato | nulla |
-| Michele | `mcp_linee_guida` e Qdrant nel Compose | specifica e piano **uniti** (PR #22), 0013 `accettata`. Codice e Issue per il Compose **non ancora arrivati**; annunciati: immagine `qdrant` con versione fissata (download da chiedere a Carlo), volume con nome su `/qdrant/storage`, 6333 solo interna, `mcp_linee_guida` porta 8002 con `QDRANT_URL`, `indice_non_pronto` durante la prima indicizzazione | attività 11 |
-| Gruppo | unione della PR #3 (fine riga) | **unita** il 1/12 | nulla: i branch locali nascono prima, si riallineano alla pubblicazione |
-| Gruppo | nuove date | da decidere | calendario |
-
-Le porte 8001 e 8002 dei server MCP sono interne alla rete Docker: non sono in conflitto con quelle di back-end e front-end sul PC, purché non vengano pubblicate.
+| Emanuele | contratto dei messaggi, decisione 0011, scheletro dell'agente | **arrivati** (PR #14, #15, #17) | nulla |
+| Emanuele | agente vero | **arrivato**: grafo LangGraph con revisore, `MAX_ITERAZIONI` 6, `AGENTE_FINTO=1` per le risposte fisse. Conformità **16 su 16** il 5/12 con `AGENTE_FINTO=1` (`prove-agente.md`) | prova con il modello vero |
+| Emanuele | `mcp_prodotti` vero e catalogo | **arrivati**: 80 prodotti, controllo di salute | nulla |
+| Emanuele | decisione sul modello | **arrivata**: resta `google/gemma-4-e4b` (`docs/agente/decisione-modello.md`). Sul PC di Carlo c'è solo `gemma-4-E2B`: scaricarlo richiede il suo sì | prova con il modello vero |
+| Emanuele | tempi del contratto (PR #49) | **arrivati**: `TEMPO_MASSIMO` 600 s, interfaccia almeno 660 s. Recepiti il 5/12 | nulla |
+| Emanuele | Compose dei servizi dei compagni (PR #39, #48) | **arrivato**: base del file; aggiunti `frontend`, `backend`, `db` al posto del segnaposto | nulla |
+| Michele | `mcp_linee_guida` e Qdrant | **arrivati**: Qdrant `v1.20.3`, indicizzazione automatica (~21 minuti), volume `qdrant_dati`. L'immagine `v1.20.3` non è sul PC di Carlo: scaricarla richiede il suo sì | prova del sistema intero sul PC di Carlo |
+| Carlo | via a push e PR | da dare | pubblicazione |
+| Gruppo | nuove date | `docs/pianificazione.md` aggiornata da Emanuele (PR #43) | nulla |
 
 Quando arriva qualcosa: confrontarlo con la specifica, aggiornare questa tabella, poi adattare prima il contratto e dopo il codice.
 
@@ -558,6 +552,13 @@ I punti non precisati sono stati decisi qui, senza altre domande:
 | Revisione finale | i controlli di salute non usano il proxy che Docker può passare ai container, altrimenti il back-end non diventerebbe mai `healthy` e il front-end non partirebbe |
 | Minori della revisione | se una chat è stata eliminata da un'altra scheda, il testo in scrittura (o messo da parte) passa alla prossima conversazione nuova, come già faceva la domanda inviata; più testi si uniscono con una riga vuota. Chi elimina la chat da qui butta anche il testo |
 | Minori della revisione | "Riprova" resta se l'elenco era da rileggere e la creazione di una conversazione fallisce; comandi dei test anche per Linux e macOS (non provati); lasciati M4 (errori vecchi annunciati aprendo una chat) e M5 (`[1](url)` scritto dal modello diventa un collegamento) |
+| Pubblicazione, 5/12 | porte 8080 (pagina) e 8081 (API), perché 8000-8002 sono ora pubblicate da agente e server MCP; 8080 l'ha proposta Emanuele nel segnaposto |
+| Pubblicazione, 5/12 | `AGENTE_TIMEOUT` 660 s come chiede il contratto; proxy e scadenza del turno seguono da soli (+30, +60). La pagina non ha un suo limite di attesa: usa quello del proxy |
+| Pubblicazione, 5/12 | il back-end aspetta l'agente `healthy` (consiglio di Emanuele): il suo `/salute` non dipende da LM Studio e l'agente non aspetta i server MCP, quindi l'attesa è di pochi secondi. Sostituisce la scelta "agente solo avviato" |
+| Pubblicazione, 5/12 | `restart: unless-stopped` anche per `frontend`, `backend`, `db`, come i servizi dei compagni (in L6 nessun `restart`) |
+| Pubblicazione, 5/12 | nome del progetto `assistente_spesa` (di Emanuele, per l'indice di Qdrant) e volume `postgres_dati`, nello stile di `qdrant_dati`: le chat del vecchio volume `assistente-spesa_dati-postgres` non passano al nuovo (erano solo di prova) |
+| Pubblicazione, 5/12 | variabili dell'agente scritte come le ha scritte Emanuele (passate solo se presenti in `.env`); il test le confronta con nomi e predefiniti di `agente/src/agente/config.py`, ora 10 |
+| Pubblicazione, 5/12 | controllo di salute dell'agente nel Compose con `ProxyHandler({})` e `127.0.0.1`, come gli altri: con `urlopen` su `localhost` un proxy passato da Docker lo farebbe fallire sempre e, ora che il back-end lo aspetta, non partirebbe l'interfaccia. Test visto fallire sulla versione di `dev`. Il file è di Carlo (tabella di `CLAUDE.md`), la cartella `agente/` non è toccata |
 
 ## Copertura della specifica
 

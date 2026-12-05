@@ -8,7 +8,7 @@ Prototipo di assistente agentico per la scelta consapevole di prodotti alimentar
 
 Lingua del progetto: italiano (documentazione, messaggi all'utente, nomi degli strumenti MCP). I nomi degli strumenti sono fissati dalla traccia e non vanno cambiati: `cerca_linee_guida`, `cerca_prodotto`, `verifica_allergeni`, `confronta_prodotti` (facoltativo).
 
-**Stato attuale (5/12):** `mcp_prodotti` con strumenti reali e catalogo di 80 prodotti, `agente` con il grafo LangGraph e il limite di iterazioni, `mcp_linee_guida` con indice Qdrant e indicizzazione automatica, Compose con questi servizi; i tre contratti in `docs/contratti/` sono uniti. Manca `web`. Quando una scelta viene presa, aggiornare questo file (sezioni "Comandi" e "Architettura") invece di lasciarla implicita nel codice.
+**Stato attuale (5/12):** `mcp_prodotti` con strumenti reali e catalogo di 80 prodotti, `agente` con il grafo LangGraph e il limite di iterazioni, `mcp_linee_guida` con indice Qdrant e indicizzazione automatica, interfaccia web con back-end e database delle conversazioni (`web/`, servizi `frontend`, `backend`, `db`), Compose con tutti i servizi; i tre contratti in `docs/contratti/` sono uniti. `web/agente_finto/` serve solo ai test di `web/`. Quando una scelta viene presa, aggiornare questo file (sezioni "Comandi" e "Architettura") invece di lasciarla implicita nel codice.
 
 ## Procedura di lavoro (ogni sessione)
 
@@ -75,6 +75,7 @@ Flusso: interfaccia web → agente (ciclo modello/strumenti con numero massimo d
 - `agente/` e `mcp_prodotti/`: Python 3.14, uv (`pyproject.toml` + `uv.lock` per componente), pytest (decisione 0010).
 - `agente`: API FastAPI sulla porta **8000** (`POST /messaggio`, `GET /salute`, decisione 0011); LangGraph per il grafo, `langchain-openai` verso LM Studio, client MCP scritto con l'SDK `mcp` 2.x (0014, sostituisce `langchain-mcp-adapters` della 0010). Variabili: `LMSTUDIO_URL`, `MODELLO`, `MCP_PRODOTTI_URL`, `MCP_LINEE_GUIDA_URL` (dettagli nel README di `agente/`).
 - Server MCP in streamable HTTP su `/mcp`: `mcp_prodotti` sulla porta **8001** (SDK ufficiale `mcp`, 0010), `mcp_linee_guida` sulla porta **8002** (0012).
+- `web/`: Python 3.13 con `requirements.txt` (la 0010 riguarda solo agente e `mcp_prodotti`), FastAPI, PostgreSQL 17. Pagina (`frontend`) sulla porta **8080**, API delle conversazioni (`backend`) sulla **8081**, `db` senza porte sul PC. `AGENTE_TIMEOUT` 660 s, almeno `TEMPO_MASSIMO` + 60 (`messaggi.md`, "Tempi"). Specifica e scelte in `docs/web/`.
 
 ### Interfacce tra componenti
 
@@ -132,10 +133,14 @@ Avvio completo, dalla radice (dettagli nella sezione "Avvio" del README):
 
 ```bash
 cp .env.example .env          # una volta; non si versiona
-docker compose up -d --build  # qdrant, mcp_linee_guida (indicizza da solo al primo avvio), mcp_prodotti, agente
+docker compose up -d --build  # tutti i servizi; mcp_linee_guida indicizza da solo al primo avvio
 docker compose exec mcp_linee_guida mcp-linee-guida-indicizza --forza   # reindicizzazione a mano
-docker compose down           # senza -v: l'indice resta nel volume assistente_spesa_qdrant_dati
+docker compose down           # senza -v: chat e indice restano nei volumi assistente_spesa_postgres_dati e assistente_spesa_qdrant_dati
 ```
+
+- `.env` contiene la password del database delle conversazioni: copiarlo da `.env.example` e cambiare `POSTGRES_PASSWORD`. Pagina su <http://localhost:8080>. `docker compose down -v` cancella chat e indice: non usarlo senza chiedere.
+- Test di `web/`, da `web/` con l'ambiente `.venv` (Python 3.13): `.venv/Scripts/python -m pytest` (su Linux e macOS `.venv/bin/python`); con PostgreSQL vero (`docker compose -f compose.prove.yml up -d --wait`) aggiungere `PROVE_POSTGRES=1`. Le prove JavaScript chiedono `npm ci` in `web/tests/js`. Dettagli nel README ("Interfaccia web").
+- Variabili dell'agente in Compose e `.env.example`: stessi nomi e valori predefiniti di `agente/src/agente/config.py` (lo controlla `web/tests/test_compose.py`: chi ne aggiunge una aggiorna anche gli altri due).
 
 Catalogo prodotti (in `mcp_prodotti/`; dettagli e costo nel README del componente). `data/catalogo.json` e `data/grezzi/` sono versionati: di norma non serve rifare nulla.
 
@@ -143,8 +148,6 @@ Catalogo prodotti (in `mcp_prodotti/`; dettagli e costo nel README del component
 uv run python scripts/acquisisci_catalogo.py costruisci   # senza rete: data/grezzi/ -> data/catalogo.json
 uv run python scripts/acquisisci_catalogo.py scarica      # RETE (export Parquet su Hugging Face, ~260 MiB): solo con il consenso del responsabile
 ```
-
-Da completare: servizio `web` (segnaposto in `docker-compose.yml`), appena esiste.
 
 ## Git
 

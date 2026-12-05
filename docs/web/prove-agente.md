@@ -40,3 +40,29 @@ Un piccolo server sul PC, in ascolto su `127.0.0.1:1234` al posto di LM Studio:
 - LM Studio vero, modello, ciclo dell'agente, strumenti chiamati durante una risposta, chat lunga con allergia.
 - I test di `agente/` (chiedono `uv`, non avviati).
 - Linux e macOS, clone da GitHub, altri browser.
+
+## 5 dicembre 2026: agente vero con `AGENTE_FINTO=1`, prima della pubblicazione
+
+Branch `feature/web-interfaccia` (da `dev` a `f703d61`), Docker 29.2.0, progetto Compose separato `-p prova-web` con un file di configurazione copiato da `.env.example` (password casuale, `AGENTE_FINTO=1`). Qdrant `v1.20.3` non è sul PC e non è stato scaricato: per la prova un file aggiuntivo toglieva all'agente l'attesa dei server MCP, e sono partiti `frontend`, `backend`, `db`, `agente`, `mcp_prodotti`. Alla fine container, volume e immagini di prova sono stati cancellati.
+
+### Eseguite
+
+| Prova | Esito |
+|---|---|
+| `docker compose config -q` sul file vero | valido |
+| ordine di avvio | `db`, `agente` e `mcp_prodotti` `healthy`, poi `backend` (partito solo dopo l'agente `healthy`), poi `frontend`; tutto pronto in 23 s |
+| porte | 8000, 8001, 8080, 8081 solo su `127.0.0.1`; `db` senza porte |
+| variabili nei container | `frontend` e `backend` con `AGENTE_TIMEOUT=660`, `agente` con `TEMPO_MASSIMO=600`; password solo nel `backend` (e in `db`), mai nei log del `backend` né la domanda |
+| conformità (`tests/test_conformita_agente.py`) dal PC su `http://127.0.0.1:8000` | **16 passati** |
+| API passando dal front-end (8080) | domanda normale e `#limite`, `#mcp-giu`, `#vuoto`, `#citazione-scartata` → 200; `#errore-modello` → 503, `#tempo-scaduto` → 504, `#errore-interno` → 502, con il testo per l'utente; 16 messaggi salvati e riletti; chat eliminata (204) |
+| pagina nel browser integrato | tabella dei valori, fonte con collegamento al PDF del CREA, "Strumenti utilizzati (3)", errore di tempo scaduto nella conversazione |
+| agente fermato | la pagina risponde 503 "L'assistente non è raggiungibile" |
+| back-end chiuso dall'interno (SIGTERM) | ripartito da solo (`restart: unless-stopped`) e `healthy` in circa 5 s |
+| `down` e `up` | la chat è rimasta |
+| controllo di salute dell'agente con un proxy finto (`http_proxy`) | quello di `dev` fallisce, quello nuovo riesce (prova con un server locale, fuori da Docker) |
+
+### Non verificato
+
+- Attesa vera di 660 s: l'agente con risposte fisse risponde subito, e il caso `#tempo-scaduto` restituisce l'errore senza aspettare. Solo i valori nei container sono controllati.
+- In Firefox una richiesta senza risposta si interrompe di norma dopo 300 s (`network.http.response.timeout`): con il modello vero una domanda lunga potrebbe mostrare un errore di collegamento prima della risposta; il back-end la salva comunque e dovrebbe comparire ricaricando la chat. Non provato: il browser integrato è Chromium.
+- Sistema intero con `qdrant` e `mcp_linee_guida` (immagine da scaricare), LM Studio e modello veri.

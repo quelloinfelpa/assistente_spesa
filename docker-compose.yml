@@ -1,6 +1,9 @@
 # Avvio dell'intero sistema con un solo comando (consegna 1.1.8):
 #   cp .env.example .env
 #   docker compose up -d --build
+#   poi, nel browser: http://localhost:8080
+#   docker compose down       ferma tutto; chat e indice restano nei volumi
+#   docker compose down -v    ferma tutto e CANCELLA chat e indice (poi ~21 minuti per rifarlo)
 # LM Studio gira sull'host, non qui: l'agente lo raggiunge su host.docker.internal.
 # Struttura e responsabilità: decisione 0002; due server MCP: 0003; indice persistente: 0013.
 
@@ -98,31 +101,104 @@ services:
     healthcheck:
       # Nell'immagine non c'è curl. /salute risponde 200 anche con LM Studio spento (messaggi.md),
       # quindi l'avvio non dipende dal modello; i suoi controlli interni durano al massimo 2 s.
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/salute', timeout=5)"]
+      # ProxyHandler({}) e 127.0.0.1: se Docker passa ai container un proxy (http_proxy), urlopen
+      # manderebbe anche questa richiesta al proxy e l'agente non risulterebbe mai pronto; il
+      # back-end lo aspetta, quindi non partirebbe nemmeno l'interfaccia.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.build_opener(urllib.request.ProxyHandler({})).open('http://127.0.0.1:8000/salute', timeout=5)"]
       interval: 15s
       timeout: 8s
       retries: 5
       start_period: 15s
 
-  # Interfaccia web, API delle conversazioni e loro database: di Carlo Giacomini (decisione 0002).
-  # Segnaposto da completare a cura di Carlo, quando esiste web/. Indicazioni:
-  #   - porta pubblicata verso l'host (per esempio "127.0.0.1:8080:8080");
-  #   - depends_on agente con condition: service_healthy (l'healthcheck dell'agente non dipende da LM Studio);
-  #   - indirizzo dell'agente: http://agente:8000 (POST /messaggio, GET /salute);
-  #   - timeout verso l'agente di almeno 660 s: TEMPO_MASSIMO dell'agente è 600 s e l'interfaccia
-  #     deve scadere dopo, così riceve l'errore leggibile tempo_scaduto (messaggi.md, "Tempi");
-  #   - eventuale servizio e volume con nome per il database delle conversazioni.
-  #
-  # web:
-  #   build: ./web
-  #   restart: unless-stopped
-  #   depends_on:
-  #     agente:
-  #       condition: service_healthy
-  #   environment:
-  #     AGENTE_URL: http://agente:8000
-  #   ports:
-  #     - "127.0.0.1:8080:8080"
+  # --- Interfaccia web, API delle conversazioni e loro database (web/, Carlo Giacomini; decisione 0002) ---
+  # Due container come nelle slide della lezione 6: front-end (pagina) e back-end (API e database).
+  # Ognuno riceve solo le variabili che gli servono: con "env_file" la password del database
+  # arriverebbe anche al front-end.
+
+  frontend:
+    # Pagina di chat su http://localhost:8080; inoltra /api/... al back-end.
+    build:
+      context: ./web
+      dockerfile: frontend/Dockerfile
+    restart: unless-stopped
+    environment:
+      FRONTEND_HOST: 0.0.0.0
+      FRONTEND_PORTA: "8080"
+      BACKEND_URL: http://backend:8081
+      # Lo stesso valore del back-end: il front-end aspetta 30 s in più di lui.
+      AGENTE_TIMEOUT: ${AGENTE_TIMEOUT:-660}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    # 127.0.0.1: raggiungibile da questo PC, non dalla rete dell'aula.
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    # Si controlla la pagina: /api/salute è del back-end.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.build_opener(urllib.request.ProxyHandler({})).open('http://127.0.0.1:8080/', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  backend:
+    # API delle conversazioni: le salva in PostgreSQL e chiama l'agente.
+    build:
+      context: ./web
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    environment:
+      BACKEND_HOST: 0.0.0.0
+      BACKEND_PORTA: "8081"
+      POSTGRES_HOST: db
+      POSTGRES_PORTA: "5432"
+      POSTGRES_USER: ${POSTGRES_USER:?copiare .env.example in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copiare .env.example in .env e scegliere una password}
+      POSTGRES_DB: ${POSTGRES_DB:?copiare .env.example in .env}
+      AGENTE_URL: http://agente:8000
+      # Almeno 660 s: l'agente si ferma da solo a TEMPO_MASSIMO (600 s) e risponde tempo_scaduto
+      # (messaggi.md, "Tempi"); l'interfaccia deve scadere dopo di lui.
+      AGENTE_TIMEOUT: ${AGENTE_TIMEOUT:-660}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    # Pubblicata solo per consultare http://localhost:8081/docs: la pagina passa dal front-end.
+    ports:
+      - "127.0.0.1:8081:8081"
+    depends_on:
+      db:
+        condition: service_healthy
+      # Il /salute dell'agente risponde anche con LM Studio spento e l'agente non aspetta i server
+      # MCP: l'attesa dura pochi secondi, non l'indicizzazione di Qdrant.
+      agente:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.build_opener(urllib.request.ProxyHandler({})).open('http://127.0.0.1:8081/salute', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  db:
+    # Database delle conversazioni. Versione fissata: la 18 cambia la cartella dei dati nel volume.
+    image: postgres:17.12-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?copiare .env.example in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copiare .env.example in .env e scegliere una password}
+      POSTGRES_DB: ${POSTGRES_DB:?copiare .env.example in .env}
+    # Nessuna porta: lo usa solo il back-end.
+    volumes:
+      - postgres_dati:/var/lib/postgresql/data
+    # -h 127.0.0.1: alla prima creazione un server provvisorio ascolta solo sul socket locale, e
+    # senza -h risulterebbe pronto troppo presto. "$$": la variabile la legge il container.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
 
 volumes:
   qdrant_dati:
+  # Le conversazioni: sopravvivono a "docker compose down", non a "down -v" (che cancella anche l'indice).
+  postgres_dati:

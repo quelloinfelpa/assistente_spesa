@@ -27,6 +27,7 @@ export async function avvia({ documento, api, rendi, adesso, programma }) {
     avvisi: new Map(), // id → {testo, daRicontrollo}
     eliminazioni: new Set(), // id in corso di eliminazione
     rinomina: false, // PATCH in corso
+    creazione: false, // POST /chat in corso: la chat ancora aperta non riceve domande
   };
   let lettura = 0; // numero dell'ultima lettura della chat aperta: le precedenti si ignorano
   let annullaRicontrollo = null;
@@ -118,9 +119,11 @@ export async function avvia({ documento, api, rendi, adesso, programma }) {
 
   const invioPossibile = () =>
     stato.aperta !== null && stato.dati !== null && stato.attesa === null && !occupata() &&
-    !stato.eliminazioni.has(stato.aperta) && domandaValida($("domanda").value);
+    !stato.creazione && !stato.eliminazioni.has(stato.aperta) && domandaValida($("domanda").value);
 
   function aggiornaComandi() {
+    // Durante la creazione si legge ma non si scrive: il testo andrebbe alla chat vecchia.
+    $("domanda").readOnly = stato.creazione;
     $("invia").disabled = !invioPossibile();
     $("elimina").disabled = occupata() || stato.eliminazioni.has(stato.aperta);
     const caratteri = lunghezza($("domanda").value.trim());
@@ -275,6 +278,8 @@ export async function avvia({ documento, api, rendi, adesso, programma }) {
       return;
     }
     $("nuova").disabled = true;
+    stato.creazione = true;
+    aggiornaComandi();
     try {
       const chat = await api.creaChat();
       stato.bozze.set(chat.id, stato.bozze.get("nuova") ?? "");
@@ -285,6 +290,8 @@ export async function avvia({ documento, api, rendi, adesso, programma }) {
     } catch (e) {
       avvisoElenco(e.message, !$("riprova").hidden); // se l'elenco era da rileggere, lo è ancora
     } finally {
+      stato.creazione = false;
+      aggiornaComandi();
       $("nuova").disabled = false;
     }
   }

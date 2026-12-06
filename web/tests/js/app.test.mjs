@@ -194,6 +194,37 @@ test("nuova conversazione mentre la prima domanda della chat aspetta: ne crea un
   assert.equal(p.chiamate("creaChat").length, 1);
 });
 
+// Clic veloce: chi scrive e invia prima che la chat nuova esista non deve finire nella chat vecchia.
+test("nuova conversazione in creazione: casella e invio spenti, nessun invio alla chat vecchia", async () => {
+  const creata = promessa();
+  const p = await apriPagina([chat(1, { messaggi: [messaggio("utente", "x")] })], (s) => { s.guasti.creaChat = [creata]; });
+  p.$("nuova").click();
+  await giro();
+  assert.equal(p.$("domanda").readOnly, true);
+  assert.equal(p.$("invia").disabled, true);
+  await p.invia("ciao");
+  p.$("invia").click();
+  await giro();
+  assert.equal(p.chiamate("inviaMessaggio").length, 0);
+  creata.risolvi();
+  await giro();
+  assert.equal(p.$("titolo").textContent, "Nuova conversazione");
+  assert.equal(p.$("domanda").readOnly, false);
+  await p.invia("ciao");
+  assert.deepEqual(p.chiamate("inviaMessaggio"), [["inviaMessaggio", 100, "ciao"]]);
+});
+
+test("creazione fallita con una chat aperta: la casella torna scrivibile", async () => {
+  const p = await apriPagina([chat(1, { messaggi: [messaggio("utente", "x")] })], (s) => {
+    s.guasti.creaChat = [errore(503, "Database spento.")];
+  });
+  p.$("nuova").click();
+  await giro();
+  assert.equal(p.$("domanda").readOnly, false);
+  await p.invia("ciao");
+  assert.deepEqual(p.chiamate("inviaMessaggio"), [["inviaMessaggio", 1, "ciao"]]);
+});
+
 test("creazione fallita: avviso e pulsante di nuovo attivo", async () => {
   const p = await apriPagina([], (s) => { s.guasti.creaChat = [errore(503, "Database spento.")]; });
   p.$("nuova").click();

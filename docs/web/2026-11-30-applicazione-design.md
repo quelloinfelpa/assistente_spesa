@@ -311,3 +311,28 @@ Modifiche del 2026-12-05, all'unione con il lavoro dei compagni (`dev` a `f703d6
 - `AGENTE_TIMEOUT` 660 s (contratto, "Tempi"); proxy 690 s, scadenza del turno 720 s;
 - il back-end aspetta che l'agente sia pronto; `restart: unless-stopped`; nome del progetto `assistente_spesa`, volume `postgres_dati`;
 - il controllo di salute dell'agente nel Compose ignora un eventuale proxy di Docker, come quelli di `frontend` e `backend` (prima usava `urlopen` su `localhost`).
+
+Modifica del 2026-12-06: mentre "+ Nuova conversazione" aspetta il back-end, la casella è in sola lettura e l'invio è spento (prima una domanda scritta e inviata in quel momento finiva nella chat ancora aperta). Prove in `web/tests/js/app.test.mjs`.
+
+## 16. Limiti noti
+
+Aggiornati al 2026-12-06. "Provato" vuol dire visto davvero (esiti in `prove-agente.md` e `prove-scheletro.md`); il resto è ricavato dal codice o dalla documentazione.
+
+**Tempi**
+
+- **Risposte lente su CPU.** Con `google/gemma-4-e4b` senza scheda grafica una risposta ha richiesto da 94 a 591 s (provato il 2026-12-05, 7 domande). La pagina mostra l'indicatore di attesa per tutto il tempo e non si interrompe da sola prima di 660 s (`AGENTE_TIMEOUT`).
+- **Margine stretto sul caso combinato.** Il caso più lungo ha impiegato 591 s su `TEMPO_MASSIMO` 600 dell'agente: se il modello impiega di più, l'agente risponde `504 tempo_scaduto` e la pagina mostra l'errore nella conversazione. È un limite dell'agente (`docs/agente/appunti-presentazione.md`); il 504 con il modello vero non è mai stato visto.
+- **Firefox.** Firefox di norma chiude una richiesta che non risponde entro 300 s (`network.http.response.timeout`). Con risposte più lunghe la pagina può mostrare un errore di collegamento anche se il back-end salva la risposta: ricaricando, la risposta compare. Provato solo in Chromium (browser integrato), dove una attesa di circa 571 s è arrivata senza interruzioni; in Firefox non è stato provato. Si può alzare il valore da `about:config`.
+
+**Pagina**
+
+- **Avvisi ripetuti dai lettori di schermo.** I messaggi di errore già presenti in una chat hanno `role="alert"`: aprendo quella chat un lettore di schermo può annunciarli di nuovo (`vista.js`, messaggi di ruolo `errore`). Lasciato per scelta: il caso è raro e l'errore resta comunque leggibile.
+- **Numeri delle fonti scritti come collegamento.** Se il modello scrive `[1](indirizzo)` invece di `[1]`, il Markdown lo trasforma in un collegamento con il testo `1`, senza parentesi quadre. Lasciato per scelta: la fonte resta elencata sotto la risposta.
+- **"Riprova" dell'elenco.** Se l'elenco delle chat non si legge ma "+ Nuova conversazione" riesce, il pulsante "Riprova" sparisce; l'elenco si rilegge comunque al primo invio. Visto leggendo il codice, non provato.
+- **Back-end riavviato durante un'attesa.** Se il back-end si ferma mentre la pagina aspetta, l'errore "interrotta da un riavvio" compare al primo invio o ricaricando; reinviando il testo rimasto nella casella, la domanda compare due volte nella chat. Visto nelle prove con l'agente finto.
+- **Allergia detta all'inizio di una chat lunga.** Il back-end manda tutta la cronologia e l'agente la accorcia: in una chat molto lunga l'agente può non vedere più un'allergia detta all'inizio. Non provato con il modello vero; conviene ripetere l'allergia o aprire una conversazione nuova.
+
+**Sicurezza (accettato perché il sistema è locale e senza utenti)**
+
+- Nessuna autenticazione, come chiede la traccia. Le porte 8080 e 8081 sono pubblicate solo su `127.0.0.1`, quindi non sono raggiungibili da altri computer.
+- Nessuna difesa contro CSRF e DNS rebinding: una pagina web malevola aperta nello stesso browser potrebbe in teoria mandare richieste all'API locale. Per un prototipo locale il rischio è accettato; in un uso vero servirebbero un controllo dell'intestazione `Origin` e dell'host.

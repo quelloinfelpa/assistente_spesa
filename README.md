@@ -164,6 +164,7 @@ In breve; dettagli, casi di prova di riferimento e soluzioni tentate in [`docs/a
 - **Catalogo:** 80 prodotti, ricerca per sottostringa del nome; alcuni nomi sono in altre lingue e ci sono varianti dello stesso prodotto, lasciate come sono in Open Food Facts.
 - **Dati di Open Food Facts** inseriti da volontari: possono essere incompleti o non aggiornati; per questo un dato mancante è "non verificabile" e si invita sempre a leggere l'etichetta.
 - **Perimetro:** nessuna indicazione medica né dieta per patologie (rinvio al medico); niente autenticazione, utenti o deploy pubblico.
+- **Interfaccia web:** Firefox di norma chiude dopo 300 s una richiesta senza risposta, mentre su CPU una risposta può durare quasi 10 minuti: la pagina può mostrare un errore di collegamento e la risposta compare ricaricando (provato solo in Chromium). Le porte sono solo su `127.0.0.1` e non ci sono difese contro CSRF e DNS rebinding, accettato per un prototipo locale. Elenco completo nella [specifica dell'interfaccia, sezione 16](docs/web/2026-11-30-applicazione-design.md#16-limiti-noti).
 
 ## Struttura del repository
 

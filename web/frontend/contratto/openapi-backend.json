@@ -1,0 +1,761 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Back-end dell'assistente per la spesa",
+    "description": "Conversazioni e messaggi. Le domande vanno all'agente; gli errori restano nella conversazione.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/salute": {
+      "get": {
+        "summary": "Il servizio è acceso",
+        "operationId": "salute_salute_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/Salute"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/chat": {
+      "get": {
+        "summary": "Elenca le conversazioni, la più recente prima",
+        "operationId": "elenca_chat_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/VoceChat"
+                  },
+                  "type": "array",
+                  "title": "Response Elenca Chat Get"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/RispostaErrore"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Crea una conversazione",
+        "operationId": "crea_chat_post",
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/DatiChat"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/RispostaErrore"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/chat/{chat_id}": {
+      "get": {
+        "summary": "Legge una conversazione",
+        "operationId": "leggi_chat__chat_id__get",
+        "parameters": [
+          {
+            "name": "chat_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "description": "identificativo della conversazione",
+              "title": "Chat Id"
+            },
+            "description": "identificativo della conversazione"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatCompleta"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/RispostaErrore"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/RispostaErrore"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/RispostaErrore"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Rinomina una conversazione",
+        "operationId": "rinomina_chat__chat_id__patch",
+        "parameters": [
+          {
+            "name": "chat_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "description": "identificativo della conversazione",
+              "title": "Chat Id"
+            },
+            "description": "identificativo della conversazione"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RichiestaTitolo"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/DatiChat"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/RispostaErrore"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/RispostaErrore"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/RispostaErrore"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/RispostaErrore"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Elimina una conversazione e i suoi messaggi",
+        "operationId": "elimina_chat__chat_id__delete",
+        "parameters": [
+          {
+            "name": "chat_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "description": "identificativo della conversazione",
+              "title": "Chat Id"
+            },
+            "description": "identificativo della conversazione"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RispostaErrore"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RispostaErrore"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RispostaErrore"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RispostaErrore"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/chat/{chat_id}/messaggi": {
+      "post": {
+        "summary": "Invia un messaggio",
+        "description": "Salva la domanda, chiama l'agente, salva e restituisce la risposta. Se l'agente non risponde (503, 504) o risponde male (502), l'errore resta nella conversazione.",
+        "operationId": "invia_chat__chat_id__messaggi_post",
+        "parameters": [
+          {
+            "name": "chat_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "description": "identificativo della conversazione",
+              "title": "Chat Id"
+            },
+            "description": "identificativo della conversazione"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RichiestaMessaggio"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/Scambio"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/RispostaErrore"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/RispostaErrore"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/RispostaErrore"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/RispostaErrore"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "500": {
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/RispostaErrore"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "502": {
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/RispostaErrore"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          },
+          "503": {
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/RispostaErrore"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/RispostaErrore"
+                }
+              }
+            },
+            "description": "Gateway Timeout"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ChatCompleta": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "titolo": {
+            "type": "string",
+            "title": "Titolo"
+          },
+          "creata": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Creata"
+          },
+          "in_corso": {
+            "type": "boolean",
+            "title": "In Corso",
+            "description": "vero se l'assistente sta rispondendo"
+          },
+          "messaggi": {
+            "items": {
+              "$ref": "#/components/schemas/Messaggio"
+            },
+            "type": "array",
+            "title": "Messaggi",
+            "description": "in ordine cronologico"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "titolo",
+          "creata",
+          "in_corso",
+          "messaggi"
+        ],
+        "title": "ChatCompleta"
+      },
+      "DatiChat": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "titolo": {
+            "type": "string",
+            "title": "Titolo"
+          },
+          "creata": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Creata"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "titolo",
+          "creata"
+        ],
+        "title": "DatiChat"
+      },
+      "Fonte": {
+        "properties": {
+          "numero": {
+            "type": "integer",
+            "title": "Numero",
+            "description": "citata nel testo come [numero]"
+          },
+          "documento": {
+            "type": "string",
+            "title": "Documento"
+          },
+          "direttiva": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direttiva"
+          },
+          "sezione": {
+            "type": "string",
+            "title": "Sezione"
+          },
+          "pagina": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pagina"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "estratto": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estratto"
+          }
+        },
+        "type": "object",
+        "required": [
+          "numero",
+          "documento",
+          "direttiva",
+          "sezione",
+          "pagina",
+          "url",
+          "estratto"
+        ],
+        "title": "Fonte"
+      },
+      "Messaggio": {
+        "properties": {
+          "ruolo": {
+            "type": "string",
+            "enum": [
+              "utente",
+              "assistente",
+              "errore"
+            ],
+            "title": "Ruolo"
+          },
+          "testo": {
+            "type": "string",
+            "title": "Testo"
+          },
+          "fonti": {
+            "items": {
+              "$ref": "#/components/schemas/Fonte"
+            },
+            "type": "array",
+            "title": "Fonti"
+          },
+          "strumenti": {
+            "items": {
+              "$ref": "#/components/schemas/StrumentoUsato"
+            },
+            "type": "array",
+            "title": "Strumenti"
+          },
+          "limite_raggiunto": {
+            "type": "boolean",
+            "title": "Limite Raggiunto"
+          },
+          "data": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Data"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ruolo",
+          "testo",
+          "fonti",
+          "strumenti",
+          "limite_raggiunto",
+          "data"
+        ],
+        "title": "Messaggio"
+      },
+      "RichiestaMessaggio": {
+        "properties": {
+          "messaggio": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Messaggio"
+          }
+        },
+        "type": "object",
+        "required": [
+          "messaggio"
+        ],
+        "title": "RichiestaMessaggio"
+      },
+      "RichiestaTitolo": {
+        "properties": {
+          "titolo": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Titolo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "titolo"
+        ],
+        "title": "RichiestaTitolo"
+      },
+      "RispostaErrore": {
+        "properties": {
+          "errore": {
+            "type": "string",
+            "title": "Errore",
+            "description": "messaggio in italiano"
+          }
+        },
+        "type": "object",
+        "required": [
+          "errore"
+        ],
+        "title": "RispostaErrore"
+      },
+      "Salute": {
+        "properties": {
+          "stato": {
+            "type": "string",
+            "const": "ok",
+            "title": "Stato"
+          }
+        },
+        "type": "object",
+        "required": [
+          "stato"
+        ],
+        "title": "Salute"
+      },
+      "Scambio": {
+        "properties": {
+          "domanda": {
+            "$ref": "#/components/schemas/Messaggio"
+          },
+          "risposta": {
+            "$ref": "#/components/schemas/Messaggio"
+          }
+        },
+        "type": "object",
+        "required": [
+          "domanda",
+          "risposta"
+        ],
+        "title": "Scambio"
+      },
+      "StrumentoUsato": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "argomenti": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Argomenti"
+          },
+          "esito": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "vuoto",
+              "errore"
+            ],
+            "title": "Esito"
+          },
+          "codice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Codice"
+          },
+          "durata_ms": {
+            "type": "integer",
+            "title": "Durata Ms"
+          },
+          "risultato": {
+            "title": "Risultato"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nome",
+          "argomenti",
+          "esito",
+          "codice",
+          "durata_ms",
+          "risultato"
+        ],
+        "title": "StrumentoUsato"
+      },
+      "VoceChat": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "titolo": {
+            "type": "string",
+            "title": "Titolo"
+          },
+          "creata": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Creata"
+          },
+          "ultimo_messaggio": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ultimo Messaggio",
+            "description": "null se la conversazione è vuota"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "titolo",
+          "creata",
+          "ultimo_messaggio"
+        ],
+        "title": "VoceChat"
+      }
+    }
+  }
+}

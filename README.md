@@ -2,7 +2,7 @@
 
 Prototipo di assistente agentico per la scelta consapevole di prodotti alimentari confezionati. Risponde a domande su prodotti, valori nutrizionali e allergeni (catalogo locale da Open Food Facts) e sulle *Linee guida per una sana alimentazione* del CREA, citando le fonti recuperate. Specifica: [`consegna.md`](consegna.md). Decisioni di progetto: [`docs/decisioni/`](docs/decisioni/README.md).
 
-> **Stato:** agente, due server MCP, Qdrant e Compose funzionano e sono stati provati insieme (casi di prova del 5/12). L'interfaccia web (`web/`) è da completare: fino ad allora l'agente si usa direttamente con `POST /messaggio`.
+> **Stato:** agente, due server MCP, Qdrant e Compose funzionano e sono stati provati insieme (casi di prova del 5/12). L'interfaccia web (`web/`) è nel Compose e si apre su <http://localhost:8080>; finora è stata provata con l'agente a risposte fisse (`AGENTE_FINTO=1`), non ancora con il modello vero (esiti in [`docs/web/prove-agente.md`](docs/web/prove-agente.md)).
 
 ## Architettura
 
@@ -10,7 +10,7 @@ Un container per cartella, un responsabile per cartella (decisione [0002](docs/d
 
 | Servizio | Cartella | Porta | Cosa fa | Responsabile |
 |---|---|---|---|---|
-| `web` | `web/` | da completare con `web/` | interfaccia web, API e database delle conversazioni | Carlo Giacomini |
+| `frontend`, `backend`, `db` | [`web/`](docs/web/2026-11-30-applicazione-design.md) | 8080 (pagina), 8081 (API); `db` interno | pagina di chat; API che salva le conversazioni in PostgreSQL e chiama l'agente; database delle conversazioni, con volume persistente | Carlo Giacomini |
 | `agente` | [`agente/`](agente/README.md) | 8000 | API HTTP (`POST /messaggio`, `GET /salute`), grafo LangGraph con ciclo modello/strumenti e limite di iterazioni, client MCP verso i due server | Emanuele Oi |
 | `mcp_prodotti` | [`mcp_prodotti/`](mcp_prodotti/README.md) | 8001 (`/mcp`) | `cerca_prodotto`, `verifica_allergeni`, `confronta_prodotti` sul catalogo locale, tutto deterministico | Emanuele Oi |
 | `mcp_linee_guida` | [`mcp_linee_guida/`](mcp_linee_guida/README.md) | 8002 (`/mcp`) | `cerca_linee_guida`: ricerca semantica nel corpus CREA, con filtro per direttiva | Michele Molent |
@@ -20,6 +20,7 @@ Flusso: interfaccia web → agente → server MCP (streamable HTTP) → catalogo
 
 ## Prerequisiti
 
+- **Porte libere sul PC:** 8000, 8001, 8002, 8080 e 8081 (tutte pubblicate solo su `127.0.0.1`).
 - **Docker** con Docker Compose v2. Su Docker Desktop lasciare al motore almeno 6 GB di memoria: il solo `mcp_linee_guida` ne usa circa 2.
 - **[LM Studio](https://lmstudio.ai)** sull'host, con il server locale attivo sulla porta 1234 e il modello `google/gemma-4-e4b` caricato (o un altro, indicato in `MODELLO`).
 - **Rete al primo build**: `mcp_linee_guida` scarica il modello di embedding (~1,5 GB) e i PDF del corpus. Il catalogo dei prodotti è già nel repository: nessuna chiamata a Open Food Facts.
@@ -32,7 +33,7 @@ Flusso: interfaccia web → agente → server MCP (streamable HTTP) → catalogo
 cp .env.example .env
 ```
 
-`.env.example` contiene i valori già adatti a Compose, commentati uno per uno; `.env` non si versiona e non contiene segreti (LM Studio locale non richiede chiavi). Una variabile tolta o commentata torna al predefinito del componente.
+Da Windows PowerShell: `Copy-Item .env.example .env`. Poi, in `.env`, **cambiare `POSTGRES_PASSWORD`** (lettere e cifre). `.env.example` contiene i valori già adatti a Compose, commentati uno per uno; `.env` non si versiona, perché contiene la password del database delle conversazioni (LM Studio locale non richiede chiavi). Una variabile facoltativa tolta o commentata torna al predefinito del componente; senza le tre `POSTGRES_*` Compose si ferma e dice di copiare `.env.example`.
 
 | Variabile | Valore in `.env.example` | Significato |
 |---|---|---|
@@ -44,25 +45,41 @@ cp .env.example .env
 | `SOGLIA_RIASSUNTO`, `MESSAGGI_RECENTI` | `8`, `4` | oltre 8 messaggi i più vecchi vengono riassunti, gli ultimi 4 restano intatti |
 | `TEMPO_MASSIMO` | `600` | secondi massimi per un turno, poi 504 `tempo_scaduto`; il timeout dell'interfaccia verso l'agente deve essere di almeno 660 s |
 | `AGENTE_FINTO` | `0` | `1` = risposte fisse senza LM Studio né server MCP, per provare l'interfaccia |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | `assistente`, `CAMBIARE_PASSWORD`, `conversazioni` | obbligatorie: credenziali del database delle conversazioni, le ricevono solo `db` e `backend`. Valgono dalla prima creazione del volume: cambiarle dopo richiede `docker compose down -v`, che cancella chat e indice |
+| `AGENTE_TIMEOUT` | `660` | secondi che l'interfaccia concede all'agente (1-3600), almeno `TEMPO_MASSIMO` + 60; il front-end aspetta 30 s in più e un turno rimasto a metà si libera dopo 60 s in più |
+| `LOG_LEVEL` | `INFO` | dettaglio dei log di `frontend` e `backend` |
 
-`mcp_prodotti` e `mcp_linee_guida` non richiedono variabili: le regolazioni facoltative di `mcp_linee_guida` (soglie, dimensione dei frammenti) sono descritte nel suo README. Le variabili di `web` sono da completare con `web/`.
+`mcp_prodotti` e `mcp_linee_guida` non richiedono variabili: le regolazioni facoltative di `mcp_linee_guida` (soglie, dimensione dei frammenti) sono descritte nel suo README.
 
 ## Avvio
 
 ```bash
 cp .env.example .env          # configurazione: valori già adatti a Compose, commentati nel file
-docker compose up -d --build  # costruisce le immagini e avvia qdrant, mcp_linee_guida, mcp_prodotti, agente
+docker compose up -d --build  # costruisce le immagini e avvia tutti i servizi
 docker compose ps             # stato e controlli di salute dei servizi
 ```
 
 - **Primo build:** circa 4-5 minuti con una rete veloce (misurato il 5/12 su un clone pulito, con le immagini di base di Python e Qdrant già scaricate); `mcp_linee_guida` scarica il modello di embedding (~1,5 GB) e i PDF del corpus, verificati con la loro impronta (decisione 0013).
 - **Indicizzazione automatica:** al primo avvio `mcp_linee_guida` indicizza da solo il corpus in Qdrant (circa 21-28 minuti su CPU); intanto `cerca_linee_guida` risponde `indice_non_pronto`. `docker compose ps` mostra `mcp_linee_guida` healthy già durante l'indicizzazione: l'indice è pronto quando nel log (`docker compose logs -f mcp_linee_guida`) compare la riga "Ricerca pronta". L'indice resta nel volume `assistente_spesa_qdrant_dati`: ai riavvii successivi il server è pronto in pochi secondi. Per reindicizzare a mano: `docker compose exec mcp_linee_guida mcp-linee-guida-indicizza --forza` (oppure `docker compose down -v`, che cancella il volume).
 - **Catalogo prodotti:** è già nell'immagine di `mcp_prodotti`, nessuna chiamata a Open Food Facts all'avvio (decisione 0004).
+- **Pagina di chat:** <http://localhost:8080>, appena `frontend` è `healthy` (il back-end aspetta che l'agente risponda a `/salute`, non l'indicizzazione). Documentazione dell'API delle conversazioni: <http://localhost:8081/docs>.
 - **Indirizzi sull'host** (solo `127.0.0.1`, per le prove): agente `http://localhost:8000` (`GET /salute`, `POST /messaggio`), `mcp_prodotti` `http://localhost:8001/mcp`, `mcp_linee_guida` `http://localhost:8002/mcp`. Qdrant resta interno.
 - **Senza LM Studio** l'agente parte comunque (`/salute` risponde 200) e a ogni messaggio restituisce l'errore `modello_non_raggiungibile`; con `AGENTE_FINTO=1` in `.env` usa risposte fisse, utili per provare l'interfaccia.
-- **Arresto:** `docker compose down` (l'indice resta nel volume).
+- **Arresto:** `docker compose down`: le chat (volume `assistente_spesa_postgres_dati`) e l'indice restano. `docker compose down -v` **cancella chat e indice** (poi la prima indicizzazione va rifatta).
+- **Prova dell'interfaccia senza modello:** con `AGENTE_FINTO=1` in `.env` (poi `docker compose up -d`) l'agente risponde con testi fissi; scrivendo nel messaggio una parola chiave si vedono i casi particolari: `#errore-modello`, `#tempo-scaduto`, `#errore-interno`, `#limite`, `#mcp-giu`, `#vuoto`, `#citazione-scartata` ([README dell'agente](agente/README.md)).
 
-L'interfaccia web (`web/`) non è ancora nel Compose: il segnaposto in `docker-compose.yml` indica cosa serve.
+### Problemi comuni
+
+| Sintomo | Causa e rimedio |
+|---|---|
+| `required variable POSTGRES_... is missing a value` | manca `.env`, o la variabile è vuota: copiare `.env.example` in `.env` |
+| `Cannot connect to the Docker daemon` o `error during connect` | Docker Desktop è spento |
+| `port is already allocated` o `ports are not available` | una delle porte 8000-8002, 8080, 8081 è occupata da un altro programma: chiuderlo |
+| `backend` esce e nei log c'è `password authentication failed` | `.env` è cambiato dopo la creazione del volume: rimettere la password di prima, oppure `docker compose down -v` (cancella chat e indice) |
+| `backend` esce e nei log c'è `Configurazione non valida` | correggere in `.env` la variabile indicata |
+| La pagina dice "L'assistente non è raggiungibile" | il servizio `agente` è fermo: `docker compose up -d` |
+| Ogni domanda riceve "Il modello linguistico non risponde" | LM Studio è spento, o il server locale non è attivo, o il modello non è caricato |
+| La pagina dice "Back-end non raggiungibile" o "Database non disponibile" | vedere `docker compose ps` e i log, poi `docker compose up -d` |
 
 Prova rapida dell'agente senza interfaccia (sistema avviato e indice pronto). Da Git Bash, WSL, macOS o Linux:
 
@@ -147,6 +164,7 @@ In breve; dettagli, casi di prova di riferimento e soluzioni tentate in [`docs/a
 - **Catalogo:** 80 prodotti, ricerca per sottostringa del nome; alcuni nomi sono in altre lingue e ci sono varianti dello stesso prodotto, lasciate come sono in Open Food Facts.
 - **Dati di Open Food Facts** inseriti da volontari: possono essere incompleti o non aggiornati; per questo un dato mancante è "non verificabile" e si invita sempre a leggere l'etichetta.
 - **Perimetro:** nessuna indicazione medica né dieta per patologie (rinvio al medico); niente autenticazione, utenti o deploy pubblico.
+- **Interfaccia web:** Firefox di norma chiude dopo 300 s una richiesta senza risposta, mentre su CPU una risposta può durare quasi 10 minuti: la pagina può mostrare un errore di collegamento e la risposta compare ricaricando (provato solo in Chromium). Le porte sono solo su `127.0.0.1` e non ci sono difese contro CSRF e DNS rebinding, accettato per un prototipo locale. Elenco completo nella [specifica dell'interfaccia, sezione 16](docs/web/2026-11-30-applicazione-design.md#16-limiti-noti).
 
 ## Struttura del repository
 
@@ -154,12 +172,12 @@ In breve; dettagli, casi di prova di riferimento e soluzioni tentate in [`docs/a
 agente/            agente: API, grafo LangGraph, prompt, client MCP (Emanuele Oi)
 mcp_prodotti/      server MCP dei prodotti, catalogo e script di acquisizione (Emanuele Oi)
 mcp_linee_guida/   server MCP delle linee guida, corpus, indicizzazione (Michele Molent)
-web/               interfaccia web, da completare (Carlo Giacomini)
+web/               interfaccia web: front-end, back-end, test (Carlo Giacomini)
 docker-compose.yml avvio dell'intero sistema; .env.example configurazione
 docs/
   contratti/       formati concordati tra i componenti
   decisioni/       decisioni di progetto (indice nel README)
-  agente/, mcp_prodotti/, mcp_linee_guida/   specifiche, piani, casi di prova dei componenti
+  agente/, mcp_prodotti/, mcp_linee_guida/, web/   specifiche, piani, prove dei componenti
   pianificazione.md  calendario fino alla consegna
 consegna.md        traccia del progetto
 ```
@@ -176,3 +194,43 @@ uv run pytest    # test; in mcp_linee_guida/ i soli test veloci: uv run pytest -
 ```
 
 Avvio fuori da Docker e altri comandi nei README dei componenti: fuori da Compose l'agente va avviato con gli indirizzi locali (per esempio `LMSTUDIO_URL=http://localhost:1234/v1`, `MCP_PRODOTTI_URL=http://localhost:8001/mcp`).
+
+### Interfaccia web (`web/`)
+
+Python 3.13 con `requirements.txt` (non uv: la decisione 0010 riguarda agente e `mcp_prodotti`) e, per le prove della pagina, Node.js 24.15 o successivo (o 22.22.2 della serie 22). Dalla cartella `web/`, su Windows (PowerShell):
+
+```powershell
+py -3.13 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements-dev.txt
+npm ci --prefix tests/js
+.venv\Scripts\python -m pytest
+```
+
+Su Linux e macOS (comandi non ancora provati):
+
+```bash
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+npm ci --prefix tests/js
+.venv/bin/python -m pytest
+```
+
+Senza `npm ci` le prove di Markdown e pagina sono saltate. I test non usano LM Studio, la rete né il database delle chat. Le prove con PostgreSQL usano un database separato, in memoria. Su Windows (PowerShell):
+
+```powershell
+docker compose -f compose.prove.yml up -d --wait
+$env:PROVE_POSTGRES = "1"
+.venv\Scripts\python -m pytest
+Remove-Item Env:PROVE_POSTGRES
+docker compose -f compose.prove.yml down
+```
+
+Su Linux e macOS:
+
+```bash
+docker compose -f compose.prove.yml up -d --wait
+PROVE_POSTGRES=1 .venv/bin/python -m pytest
+docker compose -f compose.prove.yml down
+```
+
+Specifica, piano e prove dal vivo: [`docs/web/`](docs/web/2026-11-30-applicazione-design.md).

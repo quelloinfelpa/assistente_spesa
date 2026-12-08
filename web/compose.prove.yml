@@ -1,0 +1,23 @@
+# PostgreSQL usa e getta per i test (PROVE_POSTGRES=1): mai il database delle conversazioni.
+# Le credenziali sono finte e valgono solo qui: i dati stanno in memoria (tmpfs) e la porta è
+# raggiungibile solo da questo PC.
+name: assistente-spesa-prove
+
+services:
+  db:
+    image: postgres:17.12-alpine
+    environment:
+      POSTGRES_USER: prove
+      POSTGRES_PASSWORD: prove
+      POSTGRES_DB: prove
+    ports:
+      - "127.0.0.1:5434:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      # -h 127.0.0.1: durante la creazione il server provvisorio ascolta solo sul socket locale,
+      # e senza -h risulterebbe pronto troppo presto.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U prove -d prove"]
+      interval: 1s
+      timeout: 3s
+      retries: 60

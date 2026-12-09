@@ -1,6 +1,6 @@
 """Numerazione dei passaggi e verifica delle citazioni (specifica del grafo, punti 3 e 5; consegna 1.1.5)."""
 
-from agente.fonti import LUNGHEZZA_ESTRATTO, applica_citazioni, numera_passaggi
+from agente.fonti import LUNGHEZZA_ESTRATTO, applica_citazioni, numera_passaggi, togli_citazioni
 from agente.modelli import Fonte
 from agente.registro import Registro
 
@@ -248,3 +248,15 @@ def test_nomi_tolti_insieme_a_citazioni_valide_e_codici_a_barre():
     assert testo == "Il prodotto [8076809573252] contiene frutta a guscio. Meno zuccheri [1]; altro."
     assert [f.numero for f in fonti] == [1]
     assert scartate == [5]
+
+
+# --- Citazioni tolte dalle risposte vecchie della cronologia -----------------------------------
+
+def test_togli_citazioni_toglie_numeri_singoli_ed_elenchi_con_lo_spazio_prima():
+    assert togli_citazioni("Meno zuccheri [1] e meno sale [2, 3].") == "Meno zuccheri e meno sale."
+
+
+def test_togli_citazioni_lascia_i_codici_a_barre():
+    testo = "Il prodotto [8076809513388] contiene latte."
+
+    assert togli_citazioni(testo) == testo

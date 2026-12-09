@@ -17,7 +17,7 @@ from langchain_core.tools import BaseTool
 
 from agente.config import Impostazioni
 from agente.errori import modello_non_raggiungibile, tempo_scaduto
-from agente.fonti import applica_citazioni
+from agente.fonti import applica_citazioni, togli_citazioni
 from agente.grafo import costruisci_grafo, limite_ricorsione
 from agente.modelli import Richiesta, Risposta, VoceCronologia
 from agente.nodi import DESCRIZIONE_SERVER
@@ -33,7 +33,14 @@ FRASE_SERVER = "_Strumenti non disponibili in questo momento: {descrizioni}. La 
 
 
 def _messaggi_da(cronologia: list[VoceCronologia]) -> list[BaseMessage]:
-    return [HumanMessage(v.testo) if v.ruolo == "utente" else AIMessage(v.testo) for v in cronologia]
+    """Cronologia in messaggi per il modello; le risposte vecchie senza citazioni [n].
+
+    La numerazione dei passaggi riparte da 1 a ogni turno: le etichette dei turni precedenti
+    indicherebbero passaggi diversi. I testi dell'utente restano come sono.
+    """
+    return [
+        HumanMessage(v.testo) if v.ruolo == "utente" else AIMessage(togli_citazioni(v.testo)) for v in cronologia
+    ]
 
 
 def _testo_finale(stato: dict) -> str:
@@ -64,7 +71,11 @@ async def rispondi(
         raise modello_non_raggiungibile() from None
     # GraphRecursionError e ogni altro errore risalgono: app.py risponde 500 errore_interno.
 
-    testo, fonti, scartate = applica_citazioni(_testo_finale(stato) or RISPOSTA_VUOTA, registro)
+    testo, fonti, scartate = applica_citazioni(_testo_finale(stato), registro)
+    if not testo.strip():
+        # Dopo la pulizia: un testo fatto solo di citazioni scartate o di nomi di strumenti ("[5]",
+        # "[verifica_allergeni]") resterebbe vuoto, e il back-end di web/ lo rifiuta (502).
+        testo = RISPOSTA_VUOTA
 
     aggiunte = []
     if registro.server_non_disponibili and stato.get("iterazioni", 0) > 0:

@@ -27,6 +27,11 @@ Prima si monta un sistema completo ma finto, poi si sostituiscono i pezzi finti 
 - **Scheletro con Compose (30/11 → 5/12).** `docker-compose.yml` e `.env.example` con qdrant, i due server MCP e l'agente sono nella PR #39; il servizio dell'interfaccia è un segnaposto da completare da Carlo.
 - I traguardi dal 7/12 in poi restano invariati.
 
+### Correzioni al 9/12
+
+- **Interfaccia web (30/11 → 8/12, Carlo, PR #54).** `frontend`, `backend` e `db` sono nel Compose dall'8/12, provati da Carlo con l'agente a risposte fisse. Il sistema integrato con il modello vero si prova dal 9/12.
+- **Tag di rilascio.** `v0.1` e `v0.2` non sono stati fatti e non si recuperano: `dev` si porta in `main` una volta sola, alla consegna (15-16/12), con il tag `v1.0`, attraverso una PR verso `main` approvata dal gruppo (decisione 0006).
+
 Ai traguardi del 30/11 (scheletro), 7/12 (sistema integrato) e 16/12 (consegna) si porta `dev` in `main` con un tag (`v0.1`, `v0.2`, `v1.0`), vedi decisione 0006.
 
 ## Piani dei singoli componenti

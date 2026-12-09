@@ -101,6 +101,17 @@ def _togli_nomi(testo: str) -> str:
     return _RIFERIMENTO_NOME.sub(sostituisci, testo)
 
 
+def togli_citazioni(testo: str) -> str:
+    """Toglie dal testo ogni citazione [n] o [n, m], con lo spazio che la precede.
+
+    Serve per le risposte dell'assistente nella cronologia: ogni turno rinumera da 1 i passaggi di
+    cerca_linee_guida, quindi un [2] di una risposta vecchia, ripreso dal modello, verrebbe collegato
+    al passaggio 2 del turno nuovo, che è un altro. Stessa regola di `_CITAZIONE`: i numeri più
+    lunghi di 3 cifre (codici a barre) restano.
+    """
+    return _CITAZIONE.sub("", testo)
+
+
 def applica_citazioni(testo: str, registro: Registro) -> tuple[str, list[Fonte], list[int]]:
     """Restituisce testo ripulito, fonti citate (in ordine di numero) e citazioni scartate.
 

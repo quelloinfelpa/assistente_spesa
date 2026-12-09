@@ -94,6 +94,22 @@ async def test_cronologia_convertita_in_messaggi():
     ]
 
 
+async def test_citazioni_tolte_dalle_risposte_vecchie_ma_non_dai_messaggi_dell_utente():
+    # Ogni turno rinumera da 1 i passaggi: un [2] di una risposta vecchia indicherebbe un altro passaggio.
+    cronologia = [
+        VoceCronologia(ruolo="utente", testo="Cosa dice il punto [1]?"),
+        VoceCronologia(ruolo="assistente", testo="Meno zuccheri [1] e meno sale [2, 3]; prodotto [8076809513388]."),
+    ]
+    _, modello = await chiedi([IN_AMBITO, AIMessage("Risposta."), COERENTE], cronologia=cronologia)
+
+    messaggi_router = modello.chiamate[0][1][1:]
+    assert [(type(m), m.content) for m in messaggi_router] == [
+        (HumanMessage, "Cosa dice il punto [1]?"),
+        (AIMessage, "Meno zuccheri e meno sale; prodotto [8076809513388]."),
+        (HumanMessage, "Quanti zuccheri?"),
+    ]
+
+
 # --- Frasi fisse aggiunte dal codice -----------------------------------------------------------
 
 async def test_avviso_etichetta_aggiunto_una_volta_dopo_strumenti_prodotti():
@@ -153,6 +169,20 @@ async def test_testo_vuoto_diventa_risposta_esplicita():
     risposta, _ = await chiedi([IN_AMBITO, AIMessage(""), COERENTE])
 
     assert risposta.risposta == RISPOSTA_VUOTA
+
+
+@pytest.mark.parametrize(("testo", "scartate"), [
+    ("[5]", [5]),
+    ("[verifica_allergeni]", []),
+    ("[5] [nessun_risultato]", [5]),
+])
+async def test_testo_vuoto_dopo_le_citazioni_diventa_risposta_esplicita(testo, scartate):
+    # Il back-end di web/ rifiuta una risposta vuota (502): il controllo va fatto dopo la pulizia.
+    risposta, _ = await chiedi([IN_AMBITO, AIMessage(testo), COERENTE])
+
+    assert risposta.risposta == RISPOSTA_VUOTA
+    assert risposta.citazioni_scartate == scartate
+    assert risposta.fonti == []
 
 
 # --- Errori ------------------------------------------------------------------------------------

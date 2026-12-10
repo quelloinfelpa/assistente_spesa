@@ -112,6 +112,20 @@ def test_citazioni_scartate_assenti():
     assert agente(risponde(200, senza(("citazioni_scartate",)))).invia("x", []).risposta == "Testo [2]"
 
 
+def test_citazioni_scartate_lette():
+    # Issue #55: servono solo per una riga nel log del back-end, non si salvano.
+    assert agente(risponde(200, con(("citazioni_scartate",), [4, 7]))).invia("x", []).citazioni_scartate == (4, 7)
+
+
+@pytest.mark.parametrize("valore, attese", [
+    (None, ()), ([], ()), ("4", ()), ({"n": 4}, ()), ([4, "5", True, None, 2.5, 6], (4, 6)),
+])
+def test_citazioni_scartate_non_valide_non_rompono_il_turno(valore, attese):
+    # Campo solo informativo: un valore strano non deve far perdere una risposta altrimenti buona.
+    esito = agente(risponde(200, con(("citazioni_scartate",), valore))).invia("x", [])
+    assert esito.citazioni_scartate == attese and esito.risposta == "Testo [2]"
+
+
 @pytest.mark.parametrize("risultato", ["testo", 3, [1, 2], True, {"a": None}])
 def test_risultato_qualunque_json(risultato):
     (s,) = agente(risponde(200, con(("strumenti", 0, "risultato"), risultato))).invia("x", []).strumenti

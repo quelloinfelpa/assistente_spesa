@@ -53,6 +53,16 @@ def _intero(valore):
     return isinstance(valore, int) and not isinstance(valore, bool)
 
 
+# Stessa regola dell'agente (agente/src/agente/fonti.py, _CITAZIONE; Issue #55): una citazione è [3] oppure
+# [1, 3], con numeri di 1-3 cifre; un numero più lungo tra quadre (un codice a barre) non è una citazione.
+_CITAZIONE = re.compile(r"\[(\d{1,3}(?:\s*,\s*\d{1,3})*)\]")
+
+
+def citazioni(testo: str) -> set[int]:
+    """I numeri citati nel testo, anche quelli scritti insieme ([1, 3] vale 1 e 3)."""
+    return {int(n) for gruppo in _CITAZIONE.findall(testo) for n in gruppo.split(",")}
+
+
 def controlla(dati: dict):
     assert {"risposta", "fonti", "strumenti", "citazioni_scartate", "limite_raggiunto"} <= set(dati)
     assert _testo(dati["risposta"])
@@ -71,8 +81,7 @@ def controlla(dati: dict):
     numeri = [f["numero"] for f in dati["fonti"]]
     assert len(numeri) == len(set(numeri)), "numeri di fonte ripetuti"
 
-    citati = {int(n) for n in re.findall(r"\[(\d+)\]", dati["risposta"])}
-    assert citati == set(numeri), "le citazioni [n] e le fonti devono corrispondere"
+    assert citazioni(dati["risposta"]) == set(numeri), "le citazioni [n] e le fonti devono corrispondere"
 
     assert isinstance(dati["strumenti"], list)
     for s in dati["strumenti"]:
@@ -143,3 +152,35 @@ def test_direttiva_mancante_rifiutata():
     del risposta["fonti"][0]["direttiva"]
     with pytest.raises(AssertionError):
         controlla(risposta)
+
+
+def _risposta_con_fonti(testo: str, numeri: list[int]) -> dict:
+    risposta = _risposta_con_fonte()
+    modello = risposta["fonti"][0]
+    risposta["risposta"] = testo
+    risposta["fonti"] = [{**modello, "numero": n} for n in numeri]
+    return risposta
+
+
+# Citazioni come le riconosce l'agente (agente/src/agente/fonti.py, _CITAZIONE): numeri di 1-3 cifre tra
+# quadre, anche più d'uno separati da virgola; un numero più lungo (un codice a barre) resta testo.
+@pytest.mark.parametrize("testo, numeri", [
+    ("Testo [1, 3].", [1, 3]),
+    ("Testo [1,3] e ancora [3].", [1, 3]),
+    ("Testo [2 , 10 ,7].", [2, 7, 10]),
+    ("Codice [8076809513388], testo [1].", [1]),
+    ("Codice [8076809513388] e nessuna fonte.", []),
+    ("Note [a], [1-3], [ 1 ] e [1, ] non sono citazioni; questa sì [4].", [4]),
+])
+def test_citazioni_come_le_riconosce_l_agente(testo, numeri):
+    controlla(_risposta_con_fonti(testo, numeri))
+
+
+@pytest.mark.parametrize("testo, numeri", [
+    ("Testo [1, 3].", [1]),         # [3] citato senza fonte
+    ("Testo [1].", [1, 3]),         # fonte 3 mai citata
+    ("Codice [8076809513388].", [8076809513388]),
+])
+def test_citazioni_e_fonti_diverse_rifiutate(testo, numeri):
+    with pytest.raises(AssertionError):
+        controlla(_risposta_con_fonti(testo, numeri))

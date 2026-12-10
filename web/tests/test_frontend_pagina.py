@@ -98,6 +98,12 @@ def test_messaggi_annunciati_ai_lettori_di_schermo(pagina):
     assert [e for e in pagina if e[1].get("role") == "status" and "elaborazione in corso" in e[2].lower()]
 
 
+def test_attesa_annuncia_alcuni_minuti(pagina):
+    # Issue #55: con il modello su CPU una risposta richiede da 2 a 10 minuti.
+    assert [e for e in pagina if e[1].get("role") == "status"
+            and "elaborazione in corso: può richiedere alcuni minuti" in e[2].lower()]
+
+
 def test_ogni_comando_ha_un_etichetta(pagina):
     etichettati = {e[1].get("for") for e in pagina if e[0] == "label"}
     comandi = [e for e in pagina if e[0] in ("button", "textarea", "input")]

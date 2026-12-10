@@ -303,6 +303,8 @@ def crea_app(archivio, agente) -> FastAPI:
         if risposta is None:
             raise _TurnoScaduto
         log.info("risposta strumenti=%s", [s["nome"] for s in esito.strumenti])
+        if esito.citazioni_scartate:
+            log.info("citazioni scartate dall'agente: %s", list(esito.citazioni_scartate))
         return Scambio(domanda=_messaggio(turno.domanda), risposta=_messaggio(risposta))
 
     return app

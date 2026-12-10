@@ -433,6 +433,21 @@ def test_utf8_dichiarato(cliente):
     assert cliente.get("/chat/999").headers["content-type"] == "application/json; charset=utf-8"
 
 
+def test_citazioni_scartate_nel_log(caplog):
+    # Issue #55: si vede che l'agente ha tolto citazioni non verificate (utile per il rapporto).
+    esito = RispostaAgente("Testo [1].", [FONTE], [STRUMENTO], False, citazioni_scartate=(4, 7))
+    cliente = cliente_con(ArchivioMemoria(180), AgenteProgrammato(esito))
+    with caplog.at_level(logging.INFO, logger="backend"):
+        assert invia(cliente, nuova(cliente)).status_code == 200
+    assert "citazioni scartate dall'agente: [4, 7]" in caplog.text
+
+
+def test_nessuna_riga_senza_citazioni_scartate(cliente, caplog):
+    with caplog.at_level(logging.INFO, logger="backend"):
+        assert invia(cliente, nuova(cliente)).status_code == 200
+    assert "citazioni scartate" not in caplog.text
+
+
 def test_i_log_non_contengono_le_domande(cliente, caplog):
     with caplog.at_level(logging.DEBUG, logger="backend"):
         invia(cliente, nuova(cliente), "sono celiaco")

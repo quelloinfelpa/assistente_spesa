@@ -151,7 +151,7 @@ Formati concordati tra i componenti (decisione 0008). Ogni contratto sta in un f
 
 - Casi di prova di agente e strumenti, con richiesta, strumenti invocati, risposta, esito e tempi misurati con LM Studio: [`docs/agente/casi-di-prova.md`](docs/agente/casi-di-prova.md); risultati grezzi in [`docs/agente/risultati/`](docs/agente/risultati/).
 - Tabella riassuntiva per il rapporto, una riga per tipologia della consegna con i limiti noti collegati ai casi: [`docs/agente/tabella-casi-rapporto.md`](docs/agente/tabella-casi-rapporto.md).
-- Il rapporto di valutazione, con la tabella completa dei casi e i limiti noti, andrà in `docs/valutazione/`.
+- Rapporto di valutazione, con la tabella dei casi, le prove della ricerca e dell'interfaccia e i limiti noti: [`docs/valutazione/rapporto.md`](docs/valutazione/rapporto.md).
 - Test automatici di ogni componente, con modello, server e catalogo finti: `uv run pytest` nella cartella del componente (per `mcp_linee_guida` i test che non richiedono PDF e modello sono `uv run pytest -m "not pdf and not lento"`; vedi i README dei componenti).
 
 ## Limiti noti
@@ -160,7 +160,7 @@ In breve; dettagli, casi di prova di riferimento e soluzioni tentate in [`docs/a
 
 - **Tempi su CPU:** con `google/gemma-4-e4b` senza GPU una risposta richiede da circa 2 a 9 minuti; il caso combinato più lungo resta vicino a `TEMPO_MASSIMO`.
 - **Regole affidate al modello:** il codice verifica che ogni citazione sia tra i passaggi recuperati nel turno, non che il passaggio dica davvero ciò che la risposta gli attribuisce; anche la scelta degli strumenti e la completezza della risposta dipendono dal modello.
-- **Ricerca nelle linee guida:** con le soglie attuali `cerca_linee_guida` restituisce passaggi anche per domande senza evidenze; l'agente li ignora e dichiara l'assenza dell'informazione.
+- **Ricerca nelle linee guida:** la soglia di pertinenza (0,69, tarata l'11/12) ferma le domande fuori tema, ma non quelle vicine al tema senza risposta, che ricevono passaggi: l'agente li legge e dichiara l'assenza dell'informazione ([taratura](docs/mcp_linee_guida/taratura.md)).
 - **Catalogo:** 80 prodotti, ricerca per sottostringa del nome; alcuni nomi sono in altre lingue e ci sono varianti dello stesso prodotto, lasciate come sono in Open Food Facts.
 - **Dati di Open Food Facts** inseriti da volontari: possono essere incompleti o non aggiornati; per questo un dato mancante è "non verificabile" e si invita sempre a leggere l'etichetta.
 - **Perimetro:** nessuna indicazione medica né dieta per patologie (rinvio al medico); niente autenticazione, utenti o deploy pubblico.

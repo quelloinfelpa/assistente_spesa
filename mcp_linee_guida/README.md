@@ -7,7 +7,7 @@ Server MCP con lo strumento `cerca_linee_guida` sulle *Linee guida per una sana 
 - Specifica e piano: [`docs/mcp_linee_guida/`](../docs/mcp_linee_guida/).
 - Stack: Python 3.14, SDK ufficiale `mcp`, uv, pytest (decisione [0010](../docs/decisioni/0010-stack-agente-e-mcp-prodotti.md)).
 
-> **Stato: fase 3 del piano.** Il server cerca nel corpus vero: PDF scaricati durante il build, testo estratto e diviso in frammenti, vettori di EmbeddingGemma 2 in Qdrant. Al primo avvio indicizza da solo (intanto risponde `indice_non_pronto`); ai riavvii successivi riusa l'indice. Dimensione dei frammenti e soglie sono **provvisorie** fino alla taratura (fase 4), segnate `PROVVISORIO` nel codice.
+> **Stato: fase 4 del piano (taratura).** Il server cerca nel corpus vero: PDF scaricati durante il build, testo estratto e diviso in frammenti da circa 400 token, vettori di EmbeddingGemma 2 in Qdrant. Al primo avvio indicizza da solo (intanto risponde `indice_non_pronto`); ai riavvii successivi riusa l'indice. Soglia (0,69) e margine (0,05) vengono dalla taratura dell'11/12: [`taratura.md`](../docs/mcp_linee_guida/taratura.md), criterio nella specifica §3.5.
 
 ## Corpus
 
@@ -33,7 +33,7 @@ Indirizzi, impronte SHA-256 e confini sono in [`corpus.toml`](corpus.toml). Le p
 |---|---|
 | Trasporto | MCP streamable HTTP |
 | Indirizzo nel container | `http://mcp_linee_guida:8002/mcp` (nome del servizio in Docker Compose) |
-| Variabili d'ambiente | `MCP_LINEE_GUIDA_HOST` (predefinito `127.0.0.1`; nell'immagine `0.0.0.0`), `MCP_LINEE_GUIDA_PORT` (predefinito `8002`), `SOGLIA_ASSOLUTA` (provvisorio `0.3`), `MARGINE_RELATIVO` (provvisorio `0.10`) |
+| Variabili d'ambiente | `MCP_LINEE_GUIDA_HOST` (predefinito `127.0.0.1`; nell'immagine `0.0.0.0`), `MCP_LINEE_GUIDA_PORT` (predefinito `8002`), `SOGLIA_ASSOLUTA` (predefinito `0.69`), `MARGINE_RELATIVO` (predefinito `0.05`), `DIMENSIONE_FRAMMENTO` (predefinito `400`, cambia l'impronta) |
 | Dipende da | Qdrant (`QDRANT_URL`, predefinito `http://qdrant:6333`), immagine `qdrant/qdrant:v1.20.3` con un volume con nome su `/qdrant/storage`: l'indice sopravvive ai riavvii (decisione 0013) |
 | Altre variabili | `CARTELLA_PDF` (predefinito `dati/` nella cartella del componente), `DIMENSIONE_FRAMMENTO` (provvisorio `400`; cambiarlo fa reindicizzare), `HF_HUB_OFFLINE` (`1` nell'immagine: il modello è già dentro) |
 
@@ -43,7 +43,9 @@ Scelte del server (le stesse di `mcp_prodotti`):
 - **Risposte JSON** (`json_response`) invece di uno stream SSE: lo strumento non manda aggiornamenti intermedi e le risposte si leggono anche con `curl`.
 - **Errori del contratto nel JSON, non come errore MCP**: `isError` resta `false` e il risultato contiene `{"esito": "errore", ...}`, così il modello riceve codice e messaggio intatti. Un'eccezione imprevista diventa `errore_interno`.
 - **Regola di ricerca separata dal motore** ([`ricerca.py`](src/mcp_linee_guida/ricerca.py)): validazione, soglia assoluta e margine dal miglior punteggio (specifica §3.5) non dipendono da dove arrivano i candidati. Nel server li fornisce Qdrant, nei test un motore con passaggi fissi: la regola si prova una volta sola.
-- **Soglie lette dall'ambiente a ogni chiamata**: si possono cambiare senza ricostruire l'immagine né reindicizzare. I valori `0.3` e `0.10` sono provvisori; quelli veri vengono dalla taratura (fase 4).
+- **Soglie lette dall'ambiente a ogni chiamata**: si possono cambiare senza ricostruire l'immagine né reindicizzare.
+- **Soglia a metà tra fuori tema e risposte** (specifica §3.5): le domande fuori tema prendono al massimo 0,64, quelle con risposta almeno 0,735, e la soglia sta a metà (0,69). Serve a fermare le domande che non c'entrano. Le domande vicine al tema senza risposta hanno punteggi simili a quelle con risposta: le riconosce l'agente leggendo i passaggi.
+- **Direttiva anche come numero:** `"7"` vale `sale` (il modello lo faceva leggendo la numerazione, Issue #44); lo schema dei parametri elenca comunque gli identificatori in un `enum`.
 - Nell'SDK `mcp` 2.x la classe `FastMCP` si chiama `MCPServer`: è la stessa libreria scelta nella 0010.
 
 ## Indice e avvio
@@ -65,7 +67,10 @@ uv run mcp-linee-guida-scarica           # scarica i due PDF in dati/ (~30 MB) e
 uv run mcp-linee-guida-scarica-modello   # scarica il modello di embedding (~1,5 GB) nella cache di Hugging Face; una volta sola
 uv run pytest -m "not pdf and not lento" # test veloci (~2 s, nessuna rete, nessun modello)
 uv run pytest                            # tutti: con PDF e modello presenti anche pagine vere e modello vero (~3 min)
+uv run python valutazione/valuta.py      # taratura: con Qdrant su localhost:6333 e l'indice pronto, ~4 min; riscrive docs/mcp_linee_guida/taratura.md
 ```
+
+La taratura interroga l'indice già costruito (`QDRANT_URL`, predefinito `http://localhost:6333`) con le domande di [`valutazione/domande.jsonl`](valutazione/domande.jsonl): per ognuna la sezione attesa, o nessuna se la domanda non ha risposta nei documenti. Una sezione attesa che non esiste nell'indice ferma lo script con l'elenco degli errori.
 
 Avvio locale senza Docker, con Qdrant in un container:
 
@@ -120,13 +125,13 @@ Durante la prima indicizzazione si ottiene `indice_non_pronto`. Con `"direttiva"
 | `src/mcp_linee_guida/estrai.py` | PyMuPDF: blocchi (paragrafo, voce di elenco, tabella) con direttiva, percorso della sezione e pagina; regole tipografiche nella specifica §3.1 |
 | `src/mcp_linee_guida/frammenta.py` | chunking dentro la sezione con sovrapposizione, elenchi e tabelle (specifica §3.3); testo per l'embedding con il prefisso `title: … \| text: …` |
 | `corpus.toml` | documenti, indirizzi, impronte, pagine e parti del Dossier |
+| `valutazione/` | domande di taratura e script che misura hit@1, hit@5, soglia e margine (specifica §3.5) |
 | `tests/` | regola di ricerca, direttive contro il contratto, server con client MCP, configurazione, scaricamento senza rete, estrazione (pagine vere, marcati `pdf`), chunking, embedding (modello vero, marcati `lento`), impronta, indice e avvio con Qdrant in memoria; `motore_fisso.py` con passaggi finti per i test |
 
-## Prossimi passi
+## Limiti noti
 
-Dal [piano](../docs/mcp_linee_guida/piano.md), fase 4: domande di taratura, misura di dimensione dei frammenti, soglia e margine, valori definitivi.
-
-Limiti noti:
 - immagine di circa 3,5 GB: dipendenze 1,8 GB (PyTorch CPU, transformers, PyMuPDF con onnxruntime), modello 1,5 GB, PDF 31 MB; accettato per un prototipo locale;
-- la soglia misura se un passaggio parla dell'argomento, non se risponde alla domanda (specifica §3.5, Issue #29);
+- la soglia misura se un passaggio parla dell'argomento, non se risponde alla domanda (specifica §3.5, Issue #29): nella taratura 8 domande vicine al tema su 10 la superano, e decide l'agente;
+- la dimensione dei frammenti (400 token) non è stata confrontata con 250 token: con 400 la sezione giusta è tra i primi 5 risultati in tutte le domande di taratura, e ogni indice costa circa 20 minuti su CPU;
+- le domande di taratura le ha scritte chi ha costruito il sistema: la soglia sta a metà tra i gruppi proprio per non adattarsi troppo a loro, ma domande molto diverse potrebbero prendere punteggi diversi;
 - limiti dell'estrazione nella specifica §3.1 ("Regole verificate sui PDF nella fase 2").

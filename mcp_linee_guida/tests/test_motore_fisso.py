@@ -47,5 +47,5 @@ def test_punteggio_deterministico():
 
 
 def test_tiramisu_ha_punteggi_bassi():
-    # Serve a provare `nessun_risultato` in integrazione con le soglie provvisorie del server (0,3).
-    assert all(c.punteggio < 0.3 for c in MotoreFisso().cerca("ricetta del tiramisù", None, 10))
+    # Serve a provare `nessun_risultato` in integrazione con le soglie del server (0,69).
+    assert all(c.punteggio < 0.69 for c in MotoreFisso().cerca("ricetta del tiramisù", None, 10))

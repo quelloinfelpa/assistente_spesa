@@ -79,13 +79,14 @@ class Impostazioni:
 
     @classmethod
     def da_ambiente(cls) -> "Impostazioni":
-        # PROVVISORI: soglie e dimensione dei frammenti fino alla taratura (fase 4, specifica §3.5 e §6).
+        # Soglia e margine dalla taratura dell'11/12 (docs/mcp_linee_guida/taratura.md, specifica §3.5);
+        # 400 token: specifica §3.3.
         return cls(
             host=os.environ.get("MCP_LINEE_GUIDA_HOST", "127.0.0.1"),
             porta=int(os.environ.get("MCP_LINEE_GUIDA_PORT", "8002")),
             qdrant_url=os.environ.get("QDRANT_URL", "http://qdrant:6333"),
-            soglia_assoluta=float(os.environ.get("SOGLIA_ASSOLUTA", "0.3")),
-            margine_relativo=float(os.environ.get("MARGINE_RELATIVO", "0.10")),
+            soglia_assoluta=float(os.environ.get("SOGLIA_ASSOLUTA", "0.69")),
+            margine_relativo=float(os.environ.get("MARGINE_RELATIVO", "0.05")),
             dimensione_frammento=int(os.environ.get("DIMENSIONE_FRAMMENTO", "400")),
             cartella_pdf=Path(os.environ.get("CARTELLA_PDF", RADICE / "dati")),
         )

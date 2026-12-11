@@ -52,7 +52,7 @@ def test_impostazioni_predefinite(monkeypatch):
         monkeypatch.delenv(nome, raising=False)
     imp = Impostazioni.da_ambiente()
     assert (imp.host, imp.porta, imp.qdrant_url) == ("127.0.0.1", 8002, "http://qdrant:6333")
-    assert (imp.soglia_assoluta, imp.margine_relativo, imp.dimensione_frammento) == (0.3, 0.10, 400)
+    assert (imp.soglia_assoluta, imp.margine_relativo, imp.dimensione_frammento) == (0.69, 0.05, 400)
     assert imp.cartella_pdf.name == "dati"
 
 

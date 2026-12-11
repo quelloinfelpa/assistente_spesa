@@ -149,6 +149,14 @@ uv run python scripts/acquisisci_catalogo.py costruisci   # senza rete: data/gre
 uv run python scripts/acquisisci_catalogo.py scarica      # RETE (export Parquet su Hugging Face, ~260 MiB): solo con il consenso del responsabile
 ```
 
+Linee guida (in `mcp_linee_guida/`, Python 3.14 con uv; dettagli nel README del componente). PDF e modello non sono nel repository: in Docker li scarica il build.
+
+```bash
+uv run mcp-linee-guida-scarica && uv run mcp-linee-guida-scarica-modello   # RETE, una volta: PDF in dati/ e modello (~1,5 GB)
+uv run pytest -m "not pdf and not lento"   # test veloci; senza filtro anche PDF e modello veri (~3 min)
+uv run python valutazione/valuta.py        # taratura di soglia e margine: Qdrant su localhost:6333 con l'indice pronto; riscrive docs/mcp_linee_guida/taratura.md
+```
+
 ## Git
 
 Flusso completo nella decisione 0006 (che sostituisce la 0005). In breve:

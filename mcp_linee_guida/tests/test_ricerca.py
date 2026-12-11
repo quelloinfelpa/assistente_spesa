@@ -161,3 +161,19 @@ def test_passaggi_con_esattamente_i_campi_del_contratto():
 def test_al_massimo_k_passaggi():
     risposta = cerca_linee_guida(MotoreFinto([0.9, 0.89, 0.88, 0.87]), SOGLIE, "zuccheri", k=2)
     assert punteggi(risposta) == [0.9, 0.89]
+
+
+# --- direttiva come numero (Issue #44) ---
+
+
+@pytest.mark.parametrize("valore", ["7", " 7 ", "7."])
+def test_numero_della_direttiva_come_sinonimo(valore):
+    motore = MotoreFinto([0.9])
+    risposta = cerca_linee_guida(motore, SOGLIE, "sale", direttiva=valore)
+    assert motore.chiamate[0]["direttiva"] == "sale"
+    assert risposta["dati"]["direttiva"] == "sale"
+
+
+@pytest.mark.parametrize("valore", ["0", "14", "sette", "Sale"])
+def test_numero_o_nome_non_validi_restano_direttiva_inesistente(valore):
+    assert codice(cerca_linee_guida(MotoreFinto([0.9]), SOGLIE, "sale", direttiva=valore)) == "direttiva_inesistente"

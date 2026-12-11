@@ -32,3 +32,19 @@ DIRETTIVE: dict[str, Direttiva] = {
     "sicurezza": Direttiva(12, "La sicurezza degli alimenti dipende anche da te"),
     "sostenibilita": Direttiva(13, "Sostenibilità delle diete: tutti possiamo contribuire"),
 }
+
+
+_PER_NUMERO = {str(d.numero): id_ for id_, d in DIRETTIVE.items()}
+
+
+def normalizza_direttiva(direttiva: str | None) -> str | None:
+    """Accetta anche il numero della direttiva nelle Linee guida ("7" -> "sale").
+
+    Il modello vede la numerazione nell'elenco della descrizione dello strumento e nei casi di prova
+    del 5/12 ha passato "7" invece di "sale" (Issue #44): una chiamata in più, circa 60 s su CPU.
+    Un valore che non è né un identificatore né un numero valido resta com'è e dà direttiva_inesistente.
+    """
+    if direttiva is None:
+        return None
+    pulita = direttiva.strip().rstrip(".")
+    return _PER_NUMERO.get(pulita, direttiva)

@@ -20,7 +20,8 @@ logger = logging.getLogger(__name__)
 # Qdrant, preparato in background da `main` (avvio.py); nei test si sostituisce con il motore fisso.
 motore: ricerca.Motore = MotoreQdrant()
 
-_ELENCO_DIRETTIVE = "\n".join(f"- `{id_}`: {d.numero}. {d.titolo}" for id_, d in DIRETTIVE.items())
+# Identificatore prima, numero in fondo: con "`sale`: 7. Il sale?" il modello passava "7" (Issue #44).
+_ELENCO_DIRETTIVE = "\n".join(f"- `{id_}`: {d.titolo} (direttiva {d.numero})" for id_, d in DIRETTIVE.items())
 
 server = MCPServer(
     name="mcp_linee_guida",
@@ -45,7 +46,7 @@ def _soglie() -> ricerca.Soglie:
         "direttiva, sezione, pagina e punteggio: citare documento e sezione di ogni informazione usata, e solo "
         "passaggi restituiti da questo strumento.\n"
         "Il filtro `direttiva` è facoltativo: senza filtro si cerca in tutto il corpus (comprese le parti "
-        "introduttive). Identificatori validi:\n"
+        "introduttive). Passare l'identificatore (per esempio `sale`), non il numero. Identificatori validi:\n"
         f"{_ELENCO_DIRETTIVE}\n"
         "Errori: parametri_non_validi, direttiva_inesistente, nessun_risultato (i documenti non contengono "
         "l'informazione: dichiararlo, senza rispondere con conoscenza propria), indice_non_pronto (riprovare più "
@@ -55,7 +56,13 @@ def _soglie() -> ricerca.Soglie:
 def cerca_linee_guida(
     query: Annotated[str, Field(description="Domanda o argomento in linguaggio naturale, al massimo 500 caratteri")],
     direttiva: Annotated[
-        str | None, Field(description="Identificatore della direttiva per restringere la ricerca; assente = tutto")
+        str | None,
+        Field(
+            description="Identificatore della direttiva per restringere la ricerca; assente = tutto",
+            # Solo nello schema, per guidare il modello: il tipo resta testo, così un valore fuori elenco arriva
+            # al codice e riceve direttiva_inesistente (o è accettato come numero) invece di un errore MCP.
+            json_schema_extra={"enum": [*DIRETTIVE, None]},
+        ),
     ] = None,
     k: Annotated[int | None, Field(description="Numero massimo di passaggi, da 1 a 10 (predefinito 5)")] = None,
 ) -> dict[str, Any]:

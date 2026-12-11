@@ -23,7 +23,7 @@ Prima si monta un sistema completo ma finto, poi si sostituiscono i pezzi finti 
 
 ### Correzioni al 5/12
 
-- **Catalogo prodotti (30/11 → 5/12, Emanuele, PR #41).** Le ricerche di Open Food Facts sono bloccate agli utenti anonimi (risposta 503 dal 1/12), quindi lo script previsto non poteva scegliere i prodotti. Il catalogo si ricava dall'export Parquet ufficiale di Open Food Facts su Hugging Face, letto in parte con DuckDB (decisione interna in `docs/mcp_prodotti/decisione-catalogo-parquet.md`). Catalogo di 80 prodotti in 4 categorie.
+- **Catalogo prodotti (30/11 → 5/12, Emanuele, PR #41).** Le ricerche di Open Food Facts sono bloccate agli utenti anonimi (risposta 503 dal 2/12), quindi lo script previsto non poteva scegliere i prodotti. Il catalogo si ricava dall'export Parquet ufficiale di Open Food Facts su Hugging Face, letto in parte con DuckDB (decisione interna in `docs/mcp_prodotti/decisione-catalogo-parquet.md`). Catalogo di 80 prodotti in 4 categorie.
 - **Scheletro con Compose (30/11 → 5/12).** `docker-compose.yml` e `.env.example` con qdrant, i due server MCP e l'agente sono nella PR #39; il servizio dell'interfaccia è un segnaposto da completare da Carlo.
 - I traguardi dal 7/12 in poi restano invariati.
 

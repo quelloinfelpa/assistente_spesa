@@ -63,7 +63,7 @@ async def test_errore_del_contratto_non_e_errore_mcp():
     assert risposta["errore"]["codice"] == "parametri_non_validi"
 
 
-async def test_nessun_risultato_con_le_soglie_provvisorie():
+async def test_nessun_risultato_con_le_soglie_predefinite():
     async with Client(server) as client:
         risposta = leggi(await client.call_tool("cerca_linee_guida", {"query": "ricetta del tiramisù"}))
     assert risposta["errore"]["codice"] == "nessun_risultato"
@@ -87,3 +87,24 @@ async def test_eccezione_imprevista_diventa_errore_interno(monkeypatch):
         risposta = leggi(await client.call_tool("cerca_linee_guida", {"query": "zuccheri"}))
     assert risposta["esito"] == "errore"
     assert risposta["errore"]["codice"] == "errore_interno"
+
+
+async def test_direttive_elencate_nello_schema():
+    # L'enum guida il modello verso gli identificatori (Issue #44); il tipo resta testo.
+    async with Client(server) as client:
+        [strumento] = (await client.list_tools()).tools
+    proprieta = strumento.input_schema["properties"]["direttiva"]
+    assert proprieta["enum"] == [*DIRETTIVE, None]
+
+
+async def test_direttiva_come_numero_accettata():
+    async with Client(server) as client:
+        risposta = leggi(await client.call_tool("cerca_linee_guida", {"query": "zuccheri", "direttiva": "6"}))
+    assert risposta["esito"] == "ok"
+    assert risposta["dati"]["direttiva"] == "zuccheri"
+
+
+async def test_direttiva_fuori_elenco_resta_errore_del_contratto():
+    async with Client(server) as client:
+        risposta = leggi(await client.call_tool("cerca_linee_guida", {"query": "torte", "direttiva": "dolci"}))
+    assert risposta["errore"]["codice"] == "direttiva_inesistente"

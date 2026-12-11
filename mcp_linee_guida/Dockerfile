@@ -32,12 +32,12 @@ COPY src ./src
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev
 
 # Nel container il server ascolta su tutte le interfacce, così gli altri container lo raggiungono.
-# PROVVISORIO: soglie fino alla taratura (fase 4, specifica §3.5 e §6).
+# Soglie dalla taratura dell'11/12 (docs/mcp_linee_guida/taratura.md, specifica §3.5).
 ENV HF_HUB_OFFLINE=1 \
     MCP_LINEE_GUIDA_HOST=0.0.0.0 \
     MCP_LINEE_GUIDA_PORT=8002 \
-    SOGLIA_ASSOLUTA=0.3 \
-    MARGINE_RELATIVO=0.10
+    SOGLIA_ASSOLUTA=0.69 \
+    MARGINE_RELATIVO=0.05
 EXPOSE 8002
 
 CMD ["mcp-linee-guida"]

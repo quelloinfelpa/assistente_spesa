@@ -9,7 +9,7 @@ import logging
 from dataclasses import dataclass
 from typing import Any, Protocol
 
-from mcp_linee_guida.direttive import DIRETTIVE
+from mcp_linee_guida.direttive import DIRETTIVE, normalizza_direttiva
 from mcp_linee_guida.risposte import errore, ok
 
 logger = logging.getLogger(__name__)
@@ -96,6 +96,7 @@ def cerca_linee_guida(
 ) -> dict[str, Any]:
     """Esegue `cerca_linee_guida` e restituisce il JSON del contratto (mai un'eccezione)."""
     k = K_PREDEFINITO if k is None else k
+    direttiva = normalizza_direttiva(direttiva)
     if (problema := _valida(query, direttiva, k)) is not None:
         return problema
 

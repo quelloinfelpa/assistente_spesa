@@ -36,7 +36,7 @@ Ogni capitolo del Dossier approfondisce una direttiva e porta il suo stesso iden
 
 ## Direttive
 
-L'identificatore è il valore accettato dal parametro `direttiva` e restituito nel campo `direttiva` di ogni passaggio. Il titolo è quello delle Linee guida 2018. La numerazione è quella delle Linee guida (il Dossier ordina i capitoli in modo diverso: per questo il filtro non usa numeri).
+L'identificatore è il valore accettato dal parametro `direttiva` e restituito nel campo `direttiva` di ogni passaggio. Il titolo è quello delle Linee guida 2018. La numerazione è quella delle Linee guida (il Dossier ordina i capitoli in modo diverso: per questo il filtro usa gli identificatori). Il numero, come testo (`"7"`), è accettato come sinonimo dell'identificatore (Issue #44).
 
 | Identificatore | N. | Titolo (`titolo_direttiva`) |
 |---|---|---|
@@ -63,7 +63,7 @@ I passaggi delle parti introduttive delle Linee guida (presentazione, introduzio
 | Nome | Tipo | Obbligatorio | Note |
 |---|---|---|---|
 | `query` | testo | sì | domanda o argomento in linguaggio naturale; non vuoto, al massimo 500 caratteri |
-| `direttiva` | testo | no | uno degli identificatori della tabella sopra; senza filtro se assente |
+| `direttiva` | testo | no | uno degli identificatori della tabella sopra (nello schema MCP sono elencati in un `enum`), oppure il suo numero come testo; senza filtro se assente |
 | `k` | intero | no | numero massimo di passaggi, da 1 a 10; predefinito 5 |
 
 **Risultato**
@@ -94,7 +94,7 @@ Nell'esempio testo, sezione, pagina e punteggio sono inventati e servono solo a 
 
 | Campo | Tipo | Note |
 |---|---|---|
-| `dati.direttiva` | testo o `null` | il filtro applicato, come ricevuto |
+| `dati.direttiva` | testo o `null` | il filtro applicato, sempre come identificatore (anche se è arrivato il numero) |
 | `dati.passaggi` | elenco | da 1 a `k` passaggi, in ordine di punteggio decrescente; solo quelli che superano la soglia di pertinenza (quindi possono essere meno di `k`) |
 | `id` | testo | identificatore stabile del passaggio: lo stesso passaggio ha lo stesso `id` in chiamate diverse, così l'agente può riconoscere i doppioni |
 | `testo` | testo | il testo completo del passaggio |

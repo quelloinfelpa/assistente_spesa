@@ -142,7 +142,7 @@ Similarità: coseno, con vettori normalizzati.
 7. Frammenti troppo corti (indicativamente sotto 30 token) si uniscono al precedente della stessa sezione; se non c'è, restano da soli.
 8. La lunghezza si misura in token del tokenizer di EmbeddingGemma.
 
-**Dimensione:** due candidati, **~250 e ~400 token** (massimo rispettivamente ~320 e ~500), scelti con la prova del §3.5. Il valore scelto e la misura che lo giustifica si scrivono in questa sezione dopo la taratura.
+**Dimensione: ~400 token** (massimo ~500). I candidati erano ~250 e ~400 token, da confrontare con la prova del §3.5. L'11/12 Michele ha deciso di non fare il confronto: ogni indice richiede circa 20 minuti su CPU, e con 400 token la ricerca trova già la sezione giusta tra i primi 5 risultati in tutte le 49 domande con risposta della taratura (hit@5 100 %, hit@1 82 %, `taratura.md`). Il confronto con 250 token resta un miglioramento possibile, non misurato. Con il tokenizer vero l'indice ha 1210 frammenti.
 
 Motivo dei limiti: il modello locale riceve `k` passaggi (5 se non indicato): con ~400 token sono ~2000 token di contesto, compatibili con un modello piccolo in LM Studio; sotto ~200 token i frammenti diventano frasi isolate.
 
@@ -223,16 +223,29 @@ Dettagli di applicazione delle regole:
 
 **Misure** (script `valutazione`, rieseguibile, risultati salvati in `docs/mcp_linee_guida/taratura.md`):
 - per ogni dimensione di frammento: percentuale di domande con risposta in cui la sezione attesa è tra i primi 5 risultati (hit@5) e tra i primi 1 (hit@1); si sceglie la dimensione con hit@5 maggiore, a pari merito la più piccola;
-- con la dimensione scelta: distribuzione del miglior punteggio per domande con e senza risposta; `SOGLIA_ASSOLUTA` è la più alta che conserva almeno il 90% delle domande con risposta; si riporta quante domande senza risposta la superano;
-- `MARGINE_RELATIVO` si sceglie in modo da non togliere la sezione attesa in nessuna domanda con risposta.
+- con la dimensione scelta: distribuzione del miglior punteggio per domande con e senza risposta, divise in fuori tema e vicine al tema;
+- `SOGLIA_ASSOLUTA` sta **a metà tra la domanda fuori tema con il punteggio più alto e la domanda con risposta con il punteggio più basso**; si riporta quante domande senza risposta la superano;
+- `MARGINE_RELATIVO` è il più piccolo che non toglie la sezione attesa in nessuna domanda con risposta, più un centesimo di scorta.
 
-**Limite noto, da comunicare all'agente:** la soglia misura se un passaggio parla dell'argomento, non se risponde alla domanda. Una domanda vicina al tema ma non coperta può superarla. La seconda difesa sta nel prompt dell'agente (di Emanuele): se i passaggi non rispondono, dichiarare l'assenza di evidenze.
+**Perché questo criterio** (deciso da Michele l'11/12, al posto del "90 % delle domande con risposta" scritto prima). La misura mostra tre gruppi:
+- le domande fuori tema (bicicletta, treni, calcio) prendono al massimo 0,64;
+- le domande con risposta prendono almeno 0,735;
+- le domande vicine al tema senza risposta (alghe, insetti, vitamina D in menopausa) stanno tra 0,60 e 0,76, mescolate con quelle con risposta.
+
+Il terzo gruppo nessuna soglia lo può separare, perché il punteggio dice se un testo parla dello stesso argomento, non se contiene la risposta. Alla soglia resta quindi un compito solo: fermare le domande che non c'entrano. Il criterio del 90 % spingeva la soglia a 0,75, e così si perdevano tre domande con risposta, tra cui la query vera del caso di prova sul sale ("quanto sale al giorno consigliano", 0,738): l'agente avrebbe detto che i documenti non ne parlano. Con una soglia a ridosso della domanda di prova peggiore (0,73) il valore si sarebbe adattato alle domande di questo file, e una domanda vera formulata in modo un po' diverso sarebbe rimasta fuori. A metà del vuoto tra i due gruppi c'è spazio da entrambe le parti.
+
+Le domande di taratura comprendono anche le query che l'agente ha scritto davvero nei casi di prova del 5/12 e altre query brevi nello stesso stile: il modello non passa allo strumento la domanda dell'utente, ma poche parole chiave, che prendono punteggi più bassi delle frasi complete.
+
+**Valori (11/12):** `SOGLIA_ASSOLUTA` 0,69 (tra 0,642 e 0,735), `MARGINE_RELATIVO` 0,05 (minimo misurato 0,04). Nessuna domanda con risposta persa; 0 domande fuori tema su 8 e 8 vicine al tema su 10 superano la soglia. Tabelle complete e confronto con altre soglie in `taratura.md`.
+
+**Limite noto, da comunicare all'agente:** la soglia misura se un passaggio parla dell'argomento, non se risponde alla domanda. Una domanda vicina al tema ma non coperta può superarla, e la taratura conferma che succede spesso (8 su 10). La seconda difesa sta nel prompt dell'agente (di Emanuele, regola 4): se i passaggi non rispondono, dichiarare l'assenza di evidenze.
 
 ## 4. Strumento MCP
 
 - Server FastMCP (SDK `mcp`), streamable HTTP, `/mcp`, porta 8002, come `mcp_prodotti`.
 - Parametri, risultato ed errori **esattamente** come `ricerca.md`.
 - La **descrizione dello strumento** per il modello dice cosa contiene il corpus, che `direttiva` è facoltativa, e riporta l'elenco degli identificatori con il titolo breve (il modello la legge per decidere argomenti e filtri).
+- **Direttiva come numero** (Issue #44, 11/12). Nei casi di prova il modello ha passato `"7"` invece di `sale`, leggendo la numerazione nella descrizione. Ci sono due rimedi insieme: lo schema dei parametri elenca gli identificatori in un `enum` (il tipo resta testo, così un valore sbagliato arriva al codice e riceve `direttiva_inesistente` invece di un errore MCP), e il server accetta il numero della direttiva nelle Linee guida come sinonimo dell'identificatore. In `dati.direttiva` torna l'identificatore.
 - Ogni eccezione imprevista diventa `errore_interno`, senza far cadere il server.
 - La domanda si codifica con il prefisso `task: search result | query: `.
 
@@ -266,11 +279,11 @@ mcp_linee_guida/
 | `MCP_LINEE_GUIDA_HOST` | `127.0.0.1` (nell'immagine `0.0.0.0`) | come `mcp_prodotti` |
 | `MCP_LINEE_GUIDA_PORT` | `8002` | contratto |
 | `QDRANT_URL` | `http://qdrant:6333` | |
-| `SOGLIA_ASSOLUTA` | provvisorio, poi valore della taratura | §3.5 |
-| `MARGINE_RELATIVO` | provvisorio `0.10` (differenza di punteggio), poi valore della taratura | §3.5 |
-| `DIMENSIONE_FRAMMENTO` | provvisorio `400`, poi valore della taratura | §3.3; cambia l'impronta |
+| `SOGLIA_ASSOLUTA` | `0.69` | §3.5, taratura dell'11/12 |
+| `MARGINE_RELATIVO` | `0.05` (differenza di punteggio) | §3.5, taratura dell'11/12 |
+| `DIMENSIONE_FRAMMENTO` | `400` | §3.3; cambia l'impronta |
 
-**Valori provvisori** (scelta di Claude): per non bloccare il traguardo del 4/12, il componente esce con 400 token, margine 0,10 e una `SOGLIA_ASSOLUTA` ricavata da una prima esecuzione della taratura sulla bozza delle domande (la più alta che conserva il 90% delle domande con risposta). La taratura definitiva si rifà dopo la revisione delle domande da parte di Michele; se cambia la dimensione dei frammenti cambia l'impronta e l'indice si ricostruisce da solo al riavvio successivo.
+Fino all'11/12 i valori erano provvisori (soglia 0,3, margine 0,10): la soglia non scartava nulla, perché con questo modello anche le domande fuori tema prendono 0,59-0,64 (Issue #44). Soglia e margine non entrano nell'impronta: cambiarli non fa reindicizzare.
 
 ## 7. Build e avvio
 

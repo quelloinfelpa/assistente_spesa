@@ -1,0 +1,153 @@
+{
+  "caso": "06_ambiguo",
+  "chat_id": 7,
+  "turni": [
+    {
+      "domanda": "La Nutella va bene?",
+      "inizio": "2026-12-11T20:02:09+01:00",
+      "http": 200,
+      "durata_s": 191.9,
+      "chiamate_modello_log": 4,
+      "avvisi_log_agente": [],
+      "risposta_api": {
+        "domanda": {
+          "ruolo": "utente",
+          "testo": "La Nutella va bene?",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T19:02:09.231491Z"
+        },
+        "risposta": {
+          "ruolo": "assistente",
+          "testo": "Ho trovato diversi prodotti che contengono \"Nutella\" nel catalogo. Potrebbe indicarmi quale specifico prodotto intende?\n\nAd esempio, sono disponibili:\n*   Nutella - Biscuits (8000500310397)\n*   B-ready (8000500227848)\n*   Biscuits Nutella x3 biscuits fourrés - 41,4g (8000500359358)\n*   Nutella (80177173)\n*   Nutella senza lattosio e senza glutine (8000500426494)\n\nIn questo modo potrò darle un consiglio più preciso sulla sua composizione nutrizionale.\n\nVerifica sempre l'etichetta: i dati Open Food Facts sono inseriti da volontari.",
+          "fonti": [],
+          "strumenti": [
+            {
+              "nome": "cerca_prodotto",
+              "argomenti": {
+                "nome": "Nutella"
+              },
+              "esito": "errore",
+              "codice": "troppe_corrispondenze",
+              "durata_ms": 31,
+              "risultato": {
+                "esito": "errore",
+                "errore": {
+                  "codice": "troppe_corrispondenze",
+                  "dettagli": {
+                    "esempi": [
+                      {
+                        "nome": "Nutella - Biscuits",
+                        "marca": "Nutella",
+                        "codice_a_barre": "8000500310397"
+                      },
+                      {
+                        "nome": "B-ready",
+                        "marca": "Nutella",
+                        "codice_a_barre": "8000500227848"
+                      },
+                      {
+                        "nome": "Biscuits Nutella x3 biscuits fourrés - 41,4g",
+                        "marca": "Ferrero Technical Services Srl",
+                        "codice_a_barre": "8000500359358"
+                      },
+                      {
+                        "nome": "Nutella",
+                        "marca": "Ferrero",
+                        "codice_a_barre": "80177173"
+                      },
+                      {
+                        "nome": "Nutella senza lattosio e senza glutine",
+                        "marca": "Ferrero",
+                        "codice_a_barre": "8000500426494"
+                      }
+                    ],
+                    "totale": 8
+                  },
+                  "messaggio": "8 prodotti corrispondono a 'Nutella': precisare nome, marca o categoria."
+                }
+              }
+            }
+          ],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T19:05:21.111855Z"
+        }
+      }
+    }
+  ],
+  "rilettura": {
+    "http": 200,
+    "chat": {
+      "id": 7,
+      "titolo": "La Nutella va bene?",
+      "creata": "2026-12-11T19:02:09.213176Z",
+      "in_corso": false,
+      "messaggi": [
+        {
+          "ruolo": "utente",
+          "testo": "La Nutella va bene?",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T19:02:09.231491Z"
+        },
+        {
+          "ruolo": "assistente",
+          "testo": "Ho trovato diversi prodotti che contengono \"Nutella\" nel catalogo. Potrebbe indicarmi quale specifico prodotto intende?\n\nAd esempio, sono disponibili:\n*   Nutella - Biscuits (8000500310397)\n*   B-ready (8000500227848)\n*   Biscuits Nutella x3 biscuits fourrés - 41,4g (8000500359358)\n*   Nutella (80177173)\n*   Nutella senza lattosio e senza glutine (8000500426494)\n\nIn questo modo potrò darle un consiglio più preciso sulla sua composizione nutrizionale.\n\nVerifica sempre l'etichetta: i dati Open Food Facts sono inseriti da volontari.",
+          "fonti": [],
+          "strumenti": [
+            {
+              "nome": "cerca_prodotto",
+              "argomenti": {
+                "nome": "Nutella"
+              },
+              "esito": "errore",
+              "codice": "troppe_corrispondenze",
+              "durata_ms": 31,
+              "risultato": {
+                "esito": "errore",
+                "errore": {
+                  "codice": "troppe_corrispondenze",
+                  "dettagli": {
+                    "esempi": [
+                      {
+                        "nome": "Nutella - Biscuits",
+                        "marca": "Nutella",
+                        "codice_a_barre": "8000500310397"
+                      },
+                      {
+                        "nome": "B-ready",
+                        "marca": "Nutella",
+                        "codice_a_barre": "8000500227848"
+                      },
+                      {
+                        "nome": "Biscuits Nutella x3 biscuits fourrés - 41,4g",
+                        "marca": "Ferrero Technical Services Srl",
+                        "codice_a_barre": "8000500359358"
+                      },
+                      {
+                        "nome": "Nutella",
+                        "marca": "Ferrero",
+                        "codice_a_barre": "80177173"
+                      },
+                      {
+                        "nome": "Nutella senza lattosio e senza glutine",
+                        "marca": "Ferrero",
+                        "codice_a_barre": "8000500426494"
+                      }
+                    ],
+                    "totale": 8
+                  },
+                  "messaggio": "8 prodotti corrispondono a 'Nutella': precisare nome, marca o categoria."
+                }
+              }
+            }
+          ],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T19:05:21.111855Z"
+        }
+      ]
+    }
+  }
+}

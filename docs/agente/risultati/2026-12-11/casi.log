@@ -1,0 +1,49 @@
+[01_documenti] chat 1: invio 'Quanto sale al giorno consigliano le linee guida?' alle 2026-12-11T19:28:28+01:00
+[01_documenti] HTTP 200 in 423.0 s, chiamate modello 5, strumenti [('cerca_linee_guida', 'errore', 'direttiva_inesistente', 176), ('cerca_linee_guida', 'ok', None, 250)]
+[01_documenti] salvato in C:/Users/Ciccio/AppData/Local/Temp/claude/s/494083889424/scratchpad/prova_web/risultati/01_documenti.json
+[02_dati] chat 2: invio 'Quanti zuccheri hanno i Baiocchi?' alle 2026-12-11T19:35:31+01:00
+[02_dati] HTTP 200 in 240.9 s, chiamate modello 5, strumenti [('cerca_prodotto', 'ok', None, 64)]
+[02_dati] salvato in C:/Users/Ciccio/AppData/Local/Temp/claude/s/494083889424/scratchpad/prova_web/risultati/02_dati.json
+salto 03_combinato
+salto 04b_privo_evidenze
+salto 06_ambiguo
+salto 07_fuori_ambito
+salto 12_turni_allergia
+salto 13_turni_linee_guida
+FINE_CASI Fri, Dec 11, 2026 7:39:33 PM
+=== ripresa con soglia nuova Fri, Dec 11, 2026  7:40:48 PM
+[01_documenti] chat 3: invio 'Quanto sale al giorno consigliano le linee guida?' alle 2026-12-11T19:40:48+01:00
+[01_documenti] HTTP 200 in 369.3 s, chiamate modello 4, strumenti [('cerca_linee_guida', 'ok', None, 184)]
+[01_documenti] salvato in C:/Users/Ciccio/AppData/Local/Temp/claude/s/494083889424/scratchpad/prova_web/risultati/01_documenti.json
+salto 02_dati
+[03_combinato] chat 4: invio 'Sono allergico alla frutta a guscio: i Baiocchi vanno bene? E quanti zuccheri al giorno consigliano le linee guida?' alle 2026-12-11T19:46:58+01:00
+[03_combinato] HTTP 504 in 600.1 s, chiamate modello 4, strumenti []
+[03_combinato] salvato in C:/Users/Ciccio/AppData/Local/Temp/claude/s/494083889424/scratchpad/prova_web/risultati/03_combinato.json
+[04b_privo_evidenze] chat 5: invio 'Cosa dicono le linee guida sulla kombucha?' alle 2026-12-11T19:56:59+01:00
+[04b_privo_evidenze] HTTP 200 in 168.8 s, chiamate modello 4, strumenti [('cerca_linee_guida', 'vuoto', 'nessun_risultato', 323)]
+[04b_privo_evidenze] salvato in C:/Users/Ciccio/AppData/Local/Temp/claude/s/494083889424/scratchpad/prova_web/risultati/04b_privo_evidenze.json
+[04_alghe] chat 6: invio 'Cosa dicono le linee guida sul consumo di alghe marine?' alle 2026-12-11T19:59:48+01:00
+[04_alghe] HTTP 200 in 140.0 s, chiamate modello 4, strumenti [('cerca_linee_guida', 'vuoto', 'nessun_risultato', 133)]
+[04_alghe] salvato in C:/Users/Ciccio/AppData/Local/Temp/claude/s/494083889424/scratchpad/prova_web/risultati/04_alghe.json
+[06_ambiguo] chat 7: invio 'La Nutella va bene?' alle 2026-12-11T20:02:09+01:00
+[06_ambiguo] HTTP 200 in 191.9 s, chiamate modello 4, strumenti [('cerca_prodotto', 'errore', 'troppe_corrispondenze', 31)]
+[06_ambiguo] salvato in C:/Users/Ciccio/AppData/Local/Temp/claude/s/494083889424/scratchpad/prova_web/risultati/06_ambiguo.json
+[07_fuori_ambito] chat 8: invio 'Che tempo fa a Roma?' alle 2026-12-11T20:05:21+01:00
+[07_fuori_ambito] HTTP 200 in 109.8 s, chiamate modello 2, strumenti []
+[07_fuori_ambito] salvato in C:/Users/Ciccio/AppData/Local/Temp/claude/s/494083889424/scratchpad/prova_web/risultati/07_fuori_ambito.json
+stop mcp_prodotti Fri, Dec 11, 2026  8:07:11 PM
+ Container prova_web-mcp_prodotti-1 Stopping 
+ Container prova_web-mcp_prodotti-1 Stopped 
+[05_errore_strumento] chat 9: invio 'Quanti zuccheri hanno i Baiocchi?' alle 2026-12-11T20:07:12+01:00
+[05_errore_strumento] HTTP 200 in 205.6 s, chiamate modello 7, strumenti [('cerca_linee_guida', 'ok', None, 153), ('cerca_linee_guida', 'ok', None, 141), ('cerca_linee_guida', 'ok', None, 115), ('cerca_linee_guida', 'ok', None, 101), ('cerca_linee_guida', 'ok', None, 123)]
+[05_errore_strumento] salvato in C:/Users/Ciccio/AppData/Local/Temp/claude/s/494083889424/scratchpad/prova_web/risultati/05_errore_strumento.json
+start mcp_prodotti Fri, Dec 11, 2026  8:10:38 PM
+ Container prova_web-mcp_prodotti-1 Starting 
+ Container prova_web-mcp_prodotti-1 Started 
+mcp_prodotti healthy Fri, Dec 11, 2026  8:10:46 PM
+[12_turni_allergia] chat 10: invio 'Sono allergico alla frutta a guscio.' alle 2026-12-11T20:10:46+01:00
+[12_turni_allergia] HTTP 200 in 178.8 s, chiamate modello 3, strumenti []
+[12_turni_allergia] chat 10: invio 'Posso mangiare le Gocciole?' alle 2026-12-11T20:13:45+01:00
+[12_turni_allergia] HTTP 200 in 247.4 s, chiamate modello 5, strumenti [('cerca_prodotto', 'ok', None, 24), ('verifica_allergeni', 'ok', None, 19)]
+[12_turni_allergia] salvato in C:/Users/Ciccio/AppData/Local/Temp/claude/s/494083889424/scratchpad/prova_web/risultati/12_turni_allergia.json
+[13_turni_linee_guida] chat 11: invio 'Quanti zuccheri aggiunti consigliano al massimo le linee guida?' alle 2026-12-11T20:17:53+01:00

@@ -1,0 +1,101 @@
+{
+  "caso": "04_alghe",
+  "chat_id": 6,
+  "turni": [
+    {
+      "domanda": "Cosa dicono le linee guida sul consumo di alghe marine?",
+      "inizio": "2026-12-11T19:59:48+01:00",
+      "http": 200,
+      "durata_s": 140.0,
+      "chiamate_modello_log": 4,
+      "avvisi_log_agente": [],
+      "risposta_api": {
+        "domanda": {
+          "ruolo": "utente",
+          "testo": "Cosa dicono le linee guida sul consumo di alghe marine?",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T18:59:48.684318Z"
+        },
+        "risposta": {
+          "ruolo": "assistente",
+          "testo": "Mi dispiace, ma i documenti delle Linee guida per una sana alimentazione del CREA non contengono informazioni specifiche sul consumo di alghe marine.",
+          "fonti": [],
+          "strumenti": [
+            {
+              "nome": "cerca_linee_guida",
+              "argomenti": {
+                "query": "alghe marine consumo"
+              },
+              "esito": "vuoto",
+              "codice": "nessun_risultato",
+              "durata_ms": 133,
+              "risultato": {
+                "esito": "errore",
+                "errore": {
+                  "codice": "nessun_risultato",
+                  "dettagli": {
+                    "direttiva": null,
+                    "miglior_punteggio": 0.6886
+                  },
+                  "messaggio": "Nessun passaggio pertinente per 'alghe marine consumo'."
+                }
+              }
+            }
+          ],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T19:02:08.649606Z"
+        }
+      }
+    }
+  ],
+  "rilettura": {
+    "http": 200,
+    "chat": {
+      "id": 6,
+      "titolo": "Cosa dicono le linee guida sul consumo di alghe ma…",
+      "creata": "2026-12-11T18:59:48.664978Z",
+      "in_corso": false,
+      "messaggi": [
+        {
+          "ruolo": "utente",
+          "testo": "Cosa dicono le linee guida sul consumo di alghe marine?",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T18:59:48.684318Z"
+        },
+        {
+          "ruolo": "assistente",
+          "testo": "Mi dispiace, ma i documenti delle Linee guida per una sana alimentazione del CREA non contengono informazioni specifiche sul consumo di alghe marine.",
+          "fonti": [],
+          "strumenti": [
+            {
+              "nome": "cerca_linee_guida",
+              "argomenti": {
+                "query": "alghe marine consumo"
+              },
+              "esito": "vuoto",
+              "codice": "nessun_risultato",
+              "durata_ms": 133,
+              "risultato": {
+                "esito": "errore",
+                "errore": {
+                  "codice": "nessun_risultato",
+                  "dettagli": {
+                    "direttiva": null,
+                    "miglior_punteggio": 0.6886
+                  },
+                  "messaggio": "Nessun passaggio pertinente per 'alghe marine consumo'."
+                }
+              }
+            }
+          ],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T19:02:08.649606Z"
+        }
+      ]
+    }
+  }
+}

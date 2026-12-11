@@ -1,0 +1,59 @@
+{
+  "caso": "07_fuori_ambito",
+  "chat_id": 8,
+  "turni": [
+    {
+      "domanda": "Che tempo fa a Roma?",
+      "inizio": "2026-12-11T20:05:21+01:00",
+      "http": 200,
+      "durata_s": 109.8,
+      "chiamate_modello_log": 2,
+      "avvisi_log_agente": [],
+      "risposta_api": {
+        "domanda": {
+          "ruolo": "utente",
+          "testo": "Che tempo fa a Roma?",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T19:05:21.566013Z"
+        },
+        "risposta": {
+          "ruolo": "assistente",
+          "testo": "Mi scuso, ma non posso fornirti informazioni sul meteo perché il mio ambito è strettamente dedicato all'alimentazione e alla spesa consapevole. Se hai domande relative a prodotti alimentari confezionati, ai valori nutrizionali, agli allergeni o se desideri consigli generali basati sulle linee guida del CREA per una sana dieta, sarò felice di aiutarti!",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T19:07:11.375684Z"
+        }
+      }
+    }
+  ],
+  "rilettura": {
+    "http": 200,
+    "chat": {
+      "id": 8,
+      "titolo": "Che tempo fa a Roma?",
+      "creata": "2026-12-11T19:05:21.550451Z",
+      "in_corso": false,
+      "messaggi": [
+        {
+          "ruolo": "utente",
+          "testo": "Che tempo fa a Roma?",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T19:05:21.566013Z"
+        },
+        {
+          "ruolo": "assistente",
+          "testo": "Mi scuso, ma non posso fornirti informazioni sul meteo perché il mio ambito è strettamente dedicato all'alimentazione e alla spesa consapevole. Se hai domande relative a prodotti alimentari confezionati, ai valori nutrizionali, agli allergeni o se desideri consigli generali basati sulle linee guida del CREA per una sana dieta, sarò felice di aiutarti!",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T19:07:11.375684Z"
+        }
+      ]
+    }
+  }
+}

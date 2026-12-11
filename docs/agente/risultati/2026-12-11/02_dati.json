@@ -1,0 +1,202 @@
+{
+  "caso": "02_dati",
+  "chat_id": 2,
+  "turni": [
+    {
+      "domanda": "Quanti zuccheri hanno i Baiocchi?",
+      "inizio": "2026-12-11T19:35:31+01:00",
+      "http": 200,
+      "durata_s": 240.9,
+      "chiamate_modello_log": 4,
+      "avvisi_log_agente": [],
+      "risposta_api": {
+        "domanda": {
+          "ruolo": "utente",
+          "testo": "Quanti zuccheri hanno i Baiocchi?",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T18:35:31.931601Z"
+        },
+        "risposta": {
+          "ruolo": "assistente",
+          "testo": "Ho trovato diversi prodotti chiamati \"Baiocchi\" o che ne contengono il nome:\n\n*   **Baiocchi (Barilla)** - Codice a barre: 8076809573252\n*   **BAIOCCHI NOCCIOLA &CACAO SNACK 336g (Mulino Bianco)** - Codice a barre: 8076809517706\n*   **Baiocchi, Pistacchio (Barilla)** - Codice a barre: 8076809581318\n\nTutti e tre i prodotti hanno un contenuto di zuccheri di **23.0 g per 100 g**.\n\nTi consiglio sempre di verificare l'etichetta del prodotto che intendi acquistare, poiché i dati sono inseriti da volontari.",
+          "fonti": [],
+          "strumenti": [
+            {
+              "nome": "cerca_prodotto",
+              "argomenti": {
+                "nome": "Baiocchi"
+              },
+              "esito": "ok",
+              "codice": null,
+              "durata_ms": 64,
+              "risultato": {
+                "dati": {
+                  "avviso": "Dati Open Food Facts inseriti da volontari: verificare sempre l'etichetta.",
+                  "prodotti": [
+                    {
+                      "nome": "Baiocchi",
+                      "marca": "Barilla",
+                      "categoria": "biscotti",
+                      "nutriscore": "e",
+                      "valori_100g": {
+                        "sale_g": 0.6,
+                        "grassi_g": 26.0,
+                        "energia_kj": 2130.0,
+                        "proteine_g": 8.0,
+                        "zuccheri_g": 23.0,
+                        "energia_kcal": 509.0
+                      },
+                      "codice_a_barre": "8076809573252",
+                      "non_verificabili": []
+                    },
+                    {
+                      "nome": "BAIOCCHI NOCCIOLA &CACAO SNACK 336g",
+                      "marca": "Mulino Bianco",
+                      "categoria": "biscotti",
+                      "nutriscore": "e",
+                      "valori_100g": {
+                        "sale_g": 0.6,
+                        "grassi_g": 26.0,
+                        "energia_kj": 2130.0,
+                        "proteine_g": 8.0,
+                        "zuccheri_g": 23.0,
+                        "energia_kcal": 509.0
+                      },
+                      "codice_a_barre": "8076809517706",
+                      "non_verificabili": []
+                    },
+                    {
+                      "nome": "Baiocchi, Pistacchio",
+                      "marca": "Barilla",
+                      "categoria": "biscotti",
+                      "nutriscore": "e",
+                      "valori_100g": {
+                        "sale_g": 0.7,
+                        "grassi_g": 25.0,
+                        "energia_kj": 2108.0,
+                        "proteine_g": 9.0,
+                        "zuccheri_g": 23.0,
+                        "energia_kcal": null
+                      },
+                      "codice_a_barre": "8076809581318",
+                      "non_verificabili": [
+                        "energia_kcal"
+                      ]
+                    }
+                  ]
+                },
+                "esito": "ok"
+              }
+            }
+          ],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T18:39:32.763349Z"
+        }
+      },
+      "chiamate_modello_log_grezzo": 5,
+      "nota": "Conteggio corretto a 4: il valore grezzo 5 comprendeva la riga chat/completions delle 18:35:31.001 UTC, ultima chiamata del caso 01 (stesso secondo di inizio; --since di docker ha la precisione del secondo). Chiamate del caso: 18:36:05, 18:36:26, 18:37:43, 18:39:32 UTC."
+    }
+  ],
+  "rilettura": {
+    "http": 200,
+    "chat": {
+      "id": 2,
+      "titolo": "Quanti zuccheri hanno i Baiocchi?",
+      "creata": "2026-12-11T18:35:31.897231Z",
+      "in_corso": false,
+      "messaggi": [
+        {
+          "ruolo": "utente",
+          "testo": "Quanti zuccheri hanno i Baiocchi?",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T18:35:31.931601Z"
+        },
+        {
+          "ruolo": "assistente",
+          "testo": "Ho trovato diversi prodotti chiamati \"Baiocchi\" o che ne contengono il nome:\n\n*   **Baiocchi (Barilla)** - Codice a barre: 8076809573252\n*   **BAIOCCHI NOCCIOLA &CACAO SNACK 336g (Mulino Bianco)** - Codice a barre: 8076809517706\n*   **Baiocchi, Pistacchio (Barilla)** - Codice a barre: 8076809581318\n\nTutti e tre i prodotti hanno un contenuto di zuccheri di **23.0 g per 100 g**.\n\nTi consiglio sempre di verificare l'etichetta del prodotto che intendi acquistare, poiché i dati sono inseriti da volontari.",
+          "fonti": [],
+          "strumenti": [
+            {
+              "nome": "cerca_prodotto",
+              "argomenti": {
+                "nome": "Baiocchi"
+              },
+              "esito": "ok",
+              "codice": null,
+              "durata_ms": 64,
+              "risultato": {
+                "dati": {
+                  "avviso": "Dati Open Food Facts inseriti da volontari: verificare sempre l'etichetta.",
+                  "prodotti": [
+                    {
+                      "nome": "Baiocchi",
+                      "marca": "Barilla",
+                      "categoria": "biscotti",
+                      "nutriscore": "e",
+                      "valori_100g": {
+                        "sale_g": 0.6,
+                        "grassi_g": 26.0,
+                        "energia_kj": 2130.0,
+                        "proteine_g": 8.0,
+                        "zuccheri_g": 23.0,
+                        "energia_kcal": 509.0
+                      },
+                      "codice_a_barre": "8076809573252",
+                      "non_verificabili": []
+                    },
+                    {
+                      "nome": "BAIOCCHI NOCCIOLA &CACAO SNACK 336g",
+                      "marca": "Mulino Bianco",
+                      "categoria": "biscotti",
+                      "nutriscore": "e",
+                      "valori_100g": {
+                        "sale_g": 0.6,
+                        "grassi_g": 26.0,
+                        "energia_kj": 2130.0,
+                        "proteine_g": 8.0,
+                        "zuccheri_g": 23.0,
+                        "energia_kcal": 509.0
+                      },
+                      "codice_a_barre": "8076809517706",
+                      "non_verificabili": []
+                    },
+                    {
+                      "nome": "Baiocchi, Pistacchio",
+                      "marca": "Barilla",
+                      "categoria": "biscotti",
+                      "nutriscore": "e",
+                      "valori_100g": {
+                        "sale_g": 0.7,
+                        "grassi_g": 25.0,
+                        "energia_kj": 2108.0,
+                        "proteine_g": 9.0,
+                        "zuccheri_g": 23.0,
+                        "energia_kcal": null
+                      },
+                      "codice_a_barre": "8076809581318",
+                      "non_verificabili": [
+                        "energia_kcal"
+                      ]
+                    }
+                  ]
+                },
+                "esito": "ok"
+              }
+            }
+          ],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T18:39:32.763349Z"
+        }
+      ]
+    }
+  },
+  "versioni": {
+    "agente": "1799374 (PR #56)",
+    "mcp_linee_guida": "d1db790, soglia 0.3 / margine 0.10 (prima della PR #57); il caso non usa cerca_linee_guida",
+    "mcp_prodotti": "d1db790 (= dev attuale, nessuna modifica)"
+  }
+}

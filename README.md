@@ -2,7 +2,7 @@
 
 Prototipo di assistente agentico per la scelta consapevole di prodotti alimentari confezionati. Risponde a domande su prodotti, valori nutrizionali e allergeni (catalogo locale da Open Food Facts) e sulle *Linee guida per una sana alimentazione* del CREA, citando le fonti recuperate. Specifica: [`consegna.md`](consegna.md). Decisioni di progetto: [`docs/decisioni/`](docs/decisioni/README.md).
 
-> **Stato:** agente, due server MCP, Qdrant e Compose funzionano e sono stati provati insieme (casi di prova del 5/12). L'interfaccia web (`web/`) è nel Compose e si apre su <http://localhost:8080>; finora è stata provata con l'agente a risposte fisse (`AGENTE_FINTO=1`), non ancora con il modello vero (esiti in [`docs/web/prove-agente.md`](docs/web/prove-agente.md)).
+> **Stato:** agente, due server MCP, Qdrant e Compose funzionano e sono stati provati insieme (casi di prova del 5/12). L'interfaccia web (`web/`) è nel Compose e si apre su <http://localhost:8080>; è stata provata con l'agente a risposte fisse (`AGENTE_FINTO=1`) e con il modello vero (esiti in [`docs/web/prove-agente.md`](docs/web/prove-agente.md)), e l'11-12/12 i casi di prova sono stati rieseguiti dall'interfaccia con tutti i servizi ([`docs/agente/prove-sistema-completo.md`](docs/agente/prove-sistema-completo.md)). Resta da fare la prova di avvio su una macchina pulita.
 
 ## Architettura
 
@@ -25,7 +25,7 @@ Flusso: interfaccia web → agente → server MCP (streamable HTTP) → catalogo
 - **[LM Studio](https://lmstudio.ai)** sull'host, con il server locale attivo sulla porta 1234 e il modello `google/gemma-4-e4b` caricato (o un altro, indicato in `MODELLO`).
 - **Rete al primo build**: `mcp_linee_guida` scarica il modello di embedding (~1,5 GB) e i PDF del corpus. Il catalogo dei prodotti è già nel repository: nessuna chiamata a Open Food Facts.
 - **Spazio su disco**: le immagini costruite occupano circa 6 GB (circa 5 GB la sola `mcp_linee_guida`, per il modello di embedding e le sue librerie); prevedere almeno 8 GB liberi, più l'indice nel volume di Qdrant.
-- **Tempi indicativi su CPU** (portatile senza GPU dedicata): primo build circa 4-5 minuti con una rete veloce; prima indicizzazione del corpus circa 21-28 minuti; una risposta dell'agente da circa 2 a 9 minuti, a seconda di quanti strumenti usa (misure in [`docs/agente/casi-di-prova.md`](docs/agente/casi-di-prova.md)).
+- **Tempi indicativi su CPU** (portatile senza GPU dedicata): primo build circa 4-5 minuti con una rete veloce; prima indicizzazione del corpus circa 21-28 minuti; una risposta dell'agente da circa 1,5 a 9 minuti, a seconda di quanti strumenti usa; la domanda combinata (prodotto, allergeni e linee guida) può superare i 10 minuti di `TEMPO_MASSIMO` e finire nell'errore `tempo_scaduto` (vedi "Limiti noti"). Misure in [`docs/agente/casi-di-prova.md`](docs/agente/casi-di-prova.md) e, dall'interfaccia, in [`docs/agente/prove-sistema-completo.md`](docs/agente/prove-sistema-completo.md).
 
 ## Configurazione
 
@@ -65,6 +65,7 @@ docker compose ps             # stato e controlli di salute dei servizi
 - **Pagina di chat:** <http://localhost:8080>, appena `frontend` è `healthy` (il back-end aspetta che l'agente risponda a `/salute`, non l'indicizzazione). Documentazione dell'API delle conversazioni: <http://localhost:8081/docs>.
 - **Indirizzi sull'host** (solo `127.0.0.1`, per le prove): agente `http://localhost:8000` (`GET /salute`, `POST /messaggio`), `mcp_prodotti` `http://localhost:8001/mcp`, `mcp_linee_guida` `http://localhost:8002/mcp`. Qdrant resta interno.
 - **Senza LM Studio** l'agente parte comunque (`/salute` risponde 200) e a ogni messaggio restituisce l'errore `modello_non_raggiungibile`; con `AGENTE_FINTO=1` in `.env` usa risposte fisse, utili per provare l'interfaccia.
+- **Con un server MCP fermo** l'agente prosegue con l'altro: il modello riceve un avviso e dichiara che il dato ora non è verificabile, senza cercarlo con l'altro strumento né darlo a memoria, e il codice aggiunge in fondo alla risposta la frase sugli strumenti non disponibili. Riavviato il server (`docker compose up -d`), dal turno successivo l'agente lo usa di nuovo senza essere riavviato ([README dell'agente](agente/README.md); casi 5 e 5b di [`prove-sistema-completo.md`](docs/agente/prove-sistema-completo.md)).
 - **Arresto:** `docker compose down`: le chat (volume `assistente_spesa_postgres_dati`) e l'indice restano. `docker compose down -v` **cancella chat e indice** (poi la prima indicizzazione va rifatta).
 - **Prova dell'interfaccia senza modello:** con `AGENTE_FINTO=1` in `.env` (poi `docker compose up -d`) l'agente risponde con testi fissi; scrivendo nel messaggio una parola chiave si vedono i casi particolari: `#errore-modello`, `#tempo-scaduto`, `#errore-interno`, `#limite`, `#mcp-giu`, `#vuoto`, `#citazione-scartata` ([README dell'agente](agente/README.md)).
 
@@ -79,6 +80,8 @@ docker compose ps             # stato e controlli di salute dei servizi
 | `backend` esce e nei log c'è `Configurazione non valida` | correggere in `.env` la variabile indicata |
 | La pagina dice "L'assistente non è raggiungibile" | il servizio `agente` è fermo: `docker compose up -d` |
 | Ogni domanda riceve "Il modello linguistico non risponde" | LM Studio è spento, o il server locale non è attivo, o il modello non è caricato |
+| Una domanda riceve "La risposta sta richiedendo troppo tempo" | il turno ha superato `TEMPO_MASSIMO` (600 s): su CPU succede con la domanda combinata (limite noto, vedi "Limiti noti"); riprovare dividendola in domande più semplici |
+| La risposta finisce con "Strumenti non disponibili in questo momento" | un server MCP è fermo o non risponde: vedere `docker compose ps`, poi `docker compose up -d` |
 | La pagina dice "Back-end non raggiungibile" o "Database non disponibile" | vedere `docker compose ps` e i log, poi `docker compose up -d` |
 
 Prova rapida dell'agente senza interfaccia (sistema avviato e indice pronto). Da Git Bash, WSL, macOS o Linux:
@@ -150,6 +153,7 @@ Formati concordati tra i componenti (decisione 0008). Ogni contratto sta in un f
 ## Casi di prova e valutazione
 
 - Casi di prova di agente e strumenti, con richiesta, strumenti invocati, risposta, esito e tempi misurati con LM Studio: [`docs/agente/casi-di-prova.md`](docs/agente/casi-di-prova.md); risultati grezzi in [`docs/agente/risultati/`](docs/agente/risultati/).
+- Gli stessi casi eseguiti dall'interfaccia web con tutti i servizi (11-12/12), con due chat a due turni e un server MCP fermo, confrontati con il 5/12: [`docs/agente/prove-sistema-completo.md`](docs/agente/prove-sistema-completo.md).
 - Tabella riassuntiva per il rapporto, una riga per tipologia della consegna con i limiti noti collegati ai casi: [`docs/agente/tabella-casi-rapporto.md`](docs/agente/tabella-casi-rapporto.md).
 - Rapporto di valutazione, con la tabella dei casi, le prove della ricerca e dell'interfaccia e i limiti noti: [`docs/valutazione/rapporto.md`](docs/valutazione/rapporto.md).
 - Test automatici di ogni componente, con modello, server e catalogo finti: `uv run pytest` nella cartella del componente (per `mcp_linee_guida` i test che non richiedono PDF e modello sono `uv run pytest -m "not pdf and not lento"`; vedi i README dei componenti).
@@ -158,9 +162,10 @@ Formati concordati tra i componenti (decisione 0008). Ogni contratto sta in un f
 
 In breve; dettagli, casi di prova di riferimento e soluzioni tentate in [`docs/agente/appunti-presentazione.md`](docs/agente/appunti-presentazione.md) e nel rapporto.
 
-- **Tempi su CPU:** con `google/gemma-4-e4b` senza GPU una risposta richiede da circa 2 a 9 minuti; il caso combinato più lungo resta vicino a `TEMPO_MASSIMO`.
-- **Regole affidate al modello:** il codice verifica che ogni citazione sia tra i passaggi recuperati nel turno, non che il passaggio dica davvero ciò che la risposta gli attribuisce; anche la scelta degli strumenti e la completezza della risposta dipendono dal modello.
-- **Ricerca nelle linee guida:** la soglia di pertinenza (0,69, tarata l'11/12) ferma le domande fuori tema, ma non quelle vicine al tema senza risposta, che ricevono passaggi: l'agente li legge e dichiara l'assenza dell'informazione ([taratura](docs/mcp_linee_guida/taratura.md)).
+- **Tempi su CPU e domanda combinata:** con `google/gemma-4-e4b` senza GPU una risposta richiede da circa 1,5 a 9 minuti. Il ragionamento (thinking) del modello è attivo in ogni chiamata: circa tre quarti dei token generati sono un ragionamento che l'agente non usa. Dall'interfaccia la domanda combinata è scaduta a 600 s con 504 `tempo_scaduto` sia l'11 sia il 12/12, anche con il PC scarico: la risposta era pronta a 407 s, ma il revisore non ha finito in tempo. L'errore arriva all'utente, resta nella chat e la chat rimane utilizzabile; il corpo del 504 non porta la traccia degli strumenti. Lasciato così a ridosso della consegna per non cambiare tempi e comportamento dei casi già provati; miglioramento possibile: spegnere il ragionamento o renderlo configurabile, rieseguendo i casi ([caso 3](docs/agente/prove-sistema-completo.md#3-quesito-combinato)).
+- **Regole affidate al modello:** il codice verifica che ogni citazione sia tra i passaggi recuperati nel turno, non che il passaggio dica davvero ciò che la risposta gli attribuisce; anche la scelta degli strumenti e la completezza della risposta dipendono dal modello. Le citazioni scartate dal codice (`citazioni_scartate`) sono nella risposta di `POST /messaggio`, ma la pagina non le mostra e il back-end non le salva: dall'interfaccia non si vede se il modello ne ha scritte.
+- **Ricerca nelle linee guida:** la soglia di pertinenza (0,69, tarata l'11/12) ferma le domande fuori tema, ma non quelle vicine al tema senza risposta, che ricevono passaggi: l'agente li legge e dichiara l'assenza dell'informazione ([taratura](docs/mcp_linee_guida/taratura.md)). Vicino alla soglia l'esito dipende anche da come il modello formula la `query`: "alghe marine consumo" (miglior punteggio 0,6886) riceve `nessun_risultato` e l'agente dichiara che i documenti non ne parlano, mentre le Linee guida citano le alghe del gomasio (p. 106), trovate il 5/12 con "consumo di alghe marine" ([caso 4](docs/agente/prove-sistema-completo.md#4-privo-di-evidenze-alghe-marine-limite-noto)).
+- **Primo avvio:** finché l'indicizzazione non è finita `cerca_linee_guida` risponde `indice_non_pronto` e l'agente dichiara l'errore senza rispondere a memoria, ma `/salute` dell'agente dà `mcp_linee_guida` raggiungibile, perché controlla che il server risponda e non che l'indice sia pronto: fa fede la riga "Ricerca pronta" nel log (vedi "Avvio").
 - **Catalogo:** 80 prodotti, ricerca per sottostringa del nome; alcuni nomi sono in altre lingue e ci sono varianti dello stesso prodotto, lasciate come sono in Open Food Facts.
 - **Dati di Open Food Facts** inseriti da volontari: possono essere incompleti o non aggiornati; per questo un dato mancante è "non verificabile" e si invita sempre a leggere l'etichetta.
 - **Perimetro:** nessuna indicazione medica né dieta per patologie (rinvio al medico); niente autenticazione, utenti o deploy pubblico.

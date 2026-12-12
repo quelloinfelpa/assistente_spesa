@@ -5,7 +5,7 @@ Agente dell'assistente spesa: API HTTP per l'interfaccia web, ciclo modello/stru
 - Formato di richieste, risposte ed errori: [`docs/contratti/messaggi.md`](../docs/contratti/messaggi.md) (decisione [0011](../docs/decisioni/0011-formato-messaggi-interfaccia-agente.md)).
 - Stack: Python 3.14, FastAPI, LangGraph, `langchain-openai` verso LM Studio, uv, pytest (decisione [0010](../docs/decisioni/0010-stack-agente-e-mcp-prodotti.md)); client MCP scritto con l'SDK `mcp` 2.x (decisione [0014](../docs/decisioni/0014-client-mcp-agente-sdk-mcp.md)).
 - Grafo, nodi, prompt e scelte: [`docs/agente/specifica-grafo.md`](../docs/agente/specifica-grafo.md); piano di implementazione: [`docs/agente/piano-grafo.md`](../docs/agente/piano-grafo.md).
-- Casi di prova dell'agente (richiesta, strumenti, risposta, esito, tempi misurati con LM Studio): [`docs/agente/casi-di-prova.md`](../docs/agente/casi-di-prova.md).
+- Casi di prova dell'agente (richiesta, strumenti, risposta, esito, tempi misurati con LM Studio): [`docs/agente/casi-di-prova.md`](../docs/agente/casi-di-prova.md); gli stessi casi dall'interfaccia web con tutti i servizi (11-12/12): [`docs/agente/prove-sistema-completo.md`](../docs/agente/prove-sistema-completo.md).
 
 ## Come risponde
 
@@ -59,7 +59,7 @@ Variabili d'ambiente:
 | `AGENTE_HOST` | `127.0.0.1` (nell'immagine `0.0.0.0`) | interfaccia di ascolto dell'API |
 | `AGENTE_PORT` | `8000` | porta dell'API |
 | `MAX_ITERAZIONI` | `6` | chiamate massime al nodo agente per turno: un combinato tipico ne usa 4 (prodotto, allergeni, linee guida, risposta), un rimando 1, più 1 di margine |
-| `MAX_RIMANDI` | `1` | rimandi massimi del revisore (anche 0): ogni rimando costa da 20 a 130 s su CPU |
+| `MAX_RIMANDI` | `1` | rimandi massimi del revisore (anche 0): ogni rimando (una risposta e una revisione) costa da 20 a 130 s su CPU secondo la stima iniziale con i server a dati fissi; con i passaggi veri nel contesto fino a circa 350 s (vedi `TEMPO_MASSIMO`) |
 | `SOGLIA_RIASSUNTO` | `8` | oltre questo numero di messaggi nella cronologia i più vecchi vengono riassunti; i casi di prova stanno sotto |
 | `MESSAGGI_RECENTI` | `4` | messaggi che restano parola per parola quando si riassume (gli ultimi due scambi) |
 | `TEMPO_MASSIMO` | `600` | secondi per l'intero turno. Misure del 5/12 in Compose con `google/gemma-4-e4b` su CPU, catalogo e indice veri: con i passaggi veri nel contesto una chiamata al modello costa circa 30-95 s, il caso combinato 466 s con 5 chiamate e, dopo le correzioni dei casi, 547 s. Con 480 s (il valore precedente) il combinato scadrebbe; con 600 s passa, ma con soli 53 s di margine: un rimando del revisore (una risposta e una revisione, circa 350 s con quel contesto) lo farebbe ancora scadere. È un limite noto (`docs/agente/appunti-presentazione.md`), da rivalutare con un modello più veloce o una GPU. Dall'interfaccia, l'11 e il 12/12, il combinato è scaduto a 600 s: gran parte del tempo è il ragionamento (thinking) di Gemma, attivo in ogni chiamata e lasciato acceso per non cambiare i casi già provati (`docs/agente/prove-sistema-completo.md`, caso 3). **Il timeout dell'interfaccia verso `POST /messaggio` deve essere più lungo: almeno 660 s**, così arriva il 504 leggibile dell'agente invece di scadere prima |

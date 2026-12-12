@@ -43,7 +43,7 @@ Vincolo principale: il modello (`google/gemma-4-e4b` in LM Studio) gira su CPU e
 
 **Revisore**
 - *Al massimo un rimando, poi risposta prudente fissa*: non passa mai una risposta bocciata due volte, ma un falso allarme del Revisore cancella una risposta buona.
-- *Due o più rimandi*: ogni giro costa da 20 a 130 secondi in più.
+- *Due o più rimandi*: ogni giro costa da 20 a 130 secondi in più (stima iniziale con i server a dati fissi; con i passaggi veri circa 350 s, prove del 5/12).
 - *Al massimo un rimando (configurabile), poi passa l'ultima risposta*: costo massimo prevedibile; la seconda versione è già stata corretta una volta. **Scelto.**
 
 **Limite di iterazioni**
@@ -174,7 +174,7 @@ Nuove variabili d'ambiente, oltre a quelle esistenti (`LMSTUDIO_URL`, `MODELLO`,
 | Variabile | Predefinito | Perché |
 |---|---|---|
 | `MAX_ITERAZIONI` | 6 | una domanda combinata tipica fa 4 chiamate all'agente (prodotto → allergeni → linee guida → risposta), un rimando ne aggiunge 1, più 1 di margine |
-| `MAX_RIMANDI` | 1 | ogni rimando costa da 20 a 130 secondi su CPU |
+| `MAX_RIMANDI` | 1 | ogni rimando costa da 20 a 130 secondi su CPU nella stima iniziale, circa 350 s con i passaggi veri (prove del 5/12) |
 | `SOGLIA_RIASSUNTO` | 8 | i casi di prova stanno sotto la soglia: nessuna chiamata in più |
 | `MESSAGGI_RECENTI` | 4 | gli ultimi due scambi restano parola per parola |
 | `TEMPO_MASSIMO` | 600 | secondi; i 90 indicativi di `messaggi.md` non bastano con fino a 7 chiamate. Era 240, portato a 480 dopo le misure del 2/12 (combinato 339 s) e a 600 dopo quelle del 5/12 (combinato 466 s), vedi "Tempi" |

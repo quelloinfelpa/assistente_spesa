@@ -13,6 +13,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 
 from agente.errori import ErroreAgente
 from agente.modelli import Richiesta, VoceCronologia
+from agente.nodi import leggi_prompt
 from agente.servizio import AVVISO_ETICHETTA, RISPOSTA_VUOTA, rispondi
 from agente.strumenti import avvolgi
 from finti import FintoModello, chiamata
@@ -143,6 +144,21 @@ async def test_frase_server_non_disponibili_dopo_l_agente():
     assert risposta.risposta == (
         "Risposta.\n\n_Strumenti non disponibili in questo momento: ricerca nelle linee guida. "
         "La risposta non ne tiene conto._"
+    )
+
+
+async def test_prodotti_non_disponibili_avviso_al_modello_e_frase_finale():
+    # Caso "errore di uno strumento" dell'11/12: mcp_prodotti fermo, resta solo cerca_linee_guida.
+    risposta, modello = await chiedi(
+        [IN_AMBITO, AIMessage("Ora non posso verificare gli zuccheri dei Baiocchi."), COERENTE],
+        messaggio="Quanti zuccheri hanno i Baiocchi?",
+        carica=caricatore(nomi=("cerca_linee_guida",), mancanti=["mcp_prodotti"]),
+    )
+
+    prompt_agente = modello.chiamate[1][1][0].content
+    assert leggi_prompt("non_disponibile_mcp_prodotti").strip() in prompt_agente
+    assert risposta.risposta.endswith(
+        "_Strumenti non disponibili in questo momento: ricerca e verifica dei prodotti. La risposta non ne tiene conto._"
     )
 
 

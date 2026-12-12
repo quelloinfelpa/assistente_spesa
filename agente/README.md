@@ -39,6 +39,8 @@ Citazioni nella cronologia: prima di passare la cronologia al modello il codice 
 
 Errori: LM Studio spento o senza il modello → 503 `modello_non_raggiungibile`; turno oltre `TEMPO_MASSIMO` → 504 `tempo_scaduto`; errore imprevisto → 500 `errore_interno`. Un server MCP che non risponde non è un errore: l'agente prosegue con l'altro e lo dichiara.
 
+Server MCP non disponibile all'inizio del turno: i suoi strumenti mancano, e il prompt del nodo `agente` riceve in fondo un avviso (`avviso_server` in [`nodi.py`](src/agente/nodi.py), testi in [`prompt/non_disponibile_mcp_prodotti.md`](src/agente/prompt/non_disponibile_mcp_prodotti.md) e [`prompt/non_disponibile_mcp_linee_guida.md`](src/agente/prompt/non_disponibile_mcp_linee_guida.md)): quale servizio manca, che per le domande che lo richiedono va scritto all'utente che il dato ora non è verificabile, e che non va cercato con l'altro strumento né dato a memoria (per le linee guida: niente contenuti a memoria e niente citazioni). Il perché: nella prova dell'11/12 con `mcp_prodotti` fermo il modello (`google/gemma-4-e4b`), vedendo solo `cerca_linee_guida`, l'ha chiamato cinque volte cercando gli zuccheri dei Baiocchi nei documenti, fino al limite di iterazioni (206 s). La frase fissa in fondo alla risposta resta: l'avviso orienta il modello, la frase garantisce la dichiarazione.
+
 ## Collegamento
 
 | | |
@@ -125,7 +127,7 @@ curl -s -X POST http://localhost:8000/messaggio -H "Content-Type: application/js
 | `src/agente/app.py` | endpoint FastAPI, creazione del modello (`ChatOpenAI` verso LM Studio) e del caricatore degli strumenti, conversione degli errori nel formato del contratto, avvio |
 | `src/agente/servizio.py` | un turno: strumenti, grafo con tempo massimo, costruzione della risposta |
 | `src/agente/grafo.py`, `nodi.py`, `stato.py` | grafo LangGraph, nodi e instradamento, stato del turno |
-| `src/agente/prompt/*.md` | prompt di sistema dei nodi (`agente.md` contiene le regole dell'assistente) |
+| `src/agente/prompt/*.md` | prompt di sistema dei nodi (`agente.md` contiene le regole dell'assistente; `non_disponibile_<server>.md` sono gli avvisi aggiunti quando un server MCP non risponde) |
 | `src/agente/strumenti.py` | client MCP (elenco e chiamate) e involucro che registra la traccia |
 | `src/agente/registro.py`, `fonti.py` | registro del turno; numerazione dei passaggi e verifica delle citazioni |
 | `src/agente/modelli.py` | modelli Pydantic di richiesta, risposta, salute ed errori |

@@ -77,7 +77,7 @@ START → riassunto → router ──fuori_ambito──→ rifiuto → END
 | `riassunto` | solo oltre la soglia | Se la cronologia ha più di `SOGLIA_RIASSUNTO` messaggi, i più vecchi diventano un riassunto e gli ultimi `MESSAGGI_RECENTI` restano intatti. Il riassunto entra nei messaggi come messaggio di sistema ("Riassunto della conversazione precedente: ..."). Il prompt chiede di conservare allergeni e intolleranze dichiarati, preferenze e prodotti citati (con codice a barre se presente). Sotto la soglia il nodo lascia passare la cronologia senza chiamare il modello. |
 | `router` | sì | Uscita strutturata `{"ambito": "in_ambito" \| "fuori_ambito", "motivo": "<breve>"}`. Le richieste mediche (diete per patologie, diagnosi, terapie) sono `fuori_ambito`; quelle ambigue sono `in_ambito` (chiede chiarimenti l'agente). Uscita non valida → `in_ambito`, con avviso nel log. |
 | `rifiuto` | sì | Rifiuto motivato a partire da `motivo`, con il perimetro dell'assistente; per le richieste mediche rinvia al medico. Nessuno strumento. |
-| `agente` | sì | Il modello con gli strumenti collegati (tool calling). Ogni chiamata incrementa `iterazioni`. Se lo stato contiene `motivo_revisione`, il prompt lo riporta e chiede di correggere la risposta precedente. |
+| `agente` | sì | Il modello con gli strumenti collegati (tool calling). Ogni chiamata incrementa `iterazioni`. Se `server_non_disponibili` non è vuoto, il prompt riceve in fondo l'avviso sui server mancanti (punto 4). Se lo stato contiene `motivo_revisione`, il prompt lo riporta e chiede di correggere la risposta precedente. |
 | `strumenti` | no | `ToolNode` di LangGraph: esegue tutte le chiamate chieste dal modello in quel passo. |
 | `revisore` | sì | Uscita strutturata `{"esito": "coerente" \| "non_coerente", "motivo": "<breve>"}` a partire dall'ultima risposta dell'agente e dai risultati degli strumenti del turno. Controlla: valori nutrizionali o allergeni assenti dai risultati; errori o risultati vuoti non dichiarati; informazioni dai documenti senza citazione `[n]`; indicazioni mediche; richiesta ambigua a cui si è risposto senza chiedere chiarimenti. Uscita non valida → `coerente`, con avviso nel log. |
 | `limite` | no | Testo fisso: la richiesta non è stata completata entro il numero massimo di passaggi, con l'elenco degli strumenti usati (nome ed esito) e l'invito a riformulare o dividere la domanda. Imposta `limite_raggiunto`. |
@@ -114,7 +114,7 @@ Tenerlo fuori dallo stato fa sì che traccia e passaggi siano disponibili anche 
 
 ### 3. Strumenti
 
-**Caricamento a ogni turno.** All'inizio di ogni richiesta l'agente chiede l'elenco degli strumenti (`tools/list`) ai due server in parallelo, con il `Client` dell'SDK `mcp` 2.x (decisione 0014) e un timeout di 2 secondi. Ogni strumento MCP diventa uno `StructuredTool` di LangChain con nome, descrizione e schema JSON dei parametri dichiarati dal server; l'esecuzione chiama `tools/call` sullo stesso server. Gli strumenti di un server che non risponde mancano per quel turno; il server entra in `server_non_disponibili`, il prompt dell'agente riceve una nota e la risposta riceve la frase fissa del punto 5.
+**Caricamento a ogni turno.** All'inizio di ogni richiesta l'agente chiede l'elenco degli strumenti (`tools/list`) ai due server in parallelo, con il `Client` dell'SDK `mcp` 2.x (decisione 0014) e un timeout di 2 secondi. Ogni strumento MCP diventa uno `StructuredTool` di LangChain con nome, descrizione e schema JSON dei parametri dichiarati dal server; l'esecuzione chiama `tools/call` sullo stesso server. Gli strumenti di un server che non risponde mancano per quel turno; il server entra in `server_non_disponibili`, il prompt dell'agente riceve un avviso (punto 4) e la risposta riceve la frase fissa del punto 5.
 
 **Involucro.** Ogni strumento caricato è avvolto da un involucro che:
 1. misura `durata_ms`;
@@ -136,6 +136,12 @@ Un file Markdown in italiano per ogni nodo con il modello, in `agente/src/agente
 - nessuna indicazione medica, dieta per patologie o diagnosi, con rinvio al medico;
 - invito a verificare l'etichetta (dati Open Food Facts inseriti da volontari);
 - gli allergeni dichiarati dall'utente nella cronologia vanno verificati con `verifica_allergeni` quando si parla di un prodotto.
+
+**Avviso sui server non disponibili** (aggiunto il 12/12). Se all'inizio del turno uno o entrambi i server non hanno risposto all'elenco degli strumenti, il codice (`avviso_server` in `nodi.py`) aggiunge in fondo al prompt dell'agente, in ogni chiamata del turno, una sezione `## Strumenti non disponibili in questo turno` con un avviso per ogni server mancante, nell'ordine di `server_non_disponibili`. I testi sono file versionati come gli altri prompt:
+- `non_disponibile_mcp_prodotti.md`: mancano `cerca_prodotto`, `verifica_allergeni` e `confronta_prodotti`; per i dati di un prodotto (valori nutrizionali, Nutri-Score, allergeni, confronti) scrivere all'utente che ora non sono verificabili; non cercarli nelle linee guida con `cerca_linee_guida`; niente risposte a memoria né stime;
+- `non_disponibile_mcp_linee_guida.md`: manca `cerca_linee_guida`; per consigli o informazioni delle linee guida scrivere all'utente che ora non sono consultabili; niente contenuti a memoria e niente citazioni `[n]`.
+
+L'avviso va solo al nodo agente (router, rifiuto e revisore non usano strumenti) e resta un solo messaggio di sistema. Perché: nella prova dell'11/12 (caso "errore di uno strumento", `mcp_prodotti` fermo, "Quanti zuccheri hanno i Baiocchi?") la sola nota con l'elenco degli strumenti mancanti non è bastata: il modello ha chiamato cinque volte `cerca_linee_guida` cercando il dato del prodotto nei documenti, fino al limite di iterazioni (206 s). La frase fissa del punto 5 resta, perché la dichiarazione all'utente non deve dipendere dal modello.
 
 ### 5. Costruzione della risposta
 
@@ -218,7 +224,7 @@ Senza LM Studio e senza rete, con:
 | Instradamento | fuori ambito → rifiuto, senza strumenti; uscita non valida del router → agente; cronologia sotto la soglia → nessuna chiamata di riassunto; sopra la soglia → riassunto più ultimi `MESSAGGI_RECENTI` intatti |
 | Ciclo | arresto quando il modello non chiede strumenti; al limite → nodo limite, `limite_raggiunto`, traccia conservata; più strumenti nello stesso passo = una iterazione |
 | Revisore | `non_coerente` → un rimando con il motivo nel prompt, poi la risposta passa anche se ancora `non_coerente`; uscita non valida = `coerente`; le chiamate dopo il rimando contano nel limite |
-| Strumenti | tabella `esito` / `codice`; durata registrata; server giù al caricamento → nota nel prompt e frase fissa; server che cade durante la chiamata → `strumento_non_disponibile`, `risultato` `null` |
+| Strumenti | tabella `esito` / `codice`; durata registrata; server giù al caricamento → avviso nel prompt dell'agente (server giusto, entrambi giù, nessun avviso con i server accesi, solo nel nodo agente) e frase fissa; server che cade durante la chiamata → `strumento_non_disponibile`, `risultato` `null` |
 | Fonti | numerazione; stesso `id` = stesso numero in due ricerche; citazione inesistente tolta e in `citazioni_scartate`; corrispondenza dei campi; `[1, 2]`; `estratto` tagliato |
 | Risposta ed errori | invito sull'etichetta aggiunto una sola volta e solo dopo strumenti dei prodotti; LM Studio giù → 503; tempo scaduto → 504; `POST /messaggio` da capo a fondo con modello e strumenti finti; `AGENTE_FINTO=1` → risposte fisse |
 

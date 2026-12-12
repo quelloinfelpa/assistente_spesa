@@ -28,11 +28,14 @@ log = logging.getLogger(__name__)
 
 Nodo = Callable[[Stato], Awaitable[dict[str, Any]]]
 
-# Come la nota sui server mancanti descrive al modello gli strumenti che non ha in questo turno.
+# Come la frase finale del codice (servizio.py) descrive all'utente gli strumenti che mancano nel turno.
+# Per ognuno di questi server c'è anche l'avviso per il modello in prompt/non_disponibile_<server>.md.
 DESCRIZIONE_SERVER = {
     "mcp_prodotti": "ricerca e verifica dei prodotti",
     "mcp_linee_guida": "ricerca nelle linee guida",
 }
+
+TITOLO_AVVISO_SERVER = "## Strumenti non disponibili in questo turno"
 
 PREFISSO_RIASSUNTO = "Riassunto della conversazione precedente: "
 
@@ -76,6 +79,26 @@ def con_sistema(prompt: str, messaggi: list[BaseMessage]) -> list[BaseMessage]:
     if messaggi and isinstance(messaggi[0], SystemMessage):
         return [SystemMessage(f"{prompt}\n\n{messaggi[0].content}"), *messaggi[1:]]
     return [SystemMessage(prompt), *messaggi]
+
+
+def avviso_server(server_non_disponibili: list[str]) -> str:
+    """Avviso per il modello sui server MCP che non hanno risposto all'elenco degli strumenti; "" se rispondono tutti.
+
+    Non basta che gli strumenti manchino: nella prova dell'11/12 (`mcp_prodotti` fermo, "Quanti zuccheri hanno
+    i Baiocchi?") il modello, piccolo, ha chiamato cinque volte `cerca_linee_guida` cercando il dato del prodotto
+    nei documenti, fino al limite di iterazioni (206 s). L'avviso dice quale servizio manca, che il dato va
+    dichiarato non verificabile ora e che non va cercato nell'altro strumento né dato a memoria.
+    """
+    if not server_non_disponibili:
+        return ""
+    parti = [TITOLO_AVVISO_SERVER]
+    for server in server_non_disponibili:
+        if server in DESCRIZIONE_SERVER:
+            parti.append(leggi_prompt(f"non_disponibile_{server}").strip())
+        else:
+            # Non succede con i due server di app.py; un nome nuovo non deve far cadere il turno.
+            parti.append(f"**Avviso: il servizio {server} non è disponibile in questo turno.** Non sostituire i suoi dati con risposte a memoria.")
+    return "\n\n".join(parti)
 
 
 def _come_testo(messaggi: list[BaseMessage]) -> str:
@@ -127,12 +150,14 @@ def nodo_rifiuto(modello: BaseChatModel) -> Nodo:
 def nodo_agente(modello: BaseChatModel, strumenti: list[BaseTool], registro: Registro) -> Nodo:
     # Senza strumenti (entrambi i server giù) non si collega un elenco vuoto: alcuni server lo rifiutano.
     collegato = modello.bind_tools(strumenti) if strumenti else modello
+    # Il grafo si costruisce dopo il caricamento degli strumenti (servizio.py): i server mancanti sono
+    # già noti e restano gli stessi per tutto il turno, quindi l'avviso si prepara una volta sola.
+    avviso = avviso_server(registro.server_non_disponibili)
 
     async def agente(stato: Stato) -> dict[str, Any]:
         prompt = leggi_prompt("agente")
-        if registro.server_non_disponibili:
-            mancanti = ", ".join(DESCRIZIONE_SERVER.get(s, s) for s in registro.server_non_disponibili)
-            prompt += f"\n\nStrumenti non disponibili in questo turno: {mancanti}."
+        if avviso:
+            prompt += f"\n\n{avviso}"
         if motivo := stato.get("motivo_revisione"):
             prompt += f"\n\nIl revisore ha segnalato un problema nella risposta precedente: {motivo}. Correggi la risposta."
         risposta = await collegato.ainvoke(con_sistema(prompt, stato["messaggi"]))

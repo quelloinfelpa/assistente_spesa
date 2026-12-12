@@ -1,0 +1,70 @@
+=== 13_turni_linee_guida, inizio Sat, Dec 12, 2026  1:47:25 PM
+[13_turni_linee_guida] chat 12: invio 'Quanti zuccheri aggiunti consigliano al massimo le linee guida?' alle 2026-12-12T13:47:25+01:00
+[13_turni_linee_guida] HTTP 200 in 451.9 s, chiamate modello 4, strumenti [('cerca_linee_guida', 'ok', None, 533)]
+[13_turni_linee_guida] chat 12: invio 'E quali alimenti li contengono di più?' alle 2026-12-12T13:54:57+01:00
+[13_turni_linee_guida] HTTP 200 in 320.1 s, chiamate modello 4, strumenti [('cerca_linee_guida', 'ok', None, 187)]
+[13_turni_linee_guida] salvato in C:/Users/Ciccio/AppData/Local/Temp/claude/s/264797055247/scratchpad/prove_12_12/13_turni_linee_guida.json
+FINE rc=0 Sat, Dec 12, 2026  2:00:18 PM
+=== carico prima di 03_combinato 2026-12-12T14:01:18: memoria libera 18.1 GB su 47.7 GB, CPU 0%
+processi per CPU negli ultimi 5 s (secondi CPU, memoria MB):
+  msedgewebview2 [22004] cpu5s=0.2 mem=114MB
+  Code [11536] cpu5s=0.16 mem=326MB
+  msedgewebview2 [21732] cpu5s=0.11 mem=84MB
+  claude [18408] cpu5s=0.06 mem=247MB
+  powershell [20784] cpu5s=0.06 mem=101MB
+  Code [18764] cpu5s=0.05 mem=128MB
+  Code [16536] cpu5s=0.05 mem=208MB
+  smartscreen [2764] cpu5s=0.02 mem=14MB
+  chrome [17984] cpu5s=0.02 mem=250MB
+  Docker Desktop [20240] cpu5s=0.02 mem=124MB
+processi per memoria:
+  llama-server [20896] mem=10657MB
+  vmmemWSL [16784] mem=5681MB
+  Microsoft.PowerBI.EnterpriseGateway [5364] mem=582MB
+  Code [6528] mem=382MB
+  Code [17772] mem=347MB
+  MsMpEng [5240] mem=345MB
+  LM Studio [13548] mem=329MB
+  Memory Compression [3360] mem=328MB
+nota: caso 13 eseguito con clone a268593 (agente da 1799374, #56), immagine agente del 9/12; LM Studio google/gemma-4-e4b contesto 8192 caricato alle 13:44, riscaldamento 33 s
+=== 03_combinato, inizio Sat, Dec 12, 2026  2:01:31 PM, clone a268593
+[03_combinato] chat 13: invio 'Sono allergico alla frutta a guscio: i Baiocchi vanno bene? E quanti zuccheri al giorno consigliano le linee guida?' alle 2026-12-12T14:01:32+01:00
+[03_combinato] HTTP 504 in 600.0 s, chiamate modello 4, strumenti []
+[03_combinato] salvato in C:/Users/Ciccio/AppData/Local/Temp/claude/s/264797055247/scratchpad/prove_12_12/03_combinato.json
+FINE rc=0 Sat, Dec 12, 2026  2:11:32 PM
+=== Sat, Dec 12, 2026  2:12:30 PM clone portato a 6742208 (agente con c0c59f1, branch fix/agente-server-non-disponibili); build del solo agente
+=== 05_errore_strumento, inizio Sat, Dec 12, 2026  2:12:56 PM, clone 6742208
+stop mcp_prodotti Sat, Dec 12, 2026  2:12:56 PM
+ Container prova_web-mcp_prodotti-1 Stopping 
+ Container prova_web-mcp_prodotti-1 Stopped 
+salute prima del caso: {"stato":"ok","modello":{"nome":"google/gemma-4-e4b","raggiungibile":true},"server_mcp":{"mcp_prodotti":false,"mcp_linee_guida":true}}
+[05_errore_strumento] chat 14: invio 'Quanti zuccheri hanno i Baiocchi?' alle 2026-12-12T14:12:59+01:00
+[05_errore_strumento] HTTP 200 in 96.9 s, chiamate modello 3, strumenti []
+[05_errore_strumento] salvato in C:/Users/Ciccio/AppData/Local/Temp/claude/s/264797055247/scratchpad/prove_12_12/05_errore_strumento.json
+start mcp_prodotti Sat, Dec 12, 2026  2:14:36 PM
+ Container prova_web-mcp_prodotti-1 Starting 
+ Container prova_web-mcp_prodotti-1 Started 
+mcp_prodotti healthy Sat, Dec 12, 2026  2:14:44 PM
+salute dopo: {"stato":"ok","modello":{"nome":"google/gemma-4-e4b","raggiungibile":true},"server_mcp":{"mcp_prodotti":true,"mcp_linee_guida":true}}
+FINE 05_errore_strumento Sat, Dec 12, 2026  2:14:44 PM
+=== 05b_linee_guida_giu, inizio Sat, Dec 12, 2026  2:14:51 PM, clone 6742208
+stop mcp_linee_guida Sat, Dec 12, 2026  2:14:51 PM
+ Container prova_web-mcp_linee_guida-1 Stopping 
+ Container prova_web-mcp_linee_guida-1 Stopped 
+salute prima del caso: {"stato":"ok","modello":{"nome":"google/gemma-4-e4b","raggiungibile":true},"server_mcp":{"mcp_prodotti":true,"mcp_linee_guida":false}}
+[05b_linee_guida_giu] chat 15: invio 'Cosa dicono le linee guida sulla frutta?' alle 2026-12-12T14:14:55+01:00
+[05b_linee_guida_giu] HTTP 200 in 97.0 s, chiamate modello 3, strumenti []
+[05b_linee_guida_giu] salvato in C:/Users/Ciccio/AppData/Local/Temp/claude/s/264797055247/scratchpad/prove_12_12/05b_linee_guida_giu.json
+start mcp_linee_guida Sat, Dec 12, 2026  2:16:33 PM
+ Container prova_web-qdrant-1 Waiting 
+ Container prova_web-qdrant-1 Healthy 
+ Container prova_web-mcp_linee_guida-1 Starting 
+ Container prova_web-mcp_linee_guida-1 Started 
+mcp_linee_guida healthy Sat, Dec 12, 2026  2:16:41 PM
+salute dopo: {"stato":"ok","modello":{"nome":"google/gemma-4-e4b","raggiungibile":true},"server_mcp":{"mcp_prodotti":true,"mcp_linee_guida":true}}
+FINE 05b_linee_guida_giu Sat, Dec 12, 2026  2:16:42 PM
+=== note di analisi (dal log del modello lms_input.jsonl e dal log del server di LM Studio lmstudio_server_2026-12-12.log)
+13 turno 2: nella cronologia inviata al modello la risposta del turno 1 arriva senza nessuna citazione [n] (togli_citazioni della #56 funziona); citazioni del turno 2 [1],[2] corrispondono ai passaggi 1 (Dossier p. 895, 6.1) e 2 (LG p. 91, sez. 1) restituiti in quel turno; testo grezzo del modello = testo finale -> citazioni_scartate vuoto (dedotto: il back-end di web/ non salva il campo).
+03: chiamate al modello (fine): router 14:02:10 (38 s), agente 14:03:03 (53 s, cerca_prodotto + cerca_linee_guida), agente 14:06:09 (186 s, 3 x verifica_allergeni), agente 14:08:19 (130 s, risposta finale), revisore interrotto a 14:11:32 dopo 193 s e 1065 token di ragionamento (Client disconnected, TEMPO_MASSIMO 600 s). Ragionamento (thinking) attivo in tutte le chiamate: router 242 token, agente 353, risposta 508, revisore >1065.
+05 e 05b: avviso del server mancante presente nel prompt del nodo agente; nessuno strumento chiamato; 3 chiamate (router, agente, revisore).
+05b: al riavvio mcp_linee_guida "Indice già pronto per l'impronta 143451957b0c: nessuna reindicizzazione".

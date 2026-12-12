@@ -1,0 +1,61 @@
+{
+  "caso": "05_errore_strumento",
+  "chat_id": 14,
+  "turni": [
+    {
+      "domanda": "Quanti zuccheri hanno i Baiocchi?",
+      "inizio": "2026-12-12T14:12:59+01:00",
+      "http": 200,
+      "durata_s": 96.9,
+      "chiamate_modello_log": 3,
+      "avvisi_log_agente": [
+        "agente-1  | 2026-12-12T13:13:01.801410943Z WARNING:agente.strumenti:Server MCP mcp_prodotti non disponibile (http://mcp_prodotti:8001/mcp): TimeoutError()"
+      ],
+      "risposta_api": {
+        "domanda": {
+          "ruolo": "utente",
+          "testo": "Quanti zuccheri hanno i Baiocchi?",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-12T13:12:59.767088Z"
+        },
+        "risposta": {
+          "ruolo": "assistente",
+          "testo": "Mi dispiace, ma al momento i dati sui prodotti alimentari non sono disponibili per la verifica. Non posso dirti quanti zuccheri contengono i Baiocchi. Ti prego di riprovare più tardi!\n\n_Strumenti non disponibili in questo momento: ricerca e verifica dei prodotti. La risposta non ne tiene conto._",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-12T13:14:36.611637Z"
+        }
+      }
+    }
+  ],
+  "rilettura": {
+    "http": 200,
+    "chat": {
+      "id": 14,
+      "titolo": "Quanti zuccheri hanno i Baiocchi?",
+      "creata": "2026-12-12T13:12:59.752361Z",
+      "in_corso": false,
+      "messaggi": [
+        {
+          "ruolo": "utente",
+          "testo": "Quanti zuccheri hanno i Baiocchi?",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-12T13:12:59.767088Z"
+        },
+        {
+          "ruolo": "assistente",
+          "testo": "Mi dispiace, ma al momento i dati sui prodotti alimentari non sono disponibili per la verifica. Non posso dirti quanti zuccheri contengono i Baiocchi. Ti prego di riprovare più tardi!\n\n_Strumenti non disponibili in questo momento: ricerca e verifica dei prodotti. La risposta non ne tiene conto._",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-12T13:14:36.611637Z"
+        }
+      ]
+    }
+  }
+}

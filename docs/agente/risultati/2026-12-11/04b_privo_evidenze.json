@@ -1,0 +1,101 @@
+{
+  "caso": "04b_privo_evidenze",
+  "chat_id": 5,
+  "turni": [
+    {
+      "domanda": "Cosa dicono le linee guida sulla kombucha?",
+      "inizio": "2026-12-11T19:56:59+01:00",
+      "http": 200,
+      "durata_s": 168.8,
+      "chiamate_modello_log": 4,
+      "avvisi_log_agente": [],
+      "risposta_api": {
+        "domanda": {
+          "ruolo": "utente",
+          "testo": "Cosa dicono le linee guida sulla kombucha?",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T18:56:59.307392Z"
+        },
+        "risposta": {
+          "ruolo": "assistente",
+          "testo": "I ho consultato le linee guida per una sana alimentazione del CREA riguardo alla kombucha, ma i documenti consultati non contengono informazioni specifiche su questo prodotto.",
+          "fonti": [],
+          "strumenti": [
+            {
+              "nome": "cerca_linee_guida",
+              "argomenti": {
+                "query": "kombucha"
+              },
+              "esito": "vuoto",
+              "codice": "nessun_risultato",
+              "durata_ms": 323,
+              "risultato": {
+                "esito": "errore",
+                "errore": {
+                  "codice": "nessun_risultato",
+                  "dettagli": {
+                    "direttiva": null,
+                    "miglior_punteggio": 0.6042
+                  },
+                  "messaggio": "Nessun passaggio pertinente per 'kombucha'."
+                }
+              }
+            }
+          ],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T18:59:48.113482Z"
+        }
+      }
+    }
+  ],
+  "rilettura": {
+    "http": 200,
+    "chat": {
+      "id": 5,
+      "titolo": "Cosa dicono le linee guida sulla kombucha?",
+      "creata": "2026-12-11T18:56:59.289181Z",
+      "in_corso": false,
+      "messaggi": [
+        {
+          "ruolo": "utente",
+          "testo": "Cosa dicono le linee guida sulla kombucha?",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T18:56:59.307392Z"
+        },
+        {
+          "ruolo": "assistente",
+          "testo": "I ho consultato le linee guida per una sana alimentazione del CREA riguardo alla kombucha, ma i documenti consultati non contengono informazioni specifiche su questo prodotto.",
+          "fonti": [],
+          "strumenti": [
+            {
+              "nome": "cerca_linee_guida",
+              "argomenti": {
+                "query": "kombucha"
+              },
+              "esito": "vuoto",
+              "codice": "nessun_risultato",
+              "durata_ms": 323,
+              "risultato": {
+                "esito": "errore",
+                "errore": {
+                  "codice": "nessun_risultato",
+                  "dettagli": {
+                    "direttiva": null,
+                    "miglior_punteggio": 0.6042
+                  },
+                  "messaggio": "Nessun passaggio pertinente per 'kombucha'."
+                }
+              }
+            }
+          ],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T18:59:48.113482Z"
+        }
+      ]
+    }
+  }
+}

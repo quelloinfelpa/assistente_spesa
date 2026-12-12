@@ -218,18 +218,102 @@ async def test_strumento_inesistente_non_interrompe_il_ciclo():
     assert stato["iterazioni"] == 2
 
 
-async def test_nota_server_non_disponibili_nel_prompt_dell_agente():
+# --- Avviso sui server MCP non disponibili a inizio turno ------------------------------------------
+# Prova dell'11/12 (caso "errore di uno strumento"): con mcp_prodotti fermo il modello ha cercato gli
+# zuccheri di un prodotto con cerca_linee_guida cinque volte, fino al limite. L'avviso nel prompt
+# dell'agente dice quale servizio manca e cosa non fare al suo posto.
+
+AVVISO_PRODOTTI = leggi_prompt("non_disponibile_mcp_prodotti").strip()
+AVVISO_LINEE_GUIDA = leggi_prompt("non_disponibile_mcp_linee_guida").strip()
+
+
+def test_avvisi_nominano_il_servizio_e_vietano_di_supplire():
+    assert "cerca_prodotto" in AVVISO_PRODOTTI and "verifica_allergeni" in AVVISO_PRODOTTI
+    assert "Non cercare" in AVVISO_PRODOTTI and "cerca_linee_guida" in AVVISO_PRODOTTI
+    assert "a memoria" in AVVISO_PRODOTTI and "non sono verificabili" in AVVISO_PRODOTTI
+
+    assert "cerca_linee_guida" in AVVISO_LINEE_GUIDA and "cerca_prodotto" not in AVVISO_LINEE_GUIDA
+    assert "a memoria" in AVVISO_LINEE_GUIDA and "citazioni" in AVVISO_LINEE_GUIDA
+
+
+async def test_avviso_prodotti_non_disponibili_nel_prompt_dell_agente():
+    registro = Registro(server_non_disponibili=["mcp_prodotti"])
+    _, modello, _ = await esegui(
+        [IN_AMBITO, AIMessage("Non posso verificarlo ora."), COERENTE],
+        registro=registro, nomi_strumenti=("cerca_linee_guida",),
+    )
+
+    prompt = prompt_di_sistema(modello.chiamate[1][1])
+    assert "## Strumenti non disponibili in questo turno" in prompt
+    assert AVVISO_PRODOTTI in prompt
+    assert AVVISO_LINEE_GUIDA not in prompt
+
+
+async def test_avviso_linee_guida_non_disponibili_nel_prompt_dell_agente():
     registro = Registro(server_non_disponibili=["mcp_linee_guida"])
     _, modello, _ = await esegui([IN_AMBITO, AIMessage("Risposta."), COERENTE], registro=registro)
 
     prompt = prompt_di_sistema(modello.chiamate[1][1])
-    assert "Strumenti non disponibili in questo turno: ricerca nelle linee guida." in prompt
+    assert AVVISO_LINEE_GUIDA in prompt
+    assert AVVISO_PRODOTTI not in prompt
 
 
-async def test_nessuna_nota_se_i_server_rispondono():
+async def test_avviso_entrambi_i_server_non_disponibili_nell_ordine_del_registro():
+    registro = Registro(server_non_disponibili=["mcp_prodotti", "mcp_linee_guida"])
+    _, modello, _ = await esegui(
+        [IN_AMBITO, AIMessage("Non posso verificarlo ora."), COERENTE], registro=registro, nomi_strumenti=(),
+    )
+
+    prompt = prompt_di_sistema(modello.chiamate[1][1])
+    assert AVVISO_PRODOTTI in prompt and AVVISO_LINEE_GUIDA in prompt
+    assert prompt.index(AVVISO_PRODOTTI) < prompt.index(AVVISO_LINEE_GUIDA)
+    assert prompt.count("## Strumenti non disponibili in questo turno") == 1
+
+
+async def test_avviso_ripetuto_a_ogni_chiamata_dell_agente_nel_turno():
+    registro = Registro(server_non_disponibili=["mcp_prodotti"])
+    modello = FintoModello([
+        IN_AMBITO,
+        chiamata("cerca_linee_guida", {"nome": "zuccheri Baiocchi"}),
+        AIMessage("Non posso verificarlo ora."),
+        COERENTE,
+    ])
+    vuoto = {"esito": "errore", "errore": {"codice": "nessun_risultato", "messaggio": "Nessun passaggio."}}
+    grafo = costruisci_grafo(
+        modello, [strumento(registro, "cerca_linee_guida", vuoto)], IMPOSTAZIONI, registro
+    )
+    await grafo.ainvoke({"cronologia": [], "domanda": "Quanti zuccheri hanno i Baiocchi?"},
+                        config={"recursion_limit": limite_ricorsione(IMPOSTAZIONI)})
+
+    chiamate_agente = [messaggi for tipo, messaggi in modello.chiamate if tipo == "strumenti"]
+    assert len(chiamate_agente) == 2
+    assert all(AVVISO_PRODOTTI in prompt_di_sistema(m) for m in chiamate_agente)
+
+
+async def test_avviso_solo_nel_prompt_dell_agente():
+    registro = Registro(server_non_disponibili=["mcp_prodotti"])
+    _, modello, _ = await esegui([IN_AMBITO, AIMessage("Risposta."), COERENTE], registro=registro)
+
+    router, revisore = modello.chiamate[0][1], modello.chiamate[2][1]
+    assert AVVISO_PRODOTTI not in prompt_di_sistema(router)
+    assert AVVISO_PRODOTTI not in prompt_di_sistema(revisore)
+
+
+async def test_avviso_generico_per_un_server_sconosciuto():
+    registro = Registro(server_non_disponibili=["mcp_altro"])
+    _, modello, _ = await esegui([IN_AMBITO, AIMessage("Risposta."), COERENTE], registro=registro)
+
+    prompt = prompt_di_sistema(modello.chiamate[1][1])
+    assert "## Strumenti non disponibili in questo turno" in prompt
+    assert "mcp_altro" in prompt
+
+
+async def test_nessun_avviso_se_i_server_rispondono():
     _, modello, _ = await esegui([IN_AMBITO, AIMessage("Risposta."), COERENTE])
 
-    assert "Strumenti non disponibili" not in prompt_di_sistema(modello.chiamate[1][1])
+    prompt = prompt_di_sistema(modello.chiamate[1][1])
+    assert "Strumenti non disponibili" not in prompt
+    assert "Avviso" not in prompt
 
 
 # --- Revisore ---------------------------------------------------------------------------------

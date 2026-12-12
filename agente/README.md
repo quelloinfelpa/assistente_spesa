@@ -39,6 +39,8 @@ Citazioni nella cronologia: prima di passare la cronologia al modello il codice 
 
 Errori: LM Studio spento o senza il modello → 503 `modello_non_raggiungibile`; turno oltre `TEMPO_MASSIMO` → 504 `tempo_scaduto`; errore imprevisto → 500 `errore_interno`. Un server MCP che non risponde non è un errore: l'agente prosegue con l'altro e lo dichiara.
 
+Server MCP non disponibile all'inizio del turno: i suoi strumenti mancano, e il prompt del nodo `agente` riceve in fondo un avviso (`avviso_server` in [`nodi.py`](src/agente/nodi.py), testi in [`prompt/non_disponibile_mcp_prodotti.md`](src/agente/prompt/non_disponibile_mcp_prodotti.md) e [`prompt/non_disponibile_mcp_linee_guida.md`](src/agente/prompt/non_disponibile_mcp_linee_guida.md)): quale servizio manca, che per le domande che lo richiedono va scritto all'utente che il dato ora non è verificabile, e che non va cercato con l'altro strumento né dato a memoria (per le linee guida: niente contenuti a memoria e niente citazioni). Il perché: nella prova dell'11/12 con `mcp_prodotti` fermo il modello (`google/gemma-4-e4b`), vedendo solo `cerca_linee_guida`, l'ha chiamato cinque volte cercando gli zuccheri dei Baiocchi nei documenti, fino al limite di iterazioni (206 s). La frase fissa in fondo alla risposta resta: l'avviso orienta il modello, la frase garantisce la dichiarazione.
+
 ## Collegamento
 
 | | |
@@ -60,7 +62,7 @@ Variabili d'ambiente:
 | `MAX_RIMANDI` | `1` | rimandi massimi del revisore (anche 0): ogni rimando costa da 20 a 130 s su CPU |
 | `SOGLIA_RIASSUNTO` | `8` | oltre questo numero di messaggi nella cronologia i più vecchi vengono riassunti; i casi di prova stanno sotto |
 | `MESSAGGI_RECENTI` | `4` | messaggi che restano parola per parola quando si riassume (gli ultimi due scambi) |
-| `TEMPO_MASSIMO` | `600` | secondi per l'intero turno. Misure del 5/12 in Compose con `google/gemma-4-e4b` su CPU, catalogo e indice veri: con i passaggi veri nel contesto una chiamata al modello costa circa 30-95 s, il caso combinato 466 s con 5 chiamate e, dopo le correzioni dei casi, 547 s. Con 480 s (il valore precedente) il combinato scadrebbe; con 600 s passa, ma con soli 53 s di margine: un rimando del revisore (una risposta e una revisione, circa 350 s con quel contesto) lo farebbe ancora scadere. È un limite noto (`docs/agente/appunti-presentazione.md`), da rivalutare con un modello più veloce o una GPU. **Il timeout dell'interfaccia verso `POST /messaggio` deve essere più lungo: almeno 660 s**, così arriva il 504 leggibile dell'agente invece di scadere prima |
+| `TEMPO_MASSIMO` | `600` | secondi per l'intero turno. Misure del 5/12 in Compose con `google/gemma-4-e4b` su CPU, catalogo e indice veri: con i passaggi veri nel contesto una chiamata al modello costa circa 30-95 s, il caso combinato 466 s con 5 chiamate e, dopo le correzioni dei casi, 547 s. Con 480 s (il valore precedente) il combinato scadrebbe; con 600 s passa, ma con soli 53 s di margine: un rimando del revisore (una risposta e una revisione, circa 350 s con quel contesto) lo farebbe ancora scadere. È un limite noto (`docs/agente/appunti-presentazione.md`), da rivalutare con un modello più veloce o una GPU. Dall'interfaccia, l'11 e il 12/12, il combinato è scaduto a 600 s: gran parte del tempo è il ragionamento (thinking) di Gemma, attivo in ogni chiamata e lasciato acceso per non cambiare i casi già provati (`docs/agente/prove-sistema-completo.md`, caso 3). **Il timeout dell'interfaccia verso `POST /messaggio` deve essere più lungo: almeno 660 s**, così arriva il 504 leggibile dell'agente invece di scadere prima |
 | `AGENTE_FINTO` | `0` | con `1` `POST /messaggio` usa le risposte fisse (vedi sotto), senza LM Studio né server MCP |
 
 ## Risposte fisse per provare l'interfaccia (`AGENTE_FINTO=1`)
@@ -125,7 +127,7 @@ curl -s -X POST http://localhost:8000/messaggio -H "Content-Type: application/js
 | `src/agente/app.py` | endpoint FastAPI, creazione del modello (`ChatOpenAI` verso LM Studio) e del caricatore degli strumenti, conversione degli errori nel formato del contratto, avvio |
 | `src/agente/servizio.py` | un turno: strumenti, grafo con tempo massimo, costruzione della risposta |
 | `src/agente/grafo.py`, `nodi.py`, `stato.py` | grafo LangGraph, nodi e instradamento, stato del turno |
-| `src/agente/prompt/*.md` | prompt di sistema dei nodi (`agente.md` contiene le regole dell'assistente) |
+| `src/agente/prompt/*.md` | prompt di sistema dei nodi (`agente.md` contiene le regole dell'assistente; `non_disponibile_<server>.md` sono gli avvisi aggiunti quando un server MCP non risponde) |
 | `src/agente/strumenti.py` | client MCP (elenco e chiamate) e involucro che registra la traccia |
 | `src/agente/registro.py`, `fonti.py` | registro del turno; numerazione dei passaggi e verifica delle citazioni |
 | `src/agente/modelli.py` | modelli Pydantic di richiesta, risposta, salute ed errori |

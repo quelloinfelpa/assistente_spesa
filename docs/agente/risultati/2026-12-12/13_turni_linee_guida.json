@@ -1,0 +1,491 @@
+{
+  "caso": "13_turni_linee_guida",
+  "chat_id": 12,
+  "turni": [
+    {
+      "domanda": "Quanti zuccheri aggiunti consigliano al massimo le linee guida?",
+      "inizio": "2026-12-12T13:47:25+01:00",
+      "http": 200,
+      "durata_s": 451.9,
+      "chiamate_modello_log": 4,
+      "avvisi_log_agente": [],
+      "risposta_api": {
+        "domanda": {
+          "ruolo": "utente",
+          "testo": "Quanti zuccheri aggiunti consigliano al massimo le linee guida?",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-12T12:47:25.557742Z"
+        },
+        "risposta": {
+          "ruolo": "assistente",
+          "testo": "Le linee guida forniscono diverse raccomandazioni specifiche riguardo al limite massimo di zuccheri aggiunti, a seconda dell'associazione scientifica citata e del gruppo di età:\n\n*   **Organizzazione Mondiale della Sanità (OMS)**: Si raccomanda di limitare l’apporto di zuccheri durante tutto il ciclo di vita a meno del 10% dell’apporto energetico totale, non superando i 50 grammi (circa 12 cucchiaini) [3].\n*   **American Heart Association**: Per gli adulti, la quantità di zuccheri aggiunti non dovrebbe superare:\n    *   Non più di 100 calorie al giorno (circa 6 cucchiaini da tè di zucchero) per le donne.\n    *   Non più di 150 calorie al giorno (circa 9 cucchiaini da tè di zucchero) per gli uomini [1].\n    *   Nei bambini tra i 2 e i 18 anni, il consumo non deve superare i 25g al giorno (equivalenti a 100 kcal o 6 cucchiani da tè) [1].\n*   **American Academy of Pediatrics**: Consiglia di limitare l’apporto di zuccheri aggiunti a meno del 10% delle calorie totali giornaliere [3].\n\nIn generale, è raccomandato che l'introito di zuccheri aggiunti non superi il 10% dell'energia totale giornaliera [1] e si sottolinea che solo 5 cucchiaini di zucchero (circa 25g) corrispondono a circa il 5% dell’energia per una dieta di 2000 calorie, suggerendo un contenimento generale degli zuccheri aggiunti nel quotidiano [5].",
+          "fonti": [
+            {
+              "numero": 1,
+              "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+              "direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+              "sezione": "6.7 Alternative “agli zuccheri aggiunti”",
+              "pagina": 903,
+              "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=903",
+              "estratto": "TABELLA 1. Raccomandazioni delle Società Scientifiche a supporto della riduzione del consumo di bevande zuccherate e zuccheri aggiunti\n\n| Associazione | Raccomandazione |\n|---|---|\n| American Heart…"
+            },
+            {
+              "numero": 3,
+              "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+              "direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+              "sezione": "6.7 Alternative “agli zuccheri aggiunti”",
+              "pagina": 903,
+              "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=903",
+              "estratto": "TABELLA 1. Raccomandazioni delle Società Scientifiche a supporto della riduzione del consumo di bevande zuccherate e zuccheri aggiunti\n\n| Associazione | Raccomandazione |\n|---|---|\n| Americans…"
+            },
+            {
+              "numero": 5,
+              "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+              "direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+              "sezione": "1. Quali e quanti zuccheri?",
+              "pagina": 93,
+              "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=94",
+              "estratto": "Considerata l’importanza della frutta, della verdura e del latte per gli equilibri della dieta, è bene che questi alimenti siano sempre presenti nella alimentazione quotidiana e nelle quantità…"
+            }
+          ],
+          "strumenti": [
+            {
+              "nome": "cerca_linee_guida",
+              "argomenti": {
+                "query": "quantità massima di zuccheri aggiunti consigliati",
+                "direttiva": "zuccheri"
+              },
+              "esito": "ok",
+              "codice": null,
+              "durata_ms": 533,
+              "risultato": {
+                "dati": {
+                  "passaggi": [
+                    {
+                      "id": "dossier-p0903-01",
+                      "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=903",
+                      "testo": "TABELLA 1. Raccomandazioni delle Società Scientifiche a supporto della riduzione del consumo di bevande zuccherate e zuccheri aggiunti\n\n| Associazione | Raccomandazione |\n|---|---|\n| American Heart Association (2017) | Negli adulti la quantità di zuccheri aggiunti non deve superare la metà dell’intake |\n| www.heart.org | calorico giornaliero raccomandato di zuccheri semplici della dieta. Ciò si traduce in |\n|  | non più di 100 calorie al giorno (circa 6 cucchiaini da tè di zucchero) per le donne e, |\n|  | non più di 150 calorie al giorno (circa 9 cucchiaini da tè di zucchero) per gli uomini. |\n|  | Nei bambini tra i 2 e 18 anni il consumo di zuccheri aggiunti non deve superare i |\n|  | 25g al giorno (100 kcal o 6 cucchiani da tè) e deve essere evitato nei bambini di età |\n|  | inferiore ai 2 anni. |\n|  | Da notare che una lattina da 33 cl di una bevanda zuccherata contiene in media 8-10 |\n|  | cucchiaini di zuccheri, equivalenti a 130-150 calorie. |\n| American Diabetes Association, (2013) www.diabetes.org | Evitare l’assunzione di bevande dolcificate indipendentemente dal tipo di dolcificante calorico contenuto, compreso lo sciroppo di fruttosio e saccarosio, al fine di ridurre il rischio di aumentare il peso corporeo e peggiorare il profilo di rischio cardiometa­ |\n|  | bolico. |\n| U.S. Department of Agriculture: | Limitare l’introito di zuccheri aggiunti a meno del 10% delle calorie totali giornaliere |\n| 2015–2020 Dietary Guidelines for | riducendo il consumo di alimenti e bevande che li contengono. Scegliere bevande |",
+                      "pagina": 903,
+                      "sezione": "6.7 Alternative “agli zuccheri aggiunti”",
+                      "direttiva": "zuccheri",
+                      "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                      "punteggio": 0.8316,
+                      "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio"
+                    },
+                    {
+                      "id": "dossier-p0901-01",
+                      "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=901",
+                      "testo": "Tale effetto è più evidente nei soggetti affetti da sindrome metabolica e con ipertrigliceridemia.\n\nAnche se da un punto di vista metabolico non appaiono dimostrabili differenze nell’effetto degli zuccheri raffinati aggiunti rispetto a quelli naturalmente presenti negli alimenti quali frutta, verdure e latte, dati osservazionali e sperimentali indicano che, in via prudenziale, il livello di introduzione di zuccheri semplici aggiunti non dovrebbe superare il 10% dell’energia giornaliera. Basato su queste evidenze l’American Heart Association, in un documento sulla prevenzione delle malattie cardiovascolari, ha fissato un limite massimo di assunzione giornaliera degli zuccheri aggiunti pari a 100 kcal nelle donne e a 150 kcal nei maschi (Johnson et al., 2009) e di 25 g (pari a 100 kcal o a 6 cucchiaini da tè) nei bambini di età compresa tra i 2 e i 18 anni (Vos et al., 2017). Sconsiglia, invece, il consumo di zuccheri aggiunti nei bambini di età inferiore a 2 anni\n\nIn conclusione, le evidenze scientifiche sia degli studi osservazionali che d’intervento supportano il ruolo del consumo di bevande zuccherate nello sviluppo della sindrome metabolica, del diabete tipo 2 e della malattia coronarica. L’effetto è mediato dall’aumento del peso corporeo, degli indici di adiposità, dalla ridotta sensibilità insulinica e dalle alterazioni del profilo lipidico e degli indici d’infiammazione.",
+                      "pagina": 901,
+                      "sezione": "6.5.2 Evidenze dagli Studi d’intervento",
+                      "direttiva": "zuccheri",
+                      "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                      "punteggio": 0.8122,
+                      "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio"
+                    },
+                    {
+                      "id": "dossier-p0903-02",
+                      "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=903",
+                      "testo": "TABELLA 1. Raccomandazioni delle Società Scientifiche a supporto della riduzione del consumo di bevande zuccherate e zuccheri aggiunti\n\n| Associazione | Raccomandazione |\n|---|---|\n| Americans https://health.gov/dieta­ | senza zuccheri aggiunti o a ridotto contenuto di zuccheri, ridurre le porzioni e la fre­ |\n| ryguidelines/2015 | quenza di consumo, preferire latte a basso contenuto di grassi o senza grassi, succhi |\n|  | di frutta al 100% o succhi di verdure. Limitare le porzioni e la frequenza di consumo |\n|  | di dessert, dolciumi e snack dolci preferendo frutta, creme di frutta e yogurt. |\n| American Academy of Pediatrics | Limitare il consumo di zuccheri aggiunti a meno del 10% delle calorie totali giorna­ |\n| (2016) | liere. |\n| www.aap.org |  |\n| World Health Organization (2015) | Limitare l’apporto di zuccheri durante tutto il ciclo di vita a <10% dell’apporto |\n| www.who.int | energetico totale (non più di 50 grammi, pari a circa 12 cucchiaini) (raccomanda­ |\n|  | zione forte) sia negli adulti che nei bambini. Un’ulteriore riduzione dell’assunzione |\n|  | di zuccheri al di sotto del 5% del consumo totale di energia è suggerita, se possibile |\n|  | (raccomandazione condizionale). |",
+                      "pagina": 903,
+                      "sezione": "6.7 Alternative “agli zuccheri aggiunti”",
+                      "direttiva": "zuccheri",
+                      "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                      "punteggio": 0.8102,
+                      "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio"
+                    },
+                    {
+                      "id": "dossier-p0896-03",
+                      "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=896",
+                      "testo": "Un eccessivo consumo di zuccheri aggiunti si associa ad una serie di fattori di rischio cardiovascolari, alcuni mediati dall’obesità e altri indipendenti. Infatti, gli zuccheri sono un’importante fonte di energia, l’ossidazione di glucosio, fruttosio e galattosio fornisce circa 3,75 kcal/g (15,67 kJ/g). Le Linee Guida di numerose società scientifiche raccomandano di limitare l’apporto di zuccheri nella dieta ma con differenti motivazioni. Molte enfatizzano la necessità di ridurre l’apporto di zuccheri per controllare il peso corporeo e/o promuovere il calo ponderale attraverso la restrizione calorica (American Diabetes Association 2012; Johnson et al., 2009), altre per la prevenzione dentale (Moynihan, 2005), per il miglioramento del controllo glicemico (American Diabetes Association, 2012) e per il controllo dei livelli plasmatici di lipidi (Miller et al., 2011). Nonostante il consenso generale a ridurre il consumo di “zuccheri aggiunti” solo poche Linee Guida hanno anche specificato il livello soglia.",
+                      "pagina": 896,
+                      "sezione": "6.3 Perché ridurre l’assunzione di zuccheri semplici: possibili rischi per la salute",
+                      "direttiva": "zuccheri",
+                      "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                      "punteggio": 0.7945,
+                      "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio"
+                    },
+                    {
+                      "id": "lg-p0093-01",
+                      "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=94",
+                      "testo": "Considerata l’importanza della frutta, della verdura e del latte per gli equilibri della dieta, è bene che questi alimenti siano sempre presenti nella alimentazione quotidiana e nelle quantità raccomandate. Il loro consumo porta facilmente al raggiungimento dell’apporto calorico giornaliero di zuccheri raccomandato. È chiaro, quindi, che non rimane molto spazio per il consumo di altre fonti di zucchero come dolci e bevande zuccherate, che quindi sono alimenti da considerare non necessari dal punto di vista nutrizionale e da consumare in modo occasionale. Per dare delle indicazioni pratiche, al di là delle percentuali, che potrebbero essere di difficile comprensione, basti pensare che solo 5 cucchiaini di zucchero (circa 25g) corrispondono a ben il 5% dell’energia per una dieta di 2000 calorie. Usando questo valore dei 25g come quantità indicativa, che ci può dare la misura di quanto zucchero si stia consumando, può essere utile la consultazione della Tabella 6.2 che indica le quantità di diversi alimenti nelle quali sono contenuti 25g di zucchero. Con piccole quantità di zucchero, caramelle, frutta essiccata e zuccherata, bevande zuccherate, aggiunte a qualche biscotto o snack dolce, arriviamo facilmente a questa quota e forse molto vicini al tetto del 10% che è la forte raccomandazione dell’OMS per la salute, il mantenimento del peso e la prevenzione della carie dentale. Quindi il contenimento degli zuccheri, deve riguardare essenzialmente quanti cucchiaini aggiungiamo al caffè, quante caramelle mangiamo, quanto zucchero troviamo in uno yogurt alla frutta, quanta cioccolata, quante bevande zuccherate e quanti dolci, marmellata o succhi di frutta consumiamo ogni giorno. Sarebbe opportuna una revisione della normativa europea che regola l’etichettatura degli alimenti che adotta valori limite troppo generosi, non più attuali, per zuccheri e sale, fissati rispettivamente al 18% dell’energia per gli zuccheri semplici, sia intrinseci, sia liberi e a 6g di sale invece che a 5 (vedi “il sale? Meno è meglio”).",
+                      "pagina": 93,
+                      "sezione": "1. Quali e quanti zuccheri?",
+                      "direttiva": "zuccheri",
+                      "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+                      "punteggio": 0.7922,
+                      "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio"
+                    }
+                  ],
+                  "direttiva": "zuccheri"
+                },
+                "esito": "ok"
+              }
+            }
+          ],
+          "limite_raggiunto": false,
+          "data": "2026-12-12T12:54:57.454070Z"
+        }
+      }
+    },
+    {
+      "domanda": "E quali alimenti li contengono di più?",
+      "inizio": "2026-12-12T13:54:57+01:00",
+      "http": 200,
+      "durata_s": 320.1,
+      "chiamate_modello_log": 4,
+      "avvisi_log_agente": [],
+      "risposta_api": {
+        "domanda": {
+          "ruolo": "utente",
+          "testo": "E quali alimenti li contengono di più?",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-12T12:54:57.805321Z"
+        },
+        "risposta": {
+          "ruolo": "assistente",
+          "testo": "Le linee guida non forniscono un elenco specifico e dettagliato di tutti gli alimenti più ricchi, ma ne delineano le categorie generali che tendono ad avere un alto contenuto di zuccheri aggiunti.\n\nSecondo i documenti consultati:\n\n*   **Alimenti dolci costituiti prevalentemente da zucchero e/o grassi:** Sono menzionate categorie come caramelle, barrette, cioccolata e bevande tipo cola [2].\n*   **Bevande caloriche:** L'aggiunta di zuccheri (come glucosio, fruttosio o saccarosio) è spesso presente negli ingredienti per la preparazione di alimenti e bevande caloriche [1].\n\nIn generale, si raccomanda che per appagare il desiderio di dolce sia preferibile orientarsi verso gli alimenti che apportano anche altri nutrienti (come fibre, proteine o grassi), piuttosto che quelli costituiti prevalentemente da zucchero e/o solo calorie [2].",
+          "fonti": [
+            {
+              "numero": 1,
+              "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+              "direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+              "sezione": "6.1 Introduzione",
+              "pagina": 895,
+              "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=895",
+              "estratto": "I risultati degli studi epidemiologici mostrano che il consumo di zuccheri aggiunti come ingredienti per la preparazione di alimenti e bevande caloriche è drammaticamente aumentato nelle ultime decadi…"
+            },
+            {
+              "numero": 2,
+              "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+              "direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+              "sezione": "1. Quali e quanti zuccheri?",
+              "pagina": 91,
+              "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=92",
+              "estratto": "Parlando di alimenti dolci dobbiamo fare una prima distinzione tra prodotti che contengono naturalmente zuccheri, come frutta e latte, alimenti che contengono zuccheri liberi, ma anche altri nutrienti…"
+            }
+          ],
+          "strumenti": [
+            {
+              "nome": "cerca_linee_guida",
+              "argomenti": {
+                "query": "alimenti con più zuccheri aggiunti",
+                "direttiva": "zuccheri"
+              },
+              "esito": "ok",
+              "codice": null,
+              "durata_ms": 187,
+              "risultato": {
+                "dati": {
+                  "passaggi": [
+                    {
+                      "id": "dossier-p0895-01",
+                      "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=895",
+                      "testo": "I risultati degli studi epidemiologici mostrano che il consumo di zuccheri aggiunti come ingredienti per la preparazione di alimenti e bevande caloriche è drammaticamente aumentato nelle ultime decadi sia tra bambini e adolescenti che tra persone adulte. L’aggiunta agli alimenti e bevande di zuccheri quali glucosio, fruttosio, saccarosio e di idrolizzati dell’amido, quale lo sciroppo di glucosio e, più recentemente, lo sciroppo ad alto contenuto di fruttosio (high fructose corn syrup = HFCS) conferisce al prodotto un gusto dolce che ne aumenta la gradevolezza e l’appetibilità e ne favorisce il consumo. L’aggiunta di quantità moderate di zuccheri agli alimenti non va demonizzata; infatti, la loro utilizzazione in alimenti ricchi in nutrienti, ad esempio latte, yogurt e cereali, migliora la qualità dell’alimentazione nei bambini e negli adolescenti (Johnson et al., 2002; Frary et al., 2004) e, nel caso del latte, non ha mostrato effetti indesiderati sul peso corporeo. Tuttavia, un consumo eccessivo di zuccheri aggiunti può avere effetti indesiderati sulla salute (Murphy et al., 2008). Nelle ultime decadi si è, infatti, osservato un incremento epidemico di obesità nelle popolazioni del mondo occidentale nonostante l’introito di energia da grassi si sia significativamente ridotto. Tale incremento è stato attribuito all’aumentato consumo di prodotti a basso contenuto in nutrienti, addizionati in zuccheri, responsabili di un incremento cronico dell’introito energetico giornaliero. Parallelamente, in queste popolazioni si è registrato un incremento delle malattie correlate all’obesità, quali insulino-resistenza, diabete tipo 2, dislipidemia e malattie cardiovascolari.",
+                      "pagina": 895,
+                      "sezione": "6.1 Introduzione",
+                      "direttiva": "zuccheri",
+                      "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                      "punteggio": 0.8094,
+                      "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio"
+                    },
+                    {
+                      "id": "lg-p0091-03",
+                      "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=92",
+                      "testo": "Parlando di alimenti dolci dobbiamo fare una prima distinzione tra prodotti che contengono naturalmente zuccheri, come frutta e latte, alimenti che contengono zuccheri liberi, ma anche altri nutrienti importanti come carboidrati complessi, grassi, proteine, fibre, vitamine, ecc. (ad es. i prodotti da forno) e infine alimenti dolci che sono costituiti prevalentemente da zucchero e/o da grassi (caramelle, barrette, cioccolata, bevande tipo cola ecc.). Per appagare il desiderio del sapore dolce è preferibile orientare le scelte verso gli alimenti che, oltre allo zucchero, apportino anche altri nutrienti, piuttosto che quelli contenenti solo o prevalentemente zucchero, quindi solo calorie. Chiaramente il consumo di questi prodotti va comunque attentamente controllato nel quadro della dieta complessiva giornaliera, tenendo conto del loro apporto di zucchero e altri nutrienti. Nella Tabella 6.1 è riportato il contenuto in zuccheri, grassi, proteine e energia di alimenti dolci e bevande di uso comune.",
+                      "pagina": 91,
+                      "sezione": "1. Quali e quanti zuccheri?",
+                      "direttiva": "zuccheri",
+                      "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+                      "punteggio": 0.8042,
+                      "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio"
+                    },
+                    {
+                      "id": "dossier-p0896-03",
+                      "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=896",
+                      "testo": "Un eccessivo consumo di zuccheri aggiunti si associa ad una serie di fattori di rischio cardiovascolari, alcuni mediati dall’obesità e altri indipendenti. Infatti, gli zuccheri sono un’importante fonte di energia, l’ossidazione di glucosio, fruttosio e galattosio fornisce circa 3,75 kcal/g (15,67 kJ/g). Le Linee Guida di numerose società scientifiche raccomandano di limitare l’apporto di zuccheri nella dieta ma con differenti motivazioni. Molte enfatizzano la necessità di ridurre l’apporto di zuccheri per controllare il peso corporeo e/o promuovere il calo ponderale attraverso la restrizione calorica (American Diabetes Association 2012; Johnson et al., 2009), altre per la prevenzione dentale (Moynihan, 2005), per il miglioramento del controllo glicemico (American Diabetes Association, 2012) e per il controllo dei livelli plasmatici di lipidi (Miller et al., 2011). Nonostante il consenso generale a ridurre il consumo di “zuccheri aggiunti” solo poche Linee Guida hanno anche specificato il livello soglia.",
+                      "pagina": 896,
+                      "sezione": "6.3 Perché ridurre l’assunzione di zuccheri semplici: possibili rischi per la salute",
+                      "direttiva": "zuccheri",
+                      "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                      "punteggio": 0.7953,
+                      "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio"
+                    },
+                    {
+                      "id": "lg-p0094-02",
+                      "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=95",
+                      "testo": "Un consumo eccessivo di zuccheri è correlato con l’insorgenza di carie dentale, obesità, diabete mellito e malattie cardiovascolari. Le correlazioni non sono sempre dirette. Infatti, il peso corporeo e le modalità di assunzione dello zucchero (es. bevande zuccherate) sono i principali fattori che incidono sul rischio di insorgenza di patologie. Rimane quindi valida la considerazione che un consumo elevato di zuccheri può portare ad un regime dietetico squilibrato e/o eccessivo sotto il profilo energetico, tale da facilitare la eventuale comparsa della obesità e delle malattie ad essa correlate, oltre ad essere indicatore di altri comportamenti non corretti.",
+                      "pagina": 94,
+                      "sezione": "2. Zucchero e salute",
+                      "direttiva": "zuccheri",
+                      "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+                      "punteggio": 0.7942,
+                      "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio"
+                    },
+                    {
+                      "id": "dossier-p0895-02",
+                      "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=895",
+                      "testo": "Parallelamente, in queste popolazioni si è registrato un incremento delle malattie correlate all’obesità, quali insulino-resistenza, diabete tipo 2, dislipidemia e malattie cardiovascolari.\n\nIn questo capitolo saranno analizzati le fonti alimentari di zuccheri aggiunti, i loro livelli di consumo, il loro effetto sulla salute, attraverso l’analisi dei risultati degli studi epidemiologici e d’intervento, e il limite di consumo raccomandato. Gli effetti sulla salute del consumo degli zuccheri contenuti naturalmente negli alimenti saranno trattati, invece, nei capitoli dedicati alla frutta e al latte.",
+                      "pagina": 895,
+                      "sezione": "6.1 Introduzione",
+                      "direttiva": "zuccheri",
+                      "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                      "punteggio": 0.7926,
+                      "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio"
+                    }
+                  ],
+                  "direttiva": "zuccheri"
+                },
+                "esito": "ok"
+              }
+            }
+          ],
+          "limite_raggiunto": false,
+          "data": "2026-12-12T13:00:17.820608Z"
+        }
+      }
+    }
+  ],
+  "rilettura": {
+    "http": 200,
+    "chat": {
+      "id": 12,
+      "titolo": "Quanti zuccheri aggiunti consigliano al massimo le…",
+      "creata": "2026-12-12T12:47:25.504326Z",
+      "in_corso": false,
+      "messaggi": [
+        {
+          "ruolo": "utente",
+          "testo": "Quanti zuccheri aggiunti consigliano al massimo le linee guida?",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-12T12:47:25.557742Z"
+        },
+        {
+          "ruolo": "assistente",
+          "testo": "Le linee guida forniscono diverse raccomandazioni specifiche riguardo al limite massimo di zuccheri aggiunti, a seconda dell'associazione scientifica citata e del gruppo di età:\n\n*   **Organizzazione Mondiale della Sanità (OMS)**: Si raccomanda di limitare l’apporto di zuccheri durante tutto il ciclo di vita a meno del 10% dell’apporto energetico totale, non superando i 50 grammi (circa 12 cucchiaini) [3].\n*   **American Heart Association**: Per gli adulti, la quantità di zuccheri aggiunti non dovrebbe superare:\n    *   Non più di 100 calorie al giorno (circa 6 cucchiaini da tè di zucchero) per le donne.\n    *   Non più di 150 calorie al giorno (circa 9 cucchiaini da tè di zucchero) per gli uomini [1].\n    *   Nei bambini tra i 2 e i 18 anni, il consumo non deve superare i 25g al giorno (equivalenti a 100 kcal o 6 cucchiani da tè) [1].\n*   **American Academy of Pediatrics**: Consiglia di limitare l’apporto di zuccheri aggiunti a meno del 10% delle calorie totali giornaliere [3].\n\nIn generale, è raccomandato che l'introito di zuccheri aggiunti non superi il 10% dell'energia totale giornaliera [1] e si sottolinea che solo 5 cucchiaini di zucchero (circa 25g) corrispondono a circa il 5% dell’energia per una dieta di 2000 calorie, suggerendo un contenimento generale degli zuccheri aggiunti nel quotidiano [5].",
+          "fonti": [
+            {
+              "numero": 1,
+              "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+              "direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+              "sezione": "6.7 Alternative “agli zuccheri aggiunti”",
+              "pagina": 903,
+              "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=903",
+              "estratto": "TABELLA 1. Raccomandazioni delle Società Scientifiche a supporto della riduzione del consumo di bevande zuccherate e zuccheri aggiunti\n\n| Associazione | Raccomandazione |\n|---|---|\n| American Heart…"
+            },
+            {
+              "numero": 3,
+              "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+              "direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+              "sezione": "6.7 Alternative “agli zuccheri aggiunti”",
+              "pagina": 903,
+              "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=903",
+              "estratto": "TABELLA 1. Raccomandazioni delle Società Scientifiche a supporto della riduzione del consumo di bevande zuccherate e zuccheri aggiunti\n\n| Associazione | Raccomandazione |\n|---|---|\n| Americans…"
+            },
+            {
+              "numero": 5,
+              "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+              "direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+              "sezione": "1. Quali e quanti zuccheri?",
+              "pagina": 93,
+              "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=94",
+              "estratto": "Considerata l’importanza della frutta, della verdura e del latte per gli equilibri della dieta, è bene che questi alimenti siano sempre presenti nella alimentazione quotidiana e nelle quantità…"
+            }
+          ],
+          "strumenti": [
+            {
+              "nome": "cerca_linee_guida",
+              "argomenti": {
+                "query": "quantità massima di zuccheri aggiunti consigliati",
+                "direttiva": "zuccheri"
+              },
+              "esito": "ok",
+              "codice": null,
+              "durata_ms": 533,
+              "risultato": {
+                "dati": {
+                  "passaggi": [
+                    {
+                      "id": "dossier-p0903-01",
+                      "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=903",
+                      "testo": "TABELLA 1. Raccomandazioni delle Società Scientifiche a supporto della riduzione del consumo di bevande zuccherate e zuccheri aggiunti\n\n| Associazione | Raccomandazione |\n|---|---|\n| American Heart Association (2017) | Negli adulti la quantità di zuccheri aggiunti non deve superare la metà dell’intake |\n| www.heart.org | calorico giornaliero raccomandato di zuccheri semplici della dieta. Ciò si traduce in |\n|  | non più di 100 calorie al giorno (circa 6 cucchiaini da tè di zucchero) per le donne e, |\n|  | non più di 150 calorie al giorno (circa 9 cucchiaini da tè di zucchero) per gli uomini. |\n|  | Nei bambini tra i 2 e 18 anni il consumo di zuccheri aggiunti non deve superare i |\n|  | 25g al giorno (100 kcal o 6 cucchiani da tè) e deve essere evitato nei bambini di età |\n|  | inferiore ai 2 anni. |\n|  | Da notare che una lattina da 33 cl di una bevanda zuccherata contiene in media 8-10 |\n|  | cucchiaini di zuccheri, equivalenti a 130-150 calorie. |\n| American Diabetes Association, (2013) www.diabetes.org | Evitare l’assunzione di bevande dolcificate indipendentemente dal tipo di dolcificante calorico contenuto, compreso lo sciroppo di fruttosio e saccarosio, al fine di ridurre il rischio di aumentare il peso corporeo e peggiorare il profilo di rischio cardiometa­ |\n|  | bolico. |\n| U.S. Department of Agriculture: | Limitare l’introito di zuccheri aggiunti a meno del 10% delle calorie totali giornaliere |\n| 2015–2020 Dietary Guidelines for | riducendo il consumo di alimenti e bevande che li contengono. Scegliere bevande |",
+                      "pagina": 903,
+                      "sezione": "6.7 Alternative “agli zuccheri aggiunti”",
+                      "direttiva": "zuccheri",
+                      "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                      "punteggio": 0.8316,
+                      "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio"
+                    },
+                    {
+                      "id": "dossier-p0901-01",
+                      "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=901",
+                      "testo": "Tale effetto è più evidente nei soggetti affetti da sindrome metabolica e con ipertrigliceridemia.\n\nAnche se da un punto di vista metabolico non appaiono dimostrabili differenze nell’effetto degli zuccheri raffinati aggiunti rispetto a quelli naturalmente presenti negli alimenti quali frutta, verdure e latte, dati osservazionali e sperimentali indicano che, in via prudenziale, il livello di introduzione di zuccheri semplici aggiunti non dovrebbe superare il 10% dell’energia giornaliera. Basato su queste evidenze l’American Heart Association, in un documento sulla prevenzione delle malattie cardiovascolari, ha fissato un limite massimo di assunzione giornaliera degli zuccheri aggiunti pari a 100 kcal nelle donne e a 150 kcal nei maschi (Johnson et al., 2009) e di 25 g (pari a 100 kcal o a 6 cucchiaini da tè) nei bambini di età compresa tra i 2 e i 18 anni (Vos et al., 2017). Sconsiglia, invece, il consumo di zuccheri aggiunti nei bambini di età inferiore a 2 anni\n\nIn conclusione, le evidenze scientifiche sia degli studi osservazionali che d’intervento supportano il ruolo del consumo di bevande zuccherate nello sviluppo della sindrome metabolica, del diabete tipo 2 e della malattia coronarica. L’effetto è mediato dall’aumento del peso corporeo, degli indici di adiposità, dalla ridotta sensibilità insulinica e dalle alterazioni del profilo lipidico e degli indici d’infiammazione.",
+                      "pagina": 901,
+                      "sezione": "6.5.2 Evidenze dagli Studi d’intervento",
+                      "direttiva": "zuccheri",
+                      "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                      "punteggio": 0.8122,
+                      "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio"
+                    },
+                    {
+                      "id": "dossier-p0903-02",
+                      "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=903",
+                      "testo": "TABELLA 1. Raccomandazioni delle Società Scientifiche a supporto della riduzione del consumo di bevande zuccherate e zuccheri aggiunti\n\n| Associazione | Raccomandazione |\n|---|---|\n| Americans https://health.gov/dieta­ | senza zuccheri aggiunti o a ridotto contenuto di zuccheri, ridurre le porzioni e la fre­ |\n| ryguidelines/2015 | quenza di consumo, preferire latte a basso contenuto di grassi o senza grassi, succhi |\n|  | di frutta al 100% o succhi di verdure. Limitare le porzioni e la frequenza di consumo |\n|  | di dessert, dolciumi e snack dolci preferendo frutta, creme di frutta e yogurt. |\n| American Academy of Pediatrics | Limitare il consumo di zuccheri aggiunti a meno del 10% delle calorie totali giorna­ |\n| (2016) | liere. |\n| www.aap.org |  |\n| World Health Organization (2015) | Limitare l’apporto di zuccheri durante tutto il ciclo di vita a <10% dell’apporto |\n| www.who.int | energetico totale (non più di 50 grammi, pari a circa 12 cucchiaini) (raccomanda­ |\n|  | zione forte) sia negli adulti che nei bambini. Un’ulteriore riduzione dell’assunzione |\n|  | di zuccheri al di sotto del 5% del consumo totale di energia è suggerita, se possibile |\n|  | (raccomandazione condizionale). |",
+                      "pagina": 903,
+                      "sezione": "6.7 Alternative “agli zuccheri aggiunti”",
+                      "direttiva": "zuccheri",
+                      "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                      "punteggio": 0.8102,
+                      "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio"
+                    },
+                    {
+                      "id": "dossier-p0896-03",
+                      "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=896",
+                      "testo": "Un eccessivo consumo di zuccheri aggiunti si associa ad una serie di fattori di rischio cardiovascolari, alcuni mediati dall’obesità e altri indipendenti. Infatti, gli zuccheri sono un’importante fonte di energia, l’ossidazione di glucosio, fruttosio e galattosio fornisce circa 3,75 kcal/g (15,67 kJ/g). Le Linee Guida di numerose società scientifiche raccomandano di limitare l’apporto di zuccheri nella dieta ma con differenti motivazioni. Molte enfatizzano la necessità di ridurre l’apporto di zuccheri per controllare il peso corporeo e/o promuovere il calo ponderale attraverso la restrizione calorica (American Diabetes Association 2012; Johnson et al., 2009), altre per la prevenzione dentale (Moynihan, 2005), per il miglioramento del controllo glicemico (American Diabetes Association, 2012) e per il controllo dei livelli plasmatici di lipidi (Miller et al., 2011). Nonostante il consenso generale a ridurre il consumo di “zuccheri aggiunti” solo poche Linee Guida hanno anche specificato il livello soglia.",
+                      "pagina": 896,
+                      "sezione": "6.3 Perché ridurre l’assunzione di zuccheri semplici: possibili rischi per la salute",
+                      "direttiva": "zuccheri",
+                      "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                      "punteggio": 0.7945,
+                      "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio"
+                    },
+                    {
+                      "id": "lg-p0093-01",
+                      "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=94",
+                      "testo": "Considerata l’importanza della frutta, della verdura e del latte per gli equilibri della dieta, è bene che questi alimenti siano sempre presenti nella alimentazione quotidiana e nelle quantità raccomandate. Il loro consumo porta facilmente al raggiungimento dell’apporto calorico giornaliero di zuccheri raccomandato. È chiaro, quindi, che non rimane molto spazio per il consumo di altre fonti di zucchero come dolci e bevande zuccherate, che quindi sono alimenti da considerare non necessari dal punto di vista nutrizionale e da consumare in modo occasionale. Per dare delle indicazioni pratiche, al di là delle percentuali, che potrebbero essere di difficile comprensione, basti pensare che solo 5 cucchiaini di zucchero (circa 25g) corrispondono a ben il 5% dell’energia per una dieta di 2000 calorie. Usando questo valore dei 25g come quantità indicativa, che ci può dare la misura di quanto zucchero si stia consumando, può essere utile la consultazione della Tabella 6.2 che indica le quantità di diversi alimenti nelle quali sono contenuti 25g di zucchero. Con piccole quantità di zucchero, caramelle, frutta essiccata e zuccherata, bevande zuccherate, aggiunte a qualche biscotto o snack dolce, arriviamo facilmente a questa quota e forse molto vicini al tetto del 10% che è la forte raccomandazione dell’OMS per la salute, il mantenimento del peso e la prevenzione della carie dentale. Quindi il contenimento degli zuccheri, deve riguardare essenzialmente quanti cucchiaini aggiungiamo al caffè, quante caramelle mangiamo, quanto zucchero troviamo in uno yogurt alla frutta, quanta cioccolata, quante bevande zuccherate e quanti dolci, marmellata o succhi di frutta consumiamo ogni giorno. Sarebbe opportuna una revisione della normativa europea che regola l’etichettatura degli alimenti che adotta valori limite troppo generosi, non più attuali, per zuccheri e sale, fissati rispettivamente al 18% dell’energia per gli zuccheri semplici, sia intrinseci, sia liberi e a 6g di sale invece che a 5 (vedi “il sale? Meno è meglio”).",
+                      "pagina": 93,
+                      "sezione": "1. Quali e quanti zuccheri?",
+                      "direttiva": "zuccheri",
+                      "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+                      "punteggio": 0.7922,
+                      "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio"
+                    }
+                  ],
+                  "direttiva": "zuccheri"
+                },
+                "esito": "ok"
+              }
+            }
+          ],
+          "limite_raggiunto": false,
+          "data": "2026-12-12T12:54:57.454070Z"
+        },
+        {
+          "ruolo": "utente",
+          "testo": "E quali alimenti li contengono di più?",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-12T12:54:57.805321Z"
+        },
+        {
+          "ruolo": "assistente",
+          "testo": "Le linee guida non forniscono un elenco specifico e dettagliato di tutti gli alimenti più ricchi, ma ne delineano le categorie generali che tendono ad avere un alto contenuto di zuccheri aggiunti.\n\nSecondo i documenti consultati:\n\n*   **Alimenti dolci costituiti prevalentemente da zucchero e/o grassi:** Sono menzionate categorie come caramelle, barrette, cioccolata e bevande tipo cola [2].\n*   **Bevande caloriche:** L'aggiunta di zuccheri (come glucosio, fruttosio o saccarosio) è spesso presente negli ingredienti per la preparazione di alimenti e bevande caloriche [1].\n\nIn generale, si raccomanda che per appagare il desiderio di dolce sia preferibile orientarsi verso gli alimenti che apportano anche altri nutrienti (come fibre, proteine o grassi), piuttosto che quelli costituiti prevalentemente da zucchero e/o solo calorie [2].",
+          "fonti": [
+            {
+              "numero": 1,
+              "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+              "direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+              "sezione": "6.1 Introduzione",
+              "pagina": 895,
+              "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=895",
+              "estratto": "I risultati degli studi epidemiologici mostrano che il consumo di zuccheri aggiunti come ingredienti per la preparazione di alimenti e bevande caloriche è drammaticamente aumentato nelle ultime decadi…"
+            },
+            {
+              "numero": 2,
+              "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+              "direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio",
+              "sezione": "1. Quali e quanti zuccheri?",
+              "pagina": 91,
+              "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=92",
+              "estratto": "Parlando di alimenti dolci dobbiamo fare una prima distinzione tra prodotti che contengono naturalmente zuccheri, come frutta e latte, alimenti che contengono zuccheri liberi, ma anche altri nutrienti…"
+            }
+          ],
+          "strumenti": [
+            {
+              "nome": "cerca_linee_guida",
+              "argomenti": {
+                "query": "alimenti con più zuccheri aggiunti",
+                "direttiva": "zuccheri"
+              },
+              "esito": "ok",
+              "codice": null,
+              "durata_ms": 187,
+              "risultato": {
+                "dati": {
+                  "passaggi": [
+                    {
+                      "id": "dossier-p0895-01",
+                      "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=895",
+                      "testo": "I risultati degli studi epidemiologici mostrano che il consumo di zuccheri aggiunti come ingredienti per la preparazione di alimenti e bevande caloriche è drammaticamente aumentato nelle ultime decadi sia tra bambini e adolescenti che tra persone adulte. L’aggiunta agli alimenti e bevande di zuccheri quali glucosio, fruttosio, saccarosio e di idrolizzati dell’amido, quale lo sciroppo di glucosio e, più recentemente, lo sciroppo ad alto contenuto di fruttosio (high fructose corn syrup = HFCS) conferisce al prodotto un gusto dolce che ne aumenta la gradevolezza e l’appetibilità e ne favorisce il consumo. L’aggiunta di quantità moderate di zuccheri agli alimenti non va demonizzata; infatti, la loro utilizzazione in alimenti ricchi in nutrienti, ad esempio latte, yogurt e cereali, migliora la qualità dell’alimentazione nei bambini e negli adolescenti (Johnson et al., 2002; Frary et al., 2004) e, nel caso del latte, non ha mostrato effetti indesiderati sul peso corporeo. Tuttavia, un consumo eccessivo di zuccheri aggiunti può avere effetti indesiderati sulla salute (Murphy et al., 2008). Nelle ultime decadi si è, infatti, osservato un incremento epidemico di obesità nelle popolazioni del mondo occidentale nonostante l’introito di energia da grassi si sia significativamente ridotto. Tale incremento è stato attribuito all’aumentato consumo di prodotti a basso contenuto in nutrienti, addizionati in zuccheri, responsabili di un incremento cronico dell’introito energetico giornaliero. Parallelamente, in queste popolazioni si è registrato un incremento delle malattie correlate all’obesità, quali insulino-resistenza, diabete tipo 2, dislipidemia e malattie cardiovascolari.",
+                      "pagina": 895,
+                      "sezione": "6.1 Introduzione",
+                      "direttiva": "zuccheri",
+                      "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                      "punteggio": 0.8094,
+                      "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio"
+                    },
+                    {
+                      "id": "lg-p0091-03",
+                      "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=92",
+                      "testo": "Parlando di alimenti dolci dobbiamo fare una prima distinzione tra prodotti che contengono naturalmente zuccheri, come frutta e latte, alimenti che contengono zuccheri liberi, ma anche altri nutrienti importanti come carboidrati complessi, grassi, proteine, fibre, vitamine, ecc. (ad es. i prodotti da forno) e infine alimenti dolci che sono costituiti prevalentemente da zucchero e/o da grassi (caramelle, barrette, cioccolata, bevande tipo cola ecc.). Per appagare il desiderio del sapore dolce è preferibile orientare le scelte verso gli alimenti che, oltre allo zucchero, apportino anche altri nutrienti, piuttosto che quelli contenenti solo o prevalentemente zucchero, quindi solo calorie. Chiaramente il consumo di questi prodotti va comunque attentamente controllato nel quadro della dieta complessiva giornaliera, tenendo conto del loro apporto di zucchero e altri nutrienti. Nella Tabella 6.1 è riportato il contenuto in zuccheri, grassi, proteine e energia di alimenti dolci e bevande di uso comune.",
+                      "pagina": 91,
+                      "sezione": "1. Quali e quanti zuccheri?",
+                      "direttiva": "zuccheri",
+                      "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+                      "punteggio": 0.8042,
+                      "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio"
+                    },
+                    {
+                      "id": "dossier-p0896-03",
+                      "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=896",
+                      "testo": "Un eccessivo consumo di zuccheri aggiunti si associa ad una serie di fattori di rischio cardiovascolari, alcuni mediati dall’obesità e altri indipendenti. Infatti, gli zuccheri sono un’importante fonte di energia, l’ossidazione di glucosio, fruttosio e galattosio fornisce circa 3,75 kcal/g (15,67 kJ/g). Le Linee Guida di numerose società scientifiche raccomandano di limitare l’apporto di zuccheri nella dieta ma con differenti motivazioni. Molte enfatizzano la necessità di ridurre l’apporto di zuccheri per controllare il peso corporeo e/o promuovere il calo ponderale attraverso la restrizione calorica (American Diabetes Association 2012; Johnson et al., 2009), altre per la prevenzione dentale (Moynihan, 2005), per il miglioramento del controllo glicemico (American Diabetes Association, 2012) e per il controllo dei livelli plasmatici di lipidi (Miller et al., 2011). Nonostante il consenso generale a ridurre il consumo di “zuccheri aggiunti” solo poche Linee Guida hanno anche specificato il livello soglia.",
+                      "pagina": 896,
+                      "sezione": "6.3 Perché ridurre l’assunzione di zuccheri semplici: possibili rischi per la salute",
+                      "direttiva": "zuccheri",
+                      "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                      "punteggio": 0.7953,
+                      "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio"
+                    },
+                    {
+                      "id": "lg-p0094-02",
+                      "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=95",
+                      "testo": "Un consumo eccessivo di zuccheri è correlato con l’insorgenza di carie dentale, obesità, diabete mellito e malattie cardiovascolari. Le correlazioni non sono sempre dirette. Infatti, il peso corporeo e le modalità di assunzione dello zucchero (es. bevande zuccherate) sono i principali fattori che incidono sul rischio di insorgenza di patologie. Rimane quindi valida la considerazione che un consumo elevato di zuccheri può portare ad un regime dietetico squilibrato e/o eccessivo sotto il profilo energetico, tale da facilitare la eventuale comparsa della obesità e delle malattie ad essa correlate, oltre ad essere indicatore di altri comportamenti non corretti.",
+                      "pagina": 94,
+                      "sezione": "2. Zucchero e salute",
+                      "direttiva": "zuccheri",
+                      "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+                      "punteggio": 0.7942,
+                      "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio"
+                    },
+                    {
+                      "id": "dossier-p0895-02",
+                      "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=895",
+                      "testo": "Parallelamente, in queste popolazioni si è registrato un incremento delle malattie correlate all’obesità, quali insulino-resistenza, diabete tipo 2, dislipidemia e malattie cardiovascolari.\n\nIn questo capitolo saranno analizzati le fonti alimentari di zuccheri aggiunti, i loro livelli di consumo, il loro effetto sulla salute, attraverso l’analisi dei risultati degli studi epidemiologici e d’intervento, e il limite di consumo raccomandato. Gli effetti sulla salute del consumo degli zuccheri contenuti naturalmente negli alimenti saranno trattati, invece, nei capitoli dedicati alla frutta e al latte.",
+                      "pagina": 895,
+                      "sezione": "6.1 Introduzione",
+                      "direttiva": "zuccheri",
+                      "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                      "punteggio": 0.7926,
+                      "titolo_direttiva": "Zuccheri, dolci e bevande zuccherate: meno è meglio"
+                    }
+                  ],
+                  "direttiva": "zuccheri"
+                },
+                "esito": "ok"
+              }
+            }
+          ],
+          "limite_raggiunto": false,
+          "data": "2026-12-12T13:00:17.820608Z"
+        }
+      ]
+    }
+  }
+}

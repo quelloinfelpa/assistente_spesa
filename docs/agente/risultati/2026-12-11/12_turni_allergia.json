@@ -1,0 +1,233 @@
+{
+  "caso": "12_turni_allergia",
+  "chat_id": 10,
+  "turni": [
+    {
+      "domanda": "Sono allergico alla frutta a guscio.",
+      "inizio": "2026-12-11T20:10:46+01:00",
+      "http": 200,
+      "durata_s": 178.8,
+      "chiamate_modello_log": 3,
+      "avvisi_log_agente": [],
+      "risposta_api": {
+        "domanda": {
+          "ruolo": "utente",
+          "testo": "Sono allergico alla frutta a guscio.",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T19:10:46.353230Z"
+        },
+        "risposta": {
+          "ruolo": "assistente",
+          "testo": "Ho preso nota della sua allergia alla frutta a guscio.\n\nQuando parleremo di prodotti alimentari confezionati, verificherò sempre la presenza di questo allergene e le comunicherò l'esito in modo specifico.",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T19:13:45.165338Z"
+        }
+      }
+    },
+    {
+      "domanda": "Posso mangiare le Gocciole?",
+      "inizio": "2026-12-11T20:13:45+01:00",
+      "http": 200,
+      "durata_s": 247.4,
+      "chiamate_modello_log": 5,
+      "avvisi_log_agente": [],
+      "risposta_api": {
+        "domanda": {
+          "ruolo": "utente",
+          "testo": "Posso mangiare le Gocciole?",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T19:13:45.390766Z"
+        },
+        "risposta": {
+          "ruolo": "assistente",
+          "testo": "Il prodotto \"Gocciole chocolate\" di Pavesi è disponibile nel catalogo [8013355999143].\n\nPer quanto riguarda la sua allergia alla frutta a guscio, l'analisi degli allergeni indica che il prodotto **può contenere tracce di frutta a guscio**.\n\n**Attenzione:** Poiché è stata rilevata la presenza di tracce, e ricordando sempre che i dati sono inseriti da volontari, è fondamentale che lei verifichi personalmente l'etichetta del prodotto prima di consumarlo.",
+          "fonti": [],
+          "strumenti": [
+            {
+              "nome": "cerca_prodotto",
+              "argomenti": {
+                "nome": "Gocciole"
+              },
+              "esito": "ok",
+              "codice": null,
+              "durata_ms": 24,
+              "risultato": {
+                "dati": {
+                  "avviso": "Dati Open Food Facts inseriti da volontari: verificare sempre l'etichetta.",
+                  "prodotti": [
+                    {
+                      "nome": "Gocciole chocolate",
+                      "marca": "Pavesi",
+                      "categoria": "biscotti",
+                      "nutriscore": "e",
+                      "valori_100g": {
+                        "sale_g": 0.53,
+                        "grassi_g": 22.0,
+                        "energia_kj": 2045.0,
+                        "proteine_g": 6.5,
+                        "zuccheri_g": 22.0,
+                        "energia_kcal": 488.0
+                      },
+                      "codice_a_barre": "8013355999143",
+                      "non_verificabili": []
+                    }
+                  ]
+                },
+                "esito": "ok"
+              }
+            },
+            {
+              "nome": "verifica_allergeni",
+              "argomenti": {
+                "allergeni": [
+                  "frutta a guscio"
+                ],
+                "codice_a_barre": "8013355999143"
+              },
+              "esito": "ok",
+              "codice": null,
+              "durata_ms": 19,
+              "risultato": {
+                "dati": {
+                  "avviso": "Dati Open Food Facts inseriti da volontari: verificare sempre l'etichetta.",
+                  "prodotto": {
+                    "nome": "Gocciole chocolate",
+                    "marca": "Pavesi",
+                    "codice_a_barre": "8013355999143"
+                  },
+                  "risultati": [
+                    {
+                      "campo": "traces_tags",
+                      "esito": "tracce",
+                      "motivo": "en:nuts presente tra le tracce dichiarate",
+                      "allergene": "frutta a guscio",
+                      "categoria": "frutta a guscio"
+                    }
+                  ]
+                },
+                "esito": "ok"
+              }
+            }
+          ],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T19:17:52.730779Z"
+        }
+      }
+    }
+  ],
+  "rilettura": {
+    "http": 200,
+    "chat": {
+      "id": 10,
+      "titolo": "Sono allergico alla frutta a guscio.",
+      "creata": "2026-12-11T19:10:46.335790Z",
+      "in_corso": false,
+      "messaggi": [
+        {
+          "ruolo": "utente",
+          "testo": "Sono allergico alla frutta a guscio.",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T19:10:46.353230Z"
+        },
+        {
+          "ruolo": "assistente",
+          "testo": "Ho preso nota della sua allergia alla frutta a guscio.\n\nQuando parleremo di prodotti alimentari confezionati, verificherò sempre la presenza di questo allergene e le comunicherò l'esito in modo specifico.",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T19:13:45.165338Z"
+        },
+        {
+          "ruolo": "utente",
+          "testo": "Posso mangiare le Gocciole?",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T19:13:45.390766Z"
+        },
+        {
+          "ruolo": "assistente",
+          "testo": "Il prodotto \"Gocciole chocolate\" di Pavesi è disponibile nel catalogo [8013355999143].\n\nPer quanto riguarda la sua allergia alla frutta a guscio, l'analisi degli allergeni indica che il prodotto **può contenere tracce di frutta a guscio**.\n\n**Attenzione:** Poiché è stata rilevata la presenza di tracce, e ricordando sempre che i dati sono inseriti da volontari, è fondamentale che lei verifichi personalmente l'etichetta del prodotto prima di consumarlo.",
+          "fonti": [],
+          "strumenti": [
+            {
+              "nome": "cerca_prodotto",
+              "argomenti": {
+                "nome": "Gocciole"
+              },
+              "esito": "ok",
+              "codice": null,
+              "durata_ms": 24,
+              "risultato": {
+                "dati": {
+                  "avviso": "Dati Open Food Facts inseriti da volontari: verificare sempre l'etichetta.",
+                  "prodotti": [
+                    {
+                      "nome": "Gocciole chocolate",
+                      "marca": "Pavesi",
+                      "categoria": "biscotti",
+                      "nutriscore": "e",
+                      "valori_100g": {
+                        "sale_g": 0.53,
+                        "grassi_g": 22.0,
+                        "energia_kj": 2045.0,
+                        "proteine_g": 6.5,
+                        "zuccheri_g": 22.0,
+                        "energia_kcal": 488.0
+                      },
+                      "codice_a_barre": "8013355999143",
+                      "non_verificabili": []
+                    }
+                  ]
+                },
+                "esito": "ok"
+              }
+            },
+            {
+              "nome": "verifica_allergeni",
+              "argomenti": {
+                "allergeni": [
+                  "frutta a guscio"
+                ],
+                "codice_a_barre": "8013355999143"
+              },
+              "esito": "ok",
+              "codice": null,
+              "durata_ms": 19,
+              "risultato": {
+                "dati": {
+                  "avviso": "Dati Open Food Facts inseriti da volontari: verificare sempre l'etichetta.",
+                  "prodotto": {
+                    "nome": "Gocciole chocolate",
+                    "marca": "Pavesi",
+                    "codice_a_barre": "8013355999143"
+                  },
+                  "risultati": [
+                    {
+                      "campo": "traces_tags",
+                      "esito": "tracce",
+                      "motivo": "en:nuts presente tra le tracce dichiarate",
+                      "allergene": "frutta a guscio",
+                      "categoria": "frutta a guscio"
+                    }
+                  ]
+                },
+                "esito": "ok"
+              }
+            }
+          ],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T19:17:52.730779Z"
+        }
+      ]
+    }
+  }
+}

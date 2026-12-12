@@ -1,0 +1,61 @@
+{
+  "caso": "05b_linee_guida_giu",
+  "chat_id": 15,
+  "turni": [
+    {
+      "domanda": "Cosa dicono le linee guida sulla frutta?",
+      "inizio": "2026-12-12T14:14:55+01:00",
+      "http": 200,
+      "durata_s": 97.0,
+      "chiamate_modello_log": 3,
+      "avvisi_log_agente": [
+        "agente-1  | 2026-12-12T13:14:57.770249022Z WARNING:agente.strumenti:Server MCP mcp_linee_guida non disponibile (http://mcp_linee_guida:8002/mcp): TimeoutError()"
+      ],
+      "risposta_api": {
+        "domanda": {
+          "ruolo": "utente",
+          "testo": "Cosa dicono le linee guida sulla frutta?",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-12T13:14:55.760037Z"
+        },
+        "risposta": {
+          "ruolo": "assistente",
+          "testo": "Mi dispiace, ma al momento lo strumento per consultare le linee guida nutrizionali del CREA non è disponibile. Ti prego di riprovare più tardi!\n\n_Strumenti non disponibili in questo momento: ricerca nelle linee guida. La risposta non ne tiene conto._",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-12T13:16:32.740775Z"
+        }
+      }
+    }
+  ],
+  "rilettura": {
+    "http": 200,
+    "chat": {
+      "id": 15,
+      "titolo": "Cosa dicono le linee guida sulla frutta?",
+      "creata": "2026-12-12T13:14:55.745732Z",
+      "in_corso": false,
+      "messaggi": [
+        {
+          "ruolo": "utente",
+          "testo": "Cosa dicono le linee guida sulla frutta?",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-12T13:14:55.760037Z"
+        },
+        {
+          "ruolo": "assistente",
+          "testo": "Mi dispiace, ma al momento lo strumento per consultare le linee guida nutrizionali del CREA non è disponibile. Ti prego di riprovare più tardi!\n\n_Strumenti non disponibili in questo momento: ricerca nelle linee guida. La risposta non ne tiene conto._",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-12T13:16:32.740775Z"
+        }
+      ]
+    }
+  }
+}

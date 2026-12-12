@@ -35,6 +35,9 @@ class RispostaAgente:
     fonti: list[dict]
     strumenti: list[dict]
     limite_raggiunto: bool
+    # Citazioni che l'agente ha tolto dal testo perché non corrispondevano a un passaggio recuperato.
+    # Non si salvano e la pagina non le mostra: il back-end le scrive solo nel log (Issue #55).
+    citazioni_scartate: tuple[int, ...] = ()
 
 
 class _NonConforme(ValueError):
@@ -113,6 +116,13 @@ def _elenco(valore, controllo) -> list[dict]:
     return [controllo(v) for v in valore]
 
 
+def _scartate(valore) -> tuple[int, ...]:
+    # Campo solo informativo: ciò che non è un elenco di interi si ignora invece di rifiutare la risposta.
+    if not isinstance(valore, list):
+        return ()
+    return tuple(n for n in valore if isinstance(n, int) and not isinstance(n, bool))
+
+
 def _traduci(dati) -> RispostaAgente:
     _esige(isinstance(dati, dict))
     risposta = dati.get("risposta")
@@ -120,7 +130,7 @@ def _traduci(dati) -> RispostaAgente:
     limite = dati.get("limite_raggiunto")
     _esige(limite is None or isinstance(limite, bool))
     return RispostaAgente(risposta, _elenco(dati.get("fonti"), _fonte), _elenco(dati.get("strumenti"), _strumento),
-                          bool(limite))
+                          bool(limite), _scartate(dati.get("citazioni_scartate")))
 
 
 def _errore_http(stato: int, dati) -> ErroreAgente:

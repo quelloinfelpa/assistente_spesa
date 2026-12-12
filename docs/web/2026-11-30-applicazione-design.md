@@ -106,10 +106,10 @@ Risposta `200`:
 | `messaggio` | testo non vuoto, al massimo 4000 caratteri [P] |
 | `cronologia` | coppie domanda/risposta completate della sola chat aperta, in ordine; `[]` al primo messaggio. Il back-end manda tutto, l'agente accorcia |
 | `risposta` | testo non vuoto, Markdown |
-| `fonti` | solo quelle citate; `[]` se nessuna. Obbligatori `numero` (intero positivo, citato come `[numero]`), `documento`, `sezione`; facoltativi `direttiva`, `pagina`, `url`, `estratto` |
+| `fonti` | solo quelle citate; `[]` se nessuna. Obbligatori `numero` (intero positivo, citato come `[numero]` o insieme ad altri, `[1, 3]`), `documento`, `sezione`; facoltativi `direttiva`, `pagina`, `url`, `estratto` |
 | `strumenti` | in ordine di chiamata; `[]` se nessuno. Obbligatori `nome`, `argomenti` (oggetto), `esito`, `durata_ms` (intero non negativo); facoltativi `codice` e `risultato` (oggetto, ma si accetta qualunque JSON) |
 | `esito` | `ok`; `vuoto` se la ricerca non trova niente (`nessun_prodotto`, `nessun_risultato`); `errore` in ogni altro caso, compreso `troppe_corrispondenze`. È un riassunto per la traccia: il `risultato` mantiene il formato della 0009 |
-| `citazioni_scartate` | numeri `[n]` già tolti dal testo dall'agente; la pagina non li usa |
+| `citazioni_scartate` | numeri `[n]` già tolti dal testo dall'agente. Non si salvano e la pagina non li mostra: se l'elenco non è vuoto il back-end scrive una riga nel log (`citazioni scartate dall'agente: [4]`). Campo solo informativo: un valore che non è un elenco, o elementi che non sono interi, si ignorano senza rifiutare la risposta |
 | `limite_raggiunto` | `false` se manca; `true` se l'agente si è fermato al massimo delle iterazioni |
 | campi che possono mancare | `direttiva`, `pagina`, `url`, `estratto`, `codice`, `risultato`, `citazioni_scartate`, `limite_raggiunto`: assenti o `null` sono la stessa cosa. Più tollerante del contratto (nato quando i campi delle fonti erano provvisori): il contratto li vuole sempre presenti, con `null` solo dove lo dice; la prova di conformità controlla la regola del contratto |
 | campi in più | ignorati |
@@ -181,7 +181,8 @@ Solo `web/backend/agente_remoto.py` conosce il formato dell'agente: lo controlla
 │  18 novembre             │ │ [1] Linee guida CREA 2018 – sez., p.45 │  │
 │                          │ │ ▸ Strumenti utilizzati (2)             │  │
 │                          │ └────────────────────────────────────────┘  │
-│                          │ ● ● ●  elaborazione in corso                │
+│                          │ ● ● ●  elaborazione in corso: può richiedere│
+│                          │        alcuni minuti.                       │
 │                          ├─────────────────────────────────────────────┤
 │                          │ [ Scrivi un messaggio…           ] [ Invia ]│
 └──────────────────────────┴─────────────────────────────────────────────┘
@@ -197,7 +198,8 @@ Solo `web/backend/agente_remoto.py` conosce il formato dell'agente: lo controlla
 | 6 | Pannello richiudibile: nome, argomenti, esito (`ok`, `vuoto`, `errore`) con eventuale codice, durata e, se c'è, risultato |
 | 7 | Invio manda, Maiusc+Invio va a capo, messaggio vuoto non inviabile |
 
-- **Errori:** i messaggi di ruolo `errore` appaiono nella conversazione con uno stile diverso. Se non risponde il front-end, il back-end o il database, l'errore appare nella conversazione aperta e il testo torna nella casella. La pagina resta utilizzabile.
+- **Attesa:** l'indicatore dice "Elaborazione in corso: può richiedere alcuni minuti.", perché con il modello su CPU una risposta richiede da 2 a 10 minuti.
+- **Errori:** i messaggi di ruolo `errore` appaiono nella conversazione con uno stile diverso e con la nota "La domanda non resta nella conversazione: l'assistente non la ricorderà. Ripetila.": un turno fallito non entra nella cronologia inviata all'agente, quindi per esempio un'allergia detta in quel turno non gli arriva. Si dice "non resta" e non "non è arrivata" perché con il tempo scaduto la domanda all'agente arriva, ma non viene ricordata. Se non risponde il front-end, il back-end o il database, l'errore appare nella conversazione aperta e il testo torna nella casella. La pagina resta utilizzabile.
 - **Ricarica durante l'attesa:** se la chat risulta `in_corso`, la pagina mostra l'attesa e ricontrolla ogni 3 secondi.
 - **Limite raggiunto:** la risposta riporta l'avviso che l'agente si è fermato al numero massimo di passaggi.
 - **Elimina** chiede conferma. **Rinomina** modifica il titolo in alto.
@@ -246,7 +248,7 @@ Variabili di `.env.example`: `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`
 
 **Automatiche** (agente e database simulati, come nelle slide): contratto valido e ogni violazione; ogni operazione e codice di errore; domanda ed errore salvati; domande fallite escluse dalla cronologia; conversazioni separate; `409` su doppio invio; ripresa dopo interruzione; proxy; funzioni JavaScript (date, fonti, strumenti, pulizia del Markdown, con HTML malevolo); struttura del Compose. Le prove con PostgreSQL vero usano un database separato e usa e getta (`web/compose.prove.yml`), mai quello delle conversazioni.
 
-**Conformità dell'agente:** una serie di prove che interroga un indirizzo qualsiasi e controlla il contratto. Gira prima sull'agente finto e poi, identica, su quello di Emanuele: è la verifica di ingresso per l'integrazione [P].
+**Conformità dell'agente:** una serie di prove che interroga un indirizzo qualsiasi e controlla il contratto. Gira prima sull'agente finto e poi, identica, su quello di Emanuele: è la verifica di ingresso per l'integrazione [P]. Le citazioni nel testo si riconoscono con la stessa regola dell'agente (`agente/src/agente/fonti.py`): numeri di 1-3 cifre tra quadre, anche più d'uno separati da virgola (`[1, 3]`); un numero più lungo, come un codice a barre, resta testo.
 
 **Reali, nel browser con Docker:**
 
@@ -313,6 +315,12 @@ Modifiche del 2026-12-05, all'unione con il lavoro dei compagni (`dev` a `f703d6
 - il controllo di salute dell'agente nel Compose ignora un eventuale proxy di Docker, come quelli di `frontend` e `backend` (prima usava `urlopen` su `localhost`).
 
 Modifica del 2026-12-06: mentre "+ Nuova conversazione" aspetta il back-end, la casella è in sola lettura e l'invio è spento (prima una domanda scritta e inviata in quel momento finiva nella chat ancora aperta). Prove in `web/tests/js/app.test.mjs`.
+
+Modifiche del 2026-12-10 per la Issue #55 di Emanuele, dopo la sua verifica con l'agente vero:
+
+- la prova di conformità riconosce anche le citazioni `[1, 3]` e ignora i numeri tra quadre con più di 3 cifre, come l'agente;
+- `citazioni_scartate` letto dal back-end e scritto solo nel log, non nel database né nella pagina: salvarlo avrebbe richiesto una colonna nuova e la modifica dei volumi già esistenti a pochi giorni dalla consegna, per un campo che il contratto dice "normalmente vuoto". Nessun cambio al formato salvato, all'API della pagina o al contratto;
+- testo dell'attesa e nota sotto i messaggi di errore (sezione 8).
 
 ## 16. Limiti noti
 

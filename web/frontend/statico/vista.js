@@ -6,7 +6,9 @@ import { dataElenco, descriviFonte, descriviStrumento } from "./logica.js";
 
 const CHI = { utente: "Tu:", assistente: "Assistente:", errore: "Errore:" };
 const LIMITE = "L'assistente si è fermato al numero massimo di passaggi: la risposta può essere incompleta.";
-const RIPIEGO = "La risposta non contiene testo che si possa mostrare.";
+// Un turno fallito non entra nella cronologia inviata all'agente (messaggi.md): va detto (Issue #55).
+const NON_RICORDATA = "La domanda non resta nella conversazione: l'assistente non la ricorderà. Ripetila.";
+const RIPIEGO ="La risposta non contiene testo che si possa mostrare.";
 
 function crea(doc, nome, classe, testo) {
   const e = doc.createElement(nome);
@@ -57,6 +59,7 @@ export function bollaMessaggio(doc, messaggio, rendi) {
     corpo.textContent = messaggio.testo;
     if (messaggio.ruolo === "errore") {
       bolla.setAttribute("role", "alert");
+      bolla.append(crea(doc, "p", "nota-errore", NON_RICORDATA));
     }
     return bolla;
   }

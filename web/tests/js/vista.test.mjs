@@ -46,6 +46,17 @@ test("l'errore ha classe e ruolo propri, ed è testo", () => {
   assert.equal(b.querySelector(".testo").textContent, "<i>guasto</i>");
 });
 
+test("l'errore dice che la domanda va ripetuta", () => {
+  // Issue #55: i turni falliti non entrano nella cronologia, quindi l'agente non ricorda quella domanda.
+  const b = bollaMessaggio(doc, messaggio("errore", "L'assistente non ha risposto in tempo. Riprovare."), rendi);
+  assert.equal(b.querySelector(".testo").textContent, "L'assistente non ha risposto in tempo. Riprovare.");
+  assert.equal(b.querySelector(".nota-errore").textContent,
+    "La domanda non resta nella conversazione: l'assistente non la ricorderà. Ripetila.");
+  for (const ruolo of ["utente", "assistente"]) {
+    assert.equal(bollaMessaggio(doc, messaggio(ruolo, "x"), rendi).querySelector(".nota-errore"), null);
+  }
+});
+
 test("chi parla è scritto per i lettori di schermo", () => {
   const chi = (ruolo) => bollaMessaggio(doc, messaggio(ruolo, "x"), rendi).querySelector(".solo-lettori").textContent;
   assert.deepEqual(["utente", "assistente", "errore"].map(chi), ["Tu:", "Assistente:", "Errore:"]);

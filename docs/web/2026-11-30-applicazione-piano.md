@@ -475,7 +475,7 @@ I punti non precisati sono stati decisi qui, senza altre domande:
 | `troppe_corrispondenze` e codici di Michele | `vuoto` = la ricerca non trova niente; tutto il resto `errore`. Il back-end accetta qualunque `codice` |
 | 6 iterazioni possono superare 120 s | il contratto prevede un tempo totale dell'agente di circa 90 s; resta `AGENTE_TIMEOUT`: errore chiaro, domanda conservata; il valore si cambia in `.env` |
 | elenco dei codici HTTP | ora è nel contratto; conta lo stato HTTP, il messaggio viene mostrato |
-| citazioni scartate | `citazioni_scartate` nel contratto; l'agente le toglie dal testo, la pagina non le mostra. Un `[n]` senza fonte resta testo semplice |
+| citazioni scartate | `citazioni_scartate` nel contratto; l'agente le toglie dal testo, la pagina non le mostra (dal 10/12 il back-end le scrive nel log, Issue #55). Un `[n]` senza fonte resta testo semplice |
 | campi facoltativi assenti o `null` | equivalenti |
 | codici a barre con i soli testi | la pagina mostra gli strumenti; se serve, l'agente ripete la ricerca |
 | allergia persa quando l'agente accorcia la cronologia | il back-end manda sempre tutto; prova dedicata sull'agente vero (attività 11) |
@@ -559,6 +559,9 @@ I punti non precisati sono stati decisi qui, senza altre domande:
 | Pubblicazione, 5/12 | nome del progetto `assistente_spesa` (di Emanuele, per l'indice di Qdrant) e volume `postgres_dati`, nello stile di `qdrant_dati`: le chat del vecchio volume `assistente-spesa_dati-postgres` non passano al nuovo (erano solo di prova) |
 | Pubblicazione, 5/12 | variabili dell'agente scritte come le ha scritte Emanuele (passate solo se presenti in `.env`); il test le confronta con nomi e predefiniti di `agente/src/agente/config.py`, ora 10 |
 | Pubblicazione, 5/12 | controllo di salute dell'agente nel Compose con `ProxyHandler({})` e `127.0.0.1`, come gli altri: con `urlopen` su `localhost` un proxy passato da Docker lo farebbe fallire sempre e, ora che il back-end lo aspetta, non partirebbe l'interfaccia. Test visto fallire sulla versione di `dev`. Il file è di Carlo (tabella di `CLAUDE.md`), la cartella `agente/` non è toccata |
+| Issue #55, 10/12 | prova di conformità: citazioni con la regola dell'agente (`agente/src/agente/fonti.py`), cioè `[3]` e `[1, 3]` con numeri di 1-3 cifre; `[8076809513388]` resta testo. Prove viste fallire prima della correzione |
+| Issue #55, 10/12 | `citazioni_scartate` solo in una riga del log del back-end, quando non è vuoto: niente colonna nuova né modifica dei volumi a pochi giorni dalla consegna, nessun cambio di formato o di contratto. Un valore strano si ignora: è un campo informativo e non deve far perdere una risposta buona |
+| Issue #55, 10/12 | attesa "Elaborazione in corso: può richiedere alcuni minuti."; sotto ogni errore "La domanda non resta nella conversazione: l'assistente non la ricorderà. Ripetila." ("non resta" invece di "non è arrivata", proposto nella Issue, perché con il tempo scaduto la domanda all'agente arriva) |
 
 ## Copertura della specifica
 

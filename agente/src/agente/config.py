@@ -60,7 +60,8 @@ def leggi_impostazioni() -> Impostazioni:
         # Una domanda combinata tipica fa 4 chiamate all'agente (prodotto, allergeni, linee guida,
         # risposta); un rimando del revisore ne aggiunge 1; 1 di margine.
         max_iterazioni=_intero("MAX_ITERAZIONI", 6, minimo=1),
-        # Ogni rimando costa da 20 a 130 secondi su CPU (agente + revisore di nuovo).
+        # Ogni rimando costa una risposta e una revisione in più su CPU: da 20 a 130 s nella stima iniziale
+        # con i server a dati fissi, circa 350 s con i passaggi veri nel contesto (prove del 5/12).
         max_rimandi=_intero("MAX_RIMANDI", 1, minimo=0),
         # I casi di prova stanno sotto la soglia: nessuna chiamata di riassunto in più.
         soglia_riassunto=_intero("SOGLIA_RIASSUNTO", 8, minimo=1),

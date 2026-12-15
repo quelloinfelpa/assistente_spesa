@@ -4,7 +4,7 @@
 - **Responsabile:** Carlo Giacomini
 - **Stato:** approvata da Carlo il 2026-12-15
 - **Riferimenti:** Issue #68 (scelta W1), PR #69, decisione [0015](../decisioni/0015-avanzamento-agente-a-passi.md), contratto [`messaggi.md`](../contratti/messaggi.md) sezione `POST /messaggio/flusso`
-- **Componenti:** `web/` (back-end, pagina, agente finto, copia del contratto), `docs/web/`, README
+- **Componenti:** `web/` (back-end, pagina, agente finto, copia del contratto), `docs/web/`, README, `CLAUDE.md` (riga "Stato attuale")
 
 ## Perché
 
@@ -68,7 +68,8 @@ Un turno dell'agente dura da 30 secondi a 10 minuti su CPU. Oggi la pagina mostr
 - **[P]** `GET /chat/{id}/avanzamento` legge solo la memoria: una chat sconosciuta dà `{"passo": null}` e non 404, così una domanda al secondo non pesa sul database né fallisce se il database è giù.
 - **[P]** Intervallo di un secondo: l'agente finto invia un passo al secondo.
 - **[P]** Limite di tempo totale nel back-end (`AGENTE_TIMEOUT`) oltre a quello di lettura tra una riga e l'altra: tra due righe possono passare minuti, e l'errore "fuori tempo" del back-end deve arrivare prima che il proxy del front-end smetta di aspettare.
-- **[P]** La decisione 0015, su `dev` ancora `proposta`, diventa `accettata` nella stessa PR (serve l'approvazione di Emanuele o Michele).
+- La decisione 0015 è `accettata` dal 15/12 (PR #70 di Emanuele, approvata da Carlo): questa PR non la tocca.
+- **[P]** README ("Stato") e `CLAUDE.md` ("Stato attuale") dicono che l'interfaccia "finora usa `POST /messaggio`" (PR #70 e #71): la PR li aggiorna, quindi serve l'approvazione di Emanuele o Michele.
 
 ## Lasciato a chi realizza
 

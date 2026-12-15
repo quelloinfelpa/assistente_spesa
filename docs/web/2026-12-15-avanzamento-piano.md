@@ -377,14 +377,17 @@ Atteso: tutte passate, comprese le prove esistenti di `app.test.mjs` (con la sol
 ### Compito 5: documentazione e prova con l'agente vero
 
 **File:**
-- Modifica: `docs/decisioni/0015-avanzamento-agente-a-passi.md` (riga di stato), `docs/decisioni/README.md` (riga 0015)
-- Modifica: `README.md`, sezione "Interfaccia web (`web/`)"
+- Modifica: `README.md`, citazione "Stato" in cima e sezione "Interfaccia web (`web/`)"
+- Modifica: `CLAUDE.md`, solo la riga "Stato attuale"
 - Modifica: `docs/web/resoconto-applicazione.md` (breve paragrafo sui passi), `docs/web/prove-agente.md` (esito della prova)
+
+La decisione 0015 è già `accettata` (PR #70): non si tocca.
 
 - [ ] **Passo 1: aggiornare la documentazione**
 
-- **Decisione 0015:** `- **Stato:** accettata (Carlo Giacomini, 2026-12-15)`; nell'indice `accettata`.
-- **README:**
+- **README, "Stato":** la frase "la pagina li mostrerà quando l'interfaccia lo userà ([Issue #68]…): fino ad allora usa `POST /messaggio` e mostra "Elaborazione in corso"" diventa: la pagina mostra l'ultimo passo durante l'elaborazione (Issue #68).
+- **`CLAUDE.md`, "Stato attuale":** "l'interfaccia lo userà con la Issue #68, finora usa `POST /messaggio`" diventa: l'interfaccia lo usa e mostra l'ultimo passo (Issue #68).
+- **README, sezione "Interfaccia web":**
   - la pagina mostra l'ultimo passo dell'agente durante l'elaborazione (decisione 0015);
   - il back-end chiama `POST /messaggio/flusso`;
   - nuova rotta `GET /chat/{id}/avanzamento`;
@@ -408,8 +411,8 @@ Atteso: tutto passato.
 
 - [ ] **Passo 4: commit**
 
-`docs(web): passi dell'agente nella pagina, decisione 0015 accettata e prova con AGENTE_FINTO=1`
+`docs(web): passi dell'agente nella pagina, stato in README e CLAUDE.md, prova con AGENTE_FINTO=1`
 
 - [ ] **Passo 5: push e PR, solo con il sì di Carlo**
 
-PR verso `dev` con titolo `feat(web): passi dell'agente durante l'elaborazione (W1, decisione 0015)` e "Chiude #68" nella descrizione. Revisione di Emanuele: la PR tocca `docs/decisioni/` e il README.
+PR verso `dev` con titolo `feat(web): passi dell'agente durante l'elaborazione (W1, decisione 0015)` e "Chiude #68" nella descrizione. Revisione di Emanuele: la PR tocca README e `CLAUDE.md`.

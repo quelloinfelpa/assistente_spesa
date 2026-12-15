@@ -22,7 +22,7 @@ Comandi, da `web/`: Python `.venv/Scripts/python -m pytest <file> -q`; JavaScrip
 - Frase quando non c'è un passo: `Elaborazione in corso: può richiedere alcuni minuti.` (quella di oggi in `index.html`).
 - Intervallo di interrogazione della pagina: 1000 ms.
 - I testi dei passi non vanno nei log del back-end: possono contenere ciò che l'utente ha chiesto ("Cerco il prodotto «nutella»"), e `test_i_log_non_contengono_le_domande` vieta già di registrare le domande.
-- Commit in Conventional Commits con ambito `web`, che finiscono con `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Niente push né PR senza il sì di Carlo.
+- Commit in Conventional Commits con ambito `web`, che finiscono con `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Autore e committer: `Carlo Giacomini <242019687+Giacooo@users.noreply.github.com>`, passati al singolo commit con `GIT_AUTHOR_NAME/EMAIL` e `GIT_COMMITTER_NAME/EMAIL`, perché la configurazione generale usa l'indirizzo della scuola e il repo è pubblico. `git add` per nome. Niente push né PR senza il sì di Carlo.
 
 ## Punti da controllare in revisione
 
@@ -396,12 +396,12 @@ La decisione 0015 è già `accettata` (PR #70): non si tocca.
 
 - [ ] **Passo 2: prova con l'agente vero e `AGENTE_FINTO=1`**
 
-1. In `.env`, `AGENTE_FINTO=1`.
-2. Dalla radice: `docker compose up -d --build`.
+1. Il `.env` è di Carlo e **non si modifica**: `AGENTE_FINTO=1` si passa solo al comando, perché una variabile della shell prevale su `.env` in Compose.
+2. Dalla radice (Bash): `AGENTE_FINTO=1 docker compose up -d --build`. Con `docker compose config` verificare che l'agente riceva `AGENTE_FINTO: "1"`.
 3. Su <http://localhost:8080> inviare un messaggio semplice e verificare che i passi compaiano uno alla volta, circa uno al secondo, e che poi arrivi la risposta.
 4. Ripetere con `#tempo-scaduto`: l'errore resta nella conversazione e il passo sparisce.
 5. Riportare l'esito in `docs/web/prove-agente.md`.
-6. Rimettere `AGENTE_FINTO` com'era.
+6. Riavviare senza la variabile (`docker compose up -d`) per tornare al valore del `.env`.
 7. Se LM Studio è disponibile, ripetere una domanda con il modello vero e annotare i passi visti.
 
 - [ ] **Passo 3: verifica finale**

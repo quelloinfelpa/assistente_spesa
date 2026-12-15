@@ -400,3 +400,30 @@ def test_errore_durante_la_lettura_del_flusso(eccezione, stato):
     with pytest.raises(ErroreAgente) as e:
         agente(lambda _richiesta: httpx.Response(200, content=pezzi())).invia("x", [], al_passo=visti.append)
     assert e.value.stato == stato and visti == ["Leggo la domanda"]
+
+
+def test_flusso_che_tace_dopo_un_passo():
+    # Revisione finale: il limite totale deve valere anche se, dopo un passo, l'agente non manda più nulla.
+    # Prima il back-end aspettava altri AGENTE_TIMEOUT secondi, oltre l'attesa del proxy del front-end.
+    import threading
+    import time
+
+    sblocca = threading.Event()
+
+    def pezzi():
+        yield (json.dumps(PASSO) + "\n").encode("utf-8")
+        sblocca.wait(5)  # l'agente tace
+        yield (json.dumps({"tipo": "passo", "testo": "Passo arrivato troppo tardi"}) + "\n").encode("utf-8")
+        yield (json.dumps(FINALE) + "\n").encode("utf-8")
+
+    client = httpx.Client(transport=httpx.MockTransport(lambda _r: httpx.Response(200, content=pezzi())),
+                          base_url="http://agente")
+    visti = []
+    inizio = time.monotonic()
+    with pytest.raises(ErroreAgente) as e:
+        AgenteRemoto("http://agente", 0.3, client=client).invia("x", [], al_passo=visti.append)
+    assert (e.value.stato, str(e.value)) == (504, FUORI_TEMPO)
+    assert time.monotonic() - inizio < 2
+    sblocca.set()
+    threading.Event().wait(0.3)  # la lettura rimasta indietro riparte: non deve più passare nulla
+    assert visti == ["Leggo la domanda"]

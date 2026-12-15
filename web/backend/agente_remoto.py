@@ -8,8 +8,11 @@ Ogni guasto diventa un ErroreAgente con lo stato HTTP e il messaggio da mostrare
 
 import json
 import math
+import threading
 import time
 from collections.abc import Callable, Iterator
+from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as FuturesTimeoutError
 from dataclasses import dataclass
 
 import httpx
@@ -201,7 +204,31 @@ class AgenteRemoto:
 
     def invia(self, messaggio: str, cronologia: list[dict],
               al_passo: Callable[[str], None] = lambda _testo: None) -> RispostaAgente:
-        """Chiama POST /messaggio/flusso: passa ogni passo ad al_passo e restituisce la risposta finale."""
+        """Chiama POST /messaggio/flusso: passa ogni passo ad al_passo e restituisce la risposta finale.
+
+        La lettura gira in un thread di lavoro e chi chiama aspetta al massimo `timeout` secondi in tutto:
+        il timeout di httpx conta solo il silenzio tra due righe, e un agente che tace dopo un passo farebbe
+        aspettare il doppio, oltre l'attesa del proxy del front-end. Dopo la scadenza la lettura rimasta
+        indietro non passa più nulla ad al_passo e si chiude alla prima riga che riceve.
+        """
+        finito = threading.Event()
+
+        def passo_se_in_tempo(testo: str) -> None:
+            if not finito.is_set():
+                al_passo(testo)
+
+        lettore = ThreadPoolExecutor(max_workers=1, thread_name_prefix="flusso-agente")
+        try:
+            futuro = lettore.submit(self._leggi_flusso, messaggio, cronologia, passo_se_in_tempo, finito)
+            return futuro.result(timeout=self.timeout)
+        except FuturesTimeoutError:
+            raise ErroreAgente(504, FUORI_TEMPO) from None
+        finally:
+            finito.set()
+            lettore.shutdown(wait=False)
+
+    def _leggi_flusso(self, messaggio: str, cronologia: list[dict], al_passo: Callable[[str], None],
+                      finito: threading.Event) -> RispostaAgente:
         inizio = self.orologio()
         try:
             with self.client.stream("POST", "/messaggio/flusso",
@@ -210,6 +237,8 @@ class AgenteRemoto:
                     r.read()
                     raise _errore_http(r.status_code, _leggi(r.content))
                 for riga in _righe(r.iter_bytes()):
+                    if finito.is_set():  # chi chiama ha già smesso di aspettare
+                        raise ErroreAgente(504, FUORI_TEMPO)
                     esito = _riga(riga, al_passo)
                     if esito is not None:
                         return esito

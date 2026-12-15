@@ -78,6 +78,7 @@ docker compose ps             # stato e controlli di salute dei servizi
 | `port is already allocated` o `ports are not available` | una delle porte 8000-8002, 8080, 8081 è occupata da un altro programma: chiuderlo |
 | `backend` esce e nei log c'è `password authentication failed` | `.env` è cambiato dopo la creazione del volume: rimettere la password di prima, oppure `docker compose down -v` (cancella chat e indice) |
 | `backend` esce e nei log c'è `Configurazione non valida` | correggere in `.env` la variabile indicata |
+| ogni domanda finisce con "L'assistente ha risposto con un errore (codice 404)" | l'immagine dell'agente è precedente al 15/12 e non ha `POST /messaggio/flusso`, che il back-end usa per i passi: ricostruirla con `docker compose up -d --build` |
 | La pagina dice "L'assistente non è raggiungibile" | il servizio `agente` è fermo: `docker compose up -d` |
 | Ogni domanda riceve "Il modello linguistico non risponde" | LM Studio è spento, o il server locale non è attivo, o il modello non è caricato |
 | Una domanda riceve "La risposta sta richiedendo troppo tempo" | il turno ha superato `TEMPO_MASSIMO` (600 s): su CPU succede con la domanda combinata (limite noto, vedi "Limiti noti"); riprovare dividendola in domande più semplici |

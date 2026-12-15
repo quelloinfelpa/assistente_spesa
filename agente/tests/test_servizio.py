@@ -4,6 +4,7 @@ Il grafo gira davvero, con il modello finto e strumenti finti avvolti dall'invol
 finto imita quello del Task 7 (strumenti del turno e server mancanti annotati nel registro).
 """
 
+import asyncio
 from dataclasses import replace
 
 import httpx
@@ -14,7 +15,9 @@ from langchain_core.messages import AIMessage, HumanMessage
 from agente.errori import ErroreAgente
 from agente.modelli import Richiesta, VoceCronologia
 from agente.nodi import leggi_prompt
-from agente.servizio import AVVISO_ETICHETTA, RISPOSTA_VUOTA, rispondi
+from agente.modelli import Risposta
+from agente.passi import Passo
+from agente.servizio import AVVISO_ETICHETTA, RISPOSTA_VUOTA, esegui_turno, rispondi
 from agente.strumenti import avvolgi
 from finti import FintoModello, chiamata
 from test_grafo import COERENTE, IMPOSTAZIONI, IN_AMBITO
@@ -222,3 +225,119 @@ async def test_tempo_scaduto_diventa_504():
         await chiedi([IN_AMBITO], impostazioni=replace(IMPOSTAZIONI, tempo_massimo=0.05), ritardo=1.0)
 
     assert (info.value.stato_http, info.value.codice) == (504, "tempo_scaduto")
+
+
+# --- Passi del turno (docs/agente/specifica-avanzamento.md) ---------------------------------
+
+async def passi_di(risposte, *, impostazioni=IMPOSTAZIONI, carica=None, ritardo=0.0):
+    """Consuma esegui_turno: (fase, testo) dei passi, risposta finale e modello finto."""
+    modello = FintoModello(risposte, ritardo=ritardo)
+    richiesta = Richiesta(messaggio="Quanti zuccheri?", cronologia=[])
+    passi, finale = [], None
+    async for evento in esegui_turno(richiesta, modello=modello, caricatore=carica or caricatore(),
+                                     impostazioni=impostazioni):
+        if isinstance(evento, Passo):
+            assert finale is None, "nessun passo dopo la risposta"
+            passi.append((evento.fase, evento.testo))
+        else:
+            finale = evento
+    assert isinstance(finale, Risposta)
+    return passi, finale, modello
+
+
+def fasi(passi):
+    return [fase for fase, _ in passi]
+
+
+CON_STRUMENTO = [
+    IN_AMBITO,
+    chiamata("cerca_linee_guida", {"query": "zuccheri"}),
+    AIMessage("Limita gli zuccheri [1]."),
+    COERENTE,
+]
+
+
+async def test_passi_turno_con_strumento():
+    passi, finale, _ = await passi_di(CON_STRUMENTO)
+
+    assert fasi(passi) == ["avvio", "lettura", "ragionamento", "strumento", "ragionamento", "revisione"]
+    assert passi[3] == ("strumento", "Cerco nelle linee guida")
+    attesa, _ = await chiedi(CON_STRUMENTO)
+    # La durata degli strumenti cambia da un'esecuzione all'altra: si confronta tutto il resto.
+    for risposta in (finale, attesa):
+        for chiamata_strumento in risposta.strumenti:
+            chiamata_strumento.durata_ms = 0
+    assert finale == attesa
+
+
+async def test_passi_fuori_ambito():
+    passi, finale, _ = await passi_di([{"ambito": "fuori_ambito", "motivo": "meteo"}, AIMessage("Non posso.")])
+
+    assert fasi(passi) == ["avvio", "lettura", "rifiuto"]
+    assert finale.risposta == "Non posso."
+
+
+async def test_passi_al_limite():
+    passi, finale, _ = await passi_di(
+        [IN_AMBITO, chiamata("cerca_linee_guida", {"query": "x"})], impostazioni=replace(IMPOSTAZIONI, max_iterazioni=1),
+    )
+
+    assert passi[-1] == ("limite", "Raggiunto il limite di iterazioni")
+    assert finale.limite_raggiunto is True
+
+
+async def test_passi_rimando_del_revisore():
+    passi, _, _ = await passi_di([
+        IN_AMBITO, AIMessage("Prima."), {"esito": "non_coerente", "motivo": "m"}, AIMessage("Seconda."), COERENTE,
+    ])
+
+    assert fasi(passi)[-3:] == ["revisione", "correzione", "revisione"]
+
+
+async def test_passi_server_non_disponibile():
+    passi, _, _ = await passi_di([IN_AMBITO, AIMessage("Ecco."), COERENTE], carica=caricatore(mancanti=["mcp_prodotti"]))
+
+    assert passi[:3] == [
+        ("avvio", "Collego gli strumenti"),
+        ("avvio", "Strumenti dei prodotti non disponibili: proseguo senza"),
+        ("lettura", "Leggo la domanda"),
+    ]
+
+
+async def test_esegui_turno_tempo_scaduto():
+    modello = FintoModello([IN_AMBITO], ritardo=1.0)
+    richiesta = Richiesta(messaggio="Quanti zuccheri?", cronologia=[])
+    ricevuti = []
+    with pytest.raises(ErroreAgente) as info:
+        async for evento in esegui_turno(richiesta, modello=modello, caricatore=caricatore(),
+                                         impostazioni=replace(IMPOSTAZIONI, tempo_massimo=0.05)):
+            ricevuti.append(evento.fase)
+
+    assert (info.value.stato_http, info.value.codice) == (504, "tempo_scaduto")
+    assert ricevuti == ["avvio", "lettura"]
+
+
+async def test_tempo_massimo_non_conta_il_tempo_del_lettore():
+    # Il back-end può leggere le righe lentamente: il tempo massimo vale per il grafo, non per l'attesa
+    # tra un passo e l'altro, e l'attesa del lettore non deve far scattare un CancelledError fuori posto.
+    modello = FintoModello([IN_AMBITO, AIMessage("Ecco."), COERENTE])
+    richiesta = Richiesta(messaggio="Quanti zuccheri?", cronologia=[])
+    finale = None
+    async for evento in esegui_turno(richiesta, modello=modello, caricatore=caricatore(),
+                                     impostazioni=replace(IMPOSTAZIONI, tempo_massimo=0.3)):
+        await asyncio.sleep(0.1)  # 5 passi: il lettore da solo impiega più del tempo massimo
+        finale = evento
+
+    assert isinstance(finale, Risposta)
+
+
+async def test_chiusura_anticipata_ferma_il_grafo():
+    modello = FintoModello([IN_AMBITO, AIMessage("Ecco."), COERENTE])
+    richiesta = Richiesta(messaggio="Quanti zuccheri?", cronologia=[])
+    turno = esegui_turno(richiesta, modello=modello, caricatore=caricatore(), impostazioni=IMPOSTAZIONI)
+    async for evento in turno:
+        if evento.fase == "ragionamento":
+            break
+    await turno.aclose()
+
+    assert len(modello.chiamate) == 1  # solo il router: il nodo agente non è partito

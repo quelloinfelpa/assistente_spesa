@@ -13,6 +13,7 @@ L'agente ascolta sulla porta **8000**. Da un altro container: `http://agente:800
 | Metodo e percorso | Uso |
 |---|---|
 | `POST /messaggio` | invia un messaggio dell'utente e riceve la risposta dell'agente |
+| `POST /messaggio/flusso` | come `POST /messaggio`, ma riceve in NDJSON i passi del turno mentre avvengono e alla fine la stessa risposta (decisione 0015) |
 | `GET /salute` | controlla che l'agente sia acceso (per l'healthcheck di Compose) |
 
 L'agente non conserva nulla tra una richiesta e l'altra: la memoria della conversazione è la cronologia che manda l'interfaccia (consegna 3.2.2).
@@ -155,6 +156,57 @@ Quando l'agente non può produrre una risposta, restituisce un codice HTTP di er
 
 **Tempi:** l'agente risponde, o restituisce `tempo_scaduto`, entro il suo tempo massimo (`TEMPO_MASSIMO`, configurabile, predefinito 600 secondi). L'interfaccia usa un timeout più lungo (almeno 660 secondi), così di norma riceve l'errore leggibile dell'agente invece di scadere per prima. Valori dalle prove del 5/12 con `google/gemma-4-e4b` su CPU sul sistema in Compose: 30-95 secondi per chiamata al modello, 111-547 secondi per domanda (il caso combinato è il più lungo); dettagli in `docs/agente/casi-di-prova.md`.
 
+## `POST /messaggio/flusso`
+
+Stesso turno di `POST /messaggio`, ma l'agente invia i **passi** del turno mentre avvengono, così l'interfaccia può mostrare a che punto è ("Cerco il prodotto «nutella»"). Motivazioni: [decisione 0015](../decisioni/0015-avanzamento-agente-a-passi.md); dettagli di implementazione: [`docs/agente/specifica-avanzamento.md`](../agente/specifica-avanzamento.md). `POST /messaggio` non cambia.
+
+**Richiesta:** lo stesso corpo di `POST /messaggio`. Un corpo non valido riceve subito HTTP 422 `richiesta_non_valida`, come sopra, e il flusso non parte.
+
+**Risposta:** HTTP 200 con `Content-Type: application/x-ndjson`. Ogni riga è un oggetto JSON in UTF-8 terminato da `\n`, inviato appena è pronto. Il flusso contiene zero o più righe `passo` e termina con **esattamente una** riga `risposta` oppure `errore`, poi la connessione si chiude. Un flusso che finisce senza una di queste due righe è interrotto: l'interfaccia lo tratta come errore di comunicazione.
+
+| `tipo` | Altri campi | Quando |
+|---|---|---|
+| `passo` | `fase` (codice stabile, tabella sotto), `testo` (frase in italiano da mostrare, può cambiare) | a ogni passo del turno |
+| `risposta` | `risposta`: oggetto identico al corpo di `POST /messaggio` | fine normale, compresi rifiuto fuori ambito, limite di iterazioni e server MCP non disponibili |
+| `errore` | `stato`: lo stato HTTP che avrebbe avuto `POST /messaggio` (503, 504 o 500); `errore`: `{codice, messaggio}` come nella tabella "Errori" | il turno non può produrre una risposta |
+
+Lo stato HTTP resta 200 anche quando il turno finisce con un errore: gli header partono con la prima riga e poi non si possono più cambiare, quindi l'esito sta nell'ultima riga.
+
+```
+{"tipo": "passo", "fase": "avvio", "testo": "Collego gli strumenti"}
+{"tipo": "passo", "fase": "lettura", "testo": "Leggo la domanda"}
+{"tipo": "passo", "fase": "ragionamento", "testo": "Scelgo come rispondere"}
+{"tipo": "passo", "fase": "strumento", "testo": "Cerco il prodotto «nutella»"}
+{"tipo": "passo", "fase": "ragionamento", "testo": "Leggo i risultati e preparo la risposta"}
+{"tipo": "passo", "fase": "revisione", "testo": "Controllo la risposta"}
+{"tipo": "risposta", "risposta": {"risposta": "...", "fonti": [], "strumenti": [...], "citazioni_scartate": [], "limite_raggiunto": false}}
+```
+
+```
+{"tipo": "passo", "fase": "avvio", "testo": "Collego gli strumenti"}
+{"tipo": "passo", "fase": "lettura", "testo": "Leggo la domanda"}
+{"tipo": "errore", "stato": 503, "errore": {"codice": "modello_non_raggiungibile", "messaggio": "Il modello linguistico non risponde: verificare che LM Studio sia avviato."}}
+```
+
+**Fasi.** Ogni passo annuncia ciò che sta per succedere. I testi sono scritti nel codice dell'agente, mai dal modello.
+
+| `fase` | `testo` |
+|---|---|
+| `avvio` | Collego gli strumenti; per ogni server MCP che non risponde: Strumenti dei prodotti non disponibili: proseguo senza · Linee guida non disponibili: proseguo senza |
+| `lettura` | Leggo la domanda |
+| `rifiuto` | La richiesta è fuori ambito: preparo la risposta |
+| `ragionamento` | Scelgo come rispondere · Leggo i risultati e preparo la risposta |
+| `strumento` | uno per chiamata: Cerco il prodotto «‹nome o codice›» (o "Cerco il prodotto") · Verifico gli allergeni · Confronto tra i prodotti disponibili · Cerco nelle linee guida · Uso lo strumento «‹nome›» |
+| `limite` | Raggiunto il limite di iterazioni |
+| `revisione` | Controllo la risposta |
+| `correzione` | Correggo la risposta |
+
+Il nome o codice tra « » è quello passato dal modello allo strumento, su una riga e tagliato a 60 caratteri con "…": dice cosa l'agente sta cercando, non è un dato verificato.
+
+**Tempi:** `TEMPO_MASSIMO` vale per l'intero flusso, come per `POST /messaggio`. Tra una riga e la successiva possono passare diversi minuti (una sola chiamata al modello), quindi il timeout di lettura dell'interfaccia resta di almeno 660 secondi. Se l'interfaccia chiude la connessione, l'agente interrompe il turno.
+
+**Prove senza LM Studio:** con `AGENTE_FINTO=1` il flusso invia i passi `avvio`, `lettura`, `ragionamento`, uno `strumento` per ogni chiamata della risposta fissa e `revisione`, a un secondo l'uno dall'altro, poi la stessa risposta fissa di `POST /messaggio`. Le parole chiave d'errore (`#errore-modello`, `#tempo-scaduto`, `#errore-interno`) producono una sola riga `errore`.
+
 ## `GET /salute`
 
 Risponde HTTP 200 finché il servizio è acceso, **anche se LM Studio o i server MCP non sono raggiungibili**: così l'avvio di Compose non dipende da LM Studio.
@@ -172,4 +224,4 @@ Risponde HTTP 200 finché il servizio è acceso, **anche se LM Studio o i server
 
 ## Fuori da questa versione
 
-- **Streaming** (consegna 3.3.1, facoltativo): la risposta arriva tutta insieme. Se si aggiunge, sarà un endpoint separato descritto qui, senza cambiare `POST /messaggio`.
+- **Streaming del testo della risposta** (consegna 3.3.1, facoltativo): `POST /messaggio/flusso` invia i passi del turno, ma il testo della risposta arriva tutto insieme nella riga finale. Il revisore può rimandare e far riscrivere la risposta e le citazioni si verificano solo alla fine: un testo mostrato parola per parola potrebbe poi cambiare (decisione 0015).

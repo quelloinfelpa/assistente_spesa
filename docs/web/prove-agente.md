@@ -107,3 +107,28 @@ Altri controlli:
 
 - **Firefox:** la prova lunga è stata fatta solo in Chromium, non in Firefox, che di norma interrompe una richiesta dopo 300 s.
 - **Errore di tempo scaduto:** non si è mai arrivati a 660 s, quindi il 504 `tempo_scaduto` vero dell'agente non è stato visto con il modello vero.
+
+## 15 dicembre 2026: passi dell'agente nella pagina (Issue #68), con l'agente finto di `web/`
+
+Branch `feature/web-avanzamento-passi` (da `dev` a `349a5f2`). Prova a mano, fuori da Compose: PostgreSQL usa e getta di `compose.prove.yml`, agente finto di `web/` (`python -m agente_finto`, una riga del flusso al secondo), back-end e pagina avviati da `web/` con `AGENTE_TIMEOUT=60`; `.env` non toccato. Browser integrato (Chromium). Alla fine processi fermati e `compose.prove.yml` spento.
+
+### Eseguite
+
+| Prova | Esito |
+|---|---|
+| `GET /api/chat/1/avanzamento` dal proxy della pagina, senza turni | `{"passo":null}`: il proxy lascia passare la rotta nuova |
+| "Sono allergico alla frutta a guscio" | nella riga di attesa, uno alla volta e circa uno al secondo: Collego gli strumenti, Leggo la domanda, Scelgo come rispondere, Verifico gli allergeni, Leggo i risultati e preparo la risposta, Controllo la risposta; poi la risposta con "Strumenti utilizzati (2)" e la frase fissa al posto dell'ultimo passo |
+| "errore modello" | due passi, poi l'errore "Il modello linguistico non risponde…" nella conversazione; il passo sparisce |
+| "interrotto" (flusso senza riga finale) | tre passi, poi l'errore "La comunicazione con l'assistente si è interrotta. Riprovare." (502) nella conversazione; il passo sparisce |
+| console del browser | solo i 503 e 502 voluti |
+| log del back-end | nessun testo dei passi né la domanda; le 32 richieste di avanzamento compaiono solo nel log di accesso della pagina |
+
+### Osservato
+
+- La pagina chiede il passo una volta al secondo e l'agente finto ne manda uno al secondo: il passo "Cerco il prodotto «prodotto»" non si è visto, perché è stato sostituito prima della lettura successiva. È il comportamento scelto (si mostra solo l'ultimo passo); con il modello vero i passi durano di solito decine di secondi.
+
+### Non verificato
+
+- **Agente vero con `AGENTE_FINTO=1` in Compose:** l'immagine `assistente_spesa-agente` sul PC è del 5/12 e non ha ancora `POST /messaggio/flusso` (PR #69 del 15/12); ricostruirla può scaricare l'immagine base `python:3.14-slim` e le dipendenze, quindi non è stata ricostruita senza il sì di Carlo.
+- **Modello vero (LM Studio):** non provato dalla pagina. Emanuele ha provato il flusso con `google/gemma-4-e4b` e un client `httpx` (commento del 15/12 sulla PR #69).
+- **Chat in attesa da un'altra scheda:** il passo letto dal ricontrollo è provato solo con le prove jsdom (`app.test.mjs`), non nel browser.

@@ -95,13 +95,15 @@ Il back-end non importa codice dell'agente e il front-end non importa codice del
 
 ### 3.3 Il viaggio di una domanda
 
-1. **Pagina** (`app.js`, `api.js`). Invio manda, Maiusc+Invio va a capo. La pagina chiama `POST /api/chat/{id}/messaggi`, mostra "Elaborazione in corso: può richiedere alcuni minuti." e blocca l'invio in tutta la pagina. Le altre chat si possono aprire e leggere.
+1. **Pagina** (`app.js`, `api.js`). Invio manda, Maiusc+Invio va a capo. La pagina chiama `POST /api/chat/{id}/messaggi`, mostra "Elaborazione in corso: può richiedere alcuni minuti." e blocca l'invio in tutta la pagina. Le altre chat si possono aprire e leggere. Ogni secondo chiede `GET /api/chat/{id}/avanzamento` e, quando c'è, mostra l'ultimo passo dell'agente al posto della frase (vedi sotto).
 2. **Front-end** (`frontend/app.py`). Il proxy lascia passare solo le operazioni scritte nel contratto OpenAPI del back-end e inoltra la richiesta a `http://backend:8081`.
 3. **Back-end, inizio del turno** (`backend/app.py`, `archivio.py`). Controlla il testo (da 1 a 4000 caratteri). In una transazione breve: se la chat è già occupata risponde `409`; altrimenti la segna occupata con un identificativo del turno, salva la domanda e, al primo messaggio, il titolo (i primi 50 caratteri).
-4. **Chiamata all'agente** (`agente_remoto.py`). `POST http://agente:8000/messaggio` con il messaggio e la cronologia: solo le coppie domanda/risposta riuscite di quella chat. Durante l'attesa nessuna transazione resta aperta.
+4. **Chiamata all'agente** (`agente_remoto.py`). `POST http://agente:8000/messaggio/flusso` con il messaggio e la cronologia: solo le coppie domanda/risposta riuscite di quella chat. L'agente risponde una riga alla volta (NDJSON): i passi, poi la risposta o l'errore. Durante l'attesa nessuna transazione resta aperta.
 5. **Controllo della risposta.** `agente_remoto.py` controlla ogni campo del contratto e rifiuta testi che PostgreSQL non può salvare (NUL, mezze emoji, `NaN`). Se `citazioni_scartate` non è vuoto, scrive una riga nel log.
 6. **Fine del turno.** Se tutto va bene salva risposta, fonti, strumenti e `limite_raggiunto`; se va male salva un messaggio di ruolo `errore`. In entrambi i casi libera la chat. Una risposta che arriva dopo la scadenza del turno viene scartata.
 7. **Ritorno alla pagina.** La pagina mostra la risposta in Markdown (ripulito con DOMPurify), le fonti sotto la risposta e il riquadro "Strumenti utilizzati". Se c'è un errore, lo mostra nella conversazione con la nota "La domanda non resta nella conversazione: l'assistente non la ricorderà. Ripetila."
+
+**Passi dell'agente (15/12, Issue #68, decisione 0015).** Mentre l'agente lavora, `agente_remoto.py` legge le righe `passo` del flusso e il back-end tiene in memoria l'ultimo passo di ogni chat (`backend/passi.py`), cancellato a fine turno con qualunque esito. La rotta `GET /chat/{id}/avanzamento` lo restituisce (`{"passo": "Cerco nelle linee guida"}` oppure `null`) senza leggere il database e senza scrivere nel log, perché un passo può ripetere ciò che l'utente ha chiesto. La pagina la chiede ogni secondo durante la propria attesa e mostra il passo come testo semplice, uno alla volta: il nuovo sostituisce il precedente. Per una chat che aspetta una risposta da un'altra scheda, il passo si legge con il ricontrollo ogni 3 secondi. I testi sono solo quelli dell'agente (tabella "Fasi" di `messaggi.md`), i passi non si salvano e `POST /chat/{id}/messaggi` non cambia. Gli esiti verso la pagina restano quelli di prima; un flusso che finisce senza risposta dà `502` "comunicazione interrotta". Progetto e piano: [`2026-12-15-avanzamento-design.md`](2026-12-15-avanzamento-design.md), [`2026-12-15-avanzamento-piano.md`](2026-12-15-avanzamento-piano.md).
 
 Come si traducono gli errori dell'agente (agente non raggiungibile `503`, tempo scaduto `504`, risposta non valida `502`): specifica §7.1. Cosa fa la pagina in ogni caso: specifica §8 e piano, attività 8.
 
@@ -130,6 +132,8 @@ Eliminando una chat si eliminano i suoi messaggi. `docker compose down` conserva
 | attesa del proxy | `AGENTE_TIMEOUT` + 30 = 690 s | `frontend/app.py` | il front-end deve scadere dopo il back-end |
 | scadenza del turno | `AGENTE_TIMEOUT` + 60 = 720 s | `backend/__main__.py` | se il salvataggio finale fallisce, la chat si libera da sola |
 | collegamento all'agente | 5 s | `agente_remoto.py` | — |
+| tra due righe del flusso, e turno intero | `AGENTE_TIMEOUT` ciascuno | `agente_remoto.py` | tra due righe possono passare minuti: il limite sul turno intero fa arrivare il `504` del back-end prima che il proxy smetta di aspettare |
+| avanzamento nella pagina | ogni 1 s | `app.js` | solo mentre la pagina aspetta la propria risposta |
 | database | 5 s per collegarsi, 10 s per operazione | `archivio.py` | poi errore `503` invece di un'attesa senza fine |
 | ricontrollo della pagina | ogni 3 s | `app.js` | se si ricarica la pagina durante un'attesa |
 | Firefox | di norma 300 s | impostazione del browser | vedi §6 |

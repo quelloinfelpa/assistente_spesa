@@ -5,10 +5,14 @@ Ordine (docs/agente/specifica-grafo.md, punti 5 e 6):
 2. grafo, con un tempo massimo sull'intera esecuzione;
 3. dopo il grafo, nel codice: citazioni verificate e fonti, frase sui server mancanti, invito a
    verificare l'etichetta, traccia degli strumenti. Queste parti non dipendono dal modello.
+
+`esegui_turno` fa tutto questo producendo anche i passi del turno (docs/agente/specifica-avanzamento.md)
+per POST /messaggio/flusso; `rispondi`, usato da POST /messaggio, lo consuma e restituisce solo la
+Risposta: i due endpoint condividono la stessa logica.
 """
 
 import asyncio
-from collections.abc import Awaitable, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable
 
 import openai
 from langchain_core.language_models import BaseChatModel
@@ -21,6 +25,7 @@ from agente.fonti import applica_citazioni, togli_citazioni
 from agente.grafo import costruisci_grafo, limite_ricorsione
 from agente.modelli import Richiesta, Risposta, VoceCronologia
 from agente.nodi import DESCRIZIONE_SERVER
+from agente.passi import AVVIO, LETTURA, Passo, passi_avvio_server, passi_dopo
 from agente.registro import Registro
 from agente.strumenti import STRUMENTI_PRODOTTI
 
@@ -53,24 +58,70 @@ def _testo_finale(stato: dict) -> str:
     return ""
 
 
-async def rispondi(
+async def esegui_turno(
     richiesta: Richiesta, *, modello: BaseChatModel, caricatore: Caricatore, impostazioni: Impostazioni
-) -> Risposta:
+) -> AsyncIterator[Passo | Risposta]:
+    """Il turno a passi: produce i Passo man mano (specifica-avanzamento.md) e per ultima la Risposta."""
     registro = Registro()
+    yield AVVIO
     strumenti = await caricatore(registro)
+    for passo in passi_avvio_server(registro.server_non_disponibili):
+        yield passo
     grafo = costruisci_grafo(modello, strumenti, impostazioni, registro)
 
     ingresso = {"cronologia": _messaggi_da(richiesta.cronologia), "domanda": richiesta.messaggio}
+    yield LETTURA
+    # Il tempo massimo vale per il grafo. Una scadenza unica attorno a ogni attesa del grafo, mai attorno
+    # a un yield: il tempo in cui il lettore elabora una riga non conta, e una scadenza non può
+    # scattare mentre il generatore è sospeso (cancellerebbe il codice di chi legge).
+    scadenza = asyncio.get_running_loop().time() + impostazioni.tempo_massimo
+    eventi = grafo.astream(
+        ingresso, config={"recursion_limit": limite_ricorsione(impostazioni)}, stream_mode=["updates", "values"]
+    )
+    stato: dict = {}
+    nodo: str | None = None
     try:
-        async with asyncio.timeout(impostazioni.tempo_massimo):
-            stato = await grafo.ainvoke(ingresso, config={"recursion_limit": limite_ricorsione(impostazioni)})
-    except TimeoutError:
-        raise tempo_scaduto() from None
-    except (openai.APIConnectionError, openai.NotFoundError):
-        # LM Studio spento o irraggiungibile (connessione), oppure acceso senza il modello configurato (404).
-        raise modello_non_raggiungibile() from None
-    # GraphRecursionError e ogni altro errore risalgono: app.py risponde 500 errore_interno.
+        while True:
+            try:
+                async with asyncio.timeout_at(scadenza):
+                    modo, dati = await anext(eventi)
+            except StopAsyncIteration:
+                break
+            except TimeoutError:
+                raise tempo_scaduto() from None
+            except (openai.APIConnectionError, openai.NotFoundError):
+                # LM Studio spento o irraggiungibile (connessione), oppure acceso senza il modello configurato (404).
+                raise modello_non_raggiungibile() from None
+            # GraphRecursionError e ogni altro errore risalgono: app.py risponde 500 errore_interno.
+            if modo == "updates":
+                # Per ogni nodo arriva prima "updates" (chi è finito), poi "values" (lo stato completo dopo di lui).
+                nodo = next(iter(dati), None)
+            else:
+                stato = dati
+                if nodo is not None:
+                    for passo in passi_dopo(nodo, stato, impostazioni):
+                        yield passo
+                    nodo = None
+    finally:
+        # Anche quando chi legge chiude il flusso a metà: l'esecuzione del grafo si ferma qui.
+        await eventi.aclose()
 
+    yield _risposta(stato, registro)
+
+
+async def rispondi(
+    richiesta: Richiesta, *, modello: BaseChatModel, caricatore: Caricatore, impostazioni: Impostazioni
+) -> Risposta:
+    """Il turno intero per POST /messaggio: la stessa logica di esegui_turno, senza i passi."""
+    risposta = None
+    async for evento in esegui_turno(richiesta, modello=modello, caricatore=caricatore, impostazioni=impostazioni):
+        risposta = evento
+    assert isinstance(risposta, Risposta)
+    return risposta
+
+
+def _risposta(stato: dict, registro: Registro) -> Risposta:
+    """Dopo il grafo, nel codice: citazioni verificate e fonti, frase sui server mancanti, avviso, traccia."""
     testo, fonti, scartate = applica_citazioni(_testo_finale(stato), registro)
     if not testo.strip():
         # Dopo la pulizia: un testo fatto solo di citazioni scartate o di nomi di strumenti ("[5]",

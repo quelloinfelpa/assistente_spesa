@@ -129,6 +129,29 @@ Branch `feature/web-avanzamento-passi` (da `dev` a `349a5f2`). Prova a mano, fuo
 
 ### Non verificato
 
-- **Agente vero con `AGENTE_FINTO=1` in Compose:** l'immagine `assistente_spesa-agente` sul PC è del 5/12 e non ha ancora `POST /messaggio/flusso` (PR #69 del 15/12); ricostruirla può scaricare l'immagine base `python:3.14-slim` e le dipendenze, quindi non è stata ricostruita senza il sì di Carlo.
-- **Modello vero (LM Studio):** non provato dalla pagina. Emanuele ha provato il flusso con `google/gemma-4-e4b` e un client `httpx` (commento del 15/12 sulla PR #69).
 - **Chat in attesa da un'altra scheda:** il passo letto dal ricontrollo è provato solo con le prove jsdom (`app.test.mjs`), non nel browser.
+- Agente vero e modello vero: provati nella sezione seguente.
+
+## 15 dicembre 2026, sera: passi con l'agente vero, in modalità finta e con il modello
+
+Stesso branch, dopo la correzione del limite di tempo totale (`fd45b7c`). Con il sì di Carlo sono state ricostruite solo le immagini `agente`, `backend` e `frontend` (`docker compose build agente backend frontend`); la build ha scaricato l'immagine base `python:3.14-slim` e le 62 dipendenze dell'agente. `mcp_prodotti`, `mcp_linee_guida` e `qdrant` sono partiti con le immagini già presenti. `.env` non toccato: `AGENTE_FINTO=1` passato solo al comando. Domande nella chat vuota già esistente "Nuova conversazione" del 5/12, nel browser integrato.
+
+### Eseguite
+
+| Prova | Esito |
+|---|---|
+| `AGENTE_FINTO=1 docker compose up -d --wait` | tutti i servizi `healthy`; nell'agente `AGENTE_FINTO=1` |
+| "Quali biscotti senza frutta a guscio posso comprare?" (agente vero, `AGENTE_FINTO=1`) | un passo al secondo: Collego gli strumenti, Leggo la domanda, Cerco il prodotto «biscotti frollini», Verifico gli allergeni, Cerco nelle linee guida; poi la risposta fissa e di nuovo la frase fissa |
+| "Prova #tempo-scaduto" | nessun passo (con le parole chiave d'errore l'agente manda una sola riga `errore`, come dice il contratto), poi l'errore 504 "La risposta sta richiedendo troppo tempo…" nella conversazione |
+| `docker compose up -d` senza la variabile | l'agente ripartito senza `AGENTE_FINTO` (valore del `.env`) |
+| "Quanti zuccheri hanno i Baiocchi?" con LM Studio e `google/gemma-4-e4b` su CPU (contesto 8192) | turno di circa 4-5 minuti; passi visti nella pagina: Leggo la domanda (0 s), Scelgo come rispondere (33 s), Cerco il prodotto «Baiocchi» (78 s), Leggo i risultati e preparo la risposta (79 s), Controllo la risposta (163 s); poi la risposta con i valori di tre prodotti Baiocchi e la frase fissa |
+| log del back-end | né "Baiocchi" né i testi dei passi; solo la riga `risposta strumenti=['cerca_prodotto']` |
+| console del browser | solo gli errori voluti (503, 502, 504) |
+
+Alla fine `docker compose down` (senza `-v`: chat e indice restano), modello scaricato dalla memoria e server di LM Studio fermato. Docker Desktop resta acceso.
+
+### Non verificato
+
+- Il passo di "Collego gli strumenti" con il modello vero non si è visto: la pagina legge una volta al secondo e il passo successivo era già arrivato.
+- Il caso "l'agente tace dopo un passo" (limite totale) è provato solo con il test automatico `test_flusso_che_tace_dopo_un_passo`, non con un agente vero bloccato.
+- Firefox e la chat in attesa da un'altra scheda, come sopra.

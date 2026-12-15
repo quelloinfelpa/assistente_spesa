@@ -1,4 +1,4 @@
-"""Client dell'agente: corpo inviato, controllo del contratto e traduzione dei guasti.
+"""Client dell'agente: corpo inviato, flusso NDJSON, controllo del contratto e traduzione dei guasti.
 
 L'agente è simulato con httpx.MockTransport: nessuna porta aperta, nessun modello.
 """
@@ -9,7 +9,8 @@ import json
 import httpx
 import pytest
 
-from backend.agente_remoto import AgenteRemoto, ErroreAgente, RispostaAgente
+from backend.agente_remoto import (FUORI_TEMPO, INTERROTTA, NON_CONFORME, AgenteRemoto, ErroreAgente,
+                                   RispostaAgente)
 
 CRONOLOGIA = [{"ruolo": "utente", "testo": "Ciao"}, {"ruolo": "assistente", "testo": "Ciao!"}]
 FONTE = {"numero": 2, "documento": "Documento", "direttiva": "Direttiva", "sezione": "Sezione", "pagina": 78,
@@ -18,6 +19,8 @@ STRUMENTO = {"nome": "cerca_linee_guida", "argomenti": {"query": "dolci"}, "esit
              "durata_ms": 412, "risultato": {"esito": "ok", "dati": {}}}
 VALIDA = {"risposta": "Testo [2]", "fonti": [FONTE], "strumenti": [STRUMENTO], "citazioni_scartate": [],
           "limite_raggiunto": True}
+PASSO = {"tipo": "passo", "fase": "lettura", "testo": "Leggo la domanda"}
+FINALE = {"tipo": "risposta", "risposta": VALIDA}
 
 
 def agente(gestore) -> AgenteRemoto:
@@ -26,10 +29,34 @@ def agente(gestore) -> AgenteRemoto:
 
 
 def risponde(stato, corpo=None, testo=None):
+    """Con 200 il corpo (o il testo) diventa la riga "risposta" del flusso; con altri stati resta il corpo intero."""
     def gestore(_richiesta):
+        if stato == 200:
+            if testo is not None:
+                return httpx.Response(200, content=('{"tipo": "risposta", "risposta": ' + testo + "}\n").encode("utf-8"))
+            riga = json.dumps({"tipo": "risposta", "risposta": corpo}) + "\n"
+            return httpx.Response(200, content=riga.encode("ascii"))  # i surrogati restano \ud800
         if testo is not None:
             return httpx.Response(stato, content=testo.encode("utf-8"))
-        return httpx.Response(stato, content=json.dumps(corpo).encode("ascii"))  # i surrogati restano \ud800
+        return httpx.Response(stato, content=json.dumps(corpo).encode("ascii"))
+    return gestore
+
+
+def flusso(*righe, finale=True):
+    """Risposta 200 in NDJSON: oggetti → json.dumps, stringhe e byte così come sono, ognuna seguita da "\\n".
+
+    finale=False: l'ultima riga arriva senza "\\n" (lo stream si chiude a metà riga).
+    """
+    pezzi = []
+    for riga in righe:
+        if isinstance(riga, bytes):
+            pezzi.append(riga)
+        else:
+            pezzi.append((riga if isinstance(riga, str) else json.dumps(riga)).encode("utf-8"))
+    contenuto = b"\n".join(pezzi) + (b"\n" if pezzi and finale else b"")
+
+    def gestore(_richiesta):
+        return httpx.Response(200, content=contenuto)
     return gestore
 
 
@@ -73,11 +100,11 @@ def test_corpo_inviato():
 
     def gestore(richiesta):
         ricevute.append(richiesta)
-        return httpx.Response(200, json=VALIDA)
+        return flusso(FINALE)(richiesta)
 
     agente(gestore).invia("Quale biscotto?", CRONOLOGIA)
     (richiesta,) = ricevute
-    assert (richiesta.method, richiesta.url.path) == ("POST", "/messaggio")
+    assert (richiesta.method, richiesta.url.path) == ("POST", "/messaggio/flusso")
     assert json.loads(richiesta.content) == {"messaggio": "Quale biscotto?", "cronologia": CRONOLOGIA}
 
 
@@ -228,7 +255,7 @@ def test_corpo_che_non_e_un_oggetto(testo):
 
 def test_corpo_non_utf8():
     def gestore(_richiesta):
-        return httpx.Response(200, content=b'{"risposta": "\xff"}')
+        return httpx.Response(200, content=b'{"tipo": "risposta", "risposta": {"risposta": "\xff"}}\n')
     assert fallisce(gestore).stato == 502
 
 
@@ -267,3 +294,136 @@ def test_json_troppo_annidato_rifiutato():
     # Verrebbe salvato, ma l'API non riuscirebbe più a restituire la chat (limite interno di Pydantic).
     assert agente(risponde(200, con(("strumenti", 0, "risultato"), annidato(50)))).invia("x", [])
     assert fallisce(risponde(200, con(("strumenti", 0, "risultato"), annidato(300)))).stato == 502
+
+
+# ---------------- Flusso NDJSON (POST /messaggio/flusso) ----------------
+
+
+def test_flusso_passi_in_ordine_poi_risposta():
+    visti = []
+    esito = agente(flusso(PASSO, {"tipo": "passo", "fase": "strumento", "testo": "Cerco il prodotto «nutella»"},
+                          FINALE)).invia("x", [], al_passo=visti.append)
+    assert visti == ["Leggo la domanda", "Cerco il prodotto «nutella»"]
+    assert esito == RispostaAgente("Testo [2]", [FONTE], [STRUMENTO], True)
+
+
+def test_flusso_senza_al_passo():
+    # al_passo è facoltativo: chi non vuole i passi riceve solo la risposta.
+    assert agente(flusso(PASSO, FINALE)).invia("x", []).risposta == "Testo [2]"
+
+
+def test_flusso_ultima_riga_senza_a_capo():
+    # Un resto senza "\n" alla fine dello stream conta come ultima riga.
+    assert agente(flusso(PASSO, FINALE, finale=False)).invia("x", []).risposta == "Testo [2]"
+
+
+def test_flusso_si_ferma_alla_risposta():
+    # Le righe dopo la risposta non si leggono: niente passi né errori dopo la fine del turno.
+    visti = []
+    esito = agente(flusso(FINALE, PASSO, "non è JSON")).invia("x", [], al_passo=visti.append)
+    assert esito.risposta == "Testo [2]" and visti == []
+
+
+@pytest.mark.parametrize("stato_riga, stato", [(503, 503), (504, 504), (500, 502), ("x", 502), (None, 502)])
+def test_flusso_riga_errore(stato_riga, stato):
+    e = fallisce(flusso(PASSO, {"tipo": "errore", "stato": stato_riga,
+                                "errore": {"codice": "c", "messaggio": "Spiegazione leggibile."}}))
+    assert e.stato == stato and "Spiegazione leggibile." in str(e)
+
+
+def test_flusso_riga_errore_senza_messaggio():
+    e = fallisce(flusso({"tipo": "errore", "stato": 503, "errore": {}}))
+    assert e.stato == 503 and "codice 503" in str(e)
+
+
+@pytest.mark.parametrize("righe", [[], [PASSO], [PASSO, "", "  "]])
+def test_flusso_senza_riga_finale(righe):
+    e = fallisce(flusso(*righe))
+    assert (e.stato, str(e)) == (502, INTERROTTA)
+
+
+@pytest.mark.parametrize("riga", ["non è JSON", "[]", "null", '{"tipo": "passo", "testo": "a\\u0000b"}'])
+def test_flusso_riga_illeggibile(riga):
+    e = fallisce(flusso(riga, FINALE))
+    assert (e.stato, str(e)) == (502, NON_CONFORME)
+
+
+def test_flusso_riga_non_utf8():
+    assert fallisce(flusso(b'{"tipo": "passo", "testo": "\xff"}', FINALE)).stato == 502
+
+
+@pytest.mark.parametrize("passo", [{"tipo": "passo"}, {"tipo": "passo", "testo": 3}, {"tipo": "passo", "testo": "  "},
+                                   {"tipo": "sconosciuto", "testo": "x"}])
+def test_flusso_righe_ignorate(passo):
+    visti = []
+    assert agente(flusso(passo, FINALE)).invia("x", [], al_passo=visti.append).risposta == "Testo [2]"
+    assert visti == []
+
+
+def test_flusso_testo_del_passo_senza_spazi_ai_bordi():
+    visti = []
+    agente(flusso({"tipo": "passo", "testo": "  Controllo la risposta \n"}, FINALE)).invia("x", [], al_passo=visti.append)
+    assert visti == ["Controllo la risposta"]
+
+
+def test_flusso_risposta_non_conforme():
+    assert fallisce(flusso({"tipo": "risposta", "risposta": senza(("fonti",))})).stato == 502
+
+
+def test_flusso_righe_spezzate_tra_i_pezzi():
+    # La stessa riga può arrivare in più pezzi: il client la ricompone prima di leggerla.
+    testo = (json.dumps(PASSO) + "\n" + json.dumps(FINALE) + "\n").encode("utf-8")
+
+    def gestore(_richiesta):
+        return httpx.Response(200, content=iter([testo[:10], testo[10:60], testo[60:]]))
+    visti = []
+    assert agente(gestore).invia("x", [], al_passo=visti.append).risposta == "Testo [2]"
+    assert visti == ["Leggo la domanda"]
+
+
+def test_flusso_oltre_il_tempo_totale():
+    istanti = iter([0, 50, 121])  # timeout 120 nell'aiuto agente(): il terzo istante lo supera
+    client = httpx.Client(transport=httpx.MockTransport(flusso(PASSO, PASSO, FINALE)), base_url="http://agente")
+    e = pytest.raises(ErroreAgente, AgenteRemoto("http://agente", 120, client=client,
+                                                  orologio=lambda: next(istanti)).invia, "x", [])
+    assert (e.value.stato, str(e.value)) == (504, FUORI_TEMPO)
+
+
+@pytest.mark.parametrize("eccezione, stato", [(httpx.ReadTimeout, 504), (httpx.RemoteProtocolError, 502)])
+def test_errore_durante_la_lettura_del_flusso(eccezione, stato):
+    # Il guasto arriva a metà flusso, dopo il primo passo: stessi esiti di un guasto della chiamata.
+    def pezzi():
+        yield (json.dumps(PASSO) + "\n").encode("utf-8")
+        raise eccezione("guasto")
+
+    visti = []
+    with pytest.raises(ErroreAgente) as e:
+        agente(lambda _richiesta: httpx.Response(200, content=pezzi())).invia("x", [], al_passo=visti.append)
+    assert e.value.stato == stato and visti == ["Leggo la domanda"]
+
+
+def test_flusso_che_tace_dopo_un_passo():
+    # Revisione finale: il limite totale deve valere anche se, dopo un passo, l'agente non manda più nulla.
+    # Prima il back-end aspettava altri AGENTE_TIMEOUT secondi, oltre l'attesa del proxy del front-end.
+    import threading
+    import time
+
+    sblocca = threading.Event()
+
+    def pezzi():
+        yield (json.dumps(PASSO) + "\n").encode("utf-8")
+        sblocca.wait(5)  # l'agente tace
+        yield (json.dumps({"tipo": "passo", "testo": "Passo arrivato troppo tardi"}) + "\n").encode("utf-8")
+        yield (json.dumps(FINALE) + "\n").encode("utf-8")
+
+    client = httpx.Client(transport=httpx.MockTransport(lambda _r: httpx.Response(200, content=pezzi())),
+                          base_url="http://agente")
+    visti = []
+    inizio = time.monotonic()
+    with pytest.raises(ErroreAgente) as e:
+        AgenteRemoto("http://agente", 0.3, client=client).invia("x", [], al_passo=visti.append)
+    assert (e.value.stato, str(e.value)) == (504, FUORI_TEMPO)
+    assert time.monotonic() - inizio < 2
+    sblocca.set()
+    threading.Event().wait(0.3)  # la lettura rimasta indietro riparte: non deve più passare nulla
+    assert visti == ["Leggo la domanda"]

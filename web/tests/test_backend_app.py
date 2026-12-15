@@ -34,14 +34,20 @@ def semplice(testo):
 
 
 class AgenteProgrammato:
-    """Restituisce gli esiti in ordine (o solleva l'eccezione) e registra le chiamate."""
+    """Restituisce gli esiti in ordine (o solleva l'eccezione) e registra le chiamate.
 
-    def __init__(self, *esiti):
+    passi: testi passati ad al_passo prima di ogni esito, come fa l'agente vero con le righe "passo".
+    """
+
+    def __init__(self, *esiti, passi=()):
         self.esiti = list(esiti)
+        self.passi = list(passi)
         self.chiamate = []
 
-    def invia(self, messaggio, cronologia):
+    def invia(self, messaggio, cronologia, al_passo=lambda _testo: None):
         self.chiamate.append((messaggio, cronologia))
+        for testo in self.passi:
+            al_passo(testo)
         esito = self.esiti.pop(0)
         if isinstance(esito, Exception):
             raise esito
@@ -49,15 +55,18 @@ class AgenteProgrammato:
 
 
 class AgenteBloccato:
-    """Non risponde finché il test non dà il via."""
+    """Non risponde finché il test non dà il via; prima passa ad al_passo i passi dati."""
 
-    def __init__(self):
+    def __init__(self, passi=()):
         self.chiamate = 0
+        self.passi = list(passi)
         self.arrivata = threading.Event()
         self.via = threading.Event()
 
-    def invia(self, messaggio, cronologia):
+    def invia(self, messaggio, cronologia, al_passo=lambda _testo: None):
         self.chiamate += 1
+        for testo in self.passi:
+            al_passo(testo)
         self.arrivata.set()
         assert self.via.wait(10)
         return semplice("fatto")
@@ -414,6 +423,7 @@ def test_openapi_descrive_rotte_errori_e_campi(cliente):
         ("PATCH", "/chat/{chat_id}"): {"200", "400", "404", "422", "503"},
         ("DELETE", "/chat/{chat_id}"): {"204", "404", "409", "422", "503"},
         ("POST", "/chat/{chat_id}/messaggi"): {"200", "400", "404", "409", "422", "500", "502", "503", "504"},
+        ("GET", "/chat/{chat_id}/avanzamento"): {"200", "422"},
         ("GET", "/salute"): {"200"},
     }
     schemi = schema["components"]["schemas"]
@@ -453,3 +463,77 @@ def test_i_log_non_contengono_le_domande(cliente, caplog):
         invia(cliente, nuova(cliente), "sono celiaco")
     assert "richiesta" in caplog.text
     assert "celiaco" not in caplog.text
+
+
+# ---------------- Avanzamento: ultimo passo dell'agente (Issue #68) ----------------
+
+
+def avanzamento(cliente, chat_id):
+    r = cliente.get(f"/chat/{chat_id}/avanzamento")
+    assert r.status_code == 200
+    return r.json()
+
+
+def test_avanzamento_durante_il_turno(archivio):
+    agente = AgenteBloccato(passi=["Leggo la domanda", "Cerco nelle linee guida"])
+    cliente = cliente_con(archivio, agente)
+    chat, altra = nuova(cliente), nuova(cliente)
+    with ThreadPoolExecutor(1) as fili:
+        invio = fili.submit(invia, cliente, chat)
+        try:
+            assert agente.arrivata.wait(10)
+            # Un passo alla volta: l'ultimo ha preso il posto del primo. Le altre chat non lo vedono.
+            assert avanzamento(cliente, chat) == {"passo": "Cerco nelle linee guida"}
+            assert avanzamento(cliente, altra) == {"passo": None}
+        finally:
+            agente.via.set()
+        assert invio.result(10).status_code == 200
+    assert avanzamento(cliente, chat) == {"passo": None}
+
+
+@pytest.mark.parametrize("esito", [ErroreAgente(503, NON_RAGGIUNGIBILE), RuntimeError("boh")])
+def test_avanzamento_cancellato_anche_dopo_un_errore(archivio, esito):
+    cliente = cliente_con(archivio, AgenteProgrammato(esito, passi=["Leggo la domanda"]))
+    chat = nuova(cliente)
+    assert invia(cliente, chat).status_code in (500, 503)
+    assert avanzamento(cliente, chat) == {"passo": None}
+
+
+@pytest.mark.parametrize("esito", [RISPOSTA, ErroreAgente(504, FUORI_TEMPO)])
+def test_avanzamento_cancellato_se_il_database_cade(esito):
+    class CadeAMeta(ArchivioMemoria):
+        def _termina(self, *argomenti):
+            raise ErroreDatabase("connessione persa")
+
+    cliente = cliente_con(CadeAMeta(180), AgenteProgrammato(esito, passi=["Controllo la risposta"]))
+    chat = nuova(cliente)
+    assert invia(cliente, chat).status_code == 503
+    assert avanzamento(cliente, chat) == {"passo": None}
+
+
+def test_avanzamento_cancellato_se_il_turno_e_scaduto(archivio_scadenza_zero):
+    cliente = cliente_con(archivio_scadenza_zero, AgenteProgrammato(RISPOSTA, passi=["Controllo la risposta"]))
+    chat = nuova(cliente)
+    assert invia(cliente, chat).status_code == 409
+    assert avanzamento(cliente, chat) == {"passo": None}
+
+
+def test_avanzamento_di_chat_sconosciuta_senza_database():
+    # Legge solo la memoria: una domanda al secondo non pesa sul database e non fallisce se è giù.
+    cliente = cliente_con(ArchivioGiu(), AgenteProgrammato())
+    assert avanzamento(cliente, 999999) == {"passo": None}
+
+
+def test_avanzamento_id_non_numerico(cliente):
+    r = cliente.get("/chat/abc/avanzamento")
+    assert r.status_code == 422 and "numero intero" in r.json()["errore"]
+
+
+def test_i_log_non_contengono_i_passi(caplog):
+    # I passi possono ripetere ciò che l'utente ha chiesto: come le domande, non vanno nei log.
+    cliente = cliente_con(ArchivioMemoria(180), AgenteProgrammato(RISPOSTA, passi=["Cerco il prodotto «nutella»"]))
+    chat = nuova(cliente)
+    with caplog.at_level(logging.DEBUG, logger="backend"):
+        assert invia(cliente, chat, "x").status_code == 200
+        avanzamento(cliente, chat)
+    assert "nutella" not in caplog.text

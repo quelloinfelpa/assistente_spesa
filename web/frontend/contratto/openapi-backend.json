@@ -405,10 +405,73 @@
           }
         }
       }
+    },
+    "/chat/{chat_id}/avanzamento": {
+      "get": {
+        "summary": "Ultimo passo dell'agente nella conversazione",
+        "description": "Mentre l'agente lavora, il testo dell'ultimo passo ricevuto (decisione 0015); null se non c'è un turno in corso o la conversazione non esiste. Non legge il database.",
+        "operationId": "avanzamento_chat__chat_id__avanzamento_get",
+        "parameters": [
+          {
+            "name": "chat_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "description": "identificativo della conversazione",
+              "title": "Chat Id"
+            },
+            "description": "identificativo della conversazione"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/Avanzamento"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json; charset=utf-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/RispostaErrore"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "Avanzamento": {
+        "properties": {
+          "passo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Passo",
+            "description": "ultimo passo dell'agente, null se non c'è un turno in corso"
+          }
+        },
+        "type": "object",
+        "required": [
+          "passo"
+        ],
+        "title": "Avanzamento"
+      },
       "ChatCompleta": {
         "properties": {
           "id": {

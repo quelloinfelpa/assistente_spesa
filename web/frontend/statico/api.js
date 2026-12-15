@@ -11,6 +11,7 @@ export const OPERAZIONI = {
   rinominaChat: ["PATCH", "/chat/{chat_id}"],
   eliminaChat: ["DELETE", "/chat/{chat_id}"],
   inviaMessaggio: ["POST", "/chat/{chat_id}/messaggi"],
+  leggiAvanzamento: ["GET", "/chat/{chat_id}/avanzamento"],
 };
 
 // Errore di una chiamata: message è già il testo da mostrare; codice è null se la risposta non
@@ -64,3 +65,4 @@ export const leggiChat = (id) => chiama("leggiChat", id);
 export const rinominaChat = (id, titolo) => chiama("rinominaChat", id, { titolo });
 export const eliminaChat = (id) => chiama("eliminaChat", id);
 export const inviaMessaggio = (id, testo) => chiama("inviaMessaggio", id, { messaggio: testo });
+export const leggiAvanzamento = (id) => chiama("leggiAvanzamento", id);

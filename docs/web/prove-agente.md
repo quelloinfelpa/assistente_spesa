@@ -107,3 +107,51 @@ Altri controlli:
 
 - **Firefox:** la prova lunga è stata fatta solo in Chromium, non in Firefox, che di norma interrompe una richiesta dopo 300 s.
 - **Errore di tempo scaduto:** non si è mai arrivati a 660 s, quindi il 504 `tempo_scaduto` vero dell'agente non è stato visto con il modello vero.
+
+## 15 dicembre 2026: passi dell'agente nella pagina (Issue #68), con l'agente finto di `web/`
+
+Branch `feature/web-avanzamento-passi` (da `dev` a `349a5f2`). Prova a mano, fuori da Compose: PostgreSQL usa e getta di `compose.prove.yml`, agente finto di `web/` (`python -m agente_finto`, una riga del flusso al secondo), back-end e pagina avviati da `web/` con `AGENTE_TIMEOUT=60`; `.env` non toccato. Browser integrato (Chromium). Alla fine processi fermati e `compose.prove.yml` spento.
+
+### Eseguite
+
+| Prova | Esito |
+|---|---|
+| `GET /api/chat/1/avanzamento` dal proxy della pagina, senza turni | `{"passo":null}`: il proxy lascia passare la rotta nuova |
+| "Sono allergico alla frutta a guscio" | nella riga di attesa, uno alla volta e circa uno al secondo: Collego gli strumenti, Leggo la domanda, Scelgo come rispondere, Verifico gli allergeni, Leggo i risultati e preparo la risposta, Controllo la risposta; poi la risposta con "Strumenti utilizzati (2)" e la frase fissa al posto dell'ultimo passo |
+| "errore modello" | due passi, poi l'errore "Il modello linguistico non risponde…" nella conversazione; il passo sparisce |
+| "interrotto" (flusso senza riga finale) | tre passi, poi l'errore "La comunicazione con l'assistente si è interrotta. Riprovare." (502) nella conversazione; il passo sparisce |
+| console del browser | solo i 503 e 502 voluti |
+| log del back-end | nessun testo dei passi né la domanda; le 32 richieste di avanzamento compaiono solo nel log di accesso della pagina |
+
+### Osservato
+
+- La pagina chiede il passo una volta al secondo e l'agente finto ne manda uno al secondo: il passo "Cerco il prodotto «prodotto»" non si è visto, perché è stato sostituito prima della lettura successiva. È il comportamento scelto (si mostra solo l'ultimo passo); con il modello vero i passi durano di solito decine di secondi.
+
+### Non verificato
+
+- **Chat in attesa da un'altra scheda:** il passo letto dal ricontrollo è provato solo con le prove jsdom (`app.test.mjs`), non nel browser.
+- Agente vero e modello vero: provati nella sezione seguente.
+
+## 15 dicembre 2026, sera: passi con l'agente vero, in modalità finta e con il modello
+
+Stesso branch, dopo la correzione del limite di tempo totale (`fd45b7c`). Con il sì di Carlo sono state ricostruite solo le immagini `agente`, `backend` e `frontend` (`docker compose build agente backend frontend`); la build ha scaricato l'immagine base `python:3.14-slim` e le 62 dipendenze dell'agente. `mcp_prodotti`, `mcp_linee_guida` e `qdrant` sono partiti con le immagini già presenti. `.env` non toccato: `AGENTE_FINTO=1` passato solo al comando. Domande nella chat vuota già esistente "Nuova conversazione" del 5/12, nel browser integrato.
+
+### Eseguite
+
+| Prova | Esito |
+|---|---|
+| `AGENTE_FINTO=1 docker compose up -d --wait` | tutti i servizi `healthy`; nell'agente `AGENTE_FINTO=1` |
+| "Quali biscotti senza frutta a guscio posso comprare?" (agente vero, `AGENTE_FINTO=1`) | un passo al secondo: Collego gli strumenti, Leggo la domanda, Cerco il prodotto «biscotti frollini», Verifico gli allergeni, Cerco nelle linee guida; poi la risposta fissa e di nuovo la frase fissa |
+| "Prova #tempo-scaduto" | nessun passo (con le parole chiave d'errore l'agente manda una sola riga `errore`, come dice il contratto), poi l'errore 504 "La risposta sta richiedendo troppo tempo…" nella conversazione |
+| `docker compose up -d` senza la variabile | l'agente ripartito senza `AGENTE_FINTO` (valore del `.env`) |
+| "Quanti zuccheri hanno i Baiocchi?" con LM Studio e `google/gemma-4-e4b` su CPU (contesto 8192) | turno di circa 4-5 minuti; passi visti nella pagina: Leggo la domanda (0 s), Scelgo come rispondere (33 s), Cerco il prodotto «Baiocchi» (78 s), Leggo i risultati e preparo la risposta (79 s), Controllo la risposta (163 s); poi la risposta con i valori di tre prodotti Baiocchi e la frase fissa |
+| log del back-end | né "Baiocchi" né i testi dei passi; solo la riga `risposta strumenti=['cerca_prodotto']` |
+| console del browser | solo gli errori voluti (503, 502, 504) |
+
+Alla fine `docker compose down` (senza `-v`: chat e indice restano), modello scaricato dalla memoria e server di LM Studio fermato. Docker Desktop resta acceso.
+
+### Non verificato
+
+- Il passo di "Collego gli strumenti" con il modello vero non si è visto: la pagina legge una volta al secondo e il passo successivo era già arrivato.
+- Il caso "l'agente tace dopo un passo" (limite totale) è provato solo con il test automatico `test_flusso_che_tace_dopo_un_passo`, non con un agente vero bloccato.
+- Firefox e la chat in attesa da un'altra scheda, come sopra.

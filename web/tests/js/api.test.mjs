@@ -47,6 +47,7 @@ const casi = [
   ["rinominaChat", [7, "Nuovo è"], "PATCH", "/api/chat/7", JSON_, '{"titolo":"Nuovo è"}'],
   ["eliminaChat", [7], "DELETE", "/api/chat/7", {}, undefined],
   ["inviaMessaggio", [7, "ciao"], "POST", "/api/chat/7/messaggi", JSON_, '{"messaggio":"ciao"}'],
+  ["leggiAvanzamento", [7], "GET", "/api/chat/7/avanzamento", {}, undefined],
 ];
 for (const [nome, argomenti, method, percorso, headers, body] of casi) {
   test(`richiesta di ${nome}`, async () => {

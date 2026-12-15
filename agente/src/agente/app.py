@@ -1,15 +1,18 @@
 """API HTTP dell'agente per l'interfaccia web (contratto docs/contratti/messaggi.md, decisione 0011).
 
 `POST /messaggio` esegue il grafo dell'agente (servizio.py); con `AGENTE_FINTO=1` usa invece le
-risposte fisse, per provare l'interfaccia senza LM Studio.
+risposte fisse, per provare l'interfaccia senza LM Studio. `POST /messaggio/flusso` fa lo stesso turno
+ma invia in NDJSON i passi mentre avvengono e per ultima la stessa risposta (decisione 0015).
 """
 
+import json
 import logging
+from collections.abc import AsyncIterator
 
 import uvicorn
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 
 from langchain_core.language_models import BaseChatModel
 from langchain_core.tools import BaseTool
@@ -19,6 +22,7 @@ from agente import risposte_fisse, salute, servizio
 from agente.config import Impostazioni, leggi_impostazioni
 from agente.errori import MESSAGGIO_ERRORE_INTERNO, ErroreAgente
 from agente.modelli import CorpoErrore, DettaglioErrore, Richiesta, Risposta, Salute, StatoModello
+from agente.passi import Passo
 from agente.registro import Registro
 from agente.strumenti import carica_strumenti
 
@@ -89,6 +93,54 @@ async def messaggio(richiesta: Richiesta) -> Risposta:
         caricatore=crea_caricatore(impostazioni),
         impostazioni=impostazioni,
     )
+
+
+def riga(evento: Passo | Risposta) -> bytes:
+    """Una riga NDJSON: un oggetto JSON in UTF-8 (lettere accentate così come sono) terminato da a capo."""
+    if isinstance(evento, Passo):
+        oggetto = {"tipo": "passo", "fase": evento.fase, "testo": evento.testo}
+    else:
+        oggetto = {"tipo": "risposta", "risposta": evento.model_dump()}
+    return (json.dumps(oggetto, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def _riga_errore(stato_http: int, codice: str, messaggio: str) -> bytes:
+    oggetto = {"tipo": "errore", "stato": stato_http, "errore": {"codice": codice, "messaggio": messaggio}}
+    return (json.dumps(oggetto, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+async def _righe(eventi: AsyncIterator[Passo | Risposta]) -> AsyncIterator[bytes]:
+    """Passi e risposta in righe NDJSON; un errore diventa l'ultima riga.
+
+    Lo stato HTTP (200) e gli header partono con la prima riga: un errore che arriva dopo non può più
+    cambiare lo stato, quindi viaggia nella riga finale con il suo stato e lo stesso corpo di POST /messaggio.
+    """
+    try:
+        async for evento in eventi:
+            yield riga(evento)
+    except ErroreAgente as errore:
+        yield _riga_errore(errore.stato_http, errore.codice, errore.messaggio)
+    except Exception as errore:
+        logger.error("Errore imprevisto durante il flusso", exc_info=errore)
+        yield _riga_errore(500, "errore_interno", MESSAGGIO_ERRORE_INTERNO)
+    finally:
+        # Se il client chiude la connessione a metà, il turno (e il grafo) si ferma qui.
+        await eventi.aclose()
+
+
+@app.post("/messaggio/flusso", response_class=StreamingResponse)
+async def messaggio_flusso(richiesta: Richiesta) -> StreamingResponse:
+    impostazioni = leggi_impostazioni()
+    if impostazioni.agente_finto:
+        eventi = risposte_fisse.esegui_turno(richiesta)
+    else:
+        eventi = servizio.esegui_turno(
+            richiesta,
+            modello=crea_modello(impostazioni),
+            caricatore=crea_caricatore(impostazioni),
+            impostazioni=impostazioni,
+        )
+    return StreamingResponse(_righe(eventi), media_type="application/x-ndjson")
 
 
 @app.get("/salute", response_model=Salute)

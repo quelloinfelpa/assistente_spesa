@@ -3,10 +3,15 @@
 Servono all'interfaccia web per provare ogni caso del contratto 0011 senza LM Studio.
 Se il messaggio contiene una delle parole chiave sotto, l'agente restituisce quel caso;
 altrimenti la risposta d'esempio del contratto. Senza AGENTE_FINTO risponde il grafo vero.
+`esegui_turno` fa lo stesso per POST /messaggio/flusso, con passi finti a un secondo l'uno dall'altro.
 """
+
+import asyncio
+from collections.abc import AsyncIterator
 
 from agente.errori import modello_non_raggiungibile, tempo_scaduto
 from agente.modelli import ChiamataStrumento, Fonte, Richiesta, Risposta
+from agente.passi import AVVIO, LETTURA, REVISIONE, SCELTA, Passo, testo_strumento
 
 AVVISO_ETICHETTA = "Verifica sempre l'etichetta: i dati Open Food Facts sono inseriti da volontari."
 
@@ -201,3 +206,22 @@ def rispondi(richiesta: Richiesta) -> Risposta:
     if "#citazione-scartata" in testo:
         return _citazione_scartata()
     return _esempio()
+
+
+# Attesa prima di ogni passo finto: abbastanza da vedere i passi comparire uno alla volta nell'interfaccia.
+RITARDO_PASSI_FINTI = 1.0
+
+
+async def esegui_turno(richiesta: Richiesta) -> AsyncIterator[Passo | Risposta]:
+    """I passi di un turno plausibile per la risposta fissa, poi la risposta.
+
+    La risposta si calcola prima del primo passo: un errore delle parole chiave arriva subito, senza passi.
+    """
+    risposta = rispondi(richiesta)
+    passi = [AVVIO, LETTURA, SCELTA]
+    passi += [Passo("strumento", testo_strumento(c.nome, c.argomenti)) for c in risposta.strumenti]
+    passi.append(REVISIONE)
+    for passo in passi:
+        await asyncio.sleep(RITARDO_PASSI_FINTI)
+        yield passo
+    yield risposta

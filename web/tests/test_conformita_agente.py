@@ -29,7 +29,7 @@ def client():
         with httpx.Client(base_url=INDIRIZZO.rstrip("/"), timeout=ATTESA) as vero:
             yield vero
     else:
-        yield TestClient(crea_app(attesa_lenta=0))
+        yield TestClient(crea_app(attesa_lenta=0, attesa_passo=0))
 
 
 def _costante_vietata(nome):
@@ -184,3 +184,42 @@ def test_citazioni_come_le_riconosce_l_agente(testo, numeri):
 def test_citazioni_e_fonti_diverse_rifiutate(testo, numeri):
     with pytest.raises(AssertionError):
         controlla(_risposta_con_fonti(testo, numeri))
+
+
+# ---------------- POST /messaggio/flusso (decisione 0015) ----------------
+
+FINALI = ("risposta", "errore")
+
+
+def righe_del_flusso(risposta) -> list[dict]:
+    """Le righe NDJSON non vuote, ognuna JSON standard come i corpi di POST /messaggio."""
+    contenuto = risposta.content
+    assert contenuto.endswith(b"\n"), "ogni riga termina con \\n"
+    return [leggi(httpx.Response(200, content=riga)) for riga in contenuto.split(b"\n") if riga.strip()]
+
+
+@pytest.mark.parametrize("domanda", DOMANDE[:1])
+def test_flusso_conforme(client, domanda):
+    r = client.post("/messaggio/flusso", json={"messaggio": domanda, "cronologia": []})
+    assert r.status_code == 200, r.text
+    assert r.headers["content-type"].startswith("application/x-ndjson")
+    righe = righe_del_flusso(r)
+    assert all(isinstance(riga, dict) and riga.get("tipo") in ("passo", *FINALI) for riga in righe)
+    for riga in righe:
+        if riga["tipo"] == "passo":
+            assert isinstance(riga.get("fase"), str) and _testo(riga.get("testo"))
+    finali = [i for i, riga in enumerate(righe) if riga["tipo"] in FINALI]
+    assert finali == [len(righe) - 1], "esattamente una riga finale, ed è l'ultima"
+    finale = righe[-1]
+    if finale["tipo"] == "risposta":
+        controlla(finale["risposta"])
+    else:
+        assert _intero(finale["stato"]) and 500 <= finale["stato"] <= 599
+        assert _testo(finale["errore"]["messaggio"])
+
+
+def test_flusso_richiesta_non_valida(client):
+    r = client.post("/messaggio/flusso", json={})
+    assert r.status_code == 422
+    errore = leggi(r)["errore"]
+    assert errore["codice"] == "richiesta_non_valida" and _testo(errore["messaggio"])

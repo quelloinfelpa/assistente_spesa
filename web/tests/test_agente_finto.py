@@ -1,5 +1,7 @@
 """L'agente finto: ogni scenario della specifica (§9), provato senza rete."""
 
+import json
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -112,3 +114,102 @@ def test_richiesta_non_valida(client, dati):
 def test_salute(client):
     r = client.get("/salute")
     assert r.status_code == 200 and r.json()["stato"] == "ok"
+
+
+# ---------------- POST /messaggio/flusso (decisione 0015) ----------------
+
+INIZIO = ["Collego gli strumenti", "Leggo la domanda", "Scelgo come rispondere"]
+
+
+@pytest.fixture
+def client_flusso():
+    return TestClient(crea_app(attesa_lenta=0, attesa_passo=0))
+
+
+def righe(r):
+    return [json.loads(x) for x in r.text.splitlines() if x.strip()]
+
+
+def passi(r):
+    return [riga["testo"] for riga in righe(r) if riga["tipo"] == "passo"]
+
+
+def test_flusso_messaggio_semplice(client_flusso):
+    r = client_flusso.post("/messaggio/flusso", json=corpo("ciao"))
+    assert r.status_code == 200 and r.headers["content-type"].startswith("application/x-ndjson")
+    assert passi(r) == [*INIZIO, "Controllo la risposta"]
+    attesa = client_flusso.post("/messaggio", json=corpo("ciao")).json()
+    assert righe(r)[-1] == {"tipo": "risposta", "risposta": attesa}
+
+
+def test_flusso_fasi_come_nel_contratto(client_flusso):
+    fasi = [riga["fase"] for riga in righe(client_flusso.post("/messaggio/flusso", json=corpo("allergie")))[:-1]]
+    assert fasi == ["avvio", "lettura", "ragionamento", "strumento", "strumento", "ragionamento", "revisione"]
+
+
+def test_flusso_allergie(client_flusso):
+    r = client_flusso.post("/messaggio/flusso", json=corpo("allergie"))
+    assert passi(r) == [*INIZIO, "Cerco il prodotto «prodotto»", "Verifico gli allergeni",
+                        "Leggo i risultati e preparo la risposta", "Controllo la risposta"]
+    assert len(righe(r)[-1]["risposta"]["strumenti"]) == 2
+
+
+def test_flusso_linee_guida(client_flusso):
+    assert "Cerco nelle linee guida" in passi(client_flusso.post("/messaggio/flusso", json=corpo("linee guida")))
+
+
+def test_flusso_errore_modello(client_flusso):
+    r = client_flusso.post("/messaggio/flusso", json=corpo("errore modello"))
+    assert r.status_code == 200
+    assert passi(r) == ["Collego gli strumenti", "Leggo la domanda"]
+    finale = righe(r)[-1]
+    assert (finale["tipo"], finale["stato"], finale["errore"]["codice"]) == ("errore", 503, "modello_non_raggiungibile")
+    assert finale["errore"]["messaggio"].strip()
+
+
+def test_flusso_interrotto_senza_riga_finale(client_flusso):
+    r = client_flusso.post("/messaggio/flusso", json=corpo("interrotto"))
+    assert r.status_code == 200 and righe(r) and all(riga["tipo"] == "passo" for riga in righe(r))
+
+
+def test_interrotto_su_messaggio_resta_una_risposta(client):
+    # Lo scenario riguarda solo il flusso: POST /messaggio non può "interrompersi" a metà.
+    assert client.post("/messaggio", json=corpo("interrotto")).status_code == 200
+
+
+def test_flusso_rotto(client_flusso):
+    finale = righe(client_flusso.post("/messaggio/flusso", json=corpo("rotto")))[-1]
+    assert finale == {"tipo": "risposta", "risposta": {"fonti": [], "strumenti": []}}
+
+
+def test_flusso_righe_in_utf8_una_per_riga(client_flusso):
+    r = client_flusso.post("/messaggio/flusso", json=corpo("allergie"))
+    assert r.content.endswith(b"\n") and "«prodotto»".encode("utf-8") in r.content
+
+
+def test_flusso_un_passo_ogni_attesa_passo(monkeypatch):
+    attese = []
+    monkeypatch.setattr("agente_finto.app.time.sleep", attese.append)
+    r = TestClient(crea_app(attesa_lenta=0, attesa_passo=1.5)).post("/messaggio/flusso", json=corpo("ciao"))
+    assert attese == [1.5] * len(righe(r))
+
+
+@pytest.mark.parametrize("dati", [{}, {"messaggio": "", "cronologia": []}, []])
+def test_flusso_richiesta_non_valida(client_flusso, dati):
+    r = client_flusso.post("/messaggio/flusso", json=dati)
+    assert r.status_code == 422 and r.json()["errore"]["codice"] == "richiesta_non_valida"
+
+
+@pytest.mark.parametrize("testo, stato", [("errore modello", 503), ("interrotto", 502), ("rotto", 502)])
+def test_il_back_end_legge_il_flusso_dell_agente_finto(testo, stato):
+    # Le due metà insieme: AgenteRemoto (back-end) contro questo agente finto, senza rete.
+    from backend.agente_remoto import AgenteRemoto, ErroreAgente
+
+    remoto = AgenteRemoto("http://agente", 120, client=TestClient(crea_app(attesa_lenta=0, attesa_passo=0)))
+    visti = []
+    assert remoto.invia("sono allergico", [], al_passo=visti.append).risposta.startswith("**[AGENTE FINTO]**")
+    assert visti == [*INIZIO, "Cerco il prodotto «prodotto»", "Verifico gli allergeni",
+                     "Leggo i risultati e preparo la risposta", "Controllo la risposta"]
+    with pytest.raises(ErroreAgente) as e:
+        remoto.invia(testo, [])
+    assert e.value.stato == stato

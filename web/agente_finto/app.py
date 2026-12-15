@@ -2,14 +2,19 @@
 
 Lo scenario si sceglie scrivendo una parola chiave nel messaggio (specifica, §9). Testi e prodotti
 sono segnaposto: nessun valore nutrizionale né esito di allergene che possa sembrare vero.
+
+POST /messaggio/flusso (decisione 0015) invia gli stessi esiti come righe NDJSON, una ogni attesa_passo
+secondi: i passi del turno, poi la riga "risposta" (o "errore", con HTTP 200). Con la parola chiave
+«interrotto» il flusso si chiude dopo i passi, senza riga finale.
 """
 
+import json
 import time
 from typing import Literal
 
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, field_validator
 
 ETICHETTA = "**[AGENTE FINTO]**"
@@ -48,8 +53,12 @@ def _risposta(testo: str, turni: int, fonti=(), strumenti=(), limite: bool = Fal
     }
 
 
+def _corpo_errore(codice: str, messaggio: str) -> dict:
+    return {"errore": {"codice": codice, "messaggio": messaggio}}
+
+
 def _errore(stato: int, codice: str, messaggio: str) -> JSONResponse:
-    return JSONResponse(status_code=stato, content={"errore": {"codice": codice, "messaggio": messaggio}})
+    return JSONResponse(status_code=stato, content=_corpo_errore(codice, messaggio))
 
 
 def _allergie(turni: int) -> dict:
@@ -87,8 +96,64 @@ SCENARI = (("allerg", _allergie), ("linee guida", _linee_guida), ("vuoto", _vuot
            ("non disponibile", _non_disponibile))
 
 
-def crea_app(attesa_lenta: float = 20) -> FastAPI:
-    """L'app; attesa_lenta = secondi di attesa dello scenario «lento»."""
+def _esito(richiesta: Richiesta) -> tuple[int, dict]:
+    """Stato HTTP e corpo di POST /messaggio per lo scenario scelto dalla parola chiave."""
+    testo = richiesta.messaggio.lower()
+    turni = sum(v.ruolo == "utente" for v in richiesta.cronologia)
+    if "errore modello" in testo:
+        return 503, _corpo_errore("modello_non_raggiungibile",
+                                  "Il modello linguistico non risponde: verificare che LM Studio sia avviato. "
+                                  "[agente finto]")
+    if "rotto" in testo:
+        return 200, {"fonti": [], "strumenti": []}
+    if "lento" in testo:
+        return 200, _risposta("Risposta arrivata dopo una lunga attesa.", turni)
+    for parola, scenario in SCENARI:
+        if parola in testo:
+            return 200, scenario(turni)
+    if "limite" in testo:
+        return 200, _risposta("Mi sono fermato al numero massimo di passaggi.", turni, limite=True)
+    return 200, _risposta("Risposta di esempio, con un **elenco**:\n\n- prima voce\n- seconda voce", turni)
+
+
+# ---------------- Passi del flusso: testi copiati dalla tabella "Fasi" di messaggi.md ----------------
+
+
+def _passo(fase: str, testo: str) -> dict:
+    return {"tipo": "passo", "fase": fase, "testo": testo}
+
+
+def _passo_strumento(strumento: dict) -> dict:
+    nome, argomenti = strumento["nome"], strumento["argomenti"]
+    if nome == "cerca_prodotto":
+        cercato = argomenti.get("nome") or argomenti.get("codice_a_barre")
+        testo = f"Cerco il prodotto «{cercato}»" if cercato else "Cerco il prodotto"
+    else:
+        testo = {"verifica_allergeni": "Verifico gli allergeni",
+                 "confronta_prodotti": "Confronto tra i prodotti disponibili",
+                 "cerca_linee_guida": "Cerco nelle linee guida"}.get(nome, f"Uso lo strumento «{nome}»")
+    return _passo("strumento", testo)
+
+
+def _righe_del_flusso(richiesta: Richiesta) -> list[dict]:
+    """Le righe del turno, nell'ordine; senza riga finale nello scenario «interrotto»."""
+    stato, corpo = _esito(richiesta)
+    inizio = [_passo("avvio", "Collego gli strumenti"), _passo("lettura", "Leggo la domanda")]
+    if stato != 200:
+        return [*inizio, {"tipo": "errore", "stato": stato, **corpo}]
+    strumenti = corpo.get("strumenti", [])
+    passi = [*inizio, _passo("ragionamento", "Scelgo come rispondere"), *map(_passo_strumento, strumenti)]
+    if strumenti:
+        passi.append(_passo("ragionamento", "Leggo i risultati e preparo la risposta"))
+    passi.append(_passo("revisione", "Controllo la risposta"))
+    if "interrotto" in richiesta.messaggio.lower():
+        return passi
+    return [*passi, {"tipo": "risposta", "risposta": corpo}]
+
+
+def crea_app(attesa_lenta: float = 20, attesa_passo: float = 1.0) -> FastAPI:
+    """L'app; attesa_lenta = secondi di attesa dello scenario «lento», attesa_passo = secondi tra le righe
+    di POST /messaggio/flusso."""
     app = FastAPI(title="Agente finto", version="1.0.0")
 
     @app.exception_handler(RequestValidationError)
@@ -102,21 +167,21 @@ def crea_app(attesa_lenta: float = 20) -> FastAPI:
 
     @app.post("/messaggio")
     def messaggio(richiesta: Richiesta):
-        testo = richiesta.messaggio.lower()
-        turni = sum(v.ruolo == "utente" for v in richiesta.cronologia)
-        if "errore modello" in testo:
-            return _errore(503, "modello_non_raggiungibile",
-                           "Il modello linguistico non risponde: verificare che LM Studio sia avviato. [agente finto]")
-        if "rotto" in testo:
-            return {"fonti": [], "strumenti": []}
-        if "lento" in testo:
+        stato, corpo = _esito(richiesta)
+        if stato == 200 and "lento" in richiesta.messaggio.lower():
             time.sleep(attesa_lenta)
-            return _risposta("Risposta arrivata dopo una lunga attesa.", turni)
-        for parola, scenario in SCENARI:
-            if parola in testo:
-                return scenario(turni)
-        if "limite" in testo:
-            return _risposta("Mi sono fermato al numero massimo di passaggi.", turni, limite=True)
-        return _risposta("Risposta di esempio, con un **elenco**:\n\n- prima voce\n- seconda voce", turni)
+        return JSONResponse(corpo, status_code=stato)
+
+    @app.post("/messaggio/flusso")
+    def flusso(richiesta: Richiesta):
+        # Il corpo si controlla prima di partire: un corpo non valido riceve 422 e il flusso non parte.
+        righe = _righe_del_flusso(richiesta)
+
+        def genera():
+            for riga in righe:
+                time.sleep(attesa_passo)
+                yield (json.dumps(riga, ensure_ascii=False) + "\n").encode("utf-8")
+
+        return StreamingResponse(genera(), media_type="application/x-ndjson")
 
     return app

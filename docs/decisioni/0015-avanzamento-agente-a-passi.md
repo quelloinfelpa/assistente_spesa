@@ -1,6 +1,6 @@
 # 0015. Passi dell'agente mostrati durante l'elaborazione
 
-- **Stato:** proposta
+- **Stato:** accettata (2026-12-15, PR #69)
 - **Data:** 2026-12-15
 - **Proponente:** Emanuele Oi
 - **Componenti coinvolti:** agente (nuovo endpoint); web (back-end e pagina, che lo usano)

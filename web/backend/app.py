@@ -16,6 +16,7 @@ from starlette.exceptions import HTTPException
 
 from backend.agente_remoto import ErroreAgente
 from backend.archivio import Chat, ChatOccupata, ErroreDatabase, MessaggioSalvato
+from backend.passi import UltimiPassi
 
 log = logging.getLogger("backend")
 
@@ -130,6 +131,10 @@ class Salute(BaseModel):
     stato: Literal["ok"]
 
 
+class Avanzamento(BaseModel):
+    passo: str | None = Field(description="ultimo passo dell'agente, null se non c'è un turno in corso")
+
+
 def _errori(*codici: int) -> dict:
     return {codice: {"model": RispostaErrore} for codice in codici}
 
@@ -194,6 +199,7 @@ def crea_app(archivio, agente) -> FastAPI:
         version="1.0.0",
         default_response_class=RispostaJSON,
     )
+    passi = UltimiPassi()
 
     def errore(richiesta: Request, stato: int, testo: str, headers=None) -> JSONResponse:
         log.warning("errore %s %s stato=%d: %s", richiesta.method, richiesta.url.path, stato, testo)
@@ -288,23 +294,36 @@ def crea_app(archivio, agente) -> FastAPI:
         log.info("richiesta messaggio")
         turno = esistente(archivio.inizia_turno(chat_id, richiesta.messaggio, titolo_da_domanda(richiesta.messaggio)))
         # Da qui la chat è occupata: ogni uscita deve liberarla, o la pagina resterebbe in attesa.
+        # Con qualunque esito anche l'ultimo passo sparisce (finally esterno: copre concludi e fallisci).
         try:
-            esito = agente.invia(richiesta.messaggio, turno.cronologia)
-            risposta = archivio.concludi(chat_id, turno.turno_id, esito)
-        except ErroreAgente as e:
-            fallisci(chat_id, turno.turno_id, str(e))
-            raise
-        except ErroreDatabase:
-            raise  # l'occupazione scade da sola
-        except Exception as e:
-            log.error("errore imprevisto durante il turno", exc_info=e)
-            fallisci(chat_id, turno.turno_id, ERRORE_INTERNO)
-            raise
+            try:
+                esito = agente.invia(richiesta.messaggio, turno.cronologia,
+                                     al_passo=lambda testo: passi.scrivi(chat_id, testo))
+                risposta = archivio.concludi(chat_id, turno.turno_id, esito)
+            except ErroreAgente as e:
+                fallisci(chat_id, turno.turno_id, str(e))
+                raise
+            except ErroreDatabase:
+                raise  # l'occupazione scade da sola
+            except Exception as e:
+                log.error("errore imprevisto durante il turno", exc_info=e)
+                fallisci(chat_id, turno.turno_id, ERRORE_INTERNO)
+                raise
+        finally:
+            passi.cancella(chat_id)
         if risposta is None:
             raise _TurnoScaduto
         log.info("risposta strumenti=%s", [s["nome"] for s in esito.strumenti])
         if esito.citazioni_scartate:
             log.info("citazioni scartate dall'agente: %s", list(esito.citazioni_scartate))
         return Scambio(domanda=_messaggio(turno.domanda), risposta=_messaggio(risposta))
+
+    @app.get("/chat/{chat_id}/avanzamento", response_model=Avanzamento, responses=_errori(422),
+             summary="Ultimo passo dell'agente nella conversazione",
+             description="Mentre l'agente lavora, il testo dell'ultimo passo ricevuto (decisione 0015); null se "
+                         "non c'è un turno in corso o la conversazione non esiste. Non legge il database.")
+    def avanzamento(chat_id: IdChat):
+        # Nessuna riga di log: la pagina la chiama ogni secondo e il passo può contenere la domanda.
+        return Avanzamento(passo=passi.leggi(chat_id))
 
     return app

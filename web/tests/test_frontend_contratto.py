@@ -11,7 +11,7 @@ from frontend import contratto
 from frontend.contratto import ErroreContratto, ammessa, carica_contratto, operazioni, scarica_contratto
 
 OPERAZIONI = [("GET", "/chat"), ("POST", "/chat"), ("GET", "/chat/7"), ("PATCH", "/chat/7"), ("DELETE", "/chat/7"),
-              ("POST", "/chat/7/messaggi"), ("GET", "/salute")]
+              ("POST", "/chat/7/messaggi"), ("GET", "/chat/7/avanzamento"), ("GET", "/salute")]
 
 
 def test_contratto_uguale_al_backend():

@@ -21,7 +21,8 @@ const errore = (codice, testo = `errore ${codice}`) => new ErroreApi(testo, codi
 // Un back-end finto con stato vero. `guasti[operazione]` è una coda di errori, o di promesse da
 // aspettare prima di rispondere (per decidere dal test quando arriva la risposta).
 function creaApi(chat = []) {
-  const stato = { chat: copia(chat), chiamate: [], guasti: {}, prossimo: 100 };
+  // passi: id → testo dell'ultimo passo dell'agente, come lo restituisce GET /chat/{id}/avanzamento.
+  const stato = { chat: copia(chat), chiamate: [], guasti: {}, prossimo: 100, passi: {} };
   const trova = (id) => {
     const c = stato.chat.find((v) => v.id === id);
     if (!c) {
@@ -49,6 +50,7 @@ function creaApi(chat = []) {
       trova(id).messaggi.push(scambio.domanda, scambio.risposta);
       return scambio;
     },
+    leggiAvanzamento: (id) => ({ passo: stato.passi[id] ?? null }),
   };
   const api = {};
   for (const [nome, operazione] of Object.entries(operazioni)) {
@@ -105,6 +107,7 @@ async function apriPagina(chatIniziali = [], prepara = () => {}) {
     chiamate: (nome) => stato.chiamate.filter((c) => c[0] === nome),
     messaggi: () => [...$("messaggi").children].map((b) => [b.classList[1], b.querySelector(".testo").textContent]),
     attesa: () => !$("attesa").hidden,
+    passo: () => $("passo").textContent,
     avviso: () => ($("avviso").hidden ? null : $("avviso").querySelector(".testo-avviso").textContent),
     avvisoElenco: () => ($("avviso-elenco").hidden ? null : $("avviso-elenco").querySelector(".testo-avviso").textContent),
     voci: () => [...$("elenco").querySelectorAll("button")],
@@ -445,7 +448,8 @@ test("tornando nella chat che aspetta, la domanda non è mostrata due volte", as
   assert.equal(p.attesa(), true);
   assert.deepEqual(p.messaggi(), [["utente", "ciao"]]);
   assert.equal(p.$("domanda-in-attesa").children.length, 0);
-  assert.equal(p.timer.length, 0, "chi ha inviato aspetta già la risposta: non serve ricontrollare");
+  assert.equal(p.timer.filter((t) => t.ms === 3000).length, 0,
+    "chi ha inviato aspetta già la risposta: non serve ricontrollare");
 });
 
 test("risposta arrivata ma rilettura fallita: si mostra lo scambio ricevuto", async () => {
@@ -1056,4 +1060,159 @@ test("rinomina con l'elenco non leggibile: il titolo in alto cambia lo stesso", 
   p.$("salva-titolo").click();
   await giro();
   assert.equal(p.$("titolo").textContent, "Altro");
+});
+
+// ---------------- Passi dell'agente durante l'attesa (Issue #68) ----------------
+
+const FRASE = "Elaborazione in corso: può richiedere alcuni minuti.";
+const timerDa = (p, ms) => p.timer.filter((t) => t.ms === ms).length;
+
+test("durante l'attesa si mostra l'ultimo passo, uno alla volta", async () => {
+  const p = await apriPagina([chat(1)], (s) => { s.guasti.inviaMessaggio = [promessa()]; });
+  await p.invia("ciao");
+  assert.equal(p.passo(), FRASE);
+  assert.deepEqual(p.timer.map((t) => t.ms), [1000]);
+  p.stato.passi[1] = "Leggo la domanda";
+  await p.scatta();
+  assert.equal(p.passo(), "Leggo la domanda");
+  p.stato.passi[1] = "Cerco nelle linee guida";
+  await p.scatta();
+  assert.equal(p.passo(), "Cerco nelle linee guida");
+  assert.deepEqual(p.timer.map((t) => t.ms), [1000]);
+  assert.deepEqual(p.chiamate("leggiAvanzamento"), [["leggiAvanzamento", 1], ["leggiAvanzamento", 1]]);
+});
+
+test("passo null: resta la frase fissa", async () => {
+  const p = await apriPagina([chat(1)], (s) => { s.guasti.inviaMessaggio = [promessa()]; });
+  await p.invia("ciao");
+  await p.scatta();
+  assert.equal(p.passo(), FRASE);
+  assert.equal(timerDa(p, 1000), 1);
+});
+
+test("a fine turno la frase torna quella fissa e non restano timer dell'avanzamento", async () => {
+  const attesa = promessa();
+  const p = await apriPagina([chat(1)], (s) => { s.guasti.inviaMessaggio = [attesa]; });
+  await p.invia("ciao");
+  p.stato.passi[1] = "Controllo la risposta";
+  await p.scatta();
+  attesa.risolvi();
+  await giro();
+  assert.equal(p.attesa(), false);
+  assert.equal(timerDa(p, 1000), 0);
+  // Il back-end finto ha ancora il passo: la prossima attesa non deve mostrarlo prima di rileggerlo.
+  p.stato.guasti.inviaMessaggio = [promessa()];
+  await p.invia("ancora");
+  assert.equal(p.passo(), FRASE);
+});
+
+test("anche dopo un errore dell'invio il passo sparisce", async () => {
+  const attesa = promessa();
+  const p = await apriPagina([chat(1)], (s) => { s.guasti.inviaMessaggio = [attesa]; });
+  await p.invia("ciao");
+  p.stato.passi[1] = "Leggo la domanda";
+  await p.scatta();
+  attesa.rifiuta(errore(503, "Database spento."));
+  await giro();
+  assert.equal(timerDa(p, 1000), 0);
+  p.stato.guasti.inviaMessaggio = [promessa()];
+  await p.invia("ciao");
+  assert.equal(p.passo(), FRASE);
+});
+
+test("un passo arrivato dopo la risposta non si mostra", async () => {
+  const attesa = promessa();
+  const tardi = promessa();
+  const p = await apriPagina([chat(1)], (s) => {
+    s.guasti.inviaMessaggio = [attesa];
+    s.guasti.leggiAvanzamento = [{ poi: tardi }];
+  });
+  await p.invia("ciao");
+  p.stato.passi[1] = "Controllo la risposta";
+  await p.scatta(); // la lettura del passo parte ma arriva dopo la risposta
+  attesa.risolvi();
+  await giro();
+  tardi.risolvi();
+  await giro();
+  assert.equal(p.attesa(), false);
+  assert.equal(timerDa(p, 1000), 0, "nessun controllo dell'avanzamento riprogrammato");
+  p.stato.guasti.inviaMessaggio = [promessa()];
+  delete p.stato.passi[1];
+  await p.invia("ancora");
+  assert.equal(p.passo(), FRASE);
+});
+
+test("il passo appartiene alla chat aperta", async () => {
+  const p = await apriPagina([chat(1), chat(2)], (s) => { s.guasti.inviaMessaggio = [promessa()]; });
+  await p.invia("ciao");
+  p.stato.passi[1] = "Leggo la domanda";
+  p.stato.passi[2] = "Passo di un'altra chat";
+  await p.scatta();
+  await p.apri(2);
+  assert.equal(p.attesa(), false);
+  assert.equal(p.passo(), FRASE);
+  // Il controllo continua per la chat che aspetta, non per quella aperta.
+  p.stato.passi[1] = "Cerco nelle linee guida";
+  await p.scatta();
+  assert.equal(p.passo(), FRASE);
+  await p.apri(1);
+  assert.equal(p.attesa(), true);
+  assert.equal(p.passo(), "Cerco nelle linee guida");
+  assert.ok(p.chiamate("leggiAvanzamento").every((c) => c[1] === 1), "nessuna lettura per la chat 2");
+});
+
+test("errore di leggiAvanzamento: nessun avviso, si riprova", async () => {
+  const p = await apriPagina([chat(1)], (s) => {
+    s.guasti.inviaMessaggio = [promessa()];
+    s.guasti.leggiAvanzamento = [errore(503)];
+  });
+  await p.invia("ciao");
+  p.stato.passi[1] = "Leggo la domanda";
+  await p.scatta();
+  assert.equal(p.avviso(), null);
+  assert.equal(p.passo(), FRASE);
+  assert.deepEqual(p.timer.map((t) => t.ms), [1000]);
+  await p.scatta();
+  assert.equal(p.passo(), "Leggo la domanda");
+});
+
+test("chat in attesa altrove: il ricontrollo mostra il passo", async () => {
+  const p = await apriPagina([chat(1, { in_corso: true, messaggi: [messaggio("utente", "ciao")] })],
+    (s) => { s.passi[1] = "Verifico gli allergeni"; });
+  assert.equal(p.passo(), FRASE);
+  await p.scatta();
+  assert.equal(p.passo(), "Verifico gli allergeni");
+  assert.deepEqual(p.timer.map((t) => t.ms), [3000]);
+  p.stato.passi[1] = "Controllo la risposta";
+  await p.scatta();
+  assert.equal(p.passo(), "Controllo la risposta");
+});
+
+test("chat in attesa altrove: lasciandola il passo letto non resta", async () => {
+  const p = await apriPagina([chat(1, { in_corso: true, messaggi: [messaggio("utente", "ciao")] }), chat(2)],
+    (s) => { s.passi[1] = "Verifico gli allergeni"; });
+  await p.scatta();
+  await p.apri(2);
+  delete p.stato.passi[1];
+  await p.apri(1);
+  assert.equal(p.attesa(), true);
+  assert.equal(p.passo(), FRASE);
+});
+
+test("chat in attesa altrove: lettura del passo fallita, nessun avviso", async () => {
+  const p = await apriPagina([chat(1, { in_corso: true, messaggi: [messaggio("utente", "ciao")] })],
+    (s) => { s.guasti.leggiAvanzamento = [errore(503)]; });
+  await p.scatta();
+  assert.equal(p.avviso(), null);
+  assert.equal(p.passo(), FRASE);
+  assert.deepEqual(p.timer.map((t) => t.ms), [3000]);
+});
+
+test("il testo del passo è testo semplice", async () => {
+  const p = await apriPagina([chat(1)], (s) => { s.guasti.inviaMessaggio = [promessa()]; });
+  await p.invia("ciao");
+  p.stato.passi[1] = "<b>x</b>";
+  await p.scatta();
+  assert.equal(p.$("passo").querySelector("b"), null);
+  assert.equal(p.passo(), "<b>x</b>");
 });

@@ -9,6 +9,7 @@ import purificatore from "./vendor/purify.es.mjs";
 import { bollaMessaggio, voceElenco } from "./vista.js";
 
 const RICONTROLLO_MS = 3000;
+const AVANZAMENTO_MS = 1000; // ogni quanto si chiede l'ultimo passo dell'agente durante l'attesa
 const MASSIMO_TITOLO = 100;
 
 const lunghezza = (testo) => [...testo].length;
@@ -28,9 +29,13 @@ export async function avvia({ documento, api, rendi, adesso, programma }) {
     eliminazioni: new Set(), // id in corso di eliminazione
     rinomina: false, // PATCH in corso
     creazione: false, // POST /chat in corso: la chat ancora aperta non riceve domande
+    passi: new Map(), // id → ultimo passo dell'agente letto da GET /chat/{id}/avanzamento
   };
   let lettura = 0; // numero dell'ultima lettura della chat aperta: le precedenti si ignorano
   let annullaRicontrollo = null;
+  let annullaAvanzamento = null;
+  // La frase senza passi sta solo in index.html.
+  const FRASE_ATTESA = $("passo").textContent;
   // La chat nella pagina: quanti messaggi mostra e se è già stata letta.
   let disegnata = { id: null, quanti: 0, letta: false };
 
@@ -100,6 +105,11 @@ export async function avvia({ documento, api, rendi, adesso, programma }) {
     const { nuovi, primaRisposta } = disegnaMessaggi();
     const eraInAttesa = !$("attesa").hidden;
     $("attesa").hidden = !occupata();
+    // Un passo alla volta, come testo semplice; riscritto solo se cambia (lo legge chi usa un lettore di schermo).
+    const passo = (occupata() && stato.passi.get(stato.aperta)) || FRASE_ATTESA;
+    if ($("passo").textContent !== passo) {
+      $("passo").textContent = passo;
+    }
     // La domanda appena inviata si mostra subito, finché non arriva con i messaggi salvati.
     const daMostrare = inAttesaQui() && (stato.dati?.messaggi.length ?? 0) <= stato.attesa.prima;
     $("domanda-in-attesa").replaceChildren(...(daMostrare
@@ -189,7 +199,9 @@ export async function avvia({ documento, api, rendi, adesso, programma }) {
         stato.avvisi.delete(id);
         disegnaChat();
       }
-      if (!dati.in_corso) {
+      if (dati.in_corso) {
+        await passoDaRicontrollo(id);
+      } else {
         await caricaElenco({ silenzioso: true });
       }
     } catch (e) {
@@ -203,6 +215,60 @@ export async function avvia({ documento, api, rendi, adesso, programma }) {
     }
   }
 
+  // ---------------- Passi dell'agente (decisione 0015, Issue #68) ----------------
+
+  // GET /chat/{id}/avanzamento: il testo del passo, o null. Un passo vuoto o non testo vale null.
+  async function passoLetto(id) {
+    const { passo } = await api.leggiAvanzamento(id);
+    return typeof passo === "string" && passo.trim() !== "" ? passo : null;
+  }
+
+  function ricordaPasso(id, passo) {
+    if (passo === null) {
+      stato.passi.delete(id);
+    } else {
+      stato.passi.set(id, passo);
+    }
+  }
+
+  // Mentre questa pagina aspetta la risposta, ogni secondo si chiede l'ultimo passo. Il controllo segue
+  // l'attesa, non la chat aperta: continua anche se si guarda un'altra chat e finisce con fineAttesa.
+  function programmaAvanzamento(attesa) {
+    annullaAvanzamento = programma(() => controllaAvanzamento(attesa), AVANZAMENTO_MS);
+  }
+
+  async function controllaAvanzamento(attesa) {
+    annullaAvanzamento = null;
+    let passo;
+    try {
+      passo = await passoLetto(attesa.id);
+    } catch {
+      passo = undefined; // il passo è solo informativo: nessun avviso, si riprova
+    }
+    // Arrivato dopo la fine dell'attesa: non deve rimettere un passo sulla pagina.
+    if (stato.attesa !== attesa) {
+      return;
+    }
+    if (passo !== undefined) {
+      ricordaPasso(attesa.id, passo);
+      disegnaChat();
+    }
+    programmaAvanzamento(attesa);
+  }
+
+  // Chat in attesa di una risposta che questa pagina non riceverà: il ricontrollo legge anche il passo.
+  async function passoDaRicontrollo(id) {
+    try {
+      const passo = await passoLetto(id);
+      if (stato.aperta === id && stato.dati?.in_corso && !inAttesaQui()) {
+        ricordaPasso(id, passo);
+        disegnaChat();
+      }
+    } catch {
+      // come sopra: nessun avviso, al prossimo ricontrollo si riprova
+    }
+  }
+
   // ---------------- Aprire e chiudere ----------------
 
   function mostraAperta(id) {
@@ -212,6 +278,13 @@ export async function avvia({ documento, api, rendi, adesso, programma }) {
     }
     if (stato.aperta !== id) {
       chiudiRinomina();
+    }
+    // Restano solo i passi della chat che questa pagina aspetta: gli altri vengono dal ricontrollo
+    // e si rileggono alla prossima volta.
+    for (const altra of [...stato.passi.keys()]) {
+      if (altra !== stato.attesa?.id) {
+        stato.passi.delete(altra);
+      }
     }
     fermaRicontrollo();
     lettura++;
@@ -308,6 +381,8 @@ export async function avvia({ documento, api, rendi, adesso, programma }) {
     $("domanda").focus();
     // Prima di qualunque attesa: così un doppio Invio non manda la domanda due volte.
     stato.attesa = { id, testo, prima: stato.dati.messaggi.length };
+    stato.passi.delete(id);
+    programmaAvanzamento(stato.attesa);
     stato.avvisi.delete(id);
     stato.bozze.delete(id);
     scriviDomanda("");
@@ -324,7 +399,10 @@ export async function avvia({ documento, api, rendi, adesso, programma }) {
 
   // Chi ha inviato smette di aspettare: si riaccende l'invio in tutta la pagina.
   function fineAttesa() {
-    const { prima } = stato.attesa;
+    const { id, prima } = stato.attesa;
+    annullaAvanzamento?.();
+    annullaAvanzamento = null;
+    stato.passi.delete(id);
     stato.attesa = null;
     disegnaElenco(); // subito: la rilettura dell'elenco può tardare o fallire
     return prima;

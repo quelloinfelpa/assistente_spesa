@@ -1,0 +1,372 @@
+{
+  "caso": "01_documenti",
+  "chat_id": 1,
+  "turni": [
+    {
+      "domanda": "Quanto sale al giorno consigliano le linee guida?",
+      "inizio": "2026-12-11T19:28:28+01:00",
+      "http": 200,
+      "durata_s": 423.0,
+      "chiamate_modello_log": 5,
+      "avvisi_log_agente": [],
+      "risposta_api": {
+        "domanda": {
+          "ruolo": "utente",
+          "testo": "Quanto sale al giorno consigliano le linee guida?",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T18:28:28.111713Z"
+        },
+        "risposta": {
+          "ruolo": "assistente",
+          "testo": "Secondo le linee guida per una sana alimentazione del CREA, il consumo di sale deve essere limitato.\n\nPer la popolazione adulta in generale, l'obiettivo nutrizionale raccomandato è che l'apporto di sale sia **inferiore a 5g al giorno** [1, 2]. Questo valore rappresenta un compromesso tra la soddisfazione del gusto e la prevenzione dei rischi per la salute [1, 2].\n\nÈ importante notare alcune specificità:\n*   Per gli anziani, l'attenzione è ancora più stringente, con quantitativi che non devono superare i **4g al giorno** [2].\n*   A livello internazionale, viene citato un obiettivo di assunzione < 5-6 g di sale al giorno (corrispondenti a meno di 2000 mg/die di sodio) per la popolazione adulta sana [3, 5].\n\nLe linee guida sottolineano che l'eccessivo consumo di sale è associato all'aumento del rischio di ipertensione arteriosa e altre malattie croniche [4].",
+          "fonti": [
+            {
+              "numero": 1,
+              "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+              "direttiva": "Il sale? Meno è meglio",
+              "sezione": "1. Abbiamo bisogno del sale?",
+              "pagina": 101,
+              "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=102",
+              "estratto": "Sia il sapore, sia gli effetti sulla salute del sale comune (cloruro di sodio) sono legati principalmente al sodio. Ogni grammo di sale contiene circa 0.4g di sodio. In condizioni fisiologiche normali…"
+            },
+            {
+              "numero": 2,
+              "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+              "direttiva": "Il sale? Meno è meglio",
+              "sezione": "1. Abbiamo bisogno del sale?",
+              "pagina": 101,
+              "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=102",
+              "estratto": "Il consumo di sale per la popolazione adulta deve essere inferiore a 5g al giorno, quantità ben superiore al fabbisogno e che di fatto rappresenta un compromesso tra soddisfazione del gusto e…"
+            },
+            {
+              "numero": 3,
+              "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+              "direttiva": "Il sale? Meno è meglio",
+              "sezione": "2.1 Livelli di assunzione di riferimento",
+              "pagina": 941,
+              "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=941",
+              "estratto": "Le raccomandazioni per il sodio emanate da numerose e autorevoli fonti internazionali sono abbastanza omogenee e portano alla definizione di valori di assunzione adeguata (AI ) per le varie fasce…"
+            },
+            {
+              "numero": 4,
+              "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+              "direttiva": "Il sale? Meno è meglio",
+              "sezione": "2. Perché ridurre il consumo di sale?",
+              "pagina": 102,
+              "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=103",
+              "estratto": "Un consumo abbondante di sale, come quello attuale degli italiani, favorisce l’instaurarsi dell’ipertensione arteriosa, un fattore di rischio importantissimo per molte malattie del cuore, dei vasi…"
+            },
+            {
+              "numero": 5,
+              "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+              "direttiva": "Il sale? Meno è meglio",
+              "sezione": "5. Raccomandazioni: linee guida internazionali sull’assunzione di sodio.",
+              "pagina": 967,
+              "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=967",
+              "estratto": "| Organizzazioni Data di Pubblicazione Internazionali | Raccomandazione per la Popolazione Adulta |\n|---|---|\n| European Union 2009 | EU Framework per la riduzione del sale incorpora le raccoman­…"
+            }
+          ],
+          "strumenti": [
+            {
+              "nome": "cerca_linee_guida",
+              "argomenti": {
+                "query": "quanto sale al giorno consigliano",
+                "direttiva": "7"
+              },
+              "esito": "errore",
+              "codice": "direttiva_inesistente",
+              "durata_ms": 176,
+              "risultato": {
+                "esito": "errore",
+                "errore": {
+                  "codice": "direttiva_inesistente",
+                  "dettagli": {
+                    "direttive_valide": [
+                      "peso",
+                      "frutta_verdura",
+                      "cereali_legumi",
+                      "acqua",
+                      "grassi",
+                      "zuccheri",
+                      "sale",
+                      "alcol",
+                      "varieta",
+                      "consigli_speciali",
+                      "diete_integratori",
+                      "sicurezza",
+                      "sostenibilita"
+                    ]
+                  },
+                  "messaggio": "La direttiva '7' non esiste: usare uno degli identificatori in direttive_valide."
+                }
+              }
+            },
+            {
+              "nome": "cerca_linee_guida",
+              "argomenti": {
+                "query": "quanto sale al giorno consigliano",
+                "direttiva": "sale"
+              },
+              "esito": "ok",
+              "codice": null,
+              "durata_ms": 250,
+              "risultato": {
+                "dati": {
+                  "passaggi": [
+                    {
+                      "id": "lg-p0101-02",
+                      "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=102",
+                      "testo": "Sia il sapore, sia gli effetti sulla salute del sale comune (cloruro di sodio) sono legati principalmente al sodio. Ogni grammo di sale contiene circa 0.4g di sodio. In condizioni fisiologiche normali la quantità di sodio che dovremmo reintegrare con la dieta è bassissima, circa 0.1-0.6g al giorno (0.25-1.5g al giorno di sale, cioè la punta di un cucchiaino). Pertanto, non abbiamo nessuna necessità di aggiungere sale ai cibi in quanto il sodio, già contenuto in natura negli alimenti, è sufficiente a coprire le necessità dell’organismo. Il resto è superfluo e potenzialmente dannoso. Solo in condizioni di estrema sudorazione oppure in caso di malattie che comportino vomito e/o diarrea prolungata i fabbisogni di sodio possono aumentare per aumento delle perdite. Eppure, ogni giorno l'adulto italiano medio ingerisce circa 9g di sale, con consumi più alti per i maschi (10g) rispetto alle femmine (8g), vale a dire una quantità quasi dieci volte più alta del necessario. In età evolutiva (6-15 anni) i consumi sono leggermente più bassi (7g) ma sempre eccessivi. Per il sodio (e quindi per il sale) è stato stabilito un obiettivo nutrizionale per la prevenzione, ossia una quantità che, pur garantendo sapidità ai piatti, consenta la riduzione del rischio di malattia. Il consumo di sale per la popolazione adulta deve essere inferiore a 5g al giorno, quantità ben superiore al fabbisogno e che di fatto rappresenta un compromesso tra soddisfazione del gusto e prevenzione dei rischi.",
+                      "pagina": 101,
+                      "sezione": "1. Abbiamo bisogno del sale?",
+                      "direttiva": "sale",
+                      "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+                      "punteggio": 0.7377,
+                      "titolo_direttiva": "Il sale? Meno è meglio"
+                    },
+                    {
+                      "id": "lg-p0101-03",
+                      "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=102",
+                      "testo": "Il consumo di sale per la popolazione adulta deve essere inferiore a 5g al giorno, quantità ben superiore al fabbisogno e che di fatto rappresenta un compromesso tra soddisfazione del gusto e prevenzione dei rischi.\n\nQuesta raccomandazione diretta a tutti gli individui sani, non si applica a coloro che sono affetti da particolari patologie o che assumono farmaci che provocano perdita di sodio, nel qual caso è essenziale il parere e la prescrizione del medico. Negli anziani l’attenzione al consumo di sale è ancora più stringente con quantitativi che non devono superare i 4g al giorno (1.6g di sodio). Infatti, in questo gruppo di età si deve tenere conto maggiormente del rischio cardiovascolare e ipertensivo per cui è giustificata un’ulteriore limitazione. Nell’età evolutiva tale quantità è ancora inferiore e varia in funzione dell’età: nei lattanti non va aggiunto sale ai cibi, per poi concederne una minima quantità da circa 2g ad un anno di età (0.8g di sodio) a 5g, come nell’adulto, negli adolescenti, sia perché il volume del pasto nei bambini è più piccolo, sia per massimizzare l’efficacia preventiva, vista la relazione tra precoce esposizione al sale e rischio di ipertensione nelle età successive.",
+                      "pagina": 101,
+                      "sezione": "1. Abbiamo bisogno del sale?",
+                      "direttiva": "sale",
+                      "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+                      "punteggio": 0.73,
+                      "titolo_direttiva": "Il sale? Meno è meglio"
+                    },
+                    {
+                      "id": "dossier-p0941-01",
+                      "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=941",
+                      "testo": "Le raccomandazioni per il sodio emanate da numerose e autorevoli fonti internazionali sono abbastanza omogenee e portano alla definizione di valori di assunzione adeguata (AI ) per le varie fasce d’età. La recente Linea Guida OMS definisce come obiettivo per la popolazione un valore < 2000 mg /die pari a < 5 g di sale al giorno e precisa che questa raccomandazione si applica a tutti gli individui adulti ad eccezione dei pazienti affetti da malattie severe o che assumono farmaci suscettibili di produrre iponatremia o ritenzione idrica o che comunque richiedono specifica supervisione medica e/o nutrizionale, ad es. pazienti con scompenso cardiaco o con diabete di tipo 1 (WHO, 2012). In queste categorie di pazienti potrebbero determinarsi condizioni tali da derogare in particolari occasioni dalle raccomandazioni valide per tutto il resto della popolazione. Le raccomandazioni fornite dai diversi Paesi anglosassoni prevedono AI compresi tra i 1500 e i 2300 mg di sodio al giorno, corrispondenti ad apporti di sale tra i 3.75 e i 6 g circa, con livelli proporzionalmente inferiori per i bambini e i soggetti più anziani in rapporto ai minori apporti energetici (Tabella 1).",
+                      "pagina": 941,
+                      "sezione": "2.1 Livelli di assunzione di riferimento",
+                      "direttiva": "sale",
+                      "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                      "punteggio": 0.7127,
+                      "titolo_direttiva": "Il sale? Meno è meglio"
+                    },
+                    {
+                      "id": "lg-p0102-01",
+                      "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=103",
+                      "testo": "Un consumo abbondante di sale, come quello attuale degli italiani, favorisce l’instaurarsi dell’ipertensione arteriosa, un fattore di rischio importantissimo per molte malattie del cuore, dei vasi sanguigni e dei reni oltre che per l’ictus cerebrale. Un abituale alto consumo di sale è inoltre associato ad aumentato rischio di cancro dello stomaco, a maggiori perdite urinarie di calcio e quindi, a un maggiore rischio di osteoporosi. Ridurre gli apporti di sale è un’importante misura sia preventiva che terapeutica per molte persone. Infatti, l’OMS nella sua strategia di controllo delle malattie croniche raccomanda una riduzione del consumo di sale di almeno il 30%. Questa raccomandazione è, in termini di efficienza e costi, molto vantaggiosa: bastano, infatti, anche piccole riduzioni del consumo di sale per abbassare il rischio delle malattie croniche sopracitate.",
+                      "pagina": 102,
+                      "sezione": "2. Perché ridurre il consumo di sale?",
+                      "direttiva": "sale",
+                      "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+                      "punteggio": 0.7009,
+                      "titolo_direttiva": "Il sale? Meno è meglio"
+                    },
+                    {
+                      "id": "dossier-p0967-01",
+                      "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=967",
+                      "testo": "| Organizzazioni Data di Pubblicazione Internazionali | Raccomandazione per la Popolazione Adulta |\n|---|---|\n| European Union 2009 | EU Framework per la riduzione del sale incorpora le raccoman­ dazioni WHO/FAO che suggerisce una riduzione dell’intake di sale dalla dieta a valori <5-6 g per day (2000-2300 mg/d); 21 dei 30 Paesi adottano la raccomandazione, 5 Paesi adottano range più elevati mentre 4 Paesi non hanno elaborato linee guida spe­ cifiche. Internet: (accessed 25 September 2017): http://ec.europa. eu/health/archive/ph_determinants/life_style/nutrition/docu­ ments/national_salt_en.pdf |\n| United Kingdom 2003 | La Food Standards Agency ha proposto come target per la po­ polazione una riduzione dell’assunzione di sale a 6g/die (sodio 2300 mg) entro il 2012 attraverso collaborazione con l’industria alimentare (UK, 2009). Internet: (accessed 25 September 2017): https://www.food.gov.uk/northern-ireland/nutritionni/salt-ni/ salt_targets/salt-timeline |\n| Pan American Health 2009 Organization (PAHO) | Gli stati membri (46) accettano le raccomandazioni WHO/FAO a ridurre il consumo di sodio dalla dieta a valori <2000 mg/die al fine di prevenire malattie cardiovascolari (PAHO, 2009). ). Internet: (accessed 25 September 2017): http://new.paho.org/hq/ index.php?option=com_content&task=view&id=2015&Itemid =1757 |",
+                      "pagina": 967,
+                      "sezione": "5. Raccomandazioni: linee guida internazionali sull’assunzione di sodio.",
+                      "direttiva": "sale",
+                      "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                      "punteggio": 0.7009,
+                      "titolo_direttiva": "Il sale? Meno è meglio"
+                    }
+                  ],
+                  "direttiva": "sale"
+                },
+                "esito": "ok"
+              }
+            }
+          ],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T18:35:31.042512Z"
+        }
+      }
+    }
+  ],
+  "rilettura": {
+    "http": 200,
+    "chat": {
+      "id": 1,
+      "titolo": "Quanto sale al giorno consigliano le linee guida?",
+      "creata": "2026-12-11T18:28:28.065394Z",
+      "in_corso": false,
+      "messaggi": [
+        {
+          "ruolo": "utente",
+          "testo": "Quanto sale al giorno consigliano le linee guida?",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T18:28:28.111713Z"
+        },
+        {
+          "ruolo": "assistente",
+          "testo": "Secondo le linee guida per una sana alimentazione del CREA, il consumo di sale deve essere limitato.\n\nPer la popolazione adulta in generale, l'obiettivo nutrizionale raccomandato è che l'apporto di sale sia **inferiore a 5g al giorno** [1, 2]. Questo valore rappresenta un compromesso tra la soddisfazione del gusto e la prevenzione dei rischi per la salute [1, 2].\n\nÈ importante notare alcune specificità:\n*   Per gli anziani, l'attenzione è ancora più stringente, con quantitativi che non devono superare i **4g al giorno** [2].\n*   A livello internazionale, viene citato un obiettivo di assunzione < 5-6 g di sale al giorno (corrispondenti a meno di 2000 mg/die di sodio) per la popolazione adulta sana [3, 5].\n\nLe linee guida sottolineano che l'eccessivo consumo di sale è associato all'aumento del rischio di ipertensione arteriosa e altre malattie croniche [4].",
+          "fonti": [
+            {
+              "numero": 1,
+              "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+              "direttiva": "Il sale? Meno è meglio",
+              "sezione": "1. Abbiamo bisogno del sale?",
+              "pagina": 101,
+              "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=102",
+              "estratto": "Sia il sapore, sia gli effetti sulla salute del sale comune (cloruro di sodio) sono legati principalmente al sodio. Ogni grammo di sale contiene circa 0.4g di sodio. In condizioni fisiologiche normali…"
+            },
+            {
+              "numero": 2,
+              "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+              "direttiva": "Il sale? Meno è meglio",
+              "sezione": "1. Abbiamo bisogno del sale?",
+              "pagina": 101,
+              "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=102",
+              "estratto": "Il consumo di sale per la popolazione adulta deve essere inferiore a 5g al giorno, quantità ben superiore al fabbisogno e che di fatto rappresenta un compromesso tra soddisfazione del gusto e…"
+            },
+            {
+              "numero": 3,
+              "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+              "direttiva": "Il sale? Meno è meglio",
+              "sezione": "2.1 Livelli di assunzione di riferimento",
+              "pagina": 941,
+              "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=941",
+              "estratto": "Le raccomandazioni per il sodio emanate da numerose e autorevoli fonti internazionali sono abbastanza omogenee e portano alla definizione di valori di assunzione adeguata (AI ) per le varie fasce…"
+            },
+            {
+              "numero": 4,
+              "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+              "direttiva": "Il sale? Meno è meglio",
+              "sezione": "2. Perché ridurre il consumo di sale?",
+              "pagina": 102,
+              "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=103",
+              "estratto": "Un consumo abbondante di sale, come quello attuale degli italiani, favorisce l’instaurarsi dell’ipertensione arteriosa, un fattore di rischio importantissimo per molte malattie del cuore, dei vasi…"
+            },
+            {
+              "numero": 5,
+              "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+              "direttiva": "Il sale? Meno è meglio",
+              "sezione": "5. Raccomandazioni: linee guida internazionali sull’assunzione di sodio.",
+              "pagina": 967,
+              "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=967",
+              "estratto": "| Organizzazioni Data di Pubblicazione Internazionali | Raccomandazione per la Popolazione Adulta |\n|---|---|\n| European Union 2009 | EU Framework per la riduzione del sale incorpora le raccoman­…"
+            }
+          ],
+          "strumenti": [
+            {
+              "nome": "cerca_linee_guida",
+              "argomenti": {
+                "query": "quanto sale al giorno consigliano",
+                "direttiva": "7"
+              },
+              "esito": "errore",
+              "codice": "direttiva_inesistente",
+              "durata_ms": 176,
+              "risultato": {
+                "esito": "errore",
+                "errore": {
+                  "codice": "direttiva_inesistente",
+                  "dettagli": {
+                    "direttive_valide": [
+                      "peso",
+                      "frutta_verdura",
+                      "cereali_legumi",
+                      "acqua",
+                      "grassi",
+                      "zuccheri",
+                      "sale",
+                      "alcol",
+                      "varieta",
+                      "consigli_speciali",
+                      "diete_integratori",
+                      "sicurezza",
+                      "sostenibilita"
+                    ]
+                  },
+                  "messaggio": "La direttiva '7' non esiste: usare uno degli identificatori in direttive_valide."
+                }
+              }
+            },
+            {
+              "nome": "cerca_linee_guida",
+              "argomenti": {
+                "query": "quanto sale al giorno consigliano",
+                "direttiva": "sale"
+              },
+              "esito": "ok",
+              "codice": null,
+              "durata_ms": 250,
+              "risultato": {
+                "dati": {
+                  "passaggi": [
+                    {
+                      "id": "lg-p0101-02",
+                      "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=102",
+                      "testo": "Sia il sapore, sia gli effetti sulla salute del sale comune (cloruro di sodio) sono legati principalmente al sodio. Ogni grammo di sale contiene circa 0.4g di sodio. In condizioni fisiologiche normali la quantità di sodio che dovremmo reintegrare con la dieta è bassissima, circa 0.1-0.6g al giorno (0.25-1.5g al giorno di sale, cioè la punta di un cucchiaino). Pertanto, non abbiamo nessuna necessità di aggiungere sale ai cibi in quanto il sodio, già contenuto in natura negli alimenti, è sufficiente a coprire le necessità dell’organismo. Il resto è superfluo e potenzialmente dannoso. Solo in condizioni di estrema sudorazione oppure in caso di malattie che comportino vomito e/o diarrea prolungata i fabbisogni di sodio possono aumentare per aumento delle perdite. Eppure, ogni giorno l'adulto italiano medio ingerisce circa 9g di sale, con consumi più alti per i maschi (10g) rispetto alle femmine (8g), vale a dire una quantità quasi dieci volte più alta del necessario. In età evolutiva (6-15 anni) i consumi sono leggermente più bassi (7g) ma sempre eccessivi. Per il sodio (e quindi per il sale) è stato stabilito un obiettivo nutrizionale per la prevenzione, ossia una quantità che, pur garantendo sapidità ai piatti, consenta la riduzione del rischio di malattia. Il consumo di sale per la popolazione adulta deve essere inferiore a 5g al giorno, quantità ben superiore al fabbisogno e che di fatto rappresenta un compromesso tra soddisfazione del gusto e prevenzione dei rischi.",
+                      "pagina": 101,
+                      "sezione": "1. Abbiamo bisogno del sale?",
+                      "direttiva": "sale",
+                      "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+                      "punteggio": 0.7377,
+                      "titolo_direttiva": "Il sale? Meno è meglio"
+                    },
+                    {
+                      "id": "lg-p0101-03",
+                      "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=102",
+                      "testo": "Il consumo di sale per la popolazione adulta deve essere inferiore a 5g al giorno, quantità ben superiore al fabbisogno e che di fatto rappresenta un compromesso tra soddisfazione del gusto e prevenzione dei rischi.\n\nQuesta raccomandazione diretta a tutti gli individui sani, non si applica a coloro che sono affetti da particolari patologie o che assumono farmaci che provocano perdita di sodio, nel qual caso è essenziale il parere e la prescrizione del medico. Negli anziani l’attenzione al consumo di sale è ancora più stringente con quantitativi che non devono superare i 4g al giorno (1.6g di sodio). Infatti, in questo gruppo di età si deve tenere conto maggiormente del rischio cardiovascolare e ipertensivo per cui è giustificata un’ulteriore limitazione. Nell’età evolutiva tale quantità è ancora inferiore e varia in funzione dell’età: nei lattanti non va aggiunto sale ai cibi, per poi concederne una minima quantità da circa 2g ad un anno di età (0.8g di sodio) a 5g, come nell’adulto, negli adolescenti, sia perché il volume del pasto nei bambini è più piccolo, sia per massimizzare l’efficacia preventiva, vista la relazione tra precoce esposizione al sale e rischio di ipertensione nelle età successive.",
+                      "pagina": 101,
+                      "sezione": "1. Abbiamo bisogno del sale?",
+                      "direttiva": "sale",
+                      "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+                      "punteggio": 0.73,
+                      "titolo_direttiva": "Il sale? Meno è meglio"
+                    },
+                    {
+                      "id": "dossier-p0941-01",
+                      "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=941",
+                      "testo": "Le raccomandazioni per il sodio emanate da numerose e autorevoli fonti internazionali sono abbastanza omogenee e portano alla definizione di valori di assunzione adeguata (AI ) per le varie fasce d’età. La recente Linea Guida OMS definisce come obiettivo per la popolazione un valore < 2000 mg /die pari a < 5 g di sale al giorno e precisa che questa raccomandazione si applica a tutti gli individui adulti ad eccezione dei pazienti affetti da malattie severe o che assumono farmaci suscettibili di produrre iponatremia o ritenzione idrica o che comunque richiedono specifica supervisione medica e/o nutrizionale, ad es. pazienti con scompenso cardiaco o con diabete di tipo 1 (WHO, 2012). In queste categorie di pazienti potrebbero determinarsi condizioni tali da derogare in particolari occasioni dalle raccomandazioni valide per tutto il resto della popolazione. Le raccomandazioni fornite dai diversi Paesi anglosassoni prevedono AI compresi tra i 1500 e i 2300 mg di sodio al giorno, corrispondenti ad apporti di sale tra i 3.75 e i 6 g circa, con livelli proporzionalmente inferiori per i bambini e i soggetti più anziani in rapporto ai minori apporti energetici (Tabella 1).",
+                      "pagina": 941,
+                      "sezione": "2.1 Livelli di assunzione di riferimento",
+                      "direttiva": "sale",
+                      "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                      "punteggio": 0.7127,
+                      "titolo_direttiva": "Il sale? Meno è meglio"
+                    },
+                    {
+                      "id": "lg-p0102-01",
+                      "url": "https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA+DEFINITIVO+%281%29.pdf/3c13ff3d-74dc-88d7-0985-4678aec18537#page=103",
+                      "testo": "Un consumo abbondante di sale, come quello attuale degli italiani, favorisce l’instaurarsi dell’ipertensione arteriosa, un fattore di rischio importantissimo per molte malattie del cuore, dei vasi sanguigni e dei reni oltre che per l’ictus cerebrale. Un abituale alto consumo di sale è inoltre associato ad aumentato rischio di cancro dello stomaco, a maggiori perdite urinarie di calcio e quindi, a un maggiore rischio di osteoporosi. Ridurre gli apporti di sale è un’importante misura sia preventiva che terapeutica per molte persone. Infatti, l’OMS nella sua strategia di controllo delle malattie croniche raccomanda una riduzione del consumo di sale di almeno il 30%. Questa raccomandazione è, in termini di efficienza e costi, molto vantaggiosa: bastano, infatti, anche piccole riduzioni del consumo di sale per abbassare il rischio delle malattie croniche sopracitate.",
+                      "pagina": 102,
+                      "sezione": "2. Perché ridurre il consumo di sale?",
+                      "direttiva": "sale",
+                      "documento": "Linee guida per una sana alimentazione (CREA, 2018)",
+                      "punteggio": 0.7009,
+                      "titolo_direttiva": "Il sale? Meno è meglio"
+                    },
+                    {
+                      "id": "dossier-p0967-01",
+                      "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=967",
+                      "testo": "| Organizzazioni Data di Pubblicazione Internazionali | Raccomandazione per la Popolazione Adulta |\n|---|---|\n| European Union 2009 | EU Framework per la riduzione del sale incorpora le raccoman­ dazioni WHO/FAO che suggerisce una riduzione dell’intake di sale dalla dieta a valori <5-6 g per day (2000-2300 mg/d); 21 dei 30 Paesi adottano la raccomandazione, 5 Paesi adottano range più elevati mentre 4 Paesi non hanno elaborato linee guida spe­ cifiche. Internet: (accessed 25 September 2017): http://ec.europa. eu/health/archive/ph_determinants/life_style/nutrition/docu­ ments/national_salt_en.pdf |\n| United Kingdom 2003 | La Food Standards Agency ha proposto come target per la po­ polazione una riduzione dell’assunzione di sale a 6g/die (sodio 2300 mg) entro il 2012 attraverso collaborazione con l’industria alimentare (UK, 2009). Internet: (accessed 25 September 2017): https://www.food.gov.uk/northern-ireland/nutritionni/salt-ni/ salt_targets/salt-timeline |\n| Pan American Health 2009 Organization (PAHO) | Gli stati membri (46) accettano le raccomandazioni WHO/FAO a ridurre il consumo di sodio dalla dieta a valori <2000 mg/die al fine di prevenire malattie cardiovascolari (PAHO, 2009). ). Internet: (accessed 25 September 2017): http://new.paho.org/hq/ index.php?option=com_content&task=view&id=2015&Itemid =1757 |",
+                      "pagina": 967,
+                      "sezione": "5. Raccomandazioni: linee guida internazionali sull’assunzione di sodio.",
+                      "direttiva": "sale",
+                      "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                      "punteggio": 0.7009,
+                      "titolo_direttiva": "Il sale? Meno è meglio"
+                    }
+                  ],
+                  "direttiva": "sale"
+                },
+                "esito": "ok"
+              }
+            }
+          ],
+          "limite_raggiunto": false,
+          "data": "2026-12-11T18:35:31.042512Z"
+        }
+      ]
+    }
+  },
+  "versioni": {
+    "agente": "1799374 (PR #56)",
+    "mcp_linee_guida": "d1db790, soglia 0.3 / margine 0.10 (prima della PR #57)"
+  },
+  "nota": "Eseguito prima della PR #57 e sostituito da 01_documenti.json (soglia 0.69 / 0.05). Conteggio chiamate 5 corretto (nessuna riga precedente nello stesso secondo)."
+}

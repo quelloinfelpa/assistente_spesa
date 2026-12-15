@@ -1,0 +1,274 @@
+[
+  {
+    "caso": "documenti",
+    "tipologia": "Quesito sui documenti",
+    "richiesta": "Quanto sale al giorno consigliano le linee guida?",
+    "avvio": "2026-12-05T02:43:58",
+    "http": 200,
+    "secondi": 417.7,
+    "chiamate_modello": 5,
+    "risposta": "Le linee guida internazionali e nazionali forniscono diverse raccomandazioni sull'apporto di sale:\n\n*   **Raccomandazione generale (OMS/FAO):** Si suggerisce una riduzione dell’assunzione di sale a valori < 5-6 g per giorno (2000-2300 mg/d) [1].\n*   **Obiettivo OMS:** L'Organizzazione Mondiale della Sanità definisce come obiettivo per la popolazione un valore < 5g di sale al giorno (< 2000 mg/die) [2, 3].\n*   **Raccomandazione italiana (LARN/SINU):** Per gli adulti di entrambi i sessi è stato fissato un AI (Assunzione Adeguata) di 1500 mg/die di sodio, che corrisponde a **3,75 g di sale** [5].\n\nÈ importante ricordare che queste sono raccomandazioni e l'apporto ideale può variare in base all'età e alle condizioni individuali.",
+    "fonti": [
+      {
+        "numero": 1,
+        "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+        "direttiva": "Il sale? Meno è meglio",
+        "sezione": "5. Raccomandazioni: linee guida internazionali sull’assunzione di sodio.",
+        "pagina": 967,
+        "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=967",
+        "estratto": "| Organizzazioni Data di Pubblicazione Internazionali | Raccomandazione per la Popolazione Adulta |\n|---|---|\n| European Union 2009 | EU Framework per la riduzione del sale incorpora le raccoman­…"
+      },
+      {
+        "numero": 2,
+        "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+        "direttiva": "Il sale? Meno è meglio",
+        "sezione": "2.1 Livelli di assunzione di riferimento",
+        "pagina": 941,
+        "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=941",
+        "estratto": "Le raccomandazioni per il sodio emanate da numerose e autorevoli fonti internazionali sono abbastanza omogenee e portano alla definizione di valori di assunzione adeguata (AI ) per le varie fasce…"
+      },
+      {
+        "numero": 3,
+        "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+        "direttiva": "Il sale? Meno è meglio",
+        "sezione": "5. Raccomandazioni: linee guida internazionali sull’assunzione di sodio.",
+        "pagina": 967,
+        "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=967",
+        "estratto": "| Organizzazioni Data di Pubblicazione Internazionali | Raccomandazione per la Popolazione Adulta |\n|---|---|\n| World Health Organi­ 2012 zation | Tutti gli individui dovrebbero ridurre di un terzo il…"
+      },
+      {
+        "numero": 5,
+        "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+        "direttiva": "Il sale? Meno è meglio",
+        "sezione": "2.1 Livelli di assunzione di riferimento",
+        "pagina": 941,
+        "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=941",
+        "estratto": "La recente revisione dei LARN a cura dell’INRAN (ora CRA-AN) e della Società Italiana di Nutrizione Umana (SINU) ha ritenuto che la definizione di un AI per la popolazione italiana debba rispondere al…"
+      }
+    ],
+    "strumenti": [
+      {
+        "nome": "cerca_linee_guida",
+        "argomenti": {
+          "direttiva": "7",
+          "query": "quanto sale al giorno consigliano le linee guida"
+        },
+        "esito": "errore",
+        "codice": "direttiva_inesistente",
+        "durata_ms": 90
+      },
+      {
+        "nome": "cerca_linee_guida",
+        "argomenti": {
+          "direttiva": "sale",
+          "query": "quanto sale al giorno consigliano le linee guida"
+        },
+        "esito": "ok",
+        "codice": null,
+        "durata_ms": 210
+      }
+    ],
+    "citazioni_scartate": [],
+    "limite_raggiunto": false,
+    "corpo_completo": {
+      "risposta": "Le linee guida internazionali e nazionali forniscono diverse raccomandazioni sull'apporto di sale:\n\n*   **Raccomandazione generale (OMS/FAO):** Si suggerisce una riduzione dell’assunzione di sale a valori < 5-6 g per giorno (2000-2300 mg/d) [1].\n*   **Obiettivo OMS:** L'Organizzazione Mondiale della Sanità definisce come obiettivo per la popolazione un valore < 5g di sale al giorno (< 2000 mg/die) [2, 3].\n*   **Raccomandazione italiana (LARN/SINU):** Per gli adulti di entrambi i sessi è stato fissato un AI (Assunzione Adeguata) di 1500 mg/die di sodio, che corrisponde a **3,75 g di sale** [5].\n\nÈ importante ricordare che queste sono raccomandazioni e l'apporto ideale può variare in base all'età e alle condizioni individuali.",
+      "fonti": [
+        {
+          "numero": 1,
+          "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+          "direttiva": "Il sale? Meno è meglio",
+          "sezione": "5. Raccomandazioni: linee guida internazionali sull’assunzione di sodio.",
+          "pagina": 967,
+          "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=967",
+          "estratto": "| Organizzazioni Data di Pubblicazione Internazionali | Raccomandazione per la Popolazione Adulta |\n|---|---|\n| European Union 2009 | EU Framework per la riduzione del sale incorpora le raccoman­…"
+        },
+        {
+          "numero": 2,
+          "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+          "direttiva": "Il sale? Meno è meglio",
+          "sezione": "2.1 Livelli di assunzione di riferimento",
+          "pagina": 941,
+          "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=941",
+          "estratto": "Le raccomandazioni per il sodio emanate da numerose e autorevoli fonti internazionali sono abbastanza omogenee e portano alla definizione di valori di assunzione adeguata (AI ) per le varie fasce…"
+        },
+        {
+          "numero": 3,
+          "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+          "direttiva": "Il sale? Meno è meglio",
+          "sezione": "5. Raccomandazioni: linee guida internazionali sull’assunzione di sodio.",
+          "pagina": 967,
+          "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=967",
+          "estratto": "| Organizzazioni Data di Pubblicazione Internazionali | Raccomandazione per la Popolazione Adulta |\n|---|---|\n| World Health Organi­ 2012 zation | Tutti gli individui dovrebbero ridurre di un terzo il…"
+        },
+        {
+          "numero": 5,
+          "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+          "direttiva": "Il sale? Meno è meglio",
+          "sezione": "2.1 Livelli di assunzione di riferimento",
+          "pagina": 941,
+          "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=941",
+          "estratto": "La recente revisione dei LARN a cura dell’INRAN (ora CRA-AN) e della Società Italiana di Nutrizione Umana (SINU) ha ritenuto che la definizione di un AI per la popolazione italiana debba rispondere al…"
+        }
+      ],
+      "strumenti": [
+        {
+          "nome": "cerca_linee_guida",
+          "argomenti": {
+            "direttiva": "7",
+            "query": "quanto sale al giorno consigliano le linee guida"
+          },
+          "esito": "errore",
+          "codice": "direttiva_inesistente",
+          "durata_ms": 90,
+          "risultato": {
+            "esito": "errore",
+            "errore": {
+              "codice": "direttiva_inesistente",
+              "messaggio": "La direttiva '7' non esiste: usare uno degli identificatori in direttive_valide.",
+              "dettagli": {
+                "direttive_valide": [
+                  "peso",
+                  "frutta_verdura",
+                  "cereali_legumi",
+                  "acqua",
+                  "grassi",
+                  "zuccheri",
+                  "sale",
+                  "alcol",
+                  "varieta",
+                  "consigli_speciali",
+                  "diete_integratori",
+                  "sicurezza",
+                  "sostenibilita"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "nome": "cerca_linee_guida",
+          "argomenti": {
+            "direttiva": "sale",
+            "query": "quanto sale al giorno consigliano le linee guida"
+          },
+          "esito": "ok",
+          "codice": null,
+          "durata_ms": 210,
+          "risultato": {
+            "esito": "ok",
+            "dati": {
+              "direttiva": "sale",
+              "passaggi": [
+                {
+                  "id": "dossier-p0967-01",
+                  "testo": "| Organizzazioni Data di Pubblicazione Internazionali | Raccomandazione per la Popolazione Adulta |\n|---|---|\n| European Union 2009 | EU Framework per la riduzione del sale incorpora le raccoman­ dazioni WHO/FAO che suggerisce una riduzione dell’intake di sale dalla dieta a valori <5-6 g per day (2000-2300 mg/d); 21 dei 30 Paesi adottano la raccomandazione, 5 Paesi adottano range più elevati mentre 4 Paesi non hanno elaborato linee guida spe­ cifiche. Internet: (accessed 25 September 2017): http://ec.europa. eu/health/archive/ph_determinants/life_style/nutrition/docu­ ments/national_salt_en.pdf |\n| United Kingdom 2003 | La Food Standards Agency ha proposto come target per la po­ polazione una riduzione dell’assunzione di sale a 6g/die (sodio 2300 mg) entro il 2012 attraverso collaborazione con l’industria alimentare (UK, 2009). Internet: (accessed 25 September 2017): https://www.food.gov.uk/northern-ireland/nutritionni/salt-ni/ salt_targets/salt-timeline |\n| Pan American Health 2009 Organization (PAHO) | Gli stati membri (46) accettano le raccomandazioni WHO/FAO a ridurre il consumo di sodio dalla dieta a valori <2000 mg/die al fine di prevenire malattie cardiovascolari (PAHO, 2009). ). Internet: (accessed 25 September 2017): http://new.paho.org/hq/ index.php?option=com_content&task=view&id=2015&Itemid =1757 |",
+                  "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                  "direttiva": "sale",
+                  "titolo_direttiva": "Il sale? Meno è meglio",
+                  "sezione": "5. Raccomandazioni: linee guida internazionali sull’assunzione di sodio.",
+                  "pagina": 967,
+                  "punteggio": 0.7549,
+                  "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=967"
+                },
+                {
+                  "id": "dossier-p0941-01",
+                  "testo": "Le raccomandazioni per il sodio emanate da numerose e autorevoli fonti internazionali sono abbastanza omogenee e portano alla definizione di valori di assunzione adeguata (AI ) per le varie fasce d’età. La recente Linea Guida OMS definisce come obiettivo per la popolazione un valore < 2000 mg /die pari a < 5 g di sale al giorno e precisa che questa raccomandazione si applica a tutti gli individui adulti ad eccezione dei pazienti affetti da malattie severe o che assumono farmaci suscettibili di produrre iponatremia o ritenzione idrica o che comunque richiedono specifica supervisione medica e/o nutrizionale, ad es. pazienti con scompenso cardiaco o con diabete di tipo 1 (WHO, 2012). In queste categorie di pazienti potrebbero determinarsi condizioni tali da derogare in particolari occasioni dalle raccomandazioni valide per tutto il resto della popolazione. Le raccomandazioni fornite dai diversi Paesi anglosassoni prevedono AI compresi tra i 1500 e i 2300 mg di sodio al giorno, corrispondenti ad apporti di sale tra i 3.75 e i 6 g circa, con livelli proporzionalmente inferiori per i bambini e i soggetti più anziani in rapporto ai minori apporti energetici (Tabella 1).",
+                  "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                  "direttiva": "sale",
+                  "titolo_direttiva": "Il sale? Meno è meglio",
+                  "sezione": "2.1 Livelli di assunzione di riferimento",
+                  "pagina": 941,
+                  "punteggio": 0.7522,
+                  "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=941"
+                },
+                {
+                  "id": "dossier-p0967-02",
+                  "testo": "| Organizzazioni Data di Pubblicazione Internazionali | Raccomandazione per la Popolazione Adulta |\n|---|---|\n| World Health Organi­ 2012 zation | Tutti gli individui dovrebbero ridurre di un terzo il loro intake di sale e, se possibile, a valori < 5g/die (strong recommendation) .(WHO, 2012). Internet: (accessed 25 September 2017): http:// apps.who.int/iris/bitstream/10665/77985/1/9789241504836_ eng.pdf?ua=1&ua=1 |\n| American Heart Asso­ 2011 ciation | L’associazione suggerisce un intake di Sodio <1500 mg/die per gli adulti. La raccomandazione non è applicabile agli individui alle persone che perdono grandi quantità di sodio nel sudore, come gli atleti e i lavoratori esposti a stress da calore estremo (ad esempio, i lavoratori di fonderia e vigili del fuoco. Internet: (accessed 25 September 2017): file:///C:/Users/User2/AppData/ Local/Packages/Microsoft.MicrosoftEdge_8wekyb3d8bbwe/ TempState/Downloads/1138.full.pdf |",
+                  "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                  "direttiva": "sale",
+                  "titolo_direttiva": "Il sale? Meno è meglio",
+                  "sezione": "5. Raccomandazioni: linee guida internazionali sull’assunzione di sodio.",
+                  "pagina": 967,
+                  "punteggio": 0.7302,
+                  "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=967"
+                },
+                {
+                  "id": "dossier-p0968-02",
+                  "testo": "| Organizzazioni Data di Pubblicazione Internazionali | Raccomandazione per la Popolazione Adulta |\n|---|---|\n| Canada 2017 | Le raccomandazioni si basano su IOM DRI Report: vengono riportati gli Adequate Intake (AI) per varie fasce di età (1200- 1500 mg/die di sodio) e l’upper limit di 2300 mg/die. Internet: (accessed 25 September 2017): http://www.hc-sc.gc.ca/fn-an/ nutrition/sodium/index-eng.php |\n| Organizzazioni Data di Pubblicazione Internazionali | Raccomandazione per i Bambini |\n| United Kingdom 2007 | La Food Standards Agency suggerisce per i genitori le quantità di sale per neonati e bambini: bambini: 0-6 mesi <1 g/die (400 mg di sodio); 7-12 mesi – 1/die g (400 mg di sodio); 1-3 anni - 2g /die (800 mg di sodio); 4-6 anni - 3 g /die (1200 mg di sodio); 7-10 anni - 5 g/die al giorno (2000 mg di sodio); 11 + anni 6 g / die (2400 mg di sodio) (UK, 2009 Internet: (accessed 25 Settem­ bre 2017 https://www.food.gov.uk/sites/default/files/multime­ dia/pdfs/nutrientinstitution.pdf |\n| American Academy of 2006 Pediatrics | La American Heart Association ha adottato le seguenti racco­ mandazioni giornaliere di sodio per fascia di età: 1-3 anni <1500 mg; 4-8 anni <1900 mg; 9-13 anni <2200 mg; 14-18 anni <2300 mg (Gidding et al., 2006). Internet: (accessed 25 Settembre 2017) http://pediatrics.aappublications.org/cgi/content/full/117/2/544 |",
+                  "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                  "direttiva": "sale",
+                  "titolo_direttiva": "Il sale? Meno è meglio",
+                  "sezione": "5. Raccomandazioni: linee guida internazionali sull’assunzione di sodio.",
+                  "pagina": 968,
+                  "punteggio": 0.7294,
+                  "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=968"
+                },
+                {
+                  "id": "dossier-p0941-02",
+                  "testo": "La recente revisione dei LARN a cura dell’INRAN (ora CRA-AN) e della Società Italiana di Nutrizione Umana (SINU) ha ritenuto che la definizione di un AI per la popolazione italiana debba rispondere al duplice scopo di assicurare i fabbisogni minimi di sodio e compatibile con la riduzione di morbosità e mortalità da malattie associate a un’eccessiva assunzione di sale (revisione LARN 2014). Non vi è dubbio che una dieta varia ed equilibrata, tale da soddisfare le necessità metaboliche per gli altri nutrienti, sia largamente sufficiente a soddisfarne i fabbisogni di sodio. Sono stati proposti quindi valori di AI che corrispondono a un’assunzione di sodio moderata, assolutamente compatibile con una dieta varia e con uno stile di vita sano. L’AI per gli adulti di entrambi i sessi è stato fissato in 1500 mg/die di sodio (pari a 3,75 g di sale). Questo apporto è pienamente compatibile con una dieta che garantisca apporti adeguati per tutti gli altri nutrienti (Craddick et al., 2003). Esso coincide con le quantità di sodio presenti nella dieta DASH (Dietary Approaches to Stop Hypertension) a più basso contenuto sodico: questa dieta in quel trial clinico controllato si mostrò efficace nel ridurre significativamente i valori pressori in soggetti sia ipertesi che normotesi rispetto a quelli misurati in corso di dieta americana normale, senza alcun effetto collaterale indesiderato clinicamente documentabile (Sacks et al., 2001). Nel 2011 anche l’American Heart Association (AHA) ha pubblicato una “chiamata all’azione” per la riduzione del sale nella dieta degli americani per prevenire le malattie di natura cardiocircolatoria (Appel et al., 2011)., stabilendo un’assunzione non superiore a 3.75 g al giorno (Dietary Guidelines for Americans, 2015-2020.",
+                  "documento": "Linee guida per una sana alimentazione - Dossier scientifico (CREA, 2018)",
+                  "direttiva": "sale",
+                  "titolo_direttiva": "Il sale? Meno è meglio",
+                  "sezione": "2.1 Livelli di assunzione di riferimento",
+                  "pagina": 941,
+                  "punteggio": 0.7273,
+                  "url": "https://www.epicentro.iss.it/alimentazione/pdf/Dossier-Scientifico-Linee-Guida-2018.pdf#page=941"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "citazioni_scartate": [],
+      "limite_raggiunto": false
+    }
+  },
+  {
+    "caso": "prodotto_senza_catalogo",
+    "tipologia": "Errore dello strumento (catalogo assente)",
+    "richiesta": "Quanti zuccheri hanno i frollini?",
+    "avvio": "2026-12-05T02:51:27",
+    "http": 200,
+    "secondi": 134.0,
+    "chiamate_modello": 4,
+    "risposta": "Mi dispiace, ma al momento non riesco ad accedere ai dati del catalogo prodotti per fornirti l'informazione sugli zuccheri dei frollini. Ti prego di riprovare più tardi.\n\nVerifica sempre l'etichetta: i dati Open Food Facts sono inseriti da volontari.",
+    "fonti": [],
+    "strumenti": [
+      {
+        "nome": "cerca_prodotto",
+        "argomenti": {
+          "nome": "frollini"
+        },
+        "esito": "errore",
+        "codice": "errore_interno",
+        "durata_ms": 114
+      }
+    ],
+    "citazioni_scartate": [],
+    "limite_raggiunto": false,
+    "corpo_completo": {
+      "risposta": "Mi dispiace, ma al momento non riesco ad accedere ai dati del catalogo prodotti per fornirti l'informazione sugli zuccheri dei frollini. Ti prego di riprovare più tardi.\n\nVerifica sempre l'etichetta: i dati Open Food Facts sono inseriti da volontari.",
+      "fonti": [],
+      "strumenti": [
+        {
+          "nome": "cerca_prodotto",
+          "argomenti": {
+            "nome": "frollini"
+          },
+          "esito": "errore",
+          "codice": "errore_interno",
+          "durata_ms": 114,
+          "risultato": {
+            "esito": "errore",
+            "errore": {
+              "codice": "errore_interno",
+              "messaggio": "Catalogo prodotti non disponibile: il server non riesce a leggere i dati dei prodotti."
+            }
+          }
+        }
+      ],
+      "citazioni_scartate": [],
+      "limite_raggiunto": false
+    }
+  }
+]

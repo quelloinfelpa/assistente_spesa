@@ -1,0 +1,25 @@
+# Proprietari dei file condivisi (decisione 0008).
+# Una PR che tocca questi file richiede l'approvazione di un proprietario diverso dall'autore.
+# Le cartelle dei singoli componenti NON sono elencate: lì ognuno lavora in autonomia.
+# Vale l'ultima regola che corrisponde al file.
+
+# Documenti e configurazione di gruppo: basta uno degli altri due
+/README.md                    @quelloinfelpa @emanueleoi25-debug @Giacooo
+/CLAUDE.md                    @quelloinfelpa @emanueleoi25-debug @Giacooo
+/.claude/                     @quelloinfelpa @emanueleoi25-debug @Giacooo
+/.github/                     @quelloinfelpa @emanueleoi25-debug @Giacooo
+/.gitattributes               @quelloinfelpa @emanueleoi25-debug @Giacooo
+/.gitignore                   @quelloinfelpa @emanueleoi25-debug @Giacooo
+/consegna.md                  @quelloinfelpa @emanueleoi25-debug @Giacooo
+/docs/decisioni/              @quelloinfelpa @emanueleoi25-debug @Giacooo
+/docs/pianificazione.md       @quelloinfelpa @emanueleoi25-debug @Giacooo
+/docs/guida-pull-request.md   @quelloinfelpa @emanueleoi25-debug @Giacooo
+/docs/valutazione/            @quelloinfelpa @emanueleoi25-debug @Giacooo
+/docker-compose.yml           @quelloinfelpa @emanueleoi25-debug @Giacooo
+/.env.example                 @quelloinfelpa @emanueleoi25-debug @Giacooo
+
+# Contratti tra componenti: solo chi espone e chi usa
+/docs/contratti/              @quelloinfelpa @emanueleoi25-debug @Giacooo
+/docs/contratti/ricerca.md    @quelloinfelpa @emanueleoi25-debug
+/docs/contratti/prodotti.md   @emanueleoi25-debug @Giacooo
+/docs/contratti/messaggi.md   @Giacooo @emanueleoi25-debug

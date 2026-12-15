@@ -1,0 +1,3591 @@
+{
+  "categoria": "snack_salati",
+  "tag": "en:salty-snacks",
+  "righe": [
+    {
+      "code": "7300400481595",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "AUTHENTIQUE"
+        }
+      ],
+      "brands": "wasa, Barilla Sverige AB",
+      "nutriscore_grade": "a",
+      "nutriments": [
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 1.5,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 336.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 1.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 9.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 1.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1415.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [
+        "en:lupin",
+        "en:milk",
+        "en:mustard",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Farine complète de SEIGLE 77 g*, farine de SEIGLE 28 g*, levure, sel. *en g pour 100 g de produit. Peut contenir des traces de LUPIN, LAIT, MOUTARDE, GRAINES DE SÉSAME et SOJA."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:snacks",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:chips-and-fries",
+        "en:breads",
+        "en:crisps",
+        "en:crispbreads",
+        "en:crispbreads-wholemeal",
+        "en:rusks",
+        "en:rye-crispbreads",
+        "en:wholemeal-rye-crispbreads",
+        "fr:Pain croquant"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:italy",
+        "en:reunion",
+        "en:spain",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1796242029
+    },
+    {
+      "code": "5410041001204",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Tuc Original"
+        },
+        {
+          "lang": "it",
+          "text": "Tuc Original"
+        }
+      ],
+      "brands": "Mondelēz",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 8.300000190734863,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 19.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 482.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 1.7000000476837158,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 7.099999904632568,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2002.300048828125,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten",
+        "it:Metabisolfito"
+      ],
+      "traces_tags": [
+        "en:milk",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "wheat  flour, palm oil, glucose syrup,  barley  malt extract, raising agents (ammonium carbonates, sodium carbonates), salt,  eggs , flavouring, flour treatment agent (sodium  metabisulfite ),"
+        },
+        {
+          "lang": "it",
+          "text": "Farina di _FRUMENTO_, olio di palma, sciroppo di glucosio, estratto di malto d'_ORZO_, agenti lievitanti (carbonati di ammonio, carbonati di sodio), sale, _UOVA_, aroma, agente di trattamento della farina (_METABISOLFITO_ di sodio)."
+        },
+        {
+          "lang": "it",
+          "text": "Farina di <span class=\"allergen\">FRUMENTO</span>, olio di palma, sciroppo di glucosio, estratto di malto d'<span class=\"allergen\">ORZO</span>, agenti lievitanti (carbonati di ammonio, carbonati di sodio), sale, <span class=\"allergen\">UOVA</span>, aroma, agente di trattamento della farina (<span class=\"allergen\">METABISOLFITO</span> di sodio)."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:crackers-appetizers"
+      ],
+      "countries_tags": [
+        "en:austria",
+        "en:belgium",
+        "en:france",
+        "en:germany",
+        "en:greece",
+        "en:italy",
+        "en:morocco",
+        "en:netherlands",
+        "en:portugal",
+        "en:spain",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1796047850
+    },
+    {
+      "code": "5410041435702",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "098230 TUC Original"
+        }
+      ],
+      "brands": "Tuc",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 8.300000190734863,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 7.099999904632568,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 19.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 480.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2002.300048828125,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 1.7000000476837158,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten"
+      ],
+      "traces_tags": [
+        "en:milk",
+        "en:sesame-seeds",
+        "en:soybeans",
+        "en:\u001fen:eggs\u001f"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "wheat flour, sunflower oil, glucose-fructose syrup, barley malt, ammonium carbonate, sodium carbonate, salt, eggs, flavor, sodium metabisulfite, traces of soy, sesame seeds"
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:crackers-appetizers"
+      ],
+      "countries_tags": [
+        "en:bulgaria",
+        "en:france",
+        "en:hungary",
+        "en:italy",
+        "en:latvia",
+        "en:lithuania",
+        "en:romania",
+        "en:serbia"
+      ],
+      "last_modified_t": 1795910666
+    },
+    {
+      "code": "5053990155941",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Pringles Hot & Spicy"
+        },
+        {
+          "lang": "it",
+          "text": "Hot & Spicy"
+        }
+      ],
+      "brands": "Pringles",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 6.599999904632568,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 30.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2175.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 521.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 1.100000023841858,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 2.4000000953674316,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk"
+      ],
+      "traces_tags": [
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Pommes de terre déshydratées, huiles végétales (huile de tournesol, huile de palme, huile de maïs), farine de _blé_, farine de maïs, farine de riz, épices (sucre, tomate en poudre, exhausteurs de goût (glutamate monosodique, guanylate disodique, inosinate disodique), amidon de _blé_, bouillon en granulés (sel, protéine végétale hydrolysée, huile de tournesol), dextrose, huile de tournesol, lactosérum en poudre (_lait_), amidon de maïs modifié, extrait de levure, arômes, correcteurs d'acidité (diacétate de sodium, lactate de calcium), sauce au piment en poudre (poivrons rouges, vinaigre, ail), sel, acidifiants (acide citrique, acide lactique), maltodextrine, herbes, colorant (extrait de paprika), sirop de glucose, protéines de _lait_), maltodextrine, émulsifiant (E471), sel, colorant (norbixine de rocou)."
+        },
+        {
+          "lang": "it",
+          "text": "Patate disidratate, oli vegetali (girasole, mais), farina di riso, amido di frumento, farina di mais, condimento a base di spezie piccanti (spezie, zucchero, esaltatori di sapidità (glutammato monosodico, guanilato disodico, inosinato disodico), brodo granulare (sale, proteina vegetale idrolizzata, olio di girasole), pomodoro in polvere, aromi, estratto di lievito, siero di latte in polvere (latte), destrosio, amido di mais modificato, sciroppo di glucosio, acidificanti (acido cítrico, acido lattico), proteine del latte, cipolla in polvere, estratto di peperoncino jalapeno, paprika in polvere, peperoncino in polvere, aglio in polvere, colorante (estratto di paprika), correttore di acidità (lattato di calcio), aromi di affumicatura), emulsionante (E471), maltodestrina, sale, colorante (annatto)."
+        },
+        {
+          "lang": "it",
+          "text": "Patate disidratate, oli vegetali (girasole, mais), farina di riso, amido di frumento, farina di mais, condimento a base di spezie piccanti (spezie, zucchero, esaltatori di sapidità (glutammato monosodico, guanilato disodico, inosinato disodico), brodo granulare (sale, proteina vegetale idrolizzata, olio di girasole), pomodoro in polvere, aromi, estratto di lievito, siero di latte in polvere (<span class=\"allergen\">latte</span>), destrosio, amido di mais modificato, sciroppo di glucosio, acidificanti (acido cítrico, acido lattico), proteine del latte, cipolla in polvere, estratto di peperoncino jalapeno, paprika in polvere, peperoncino in polvere, aglio in polvere, colorante (estratto di paprika), correttore di acidità (lattato di calcio), aromi di affumicatura), emulsionante (E471), maltodestrina, sale, colorante (annatto)."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:snacks",
+        "en:cereals-and-potatoes",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:chips-and-fries",
+        "en:potatoes-and-their-products",
+        "en:crisps",
+        "en:salty-snacks-made-from-potato",
+        "en:stacked-extruded-potato-crisps",
+        "en:Apéritif",
+        "en:Snacks-salés",
+        "en:Tuiles-salées"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:portugal"
+      ],
+      "last_modified_t": 1795084324
+    },
+    {
+      "code": "8013355501278",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Le Sfoglie"
+        },
+        {
+          "lang": "it",
+          "text": "Le Sfoglie"
+        }
+      ],
+      "brands": "Gran Pavesi",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 13.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 1.7999999523162842,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1833.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 9.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 436.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 13.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk"
+      ],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "farine de blé, amidon de pomme de terre, huile de tournesol, falt écrémé en poudre, huile d'olive 6,6%, amidon modifié de maïs, sirop de glucose, babeurre (lait) en poudre, sel marin 2%*, sel, poudre à lever : carbonate acide d'ammonium"
+        },
+        {
+          "lang": "it",
+          "text": "Farina di frumento, amido di patata, olio di girasole, latte scremato in polvere, olio di oliva 6,6%, amido modificato di mais, sciroppo di glucosio, latticello (latte) in polvere, sale marino 2%*, sale, agente lievitante: carbonato acido d'ammonio, *Percentuali espresse sul prodotto finito,"
+        },
+        {
+          "lang": "it",
+          "text": "<span class=\"allergen\">Farina di frumento</span>, amido di patata, olio di girasole, latte scremato in polvere, olio di oliva 6,6%, amido modificato di mais, sciroppo di glucosio, latticello (<span class=\"allergen\">latte</span>) in polvere, sale marino 2%*, sale, agente lievitante: carbonato acido d'ammonio, *Percentuali espresse sul prodotto finito,"
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:crackers-appetizers"
+      ],
+      "countries_tags": [
+        "en:italy",
+        "en:netherlands",
+        "en:portugal",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1796060341
+    },
+    {
+      "code": "8076809520003",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Fiori d'acqua"
+        },
+        {
+          "lang": "it",
+          "text": "Fiori d'acqua"
+        }
+      ],
+      "brands": "Mulino Bianco",
+      "nutriscore_grade": "c",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 11.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 2.5,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1726.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 7.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 409.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 1.2999999523162842,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [
+        "en:eggs",
+        "en:milk",
+        "en:mustard",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Farina di frumento, acqua, olio di oliva 5.8%, estratto di malto d'orzo e mais, sale, carbonato acido di sodio."
+        },
+        {
+          "lang": "it",
+          "text": "<span class=\"allergen\">Farina di frumento</span>, acqua, olio di oliva 5.8%, estratto di malto d'orzo e mais, sale, carbonato acido di sodio."
+        },
+        {
+          "lang": "it",
+          "text": "Farina di frumento, acqua, olio di oliva 5.8%, estratto di malto d'orzo e mais, sale, carbonato acido di sodio."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:snacks",
+        "en:cereals-and-potatoes",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:cereals-and-their-products",
+        "en:breads",
+        "en:crackers-appetizers",
+        "en:breadsticks"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy"
+      ],
+      "last_modified_t": 1795029401
+    },
+    {
+      "code": "4056489530091",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Vegetable Crisps with Sea Salt"
+        },
+        {
+          "lang": "it",
+          "text": "Vegetable chips"
+        }
+      ],
+      "brands": "Deluxe",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 4.699999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 27.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 36.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 525.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2180.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 1.399999976158142,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "62% Vegetables in Varying Proportions (Parsnip, Sweet Potato, Beetroot), 37% Sunflower Oil, Sea Salt."
+        },
+        {
+          "lang": "it",
+          "text": "62% ortaggi in proporzione variabile (pastinaca, e dolci, barbabietola rossa), 37% olio di semi di girasole, 1% sale marino"
+        },
+        {
+          "lang": "it",
+          "text": "62% ortaggi in proporzione variabile (pastinaca, e dolci, barbabietola rossa), 37% olio di semi di girasole, 1% sale marino"
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:chips-and-fries",
+        "en:crisps",
+        "en:vegetable-crisps"
+      ],
+      "countries_tags": [
+        "en:bulgaria",
+        "en:czech-republic",
+        "en:greece",
+        "en:italy",
+        "en:romania",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1795858622
+    },
+    {
+      "code": "8013355501506",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Gpav cracker salato pav 560 gr"
+        },
+        {
+          "lang": "it",
+          "text": "Cracker"
+        }
+      ],
+      "brands": "Gran Pavesi, Pavesi",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 11.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 436.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 3.200000047683716,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1835.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 14.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 2.200000047683716,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:eggs",
+        "en:milk",
+        "en:mustard",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Farine de BLÉ 94g*, huile de soja, extrait de malt d'ORGE et de maïs, sel 1,7g*, correcteur d'acidité : carbonate acide de sodium, farine d'ORGE maltée, levure. *Pour 100 grammes de produit fini. Peut contenir des traces d'OEUFS, SOJA, LAIT, FRUITS À COQUE, MOUTARDE."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:chips-and-fries",
+        "en:crisps",
+        "en:crackers-appetizers"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:portugal"
+      ],
+      "last_modified_t": 1796242040
+    },
+    {
+      "code": "8719979201470",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Cracker Mix Classic"
+        }
+      ],
+      "brands": "Happy Creations",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 3.5,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 7.900000095367432,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 6.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 507.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 27.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2120.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "wheat flour, palm fat, corn starch, raising agents (ammonium carbonates sodium carbonates), sugar, salt, invert sugar syrup, emulsifier (sunflower lecithin), flavouring,"
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:crackers-appetizers"
+      ],
+      "countries_tags": [
+        "en:czech-republic",
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:morocco",
+        "en:netherlands",
+        "en:poland",
+        "en:romania",
+        "en:slovakia",
+        "en:spain",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1796234505
+    },
+    {
+      "code": "8076809527033",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Granetti integrali"
+        },
+        {
+          "lang": "it",
+          "text": "Granetti integrali"
+        }
+      ],
+      "brands": "Mulino Bianco",
+      "nutriscore_grade": "c",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 1.1299999952316284,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 11.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 4.699999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 410.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 11.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1731.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:nuts"
+      ],
+      "traces_tags": [
+        "en:eggs",
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "farina integrale 95g - olio di girasole 9.6g - lievito - zucchero - sale - farina. Può contenere tracce di: frutta a guscio, latte, soia, uova."
+        },
+        {
+          "lang": "it",
+          "text": "farina integrale 95g - olio di girasole 9.6g - lievito - zucchero - sale - farina. Può contenere tracce di: frutta a guscio, <span class=\"allergen\">latte</span>, <span class=\"allergen\">soia</span>, <span class=\"allergen\">uova</span>."
+        },
+        {
+          "lang": "it",
+          "text": "farina integrale 95g - olio di girasole 9.6g - lievito - zucchero - sale - farina. Può contenere tracce di: frutta a guscio, latte, soia, uova."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:snacks",
+        "en:cereals-and-potatoes",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:cereals-and-their-products",
+        "en:breads",
+        "en:crackers-appetizers",
+        "en:breadsticks",
+        "it:sostitutivo-del-pane"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:romania"
+      ],
+      "last_modified_t": 1796199432
+    },
+    {
+      "code": "3560070223145",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Pistaches grillées"
+        },
+        {
+          "lang": "it",
+          "text": "Pistacchi tostati"
+        }
+      ],
+      "brands": "Carrefour",
+      "nutriscore_grade": "a",
+      "nutriments": [
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 8.899999618530273,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2573.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 622.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 52.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 24.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.009999999776482582,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:nuts"
+      ],
+      "traces_tags": [
+        "en:celery",
+        "en:gluten",
+        "en:nuts",
+        "en:peanuts"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Peut contenir des traces d'autres fruits à coque, d'arachides, de céréales contenant du gluten et de céleri"
+        },
+        {
+          "lang": "it",
+          "text": "Può contenere <span class=\"allergen\">arachidi</span> e altra <span class=\"allergen\">frutta a guscio</span>."
+        },
+        {
+          "lang": "it",
+          "text": "Può contenere arachidi e altra frutta a guscio."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:snacks",
+        "en:salty-snacks",
+        "en:nuts-and-their-products",
+        "en:nuts",
+        "en:pistachios",
+        "en:roasted-pistachios",
+        "en:salted-nuts",
+        "en:salted-pistachios",
+        "en:unsalted-pistachios",
+        "en:unshelled-pistachios"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:italy",
+        "en:poland",
+        "en:spain"
+      ],
+      "last_modified_t": 1792650068
+    },
+    {
+      "code": "8076809516648",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Cracker Salati, senza granelli di sale in superficie"
+        },
+        {
+          "lang": "it",
+          "text": "Cracker Salati, senza granelli di sale in superficie"
+        }
+      ],
+      "brands": "Mulino Bianco",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 10.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 13.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 439.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 1.9674999713897705,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 2.5,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1845.4000244140625,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [
+        "en:eggs",
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Farina di _frumento 96 olio di semi di girasole, estratto di malto d’orzo e mais, sale, correttore di acidità: carbonato acido di sodio, farina di orzo maltato, lievito madre grano 0,5%, lievito."
+        },
+        {
+          "lang": "it",
+          "text": "Farina di _frumento 96 olio di semi di girasole, estratto di malto d’orzo e mais, sale, correttore di acidità: carbonato acido di sodio, farina di orzo maltato, lievito madre grano 0,5%, lievito."
+        },
+        {
+          "lang": "it",
+          "text": "Farina di _<span class=\"allergen\">frumento</span> 96 olio di semi di girasole, estratto di malto d’orzo e mais, sale, correttore di acidità: carbonato acido di sodio, farina di orzo maltato, lievito madre grano 0,5%, lievito."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:crackers-appetizers"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:guadeloupe",
+        "en:italy"
+      ],
+      "last_modified_t": 1796141487
+    },
+    {
+      "code": "3270190155584",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Pétales"
+        },
+        {
+          "lang": "it",
+          "text": "Crackster"
+        }
+      ],
+      "brands": "Carrefour",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 1.600000023841858,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 507.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 0.800000011920929,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2117.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 3.299999952316284,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 28.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:sulphur-dioxide-and-sulphites"
+      ],
+      "traces_tags": [
+        "en:crustaceans",
+        "en:gluten",
+        "en:milk",
+        "en:peanuts"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Pomme de terre déshydratée 37%, amidon de pomme de terre, huile de tournesol, sel 1,5%, curcuma et paprika déshydratés.\nPeut contenir des traces de gluten, de crustacés, de lait et d'arachides."
+        },
+        {
+          "lang": "it",
+          "text": "Patata disidratata 37%, amido di patata, olio di semi di girasole, sale 1,5%, curcuma e paprica disidratate.\nPuò contenere cereali contenenti glutine, <span class=\"allergen\">crostacei</span>, <span class=\"allergen\">latte</span> e <span class=\"allergen\">arachidi</span>."
+        },
+        {
+          "lang": "it",
+          "text": "Patata disidratata 37%, amido di patata, olio di semi di girasole, sale 1,5%, curcuma e paprica disidratate.\nPuò contenere cereali contenenti glutine, crostacei, latte e arachidi."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:snacks",
+        "en:cereals-and-potatoes",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:chips-and-fries",
+        "en:potatoes-and-their-products",
+        "en:salty-snacks-made-from-potato",
+        "en:crackers-appetizers",
+        "en:puffed-salty-snacks",
+        "en:puffed-salty-snacks-made-from-potato",
+        "en:puffed-salty-snacks-made-from-potato-and-soy"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:italy",
+        "en:spain"
+      ],
+      "last_modified_t": 1794994633
+    },
+    {
+      "code": "4335619014480",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Californian Pistachios roasred & salted"
+        },
+        {
+          "lang": "it",
+          "text": "Pistacchi Californiani"
+        }
+      ],
+      "brands": "LIDL",
+      "nutriscore_grade": "c",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 23.600000381469727,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 51.599998474121094,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 1.5,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2540.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 7.699999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 613.3300170898438,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:nuts"
+      ],
+      "traces_tags": [
+        "en:nuts",
+        "en:peanuts"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "98,5% pistaches, 1.5% sel"
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:fruit-based-foods-and-beverages",
+        "en:fruits-and-vegetables-based-foods",
+        "en:snacks",
+        "en:fruit-based-foods",
+        "en:salty-snacks",
+        "en:dried-products",
+        "en:nuts-and-their-products",
+        "en:dried-plant-based-foods",
+        "en:nuts",
+        "en:dried-fruits",
+        "en:pistachios",
+        "en:roasted-nuts",
+        "en:roasted-pistachios",
+        "en:salted-nuts",
+        "en:salted-pistachios"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:morocco",
+        "en:romania",
+        "en:spain",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1793195919
+    },
+    {
+      "code": "8711299020540",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Wasabi peanuts"
+        }
+      ],
+      "brands": "Snacks of The World",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 1.2999999523162842,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 20.600000381469727,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 9.100000381469727,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1860.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 442.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 14.699999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:mustard",
+        "en:peanuts"
+      ],
+      "traces_tags": [
+        "en:nuts",
+        "en:sesame-seeds"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "32% _cacahuète_, amidon de mais modifié, amidon de maïs, farine de _blé_, sucre, dextrine, sel, huile de coco, 0,4 % mélange wasabi (raifort, glucose, dextrine), 0,1% wasabi japonica en poudre, algue marine, colorant (E141i)."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:legumes-and-their-products",
+        "en:snacks",
+        "en:legumes",
+        "en:salty-snacks",
+        "en:nuts-and-their-products",
+        "en:nuts",
+        "en:peanuts",
+        "en:coated-peanuts",
+        "fr:Cacahuètes au wasabi"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:czech-republic",
+        "en:france",
+        "en:italy",
+        "en:netherlands",
+        "en:poland"
+      ],
+      "last_modified_t": 1795606152
+    },
+    {
+      "code": "4056489097990",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Cialde di riso e mais bio"
+        },
+        {
+          "lang": "it",
+          "text": "Cialde di riso e mais bio"
+        }
+      ],
+      "brands": "Certossa",
+      "nutriscore_grade": "c",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 6.800000190734863,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 1.399999976158142,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 365.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 0.6000000238418579,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1529.0999755859375,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 1.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "50% farina di riso, 49% farina di mais, 1% sale marino,"
+        },
+        {
+          "lang": "it",
+          "text": "50% farina di riso, 49% farina di mais, 1% sale marino,"
+        },
+        {
+          "lang": "it",
+          "text": "50% farina di riso, 49% farina di mais, 1% sale marino,"
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:crackers-appetizers"
+      ],
+      "countries_tags": [
+        "en:italy"
+      ],
+      "last_modified_t": 1795248335
+    },
+    {
+      "code": "3560071083991",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Noix de cajou"
+        },
+        {
+          "lang": "it",
+          "text": "Anacardi"
+        }
+      ],
+      "brands": "Carrefour",
+      "nutriscore_grade": "c",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.800000011920929,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 615.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2550.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 5.400000095367432,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 49.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 19.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:nuts"
+      ],
+      "traces_tags": [
+        "en:peanuts"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "_Noix de cajou_ 94,6% (origine Vietnam ou Cambodge ou Bénin), huile de tournesol 4,5%, sel 0,9%. \nPeut contenir des traces d'arachides."
+        },
+        {
+          "lang": "it",
+          "text": "<span class=\"allergen\">Noci di acagiù</span> 94,6% (origine Vietnam, Cambogia o Benin), olio di semi di girasole 4,5%, sale 0,9%. \nPuò contenere <span class=\"allergen\">arachidi</span>."
+        },
+        {
+          "lang": "it",
+          "text": "_Noci di acagiù_ 94,6% (origine Vietnam, Cambogia o Benin), olio di semi di girasole 4,5%, sale 0,9%. \nPuò contenere arachidi."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:snacks",
+        "en:salty-snacks",
+        "en:nuts-and-their-products",
+        "en:nuts",
+        "en:cashew-nuts",
+        "en:roasted-nuts",
+        "en:salted-nuts",
+        "en:roasted-cashew-nuts",
+        "en:salted-cashews"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:italy",
+        "en:poland",
+        "en:romania",
+        "en:spain"
+      ],
+      "last_modified_t": 1771770714
+    },
+    {
+      "code": "8410199021045",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Doritos tex-mex"
+        },
+        {
+          "lang": "it",
+          "text": "Doritos tex-mex"
+        }
+      ],
+      "brands": "Doritos",
+      "nutriscore_grade": "c",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 6.800000190734863,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 3.700000047683716,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 22.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 480.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2009.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.8899999856948853,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk"
+      ],
+      "traces_tags": [
+        "en:gluten",
+        "en:soybeans",
+        "it:Cereali"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Snack di mais al gusto formaggio\nIngredienti: mais, olio di colza [olio di colza, antiossidanti (estratti di rosmarino, acido ascorbico, estratto ricco in tocoferolo, acido citrico)], siero di latte in polvere, aromi (contiene latte), sale, latticello in polvere da latte, formaggio in polvere da latte, pomodoro in polvere, cipolla in polvere, cloruro di potassio, zucchero, aglio in polvere, correttori di acidità (acido citrico, acido lattico), coloranti (bissina di annatto, caramello semplice, estratto di paprika), proteine del latte, spezie, latte scremato in polvere, esaltatore di sapidità (5'-ribonucleotidi di sodio). Può contenere soia, grano e altri cereali contenenti glutine. La composizione del prodotto può variare nella UE, visita www.yoursnacksinfo.eu\nper maggiori dettagli."
+        },
+        {
+          "lang": "it",
+          "text": "Snack di mais al gusto formaggio\nIngredienti: mais, olio di colza [olio di colza, antiossidanti (estratti di rosmarino, acido ascorbico, estratto ricco in tocoferolo, acido citrico)], siero di latte in polvere, aromi (contiene latte), sale, latticello in polvere da latte, formaggio in polvere da latte, pomodoro in polvere, cipolla in polvere, cloruro di potassio, zucchero, aglio in polvere, correttori di acidità (acido citrico, acido lattico), coloranti (bissina di annatto, caramello semplice, estratto di paprika), proteine del latte, spezie, latte scremato in polvere, esaltatore di sapidità (5'-ribonucleotidi di sodio). Può contenere soia, grano e altri cereali contenenti glutine. La composizione del prodotto può variare nella UE, visita www.yoursnacksinfo.eu\nper maggiori dettagli."
+        },
+        {
+          "lang": "it",
+          "text": "Snack di mais al gusto formaggio\nIngredienti: mais, olio di colza [olio di colza, antiossidanti (estratti di rosmarino, acido ascorbico, estratto ricco in tocoferolo, acido citrico)], siero di latte in polvere, aromi (contiene <span class=\"allergen\">latte</span>), sale, latticello in polvere da latte, formaggio in polvere da latte, pomodoro in polvere, cipolla in polvere, cloruro di potassio, zucchero, aglio in polvere, correttori di acidità (acido citrico, acido lattico), coloranti (bissina di annatto, caramello semplice, estratto di paprika), proteine del latte, spezie, latte scremato in polvere, esaltatore di sapidità (5'-ribonucleotidi di sodio). Può contenere <span class=\"allergen\">soia</span>, <span class=\"allergen\">grano</span> e altri cereali contenenti glutine. La composizione del prodotto può variare nella UE, visita www.yoursnacksinfo.eu\nper maggiori dettagli."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:chips-and-fries",
+        "en:crisps",
+        "en:corn-chips",
+        "en:flavoured-corn-crisps"
+      ],
+      "countries_tags": [
+        "en:european-union",
+        "en:italy",
+        "en:spain"
+      ],
+      "last_modified_t": 1795880155
+    },
+    {
+      "code": "7310130010354",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Finn Crisp Snacks"
+        },
+        {
+          "lang": "it",
+          "text": "Finn Crisp Snacks"
+        }
+      ],
+      "brands": "Finn Crisp, Landmännen",
+      "nutriscore_grade": "c",
+      "nutriments": [
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 3.4000000953674316,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 9.199999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 12.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1671.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 1.399999976158142,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 399.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk"
+      ],
+      "traces_tags": [
+        "en:sesame-seeds"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Farina di segale 79%, olio di semi di girasole, miscela di condimenti [maltodestrina, sale, destrosio, cipolla essiccata, aroma naturale, lievito in polvere, prezzemolo essiccato, estratto di lievito, panna acida in polvere (latte), regolatori di acidità (acido lattico, lattato di calcio), aglio essiccato, antiossidante (estratto di rosmarino)], acqua, lievito. Può contenere semi di sesamo."
+        },
+        {
+          "lang": "it",
+          "text": "Farina di segale 79%, olio di semi di girasole, miscela di condimenti [maltodestrina, sale, destrosio, cipolla essiccata, aroma naturale, lievito in polvere, prezzemolo essiccato, estratto di lievito, panna acida in polvere (<span class=\"allergen\">latte</span>), regolatori di acidità (acido lattico, lattato di calcio), aglio essiccato, antiossidante (estratto di rosmarino)], acqua, lievito. Può contenere semi di <span class=\"allergen\">sesamo</span>."
+        },
+        {
+          "lang": "it",
+          "text": "Farina di segale 79%, olio di semi di girasole, miscela di condimenti [maltodestrina, sale, destrosio, cipolla essiccata, aroma naturale, lievito in polvere, prezzemolo essiccato, estratto di lievito, panna acida in polvere (latte), regolatori di acidità (acido lattico, lattato di calcio), aglio essiccato, antiossidante (estratto di rosmarino)], acqua, lievito. Può contenere semi di sesamo."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:snacks",
+        "en:cereals-and-potatoes",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:chips-and-fries",
+        "en:crisps"
+      ],
+      "countries_tags": [
+        "en:germany",
+        "en:italy",
+        "en:sweden",
+        "en:switzerland",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1795029138
+    },
+    {
+      "code": "8002590065072",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Crackers Integrali Barbabietola e Carota Nera"
+        },
+        {
+          "lang": "it",
+          "text": "Crackers integrali con barbabietola e carota nera"
+        }
+      ],
+      "brands": "Misura",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 11.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 9.899999618530273,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 412.5,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 9.699999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1710.300048828125,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 1.7000000476837158,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [
+        "en:milk",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "whole wheat flour 80% - dehydrated vegetables 9% (beetroot 8,2%, black carrot 0,8%)- sunflower oil - barley and corn malt extract - oat fiber 2% - wheat fiber 1% - oiled salt (salt, potassium iodate)-leavening agent carbonate ammonium acid - brewer's yeast - carrot and blueberry concentrate,"
+        },
+        {
+          "lang": "it",
+          "text": "Farina integrale di grano tenero 80% - verdure disidratate 9% (barbabietola 8,2%, carota nera 0,8%)- olio di girasole - estratto di malto d'orzo e di mais - fibra di avena 2% - fibra di frumento 1% - sale iodato (sale, iodato di potassio)-agente lievitante carbonato acido di ammonio - lievito di birra - concentrato di carota e mirtillo,"
+        },
+        {
+          "lang": "it",
+          "text": "Farina integrale di grano tenero 80% - verdure disidratate 9% (barbabietola 8,2%, carota nera 0,8%)- olio di girasole - estratto di malto d'orzo e di mais - fibra di avena 2% - fibra di frumento 1% - sale iodato (sale, iodato di potassio)-agente lievitante carbonato acido di ammonio - lievito di birra - concentrato di carota e mirtillo,"
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:crackers-appetizers",
+        "it:crackers-integrali-con-verdure"
+      ],
+      "countries_tags": [
+        "en:italy"
+      ],
+      "last_modified_t": 1775043181
+    },
+    {
+      "code": "20707170",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Pestki dyni"
+        }
+      ],
+      "brands": "Alesto",
+      "nutriscore_grade": "a",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 34.400001525878906,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 47.70000076293945,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.029999999329447746,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2455.699951171875,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 1.399999976158142,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 593.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [],
+      "traces_tags": [
+        "en:nuts",
+        "en:peanuts"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Pestki dyni. Może zawierać orzechy i orzeszki ziemne."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:seeds",
+        "en:snacks",
+        "en:salty-snacks",
+        "en:nuts-and-their-products",
+        "en:pumpkin-and-squash-plant-products",
+        "en:cucurbitacea-seeds",
+        "en:pumpkin-seeds-and-their-products",
+        "en:pumpkin-seeds",
+        "en:shelled-pumpkin-seeds"
+      ],
+      "countries_tags": [
+        "en:germany",
+        "en:italy",
+        "en:poland"
+      ],
+      "last_modified_t": 1778828734
+    },
+    {
+      "code": "3560070778546",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Amandes gout fumé"
+        },
+        {
+          "lang": "it",
+          "text": "Mandorle"
+        }
+      ],
+      "brands": "Carrefour",
+      "nutriscore_grade": "b",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 24.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 647.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 4.599999904632568,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 55.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 1.2000000476837158,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2676.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:nuts"
+      ],
+      "traces_tags": [
+        "en:celery",
+        "en:gluten",
+        "en:milk",
+        "en:nuts",
+        "en:peanuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "_Amandes_ 90,8% (origine Australie et/ou Etats-Unis selon approvisionnements), huile de tournesol 5,7%, sel, dextrose, sucre caramélisé, extrait de levure, maltodextrine, sel fumé, arôme naturel, chlorure de potassium, farine de riz, maltodextrine fumée.\nPeut contenir des traces d'arachides et d'autres fruits à coque."
+        },
+        {
+          "lang": "it",
+          "text": "<span class=\"allergen\">Mandorle</span> 95% (origine Australia e/o Stati Uniti secondo approvvigionamenti), olio di semi di girasole 3%, aroma (contiene <span class=\"allergen\">frumento</span>), aromi di affumicatura.\r\nPuò contenere <span class=\"allergen\">arachidi</span> e altra <span class=\"allergen\">frutta a guscio</span>."
+        },
+        {
+          "lang": "it",
+          "text": "_Mandorle_ 95% (origine Australia e/o Stati Uniti secondo approvvigionamenti), olio di semi di girasole 3%, aroma (contiene _frumento_), aromi di affumicatura.\r\nPuò contenere arachidi e altra frutta a guscio."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:snacks",
+        "en:salty-snacks",
+        "en:nuts-and-their-products",
+        "en:nuts",
+        "en:almonds",
+        "en:shelled-nuts",
+        "en:nut-based-snacks",
+        "en:shelled-almonds",
+        "en:flavoured-nuts",
+        "en:roasted-almonds",
+        "en:flavoured-almonds",
+        "en:smoked-almonds"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:spain"
+      ],
+      "last_modified_t": 1784339744
+    },
+    {
+      "code": "8003131000804",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Protein Chips Al Limone e Timo"
+        }
+      ],
+      "brands": "San Carlo",
+      "nutriscore_grade": "c",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 1.0824999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 427.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 13.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1796.4000244140625,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 2.5999999046325684,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 12.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Farina di lenticchie (43%), farina di mais, farina di riso, olio vegetale (girasole alto oleico), fecola di piselli, fecola di patata, aroma naturale di limone con altri aromi naturali, sale, spezie."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks"
+      ],
+      "countries_tags": [
+        "en:italy",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1795618826
+    },
+    {
+      "code": "8410199023070",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Sabor Campesinas"
+        }
+      ],
+      "brands": "Lay's",
+      "nutriscore_grade": "c",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": null,
+          "serving": null,
+          "unit": null,
+          "prepared_value": null,
+          "prepared_100g": 6.0,
+          "prepared_serving": null,
+          "prepared_unit": "g"
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": null,
+          "serving": null,
+          "unit": null,
+          "prepared_value": null,
+          "prepared_100g": 2100.0,
+          "prepared_serving": null,
+          "prepared_unit": "kJ"
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": null,
+          "serving": null,
+          "unit": null,
+          "prepared_value": null,
+          "prepared_100g": 3.3333332538604736,
+          "prepared_serving": null,
+          "prepared_unit": "g"
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": null,
+          "serving": null,
+          "unit": null,
+          "prepared_value": null,
+          "prepared_100g": 0.9666666388511658,
+          "prepared_serving": null,
+          "prepared_unit": "g"
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": null,
+          "serving": null,
+          "unit": null,
+          "prepared_value": null,
+          "prepared_100g": 28.66666603088379,
+          "prepared_serving": null,
+          "prepared_unit": "g"
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": null,
+          "serving": null,
+          "unit": null,
+          "prepared_value": null,
+          "prepared_100g": 503.3333435058594,
+          "prepared_serving": null,
+          "prepared_unit": "kcal"
+        }
+      ],
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Patatas fritas con condimento preparado de vegetales y especias Ingredientes: patatas, aceites vegetales (girasol y colza en proporciones variables), aroma a vegetales y especs [azúcar, aromas, sal, cebolla en polvo, cloruro de potasio, pimentón en polvo, tomate en polvo, ajo e polvo, corrector de acidez (ácido cítrico), perejil, pimentón ahumado en polvo, aceite de girasol ahumad colorante acto de pimentón), pimiento jalapeño en polvo), antioxidantes extractos de romero, ácid ascorbico, exacto rico en tocoferoles, ácido citrico), Batatas fritas cum condimento preparado de vegetais 6 especiarias ingredientes: batatas, oleos vegetais (girassol e colza em proporções variáveis), aroma a vegetais e especiarias çúcar aromas, sal, cebola em pó, cloreto de potássio, pimentão em pó, tomate em pó, alho em pó, regulador de acidez (ácido cítrico), salsa, pimentão fumado em pó, óleo de girassol fumado, corante (extra od pimemão), pimenta jalapeño em pó), antioxidantes (extratos de alecrim, ácido ascórbico extra co em tocoferóis, ácido cítrico), INFORMACION NUTRICIONAL DECLARAÃO NUTRICIONAL s 100g 30g ** IR/DR* 30g 2191 kJ 657 kJ Valor energético 8%"
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:snacks",
+        "en:cereals-and-potatoes",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:chips-and-fries",
+        "en:potatoes-and-their-products",
+        "en:crisps",
+        "en:salty-snacks-made-from-potato",
+        "en:potato-crisps",
+        "en:flavoured-potato-crisps"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:portugal",
+        "en:spain"
+      ],
+      "last_modified_t": 1795880237
+    },
+    {
+      "code": "8711299015959",
+      "product_name": [],
+      "brands": "Snacks of the World",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 16.399999618530273,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 451.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 9.699999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 17.700000762939453,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1859.699951171875,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 1.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:peanuts"
+      ],
+      "traces_tags": [
+        "en:nuts",
+        "en:sesame-seeds"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "25% orzechy ziemne, maka pszenna, modyfikowana skrobia kukurydziana, cukier, skrobia kukurydziana, olej słonecznikowy, mieszanka przypraw (sól, cukier, maltodekstryna, 0,03% chili w proszku, czosnek w proszku, cebula w proszku, regulator kwasowości: kwas cytrynowy, ekstrakt z papryki chili, ekstrakt z czosnku), sol, Czosnek w proszku, barwniki: ekstrakt z papryki; czerwień buraczana, 0,3% chili w proszku, maltodekstryna, spulchniające: E503; E500, ekstrakt drożdżowy, regulator kwasowości: kwas cytrynowy, wodorosty, cebula w proszku, imbir w proszku. Może zawierać orzechy i sezam."
+        },
+        {
+          "lang": "it",
+          "text": "25% arachidi, <span class=\"allergen\">farina di frumento</span>, amido di mais modificato, zucchero, amido di mais, olio di semi di girasole, mix di spezie (sale, zucchero, maltodestrina, 0,3% peperoncino in polvere, aglio in polvere, cipolla in polvere, correttore di acidità (acido citrico), estratto di peperoncino, estratto di aglio), sale, aglio in polvere, 0,3% peperoncino in polvere, maltodestrina, estratto di levito, alghe, cipolla in polvere, zenzero in polvere, coloranti (estratto di paprika, rosso di barbabietola), agenti lievitanti (E503, E500), correttore di acidità (acido citrico) Può contenere di <span class=\"allergen\">frutta a guscio</span> e <span class=\"allergen\">sesamo</span>."
+        },
+        {
+          "lang": "it",
+          "text": "25% arachidi, farina di frumento, amido di mais modificato, zucchero, amido di mais, olio di semi di girasole, mix di spezie (sale, zucchero, maltodestrina, 0,3% peperoncino in polvere, aglio in polvere, cipolla in polvere, correttore di acidità (acido citrico), estratto di peperoncino, estratto di aglio), sale, aglio in polvere, 0,3% peperoncino in polvere, maltodestrina, estratto di levito, alghe, cipolla in polvere, zenzero in polvere, coloranti (estratto di paprika, rosso di barbabietola), agenti lievitanti (E503, E500), correttore di acidità (acido citrico) Può contenere di frutta a guscio e sesamo."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:legumes-and-their-products",
+        "en:snacks",
+        "en:legumes",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:nuts-and-their-products",
+        "en:nuts",
+        "en:roasted-nuts",
+        "en:peanuts",
+        "en:salted-nuts",
+        "en:roasted-peanuts",
+        "en:salted-peanuts"
+      ],
+      "countries_tags": [
+        "en:austria",
+        "en:belgium",
+        "en:france",
+        "en:germany",
+        "en:italy"
+      ],
+      "last_modified_t": 1795272601
+    },
+    {
+      "code": "3560070778720",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Cacahuètes"
+        },
+        {
+          "lang": "it",
+          "text": "Arachidi"
+        }
+      ],
+      "brands": "Carrefour",
+      "nutriscore_grade": "c",
+      "nutriments": [
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 48.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 27.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2584.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 6.599999904632568,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.8600000143051147,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 623.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:peanuts"
+      ],
+      "traces_tags": [
+        "en:nuts"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Cacahuètes (_arachides_) 97% (origine Argentine ou Brésil ou Etats-Unis), sel, dextrose, arômes, épices (piment, oignon), colorant: extrait de paprika, fibre de canne à sucre, épaississant : gomme arabique.\n\nPeut contenir des traces de fruits à coque."
+        },
+        {
+          "lang": "it",
+          "text": "<span class=\"allergen\">Arachidi</span> (<span class=\"allergen\">arachidi</span>) 97% (origine: Nord America o Sud America), sale, destrosio, aromi naturali, aroma, aroma di affumicatura, spezia: peperoncino, colorante: estratto di paprica, addensante: gomma arabica.\nPuò contenere <span class=\"allergen\">frutta a guscio</span>."
+        },
+        {
+          "lang": "it",
+          "text": "Arachidi (_arachidi_) 97% (origine: Nord America o Sud America), sale, destrosio, aromi naturali, aroma, aroma di affumicatura, spezia: peperoncino, colorante: estratto di paprica, addensante: gomma arabica.\nPuò contenere frutta a guscio."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:legumes-and-their-products",
+        "en:legumes",
+        "en:snacks",
+        "en:salty-snacks",
+        "en:nuts-and-their-products",
+        "en:nuts",
+        "en:peanuts",
+        "en:roasted-nuts",
+        "en:salted-nuts",
+        "en:peanut-grilled-salted",
+        "en:roasted-peanuts",
+        "en:salted-peanuts"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:romania",
+        "en:spain"
+      ],
+      "last_modified_t": 1794394316
+    },
+    {
+      "code": "3560071455675",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "MINI'S Beaufort & poivre"
+        },
+        {
+          "lang": "it",
+          "text": "MINI'S Beaufort & pepe"
+        }
+      ],
+      "brands": "Carrefour",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 9.800000190734863,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 29.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 1.7999999523162842,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2132.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 3.0999999046325684,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 511.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:eggs",
+        "en:gluten",
+        "en:milk",
+        "fr:Beaufort",
+        "fr:beaufort"
+      ],
+      "traces_tags": [
+        "en:nuts",
+        "en:sesame-seeds"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Farine de _blé_ 60,3%, _beurre_ concentré, _beaufort_ râpé 10,8%, fibre soluble de _blé_, _oeufs_, amidon de _blé_, sucre, sel, arôme naturel, poivre noir moulu 0,1%.\nPeut contenir des traces de fruits à coque et de graines de sésame."
+        },
+        {
+          "lang": "it",
+          "text": "Farina di <span class=\"allergen\">frumento</span> 60,3%, <span class=\"allergen\">burro</span> chiarificato, <span class=\"allergen\">beaufort</span> grattugiato 10,8%, fibra solubile di <span class=\"allergen\">frumento</span>, <span class=\"allergen\">uova</span>, amido di frumento, zucchero, sale, aroma naturale, pepe nero macinato 0,1%.\nPuò contenere <span class=\"allergen\">frutta a guscio</span> e semi di <span class=\"allergen\">sesamo</span>."
+        },
+        {
+          "lang": "it",
+          "text": "Farina di _frumento_ 60,3%, _burro_ chiarificato, _beaufort_ grattugiato 10,8%, fibra solubile di _frumento_, _uova_, amido di frumento, zucchero, sale, aroma naturale, pepe nero macinato 0,1%.\nPuò contenere frutta a guscio e semi di sesamo."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:crackers-appetizers"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:spain"
+      ],
+      "last_modified_t": 1785437811
+    },
+    {
+      "code": "20969462",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Crackers"
+        },
+        {
+          "lang": "it",
+          "text": "Crackers"
+        }
+      ],
+      "brands": "Certossa",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 2.5,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 2.4000000953674316,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1807.699951171875,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 11.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 429.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 1.399999976158142,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:eggs"
+      ],
+      "traces_tags": [
+        "en:milk",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Amido di mais, fecola di patate, farina di riso, farina di mais, olio di semi di girasole, uova, 2,2% sale marino, 2% olio extravergine di oliva, addensante: gomma di guar, emulsionanti: mono - e digliceridi degli acidi grassi, zucchero, amido modificato di tapioca, correttore di acidità: carbonato acido di sodio, aromi, lievito di birra, 0,1% rosmarino, agente lievitante: carbonato acido di ammonio, antiossidante: estratti di rosmarino, Può contenere tracce di soia e latte,"
+        },
+        {
+          "lang": "it",
+          "text": "Amido di mais, fecola di patate, farina di riso, farina di mais, olio di semi di girasole, uova, 2,2% sale marino, 2% olio extravergine di oliva, addensante: gomma di guar, emulsionanti: mono - e digliceridi degli acidi grassi, zucchero, amido modificato di tapioca, correttore di acidità: carbonato acido di sodio, aromi, lievito di birra, 0,1% rosmarino, agente lievitante: carbonato acido di ammonio, antiossidante: estratti di rosmarino, Può contenere tracce di soia e latte,"
+        },
+        {
+          "lang": "it",
+          "text": "Amido di mais, fecola di patate, farina di riso, farina di mais, olio di semi di girasole, <span class=\"allergen\">uova</span>, 2,2% sale marino, 2% olio extravergine di oliva, addensante: gomma di guar, emulsionanti: mono - e digliceridi degli acidi grassi, zucchero, amido modificato di tapioca, correttore di acidità: carbonato acido di sodio, aromi, lievito di birra, 0,1% rosmarino, agente lievitante: carbonato acido di ammonio, antiossidante: estratti di rosmarino, Può contenere tracce di <span class=\"allergen\">soia</span> e <span class=\"allergen\">latte</span>,"
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:crackers-appetizers"
+      ],
+      "countries_tags": [
+        "en:italy"
+      ],
+      "last_modified_t": 1781178479
+    },
+    {
+      "code": "3245412937545",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Croustiz' à la cacahuète"
+        },
+        {
+          "lang": "it",
+          "text": "Croustiz' con arachidi"
+        }
+      ],
+      "brands": "Carrefour",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 1.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 493.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 23.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 13.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2066.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 1.7999999523162842,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:peanuts"
+      ],
+      "traces_tags": [
+        "en:crustaceans",
+        "en:eggs",
+        "en:gluten",
+        "en:milk"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Semoule de maïs 66%, cacahuètes (arachides) grillées moulues 34%, huile de colza, sel, arômes naturels, farine de riz, fibre de pomme de terre.&quot; Peut contenir des traces de gluten, de lait et de crustacés."
+        },
+        {
+          "lang": "it",
+          "text": "<span class=\"allergen\">Ingredienti</span>: Semola di mais 66%, <span class=\"allergen\">arachidi</span> tostate macinate 34%, olio di colza, sale, aromi naturali, farina di riso, fibra di patate.\nPuò contenere cereali contenenti glutine, <span class=\"allergen\">latte</span> e <span class=\"allergen\">crostacei</span>."
+        },
+        {
+          "lang": "it",
+          "text": "_Ingredienti_: Semola di mais 66%, _arachidi_ tostate macinate 34%, olio di colza, sale, aromi naturali, farina di riso, fibra di patate.\nPuò contenere cereali contenenti glutine, latte e crostacei."
+        }
+      ],
+      "categories_tags": [
+        "en:snacks",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:biscuits-and-crackers",
+        "en:crackers-appetizers",
+        "en:puffed-salty-snacks",
+        "en:puffed-salty-snacks-made-from-maize"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:spain"
+      ],
+      "last_modified_t": 1793611424
+    },
+    {
+      "code": "3560071417031",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Banana chips"
+        },
+        {
+          "lang": "it",
+          "text": "Banana chips"
+        }
+      ],
+      "brands": "CARREFOUR FRANCE",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2090.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 14.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 501.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.009999999776482582,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 1.899999976158142,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 27.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [],
+      "traces_tags": [
+        "en:nuts",
+        "en:peanuts"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Rondelles de banane bio 68% (origine Philippines), huile de noix de coco bio 20%, sucre de canne bio 12%.\nPeut contenir des traces d'arachides et de fruits à coque."
+        },
+        {
+          "lang": "it",
+          "text": "Fette di banana bio 68% (origine Filippine), olio di cocco bio 20%, zucchero di canna bio 12%.\nPuò contenere <span class=\"allergen\">arachidi</span> e <span class=\"allergen\">frutta a guscio</span>."
+        },
+        {
+          "lang": "it",
+          "text": "Fette di banana bio 68% (origine Filippine), olio di cocco bio 20%, zucchero di canna bio 12%.\nPuò contenere arachidi e frutta a guscio."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:fruit-based-foods-and-beverages",
+        "en:fruits-and-vegetables-based-foods",
+        "en:snacks",
+        "en:fruit-based-foods",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:chips-and-fries",
+        "en:dried-products",
+        "en:crisps",
+        "en:dried-plant-based-foods",
+        "en:dried-fruits",
+        "en:dried-bananas"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:spain"
+      ],
+      "last_modified_t": 1789847877
+    }
+  ]
+}

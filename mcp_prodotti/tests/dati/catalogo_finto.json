@@ -1,0 +1,222 @@
+{
+  "meta": {
+    "fonte": "Catalogo finto per i test: prodotti inventati nel formato di costruisci (campi grezzi di Open Food Facts)",
+    "totale": 11
+  },
+  "prodotti": [
+    {
+      "categoria": "biscotti",
+      "code": "8000000000011",
+      "product_name": "Butter shortbread",
+      "product_name_it": "Frollini al burro",
+      "brands": "Mulino Felice, Gruppo Esempio",
+      "nutriscore_grade": "d",
+      "nutriments": {
+        "energy-kcal_100g": 480,
+        "energy-kj_100g": 2008,
+        "fat_100g": 20,
+        "sugars_100g": 24,
+        "salt_100g": 0.6,
+        "proteins_100g": 7
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:eggs"
+      ],
+      "traces_tags": [
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": "farina di frumento, burro, zucchero, uova, sale"
+    },
+    {
+      "categoria": "biscotti",
+      "code": "8000000000028",
+      "product_name": "Biscotti integrali",
+      "brands": "",
+      "nutriscore_grade": "unknown",
+      "nutriments": {
+        "energy-kcal_100g": 950,
+        "fat_100g": 150,
+        "salt_100g": -1,
+        "proteins_100g": "abc"
+      },
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": "  "
+    },
+    {
+      "categoria": "cereali_colazione",
+      "code": "8000000000035",
+      "product_name_it": "Fiocchi di mais",
+      "brands": "Sole",
+      "nutriscore_grade": "A",
+      "nutriments": {
+        "energy-kcal_100g": 380,
+        "energy-kj_100g": 1800,
+        "fat_100g": 1,
+        "sugars_100g": 8,
+        "salt_100g": 1.1,
+        "proteins_100g": 7
+      },
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [
+        "en:gluten"
+      ],
+      "ingredients_text": "mais, malto d'orzo, zucchero, sale"
+    },
+    {
+      "categoria": "creme_spalmabili",
+      "code": "8000000000042",
+      "product_name_it": "Crema alle nocciole",
+      "brands": "Dolcezze",
+      "nutriscore_grade": "e",
+      "nutriments": {
+        "energy-kcal_100g": 540,
+        "energy-kj_100g": 2259,
+        "fat_100g": 31,
+        "sugars_100g": 56,
+        "salt_100g": 0.1,
+        "proteins_100g": 6
+      },
+      "allergens_tags": [
+        "en:nuts",
+        "en:milk"
+      ],
+      "ingredients_text": "zucchero, olio vegetale, nocciole 13%, latte scremato in polvere, cacao"
+    },
+    {
+      "categoria": "snack_salati",
+      "code": "8000000000059",
+      "product_name_it": "Patatine classiche",
+      "brands": "Croccanti",
+      "nutriscore_grade": "not-applicable",
+      "nutriments": {
+        "energy-kcal_100g": 900,
+        "energy-kj_100g": 3765.6,
+        "fat_100g": 100,
+        "sugars_100g": 0,
+        "salt_100g": 1.5,
+        "proteins_100g": "6.5"
+      },
+      "ingredients_text": "patate, olio di girasole, sale"
+    },
+    {
+      "categoria": "biscotti",
+      "code": "8000000000066",
+      "product_name_it": "Biscotti al cacao",
+      "brands": "Mulino Felice",
+      "nutriscore_grade": "c",
+      "nutriments": {
+        "energy-kcal_100g": 470,
+        "energy-kj_100g": 1966,
+        "fat_100g": 18,
+        "sugars_100g": 22,
+        "salt_100g": 0.5,
+        "proteins_100g": 8
+      },
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [],
+      "ingredients_text": "farina di frumento, zucchero, cacao, olio di girasole"
+    },
+    {
+      "categoria": "biscotti",
+      "code": "8000000000073",
+      "product_name_it": "Biscotti secchi",
+      "brands": "Forno Antico",
+      "nutriscore_grade": "c",
+      "nutriments": {
+        "energy-kcal_100g": 430,
+        "energy-kj_100g": 1799,
+        "fat_100g": 12,
+        "sugars_100g": 20,
+        "salt_100g": 0.5,
+        "proteins_100g": 9
+      },
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [],
+      "ingredients_text": "farina di frumento, zucchero, olio di girasole"
+    },
+    {
+      "categoria": "biscotti",
+      "code": "8000000000080",
+      "product_name_it": "Biscotti al miele",
+      "brands": "Forno Antico",
+      "nutriscore_grade": "b",
+      "nutriments": {
+        "energy-kcal_100g": 100,
+        "energy-kj_100g": 459.5,
+        "fat_100g": 14,
+        "sugars_100g": 21,
+        "salt_100g": 0.4,
+        "proteins_100g": 8
+      },
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [],
+      "ingredients_text": "farina di frumento, miele, zucchero"
+    },
+    {
+      "categoria": "biscotti",
+      "code": "8000000000097",
+      "product_name_it": "Biscotti alla soia",
+      "brands": "Natura",
+      "nutriscore_grade": "b",
+      "nutriments": {
+        "energy-kcal_100g": 100,
+        "energy-kj_100g": 461,
+        "fat_100g": 15,
+        "sugars_100g": 18,
+        "salt_100g": 0.6,
+        "proteins_100g": 10
+      },
+      "allergens_tags": [
+        "en:gluten",
+        "en:soybeans"
+      ],
+      "traces_tags": [],
+      "ingredients_text": "farina di frumento, farina di soia, zucchero"
+    },
+    {
+      "categoria": "biscotti",
+      "code": "8000000000103",
+      "product_name_it": "Biscotti all'avena",
+      "brands": "Natura",
+      "nutriscore_grade": "b",
+      "nutriments": {
+        "energy-kcal_100g": 440,
+        "energy-kj_100g": 1841,
+        "fat_100g": 15,
+        "sugars_100g": 18,
+        "salt_100g": 0.6,
+        "proteins_100g": 9
+      },
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [
+        "en:sesame-seeds"
+      ],
+      "ingredients_text": "fiocchi d'avena, farina di frumento, zucchero"
+    },
+    {
+      "categoria": "snack_salati",
+      "code": "0012345678905",
+      "product_name_it": "Cracker salati",
+      "nutriments": {
+        "energy-kcal_100g": 410
+      },
+      "allergens_tags": "en:gluten",
+      "traces_tags": [],
+      "ingredients_text": "farina di frumento, olio, sale"
+    }
+  ]
+}

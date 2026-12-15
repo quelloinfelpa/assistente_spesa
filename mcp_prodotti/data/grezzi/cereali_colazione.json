@@ -1,0 +1,3721 @@
+{
+  "categoria": "cereali_colazione",
+  "tag": "en:breakfast-cereals",
+  "righe": [
+    {
+      "code": "3168930010265",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "cruesly mélange de noix"
+        }
+      ],
+      "brands": "Quaker, Cruesli",
+      "nutriscore_grade": "b",
+      "nutriments": [
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1913.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 8.5,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 19.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 462.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 12.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:nuts",
+        "fr:avoine"
+      ],
+      "traces_tags": [
+        "en:milk",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "_avoine_ complète (32%), _blé_ complet (18%), sirop de glucose, huile de tournesol, sucre, _amandes_ grillées (4,2%), _noisettes_ (4%), oligofructose, _noix de Pécan_ (1,5%), farine de _blé_, farine de riz, _noix du Brésil_ (1%), miel, arômes naturels, antioxydant (tocophérol)."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:mueslis",
+        "en:cereals-with-nuts",
+        "en:crunchy-cereal-clusters",
+        "en:cereal-clusters-with-nuts"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:french-polynesia",
+        "en:germany",
+        "en:guadeloupe",
+        "en:italy",
+        "en:luxembourg",
+        "en:martinique",
+        "en:netherlands",
+        "en:reunion",
+        "en:slovenia",
+        "en:spain",
+        "en:switzerland",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1794921346
+    },
+    {
+      "code": "20003166",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "FLOCONS D'AVOINE"
+        },
+        {
+          "lang": "it",
+          "text": "Fiocchi d'avena"
+        }
+      ],
+      "brands": "Crownfield",
+      "nutriscore_grade": "a",
+      "nutriments": [
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 7.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1566.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 0.699999988079071,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.019999999552965164,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 13.5,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 372.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [
+        "en:gluten"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "100% flocons d'avoine complets."
+        },
+        {
+          "lang": "it",
+          "text": "Fiocchi d'avena"
+        },
+        {
+          "lang": "it",
+          "text": "Fiocchi d'avena"
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:flakes",
+        "en:cereal-flakes",
+        "en:extruded-flakes",
+        "en:rolled-flakes",
+        "en:rolled-oats",
+        "en:flocons d'avoine",
+        "ro:Cereale"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:luxembourg",
+        "en:netherlands",
+        "en:spain",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1795762935
+    },
+    {
+      "code": "5010477348678",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Special Muesli 30% fruits & noix"
+        }
+      ],
+      "brands": "The Jordans & Ryvita Company Limited - A Division of ABF Grain Products Limited",
+      "nutriscore_grade": "a",
+      "nutriments": [
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 7.199999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 10.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.029999999329447746,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 360.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 17.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1523.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:nuts",
+        "fr:Avoine",
+        "fr:avoine"
+      ],
+      "traces_tags": [
+        "en:gluten",
+        "en:nuts"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Céréales complètes (59%) (flocons d'_avoine_, flocons de _blé_, flocons de _blé_ grillés), fruits secs (30%)  (raisins secs, raisins de sultane, abricots secs hachés, tranches de pommes séchées, éclats de noix de coco grillés, _noisettes_ hachées grillées, _amandes_ effilées), flocons d'_orge_, graines de tournesol."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:cereals-with-fruits",
+        "en:mueslis",
+        "en:mueslis-with-fruits"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:french-polynesia",
+        "en:germany",
+        "en:italy",
+        "en:martinique",
+        "en:monaco",
+        "en:reunion",
+        "en:spain",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1791661836
+    },
+    {
+      "code": "5900020043481",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Nestle fitness protein cocoa 0% added sugar"
+        }
+      ],
+      "brands": "Nestlé",
+      "nutriscore_grade": "a",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 12.100000381469727,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 0.800000011920929,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 5.099999904632568,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 351.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1477.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.8899999856948853,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "es:avena"
+      ],
+      "traces_tags": [
+        "en:milk",
+        "en:nuts"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Harina de _trigo_ integral 65%, jarabe de maltitol, harina de _avena_ integral 8.2%, cacao en polvo 6.2%, harina de quinoa integral 5%, _gluten_ de _trigo_, fructooligosacáridos, aceite de girasol, aromas naturales, sal, bicarbonato de sodio, lecitinas, extracto rico en tocoferoles"
+        },
+        {
+          "lang": "it",
+          "text": "Farina di _FRUMENTO_ integrale 65 %, edulcorante maltitoli, farina di _AVENA_ integrale 8,2 %, cacao in polvere 6,2 %, farina di quinoa integrale 5 %, _GLUTINE_ di _FRUMENTO_, frutto-oligosaccaridi, olio di girasole, aromi naturali, sale, agente lievitante carbonati di sodio, emulsionante lecitine, antiossidante estratto ricco di tocoferolo."
+        },
+        {
+          "lang": "it",
+          "text": "Farina di <span class=\"allergen\">FRUMENTO</span> integrale 65 %, edulcorante maltitoli, farina di <span class=\"allergen\">AVENA</span> integrale 8,2 %, cacao in polvere 6,2 %, farina di quinoa integrale 5 %, <span class=\"allergen\">GLUTINE</span> di <span class=\"allergen\">FRUMENTO</span>, frutto-oligosaccaridi, olio di girasole, aromi naturali, sale, agente lievitante carbonati di sodio, emulsionante lecitine, antiossidante estratto ricco di tocoferolo."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:chocolate-cereals",
+        "en:extruded-cereals"
+      ],
+      "countries_tags": [
+        "en:austria",
+        "en:belgium",
+        "en:bulgaria",
+        "en:croatia",
+        "en:cyprus",
+        "en:czech-republic",
+        "en:germany",
+        "en:greece",
+        "en:hungary",
+        "en:italy",
+        "en:portugal",
+        "en:spain"
+      ],
+      "last_modified_t": 1795916743
+    },
+    {
+      "code": "8010265640202",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Corn Flakes"
+        },
+        {
+          "lang": "it",
+          "text": "Corn Flakes"
+        }
+      ],
+      "brands": "Kellogg Italia SpA",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 8.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 7.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 0.8999999761581421,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 378.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1604.300048828125,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 1.100000023841858,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [],
+      "traces_tags": [
+        "en:gluten"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "corn 98%, sugar, barley malt aroma, salt"
+        },
+        {
+          "lang": "it",
+          "text": "Mais, estratto di malto d'orzo, zucchero, sale, niacina, ferro, vitamina B6, riboflavina, tiammina, acido folico, vitamina F, vitamina B12"
+        },
+        {
+          "lang": "it",
+          "text": "Mais, estratto di malto d'orzo, zucchero, sale, niacina, ferro, vitamina B6, riboflavina, tiammina, acido folico, vitamina F, vitamina B12"
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:flakes",
+        "en:cereal-flakes",
+        "en:extruded-cereals",
+        "en:extruded-flakes",
+        "en:corn-flakes"
+      ],
+      "countries_tags": [
+        "en:cyprus",
+        "en:france",
+        "en:greece",
+        "en:italy",
+        "en:portugal",
+        "en:spain"
+      ],
+      "last_modified_t": 1795029292
+    },
+    {
+      "code": "3560071407711",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Croustillant tout chocolat"
+        },
+        {
+          "lang": "it",
+          "text": "Croccante Cioccolato"
+        }
+      ],
+      "brands": "Carrefour, Carrefour BIO",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 9.399999618530273,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 16.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 447.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.019999999552965164,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 20.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1873.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "fr:Avoine",
+        "fr:avoine"
+      ],
+      "traces_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Flocons d'_avoine_* complets 34.3%, flocons de _blé_* complets 17.1%, sucre de canne*, riz* complet 9.9%, chocolat noir* 9,5% (pâte de cacao*, sucre de canne*, beurre de cacao*), huile de tournesol*, noix de coco* râpée, cacao* maigre en poudre 2,4%.\r\n*biologique.\r\nPeut contenir des traces de lait, soja, fruits à coques et graines de sésame."
+        },
+        {
+          "lang": "it",
+          "text": "Fiocchi d'_avena_* integrale 34.3%, fiocchi di _grano_* integrale 17.1%, zucchero di canna*, riso* integrale 9.9%, cioccolato fondente* 9.5% (pasta di cacao*, zucchero di canna*, burro di cacao*), olio di semi di girasole*, cocco* grattugiato, cacao* magro in polvere 2.4%.\r\n*biologico.\r\nPuò contenere latte, soia, frutta a guscio e semi di sesamo."
+        },
+        {
+          "lang": "it",
+          "text": "Fiocchi d'<span class=\"allergen\">avena</span>* integrale 34.3%, fiocchi di <span class=\"allergen\">grano</span>* integrale 17.1%, zucchero di canna*, riso* integrale 9.9%, cioccolato fondente* 9.5% (pasta di cacao*, zucchero di canna*, burro di cacao*), olio di semi di girasole*, cocco* grattugiato, cacao* magro in polvere 2.4%.\r\n*biologico.\r\nPuò contenere <span class=\"allergen\">latte</span>, <span class=\"allergen\">soia</span>, <span class=\"allergen\">frutta a guscio</span> e semi di <span class=\"allergen\">sesamo</span>."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:chocolate-cereals",
+        "en:mueslis",
+        "en:mueslis-with-chocolate",
+        "en:crunchy-cereal-clusters",
+        "en:cereal-clusters-with-chocolate"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:spain"
+      ],
+      "last_modified_t": 1796081153
+    },
+    {
+      "code": "3560070792368",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Croustillant Nature"
+        },
+        {
+          "lang": "it",
+          "text": "Croccante Semplici"
+        }
+      ],
+      "brands": "Carrefour BIO",
+      "nutriscore_grade": "c",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.009999999776482582,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 8.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 20.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 447.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 13.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1880.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "fr:Avoine",
+        "fr:avoine"
+      ],
+      "traces_tags": [
+        "en:lupin",
+        "en:milk",
+        "en:mustard",
+        "en:nuts",
+        "en:peanuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Flocons d'_avoine_ complets* 53%, flocons d'_orge_ complets* 16%, sucre de canne*, huile de tournesol*, farine de _blé_* 6.9%, billettes de _blé_* 4,7%, miel*.\n*ingrédients issus de l'agriculture biologique.\nPeut contenir des traces de fruits à coque, de soja, de graines de sésame, de lait, d'arachides, de moutarde et de lupin."
+        },
+        {
+          "lang": "it",
+          "text": "Fiocchi d'<span class=\"allergen\">avena</span> integrali* 53%, fiocchi d'<span class=\"allergen\">orzo</span> integrali* 16%, olio di semi di girasole*, farina di <span class=\"allergen\">frumento</span>* 6,9%, agglomerati di <span class=\"allergen\">fumento</span>* 4,7%, miele*.\n*ingredienti da agricoltura biologica.\nPuò contenere <span class=\"allergen\">frutta a guscio</span>, <span class=\"allergen\">soia</span>, semi di <span class=\"allergen\">sesamo</span>, <span class=\"allergen\">latte</span>, <span class=\"allergen\">arachidi</span>, <span class=\"allergen\">senape</span> e <span class=\"allergen\">lupini</span>."
+        },
+        {
+          "lang": "it",
+          "text": "Fiocchi d'_avena_ integrali* 53%, fiocchi d'_orzo_ integrali* 16%, olio di semi di girasole*, farina di _frumento_* 6,9%, agglomerati di _fumento_* 4,7%, miele*.\n*ingredienti da agricoltura biologica.\nPuò contenere frutta a guscio, soia, semi di sesamo, latte, arachidi, senape e lupini."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:flakes",
+        "en:mueslis",
+        "en:cereal-flakes",
+        "en:crunchy-mueslis",
+        "en:crunchy-cereal-clusters",
+        "en:crunchy-mueslis-without-fruits"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:italy",
+        "en:martinique",
+        "en:spain"
+      ],
+      "last_modified_t": 1796174794
+    },
+    {
+      "code": "3560071407803",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Croustillant Chocolat"
+        },
+        {
+          "lang": "it",
+          "text": "Croccante Cioccolato"
+        }
+      ],
+      "brands": "Carrefour, Carrefour BIO",
+      "nutriscore_grade": "c",
+      "nutriments": [
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 16.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1882.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 10.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 449.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 15.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "fr:Avoine",
+        "fr:avoine"
+      ],
+      "traces_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Flocons d'_avoine_* complets 35,2%, flocons de _blé_* complets 17,1%, sucre de canne*, chocolat noir* 10% (pâte de cacao*, sucre de canne*, beurre de cacao*), riz* complet 9,8%, huile de tournesol*, farine de _blé_* 4.2%, graines de lin* 3,5%, noix de coco* râpée.\r\n*biologique.\r\nPeut contenir des traces de lait, de soja, de fruits à coque et de graines de sésame."
+        },
+        {
+          "lang": "it",
+          "text": "Fiocchi d'_avena_* integrale 35,2%, fiocchi di _frumento_* integrale 17,1%, zucchero di canna*, cioccolato fondente* 10% (pasta di cacao*, zucchero di canna*, burro di cacao*), riso* integrale 9,8%, olio di semi di girasole*, farina di _frumento_* 4,2%, semi di lino* 3,5%, cocco* grattugiato.\r\n*biologico.\r\nPuò contenere latte, soia, frutta a guscio e semi di sesamo."
+        },
+        {
+          "lang": "it",
+          "text": "Fiocchi d'<span class=\"allergen\">avena</span>* integrale 35,2%, fiocchi di <span class=\"allergen\">frumento</span>* integrale 17,1%, zucchero di canna*, cioccolato fondente* 10% (pasta di cacao*, zucchero di canna*, burro di cacao*), riso* integrale 9,8%, olio di semi di girasole*, farina di <span class=\"allergen\">frumento</span>* 4,2%, semi di lino* 3,5%, cocco* grattugiato.\r\n*biologico.\r\nPuò contenere <span class=\"allergen\">latte</span>, <span class=\"allergen\">soia</span>, <span class=\"allergen\">frutta a guscio</span> e semi di <span class=\"allergen\">sesamo</span>."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:chocolate-cereals",
+        "en:crunchy-cereal-clusters",
+        "en:cereal-clusters-with-chocolate"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:spain"
+      ],
+      "last_modified_t": 1796079486
+    },
+    {
+      "code": "5010477348630",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Muesli 36% fruits noix & graines"
+        }
+      ],
+      "brands": "The Jordans & Ryvita Company Limited - A Division of ABF Grain Products Limited",
+      "nutriscore_grade": "c",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 9.300000190734863,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1569.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 373.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 18.899999618530273,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.029999999329447746,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 8.399999618530273,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:nuts",
+        "fr:Avoine"
+      ],
+      "traces_tags": [
+        "en:gluten",
+        "en:nuts"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Céréales complètes (64%) (flocons de blé, flocons d'avoine, pétales de blé grillé (13%)), raisins de sultane (16%), raisins secs (11%), copeaux de noix de coco (3,5%), noisettes grillées entières (3%), graines de tournesol (2,5%)"
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:cereals-with-fruits",
+        "en:mueslis",
+        "en:mueslis-with-fruits"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:french-polynesia",
+        "en:italy",
+        "en:luxembourg",
+        "en:spain",
+        "en:switzerland",
+        "en:united-kingdom"
+      ],
+      "last_modified_t": 1794485883
+    },
+    {
+      "code": "5000108478119",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Quaker White Oats"
+        },
+        {
+          "lang": "it",
+          "text": "Fiocchi d'Avena"
+        }
+      ],
+      "brands": "Quaker",
+      "nutriscore_grade": "a",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 11.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 8.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 374.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 1.100000023841858,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1565.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 1.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "100% flocons d'avoine"
+        },
+        {
+          "lang": "it",
+          "text": "100% Fiocchi d'Avena."
+        },
+        {
+          "lang": "it",
+          "text": "100% Fiocchi d'Avena."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:flakes",
+        "en:cereal-flakes",
+        "en:rolled-flakes",
+        "en:rolled-oats"
+      ],
+      "countries_tags": [
+        "en:cote-d-ivoire",
+        "en:cyprus",
+        "en:france",
+        "en:gabon",
+        "en:india",
+        "en:italy",
+        "en:reunion",
+        "en:saudi-arabia",
+        "en:senegal",
+        "en:spain"
+      ],
+      "last_modified_t": 1795249939
+    },
+    {
+      "code": "5059319035987",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "High Protein cocoa hazelnut"
+        }
+      ],
+      "brands": "Special K",
+      "nutriscore_grade": "a",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 21.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 13.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 2.5999999046325684,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 379.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1602.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.25999999046325684,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:soybeans"
+      ],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Granenmeel (62%) (mais, tarwe, haver), tarwegluten, suiker, cacaopoeder met verlaagd vetgehalte (10%), glucosesiroop, oligofructose, zout, natuurlijke aroma's, niacine, ijzer, vitamine B6, riboflavine, thiamine, foliumzuur, vitamine D, vitamine B12."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:extruded-cereals"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:greece",
+        "en:italy",
+        "en:netherlands",
+        "en:portugal",
+        "en:spain",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1795862037
+    },
+    {
+      "code": "7613035619456",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Granola Miele"
+        },
+        {
+          "lang": "it",
+          "text": "Granola Miele"
+        }
+      ],
+      "brands": "Nestlé",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.2175000011920929,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 428.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 8.699999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1766.9000244140625,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 17.899999618530273,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 13.199999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk"
+      ],
+      "traces_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Cereales (65%) (copos de avena integral (44,5%), harina integral de avena (13,3% ),harina de arroz (5,3%), harina de trigo (1,9%), azucar, aceite de girasol, isomaltulosa,quot,,jarabe de azucar invertido,jarabe de glucosa deshidratado, copos de trigo (trigo integral (2,6%), azúcar, sal, extracto de malta de cebada, emulgente (monoglicéridos y diglicéridos de ácidos grasos), miel (2,2% ), minerales (carbonato cálcico,hierro), sal, extracto de malta de cebada, coco, aroma natural, gasificante (carbonatos de sodio), antioxidante (extracto rico en tocoferoles"
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:mueslis"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:bulgaria",
+        "en:croatia",
+        "en:france",
+        "en:greece",
+        "en:italy",
+        "en:lithuania",
+        "en:portugal",
+        "en:romania",
+        "en:spain"
+      ],
+      "last_modified_t": 1795593597
+    },
+    {
+      "code": "3560071013042",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Muesly croustillant cruchy chocolat noir intense"
+        },
+        {
+          "lang": "it",
+          "text": "Crunchy cioccolato fondente"
+        }
+      ],
+      "brands": "CARREFOUR FRANCE, Carrefour",
+      "nutriscore_grade": "c",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.10000000149011612,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 441.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 19.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 15.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1851.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 10.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "fr:Avoine",
+        "fr:avoine"
+      ],
+      "traces_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:peanuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Flocons d'_avoine_ complète 52%, flocons de _blé_ complet 12%, sucre, carrés de chocolat noir 12% (pâte de cacao, sucre, émulsifiant : lécithines, arôme naturel de vanille), huile de tournesol (huile de tournesol, antioxydant : extrait riche en tocophérols), farine de _blé_ 6,4%, sirop de glucose, semoule de riz 1,3%, noix de coco en poudre, caramel (sucre, eau), arôme, sel, farine de malt de _blé_, sucre caramélisé en poudre. Peut contenir des traces de soja, de produits laitiers et de fruits à coque."
+        },
+        {
+          "lang": "it",
+          "text": "Fiocchi d'<span class=\"allergen\">avena</span> integrale 52%, fiocchi di <span class=\"allergen\">frumento</span> integrale 12%, zucchero, quadratini di cioccolato fondente 12% (pasta di cacao, zucchero, emulsionante: lecitine, aroma naturale di vaniglia), olio di semi di girasole (olio di semi di girasole, antiossidante: estratto ricco di tocoferolo), farina di <span class=\"allergen\">frumento</span> 6,4%, sciroppo di glucosio, semola di riso 1,3%, cocco in polvere, caramello (zucchero, acqua), aroma, sale, farina di <span class=\"allergen\">frumento</span> maltata, zucchero caramellato in polvere. Può contenere <span class=\"allergen\">soia</span>, prodotti a base di latte e <span class=\"allergen\">frutta a guscio</span>."
+        },
+        {
+          "lang": "it",
+          "text": "Fiocchi d'_avena_ integrale 52%, fiocchi di _frumento_ integrale 12%, zucchero, quadratini di cioccolato fondente 12% (pasta di cacao, zucchero, emulsionante: lecitine, aroma naturale di vaniglia), olio di semi di girasole (olio di semi di girasole, antiossidante: estratto ricco di tocoferolo), farina di _frumento_ 6,4%, sciroppo di glucosio, semola di riso 1,3%, cocco in polvere, caramello (zucchero, acqua), aroma, sale, farina di _frumento_ maltata, zucchero caramellato in polvere. Può contenere soia, prodotti a base di latte e frutta a guscio."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:chocolate-cereals",
+        "en:mueslis",
+        "en:mueslis-with-chocolate"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:guadeloupe",
+        "en:italy",
+        "en:poland",
+        "en:spain"
+      ],
+      "last_modified_t": 1796326011
+    },
+    {
+      "code": "3560071016074",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Corn flakes"
+        },
+        {
+          "lang": "it",
+          "text": "Corn flakes"
+        }
+      ],
+      "brands": "Carrefour",
+      "nutriscore_grade": "c",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.5099999904632568,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 8.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 7.199999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 383.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 1.2000000476837158,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1625.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [
+        "en:lupin",
+        "en:milk",
+        "en:mustard",
+        "en:nuts",
+        "en:peanuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Maïs 92 %, sucre, sel, extrait de malt d'_orge_.\nPeut contenir des traces d'arachides, de fruits à coque, de lait, de soja, de graines de sésame, de moutarde et de lupin"
+        },
+        {
+          "lang": "it",
+          "text": "Mais 92%, zucchero, sale, estratto di malto d'<span class=\"allergen\">orzo</span>.\nPuò contenere <span class=\"allergen\">arachidi</span>, <span class=\"allergen\">frutta a guscio</span>, <span class=\"allergen\">latte</span>, <span class=\"allergen\">soia</span>, semi di <span class=\"allergen\">sesamo</span>, <span class=\"allergen\">senape</span> e <span class=\"allergen\">lupini</span>."
+        },
+        {
+          "lang": "it",
+          "text": "Mais 92%, zucchero, sale, estratto di malto d'_orzo_.\nPuò contenere arachidi, frutta a guscio, latte, soia, semi di sesamo, senape e lupini."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:flakes",
+        "en:cereal-flakes",
+        "en:extruded-cereals",
+        "en:extruded-flakes",
+        "en:corn-flakes"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:italy",
+        "en:morocco",
+        "en:poland",
+        "en:spain"
+      ],
+      "last_modified_t": 1796175749
+    },
+    {
+      "code": "3560071417208",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Croustillant avoine chocolat"
+        },
+        {
+          "lang": "it",
+          "text": "Croccante Avena Cioccolato"
+        }
+      ],
+      "brands": "Carrefour",
+      "nutriscore_grade": "c",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 11.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 18.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 450.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.03999999910593033,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 15.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1883.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:lupin",
+        "en:milk",
+        "en:mustard",
+        "en:peanuts",
+        "en:sesame-seeds",
+        "fr:Avoine",
+        "fr:avoine"
+      ],
+      "traces_tags": [
+        "en:gluten",
+        "en:lupin",
+        "en:milk",
+        "en:mustard",
+        "en:nuts",
+        "en:peanuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Flocons d'_avoine_ complets* 57%, chocolat noir en morceaux* 10% (masse de cacao*, beurre de cacao*, sucre de canne*), sucre de canne*, huile de tournesol*, billettes de riz* 6,9% (riz*, sel ), farine de _blé_* 5,6%, son d'_avoine_* 4,7%, miel* 3,5%, noix de coco* 0,9%.\r\n* ingrédient issu de l'agriculture biologique.\r\nPeut contenir des traces d'autres céréales contenant du gluten, de fruits à coque, de lait, de soja, de graines de sésame, d'arachides, de moutarde et de lupin."
+        },
+        {
+          "lang": "it",
+          "text": "Fiocchi d'_avena_ integrali* 57%, pezzi di cioccolato fondente* 10% (pasta di cacao*, burro di cacao*, zucchero di canna*), zucchero di canna*, olio di semi di girasole*, agglomerati di riso* 6,9% (riso*, sale), farina di _frumento_* 5,6%, crusca d'_avena_* 4,7%, miele* 3,5%, cocco* 0,9%. *ingredienti da agricoltura biologica.\r\nPuò contenere altri cereali contenenti glutine, frutta a guscio, latte, soia, semi di sesamo, arachidi, senape e lupini."
+        },
+        {
+          "lang": "it",
+          "text": "Fiocchi d'<span class=\"allergen\">avena</span> integrali* 57%, pezzi di cioccolato fondente* 10% (pasta di cacao*, burro di cacao*, zucchero di canna*), zucchero di canna*, olio di semi di girasole*, agglomerati di riso* 6,9% (riso*, sale), farina di <span class=\"allergen\">frumento</span>* 5,6%, crusca d'<span class=\"allergen\">avena</span>* 4,7%, miele* 3,5%, cocco* 0,9%. *ingredienti da agricoltura biologica.\r\nPuò contenere altri cereali contenenti glutine, <span class=\"allergen\">frutta a guscio</span>, <span class=\"allergen\">latte</span>, <span class=\"allergen\">soia</span>, semi di <span class=\"allergen\">sesamo</span>, <span class=\"allergen\">arachidi</span>, <span class=\"allergen\">senape</span> e <span class=\"allergen\">lupini</span>."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:chocolate-cereals",
+        "en:crunchy-cereal-clusters",
+        "en:cereal-clusters-with-chocolate"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:spain"
+      ],
+      "last_modified_t": 1796083962
+    },
+    {
+      "code": "3560071090821",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Choco Bollz"
+        },
+        {
+          "lang": "it",
+          "text": "Choco Bollz"
+        }
+      ],
+      "brands": "CARREFOUR FRANCE",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.47999998927116394,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 8.699999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1607.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 380.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 28.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 2.4000000953674316,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [
+        "en:lupin",
+        "en:milk",
+        "en:mustard",
+        "en:nuts",
+        "en:peanuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Semoule de maïs 33%, farine de _blé_ complet 22%, chocolat en poudre 18% (sucre, cacao en poudre), farine de _blé_ 14%, sucre, sirop de glucose, fructo-oligosaccharides, sel, arôme naturel. Peut contenir des traces d'arachides, de fruits à coque, de lait, de soja, de graines de sésame, de moutarde et de lupin."
+        },
+        {
+          "lang": "it",
+          "text": "Semola di mais 33%, farina di <span class=\"allergen\">frumento</span> integrale 22%, cioccolato in polvere 18% (zucchero, cacao in polvere), farina di <span class=\"allergen\">frumento</span> 14%, zucchero, sciroppo di glucosio, fruttoligosaccaridi, sale, aroma naturale.\nPuò contenere <span class=\"allergen\">arachidi</span>, <span class=\"allergen\">frutta a guscio</span>, <span class=\"allergen\">latte</span>, <span class=\"allergen\">soia</span>, semi di <span class=\"allergen\">sesamo</span>, <span class=\"allergen\">senape</span> e <span class=\"allergen\">lupini</span>."
+        },
+        {
+          "lang": "it",
+          "text": "Semola di mais 33%, farina di _frumento_ integrale 22%, cioccolato in polvere 18% (zucchero, cacao in polvere), farina di _frumento_ 14%, zucchero, sciroppo di glucosio, fruttoligosaccaridi, sale, aroma naturale.\nPuò contenere arachidi, frutta a guscio, latte, soia, semi di sesamo, senape e lupini."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:puffed-grains",
+        "en:chocolate-cereals",
+        "en:extruded-cereals",
+        "en:puffed-cereals",
+        "en:chocolate-cereal-balls"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:italy",
+        "en:morocco",
+        "en:poland",
+        "en:romania",
+        "en:spain"
+      ],
+      "last_modified_t": 1796178063
+    },
+    {
+      "code": "5059319021157",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Special K Classic"
+        },
+        {
+          "lang": "it",
+          "text": "Special K Classic"
+        }
+      ],
+      "brands": "Special K",
+      "nutriscore_grade": "c",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.8399999737739563,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 393.3333435058594,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 15.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1660.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 8.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 1.2999999523162842,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk"
+      ],
+      "traces_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Riso 47%, frumento integrale 37%, zucchero, orzo 5%, farina di malto d'orzo, sale, estratto di malto d'orzo, niacina, ferro, riboflavina, tiammina, vitamina B6, acido folico, vitamina D, vitamina B12. Può contenere: glutine, latte, soia."
+        },
+        {
+          "lang": "it",
+          "text": "Riso 47%, frumento integrale 37%, zucchero, <span class=\"allergen\">orzo</span> 5%, farina di malto d'orzo, sale, estratto di malto d'orzo, niacina, ferro, riboflavina, tiammina, vitamina B6, acido folico, vitamina D, vitamina B12. Può contenere<span class=\"allergen\">: glutine</span>, <span class=\"allergen\">latte</span>, <span class=\"allergen\">soia</span>."
+        },
+        {
+          "lang": "it",
+          "text": "Riso 47%, frumento integrale 37%, zucchero, orzo 5%, farina di malto d'orzo, sale, estratto di malto d'orzo, niacina, ferro, riboflavina, tiammina, vitamina B6, acido folico, vitamina D, vitamina B12. Può contenere: glutine, latte, soia."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:flakes",
+        "en:cereal-flakes",
+        "en:extruded-cereals",
+        "en:extruded-flakes",
+        "en:mixed-cereal-flakes"
+      ],
+      "countries_tags": [
+        "en:cyprus",
+        "en:italy"
+      ],
+      "last_modified_t": 1795014791
+    },
+    {
+      "code": "5059319002323",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Krave choco nut flavour"
+        },
+        {
+          "lang": "it",
+          "text": "Krave choco nut flavour"
+        }
+      ],
+      "brands": "Kellogg's",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 7.099999904632568,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1914.5,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 16.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 456.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.9399999976158142,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 26.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:nuts"
+      ],
+      "traces_tags": [
+        "en:gluten",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Farine di cereali (53%) (frumento, avena, riso), ripieno al cioccolato e nocciole (oli vegetali {palma sostenibile certificato, colza} in proporzione variabile, zucchero, sciroppo di glucosio, cioccolato (3.5%) {zucchero, massa di cacao^}, cacao magro in polvere^, siero di latte in polvere, latte scremato in polvere, nocciole (1%), emulsionante {lecitine}, aroma naturale), zucchero, sale, coloranti (norbissina di annatto, caroteni), riboflavina, tiammina, vitamina B6, vitamina B12, antiossidanti (palmitato di ascorbile, alfa-tocoferolo)."
+        },
+        {
+          "lang": "it",
+          "text": "Farine di cereali (53%) (frumento, avena, riso), ripieno al cioccolato e nocciole (oli vegetali {palma sostenibile certificato, colza} in proporzione variabile, zucchero, sciroppo di glucosio, cioccolato (3.5%) {zucchero, massa di cacao^}, cacao magro in polvere^, siero di latte in polvere, latte scremato in polvere, nocciole (1%), emulsionante {lecitine}, aroma naturale), zucchero, sale, coloranti (norbissina di annatto, caroteni), riboflavina, tiammina, vitamina B6, vitamina B12, antiossidanti (palmitato di ascorbile, alfa-tocoferolo)."
+        },
+        {
+          "lang": "it",
+          "text": "Farine di cereali (53%) (<span class=\"allergen\">frumento</span>, avena, riso), ripieno al cioccolato e <span class=\"allergen\">nocciole</span> (oli vegetali {palma sostenibile certificato, colza} in proporzione variabile, zucchero, sciroppo di glucosio, cioccolato (3.5%) {zucchero, massa di cacao^}, cacao magro in polvere^, siero di latte in polvere, latte scremato in polvere, <span class=\"allergen\">nocciole</span> (1%), emulsionante {lecitine}, aroma naturale), zucchero, sale, coloranti (norbissina di annatto, caroteni), riboflavina, tiammina, vitamina B6, vitamina B12, antiossidanti (palmitato di ascorbile, alfa-tocoferolo)."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:chocolate-cereals",
+        "en:extruded-cereals",
+        "en:filled-cereals"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:greece",
+        "en:italy",
+        "en:portugal",
+        "en:spain"
+      ],
+      "last_modified_t": 1795099920
+    },
+    {
+      "code": "3560070519309",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Muesli 5 céréales nature"
+        },
+        {
+          "lang": "it",
+          "text": "MUESLI 5 cereali nature"
+        }
+      ],
+      "brands": "Carrefour BIO, CARREFOUR FRANCE, Carrefour",
+      "nutriscore_grade": "a",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.009999999776482582,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 9.699999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 1.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 347.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 3.299999952316284,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1466.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "fr:avoine"
+      ],
+      "traces_tags": [
+        "en:lupin",
+        "en:milk",
+        "en:mustard",
+        "en:nuts",
+        "en:peanuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Flocons d'_avoine_* 22,4%, flocons de _blé_* 22,4%, flocons de _seigle_* 22,4%, flocons d'_orge_* 22,4%, flocons de riz* 10,4%. *biologiques.\nPeut contenir des traces de fruits à coque, de soja, de graines de sésame, de lait, d'arachides, de moutarde et de lupin."
+        },
+        {
+          "lang": "it",
+          "text": "Fiocchi di <span class=\"allergen\">avena</span>* 22,4%, fiocchi di <span class=\"allergen\">grano</span>* 22,4%, fiocchi di <span class=\"allergen\">segale</span>* 22,4%, fiocchi d'<span class=\"allergen\">orzo</span>* 22,4%, fiocchi di riso* 10,4%. *biologici.\nPuò contenere <span class=\"allergen\">frutta a guscio</span>, <span class=\"allergen\">soia</span>, semi di <span class=\"allergen\">sesamo</span>, <span class=\"allergen\">latte</span>, <span class=\"allergen\">arachidi</span>, <span class=\"allergen\">senape</span> e <span class=\"allergen\">lupini</span>."
+        },
+        {
+          "lang": "it",
+          "text": "Fiocchi di _avena_* 22,4%, fiocchi di _grano_* 22,4%, fiocchi di _segale_* 22,4%, fiocchi d'_orzo_* 22,4%, fiocchi di riso* 10,4%. *biologici.\nPuò contenere frutta a guscio, soia, semi di sesamo, latte, arachidi, senape e lupini."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:flakes",
+        "en:mueslis",
+        "en:bircher-style-mueslis",
+        "en:cereal-flakes",
+        "en:rolled-flakes",
+        "en:blend-of-rolled-cereal-flakes"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:italy",
+        "en:kenya",
+        "en:spain"
+      ],
+      "last_modified_t": 1796198903
+    },
+    {
+      "code": "4021700900021",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Puffreis mit Schokolade"
+        },
+        {
+          "lang": "it",
+          "text": "Nippon"
+        }
+      ],
+      "brands": "kosta",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.2199999988079071,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 533.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 5.599999904632568,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 2208.199951171875,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 40.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 30.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:lupin",
+        "en:milk",
+        "en:soybeans"
+      ],
+      "traces_tags": [
+        "en:nuts",
+        "en:peanuts"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Zucker, pflanzliche Fette (Palmkern, Palm), Puffreis, Kakaobutter, Traubenzucker, Vollmilchpulver, Kakaomasse, Süßmolkenpulver, Maisgrieß, Süßlupinenmehl, Reisgrieß, Weizenmehl, fettarmes Kakaopulver dav 2% Sheabutter, Milchzucker, Emulgator: Lecithine (Soja), E476; Salz, Gerstenmalzmehl, Gerstenmalzextrakt, Aroma. Kann Spuren von Schalenfrüchten und Erdnüssen enthalten."
+        },
+        {
+          "lang": "it",
+          "text": "Zucchero, grassi vegetali (palmisto, palma), riso soffiato, glucosio, burro di cacao, latte intero in polvere, pasta di cacao, semola di mais, farina di lupini dolci, semola di riso, farina di frumento, cacao magro in polvere (2%), burro di karitè, lattosio, emulsionante: lecitine (soia), E476; farina d'orzo maltato, estratto di malto d'orzo, sale, aroma."
+        },
+        {
+          "lang": "it",
+          "text": "Zucchero, grassi vegetali (palmisto, palma), riso soffiato, glucosio, burro di cacao, latte intero in polvere, pasta di cacao, semola di mais, farina di lupini dolci, semola di riso, <span class=\"allergen\">farina di frumento</span>, cacao magro in polvere (2%), burro di karitè, <span class=\"allergen\">lattosio</span>, emulsionante: lecitine (<span class=\"allergen\">soia</span>), E476; farina d'orzo maltato, estratto di malto d'orzo, sale, aroma."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:snacks",
+        "en:cereals-and-their-products",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:cocoa-and-its-products",
+        "en:confectioneries",
+        "en:biscuits",
+        "en:breakfast-cereals",
+        "en:chocolate-candies",
+        "en:puffed-grains",
+        "en:bars",
+        "en:chocolate-cereals",
+        "en:puffed-cereals",
+        "en:candy-chocolate-bars",
+        "en:chocolate-biscuits",
+        "en:puffed-rice",
+        "en:chocolate-puffed-rice",
+        "en:milk-chocolate-biscuits",
+        "en:candy-chocolate-bars-filled-with-milk-and-cereals"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1795595057
+    },
+    {
+      "code": "5010029000092",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Weetabix"
+        },
+        {
+          "lang": "it",
+          "text": "Weetabix"
+        }
+      ],
+      "brands": "Weetabix",
+      "nutriscore_grade": "a",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 12.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1515.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 2.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 392.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.2750000059604645,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 4.400000095367432,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Y APPOUNTMENT TO MER MbrAET CEREALS MAMUFACTU WETARIX UMITED BURTON ATIMER FORMELLE DI FRUMENTO INTEGRALE CON VITAMINE E FERRO Energia 215g 12 FORMELLE : Frumento integrale (95%), estratto di orzo maltato, zucchero, sale, niacina (vitamina PP), ferro solfato, Riboflavina (vitamina B2), Tiammina (vitamina B1), acido folico. AVVERTENZE PER SOGGETTI ALLERGICI: Per gli allergeni vedere gi ingredient in grassetto. DICHIARAZIONE per NUTRIZIONALE 100g 1531 kJ 362 kcal per 1 Porzione = 2FORMELLE (37.5g) 574 kJ 136 kcal"
+        },
+        {
+          "lang": "it",
+          "text": "Y APPOUNTMENT TO MER MbrAET CEREALS MAMUFACTU WETARIX UMITED BURTON ATIMER FORMELLE DI FRUMENTO INTEGRALE CON VITAMINE E FERRO Energia 215g 12 FORMELLE : Frumento integrale (95%), estratto di orzo maltato, zucchero, sale, niacina (vitamina PP), ferro solfato, Riboflavina (vitamina B2), Tiammina (vitamina B1), acido folico. AVVERTENZE PER SOGGETTI ALLERGICI: Per gli allergeni vedere gi ingredient in grassetto. DICHIARAZIONE per NUTRIZIONALE 100g 1531 kJ 362 kcal per 1 Porzione = 2FORMELLE (37.5g) 574 kJ 136 kcal"
+        },
+        {
+          "lang": "it",
+          "text": "Y APPOUNTMENT TO MER MbrAET CEREALS MAMUFACTU WETARIX UMITED BURTON ATIMER FORMELLE DI FRUMENTO INTEGRALE CON VITAMINE E FERRO Energia 215g 12 FORMELLE : Frumento integrale (95%), estratto di orzo maltato, zucchero, sale, niacina (vitamina PP), ferro solfato, Riboflavina (vitamina B2), Tiammina (vitamina B1), acido folico. AVVERTENZE PER SOGGETTI ALLERGICI: Per gli allergeni vedere gi ingredient in grassetto. DICHIARAZIONE per NUTRIZIONALE 100g 1531 kJ 362 kcal per 1 Porzione = 2FORMELLE (37.5g) 574 kJ 136 kcal"
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals"
+      ],
+      "countries_tags": [
+        "en:cyprus",
+        "en:greece",
+        "en:italy",
+        "en:spain"
+      ],
+      "last_modified_t": 1795102290
+    },
+    {
+      "code": "3560071015725",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Fibra"
+        },
+        {
+          "lang": "it",
+          "text": "Fibra 5 frutti essiccati"
+        }
+      ],
+      "brands": "CARREFOUR FRANCE",
+      "nutriscore_grade": "c",
+      "nutriments": [
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 20.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 356.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 6.099999904632568,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1501.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.4099999964237213,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 8.699999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:nuts"
+      ],
+      "traces_tags": [
+        "en:lupin",
+        "en:milk",
+        "en:mustard",
+        "en:nuts",
+        "en:peanuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "_Blé_ complet 64%, raisins secs 17%, sucre, noix de coco 4,4%, pommes 2,4%, bananes 1,9%, morceaux de _noisettes_ toastées 1,3%, extrait de malt d'_orge_, huile végétale de coco, sel, acidifiant : acide citrique, antioxydant : acide ascorbique. \nPeut contenir des traces d'arachides, d'autres fruits à coque, de lait, de soja, de graines de sésame, de moutarde et de lupin."
+        },
+        {
+          "lang": "it",
+          "text": "_Frumento_ integrale 64%, uvetta 17%, zucchero, cocco 4,4%, mele 2,4%, banane 1,9%, _nocciole_ tostate in pezzi 1,3%, estratto di malto d'_orzo_, olio vegetale di cocco, sale, acidificante: acido citrico, antiossidante: acido ascorbico.\nPuò contenere arachidi, altra frutta a guscio, latte, soia, semi di sesamo, senape e lupini."
+        },
+        {
+          "lang": "it",
+          "text": "<span class=\"allergen\">Frumento</span> integrale 64%, uvetta 17%, zucchero, cocco 4,4%, mele 2,4%, banane 1,9%, <span class=\"allergen\">nocciole</span> tostate in pezzi 1,3%, estratto di malto d'<span class=\"allergen\">orzo</span>, olio vegetale di cocco, sale, acidificante: acido citrico, antiossidante: acido ascorbico.\nPuò contenere <span class=\"allergen\">arachidi</span>, altra <span class=\"allergen\">frutta a guscio</span>, <span class=\"allergen\">latte</span>, <span class=\"allergen\">soia</span>, semi di <span class=\"allergen\">sesamo</span>, <span class=\"allergen\">senape</span> e <span class=\"allergen\">lupini</span>."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:frozen-foods",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:cereals-with-fruits",
+        "en:extruded-cereals",
+        "en:breakfast-cereals-rich-in-fibre",
+        "en:cereal-flakes-with-fruits"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:italy",
+        "en:morocco",
+        "en:poland",
+        "en:spain"
+      ],
+      "last_modified_t": 1791661683
+    },
+    {
+      "code": "5900617002266",
+      "product_name": [],
+      "brands": "Sante",
+      "nutriscore_grade": "a",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 12.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1638.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 5.599999904632568,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 357.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.25,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 12.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:apple",
+        "en:gluten",
+        "pl:Jęczmienne"
+      ],
+      "traces_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Wholegrain flakes 82 % [oat flakes 44,3 %, barley flakes 23%, corn flakes 9,4% (corn grits, unrefined cane sugar, sea salt, cane molasses), fibre sticks 4,3% (wheat bran 2,4%, wholegrain flour 0,86%, oat flakes 0,6%, barley grits 0,4%, wholegrain buckwheat flour 0,04%, sea salt), rice-fruit flakes 1% (rice, concentrated fruit juice (apple, cherry), natural flavour)], dried fruits 18% [raisin, date (date, nice flour), apple may contain soy, milk and nuts."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:cereals-with-fruits",
+        "en:mueslis",
+        "en:mueslis-with-fruits"
+      ],
+      "countries_tags": [
+        "en:bulgaria",
+        "en:croatia",
+        "en:france",
+        "en:hungary",
+        "en:italy",
+        "en:morocco",
+        "en:poland",
+        "en:slovenia",
+        "en:tunisia"
+      ],
+      "last_modified_t": 1795089665
+    },
+    {
+      "code": "5900617030788",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Muesli cranberry blueberry goji"
+        }
+      ],
+      "brands": "Sante",
+      "nutriscore_grade": "c",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 8.699999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 323.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 15.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 1.899999976158142,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1363.5999755859375,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.6800000071525574,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "płatki zbożowe z pełnego ziarna, owoce suszone, rodzynki, daktyle, daktyle cięte, olej słonecznikowy, jagody goji, owoce suszone, jabłkowy, wiśniowy, żurawina liofilizowana, ekstrakt słodu jęczmiennego, aromat naturalny"
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:cereals-with-fruits",
+        "en:mueslis",
+        "en:mueslis-with-fruits"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:morocco"
+      ],
+      "last_modified_t": 1775978208
+    },
+    {
+      "code": "4056489255499",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Schoko Müsli"
+        }
+      ],
+      "brands": "Crownfield, Brüggen, Lidl",
+      "nutriscore_grade": "c",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.07000000029802322,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 11.699999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1738.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 414.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 14.800000190734863,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 12.800000190734863,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:nuts"
+      ],
+      "traces_tags": [
+        "en:lupin",
+        "en:mustard",
+        "en:nuts",
+        "en:peanuts",
+        "en:sesame-seeds",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "63% Hafervollkornflocken, Vollmilchschokoladenstückchen (Zucker, Kakaomasse*, Vollmilchpulver, Kakaobutter*, Emulgator: Lecithine), Zartbitterschokoladenplättchen (Kakaomasse, Zucker, Kakaobutter*, Emulgator: Lecithine), Reis-Kakao-Extrudat (Reismehl, Zucker, Glukosesirup, fettarmes Kakaopulver*, Speisesalz), Knuspermüsli [Hafervollkornflocken, Zucker, Palmöl, Weizenvollkornflocken, Reis-Extrudat (Reismehl, Zucker, Weizenkleber, Malzmehl (Gerste, Weizen), Speisesalz), Kokosraspel, kakaohaltiges Getränkepulver (Zucker, fettarmes Kakaopulver*, Dextrose, Speisesalz, natürliches Aroma), Glukose-Fruktose-Sirup, natürliches Aroma], 2% Mandeldragee (Zucker, Mandeln, Invertzuckersirup, Karamellzuckersirup). Kann Spuren von anderen Schalenfrüchten, Erdnüssen, Soja, Sesam, Senf und Lupinen enthalten."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:chocolate-cereals",
+        "en:mueslis",
+        "en:mueslis-with-chocolate"
+      ],
+      "countries_tags": [
+        "en:germany",
+        "en:italy",
+        "en:romania",
+        "en:united-states"
+      ],
+      "last_modified_t": 1796177183
+    },
+    {
+      "code": "3560070737710",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "CROCKS Goût CHOCO-NOISETTE"
+        },
+        {
+          "lang": "it",
+          "text": "CROCKS Gusto CIOCCO-NOCCIOLA"
+        }
+      ],
+      "brands": "Carrefour",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.6200000047683716,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 456.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1919.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 26.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 6.599999904632568,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 13.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:nuts",
+        "fr:Avoine"
+      ],
+      "traces_tags": [
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Semoule de riz 22%, sucre, farine de blé 19%, farine d'avoine 13%, huiles végétales en proportion variable (tournesol, colza), chocolat 4,7% (sucre, cacao en poudre, beurre de cacao), amidon, farine de blé complet 3,7%, inuline, lactosérum en poudre, noisettes 1%, sel, colorant : caroténoïdes, antioxydant: extrait riche en tocopherols, émulsifiant : lécithines, arôme naturel. Peut contenir des traces de soja et d'autres fruits à coque."
+        },
+        {
+          "lang": "it",
+          "text": "Semola di riso 22%, zucchero, farina di _frumento_ 19%, farina di _avena_ 13%, oli vegetali in proporzione variabile (girasole, colza), cioccolato 4,7% (zucchero, cacao in polvere, burro di cacao), amido, farina di _frumento_ integrale 3,7%, inulina, siero di _latte_ in polvere, _nocciole_ 1%, sale, colorante: caroteni, antiossidante: estratto ricco di tocoferolo, emulsionante: lecitine, aroma naturale.\r\n\r\nPuò contenere soia e altra frutta a guscio."
+        },
+        {
+          "lang": "it",
+          "text": "Semola di riso 22%, zucchero, farina di <span class=\"allergen\">frumento</span> 19%, farina di <span class=\"allergen\">avena</span> 13%, oli vegetali in proporzione variabile (girasole, colza), cioccolato 4,7% (zucchero, cacao in polvere, burro di cacao), amido, farina di <span class=\"allergen\">frumento</span> integrale 3,7%, inulina, siero di <span class=\"allergen\">latte</span> in polvere, <span class=\"allergen\">nocciole</span> 1%, sale, colorante: caroteni, antiossidante: estratto ricco di tocoferolo, emulsionante: lecitine, aroma naturale.\r\n\r\nPuò contenere <span class=\"allergen\">soia</span> e altra <span class=\"allergen\">frutta a guscio</span>."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:chocolate-cereals",
+        "en:extruded-cereals",
+        "en:filled-cereals",
+        "en:breakfast-cereals-filled-with-chocolate-hazelnuts"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:morocco",
+        "en:poland",
+        "en:spain"
+      ],
+      "last_modified_t": 1773047866
+    },
+    {
+      "code": "5059319035543",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Froot Loops"
+        },
+        {
+          "lang": "it",
+          "text": "Kelloggs unicorn froot loops cereal"
+        }
+      ],
+      "brands": "Kellog's",
+      "nutriscore_grade": "e",
+      "nutriments": [
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 8.100000381469727,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 386.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 25.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 3.0999999046325684,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 11.802499771118164,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1633.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Getreidemehle (79%) (Weizen, Hafer, Mais), Zucker, Glukosesirup, Salz, Gemüse - und Fruchtkonzentrat (Karotten, schwarze Johannisbeeren), natürliches Citrus Aroma mit anderen natürlichen Aromen CLL."
+        },
+        {
+          "lang": "it",
+          "text": "Farine di cereali 79% (<span class=\"allergen\">frumento</span>, avena, mais), zucchero, sciroppo di glucosio, sale, verdura e frutta concentrato (carota, ribes nero), aroma naturale di agrumi con altri aromi naturali, olio di girasole, colorante (caroteni). Può contenere<span class=\"allergen\">: glutine</span>, <span class=\"allergen\">frutta a guscio</span>, <span class=\"allergen\">latte</span>, <span class=\"allergen\">soia</span>."
+        },
+        {
+          "lang": "it",
+          "text": "Farine di cereali 79% (frumento, avena, mais), zucchero, sciroppo di glucosio, sale, verdura e frutta concentrato (carota, ribes nero), aroma naturale di agrumi con altri aromi naturali, olio di girasole, colorante (caroteni). Può contenere: glutine, frutta a guscio, latte, soia."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals"
+      ],
+      "countries_tags": [
+        "en:bulgaria",
+        "en:germany",
+        "en:italy"
+      ],
+      "last_modified_t": 1785740264
+    },
+    {
+      "code": "5059319035710",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Avena crujiente"
+        },
+        {
+          "lang": "it",
+          "text": "Oaties"
+        }
+      ],
+      "brands": "Kellogg Europe Trading Ltd",
+      "nutriscore_grade": "b",
+      "nutriments": [
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.3499999940395355,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 4.599999904632568,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1604.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 10.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 20.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 380.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten"
+      ],
+      "traces_tags": [
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Harina de cereales (avena integral (59%), trigo, maíz, trigo malteada), azúcar, jarabe de glucosa, jarabe de azúcar moscovado, extracto de malta de cebada, aceite de girasol, sal, antioxidante (extracto rico en tocoferoles), niacina, hierro, vitamina B6, riboflavina, tiamina, ácido fólico, vitamina D, vitamina B12. Puede contener gluten de otros cereales, frutos de cáscara, leche, soja."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:italy",
+        "en:spain"
+      ],
+      "last_modified_t": 1793196062
+    },
+    {
+      "code": "3560071013004",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Crunchy 5 fruits secs"
+        },
+        {
+          "lang": "it",
+          "text": "Crunchy 5 tipi di frutta essiccata"
+        }
+      ],
+      "brands": "Carrefour",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 444.0,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 21.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.07999999821186066,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1861.0,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 16.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 8.800000190734863,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "fr:Avoine",
+        "fr:avoine"
+      ],
+      "traces_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:nuts",
+        "en:soybeans"
+      ],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Flocons d'_avoine_ 44%, flocons de _blé_ 10,3%, sucre, raisins secs 9,2% (raisins 9,1%, huile de tournesol), huile de tournesol (huile de tournesol, antioxydant : extrait riche en tocophérols), noix de coco en lamelles 6,5%, bananes sucrées aromatisées 6,5% (bananes 4,2%, huile de coco, sucre, arôme), farine de _blé_ 5,4%, canneberges séchées sucrées 1,7% (canneberges 0,9%, sucre, huile de tournesol), sirop de glucose, pommes séchées 1,4%, semoule de riz 1,1%, noix de coco en poudre 0,4%,arôme, caramel (sucre, eau), sel, farine de malt de _blé_, sucre en poudre caramélisé.\n\nPeut contenir des traces d'autres céréales contenant du gluten, de soja, de produits laitiers et de fruits à coque."
+        },
+        {
+          "lang": "it",
+          "text": "Fiocchi d'<span class=\"allergen\">avena</span> 44%, fiocchi di <span class=\"allergen\">frumento</span> 10,3%, zucchero, uvetta 9,2% (uvetta 9,1%, olio di semi di girasole), olio di semi di girasole (olio di semi di girasole, antiossidante: estratto ricco di tocoferolo), lamelle di cocco 6,5%, banane zuccherate aromatizzate 6,5% (banane 4,2%, olio di cocco, zucchero, aroma), farina di <span class=\"allergen\">frumento</span> 5,4%, mirtilli rossi essiccati zuccherati 1,7% (mirtilli rossi 0,9%, zucchero, olio di semi di girasole), sciroppo di glucosio, mela essiccata 1,4%, semola di riso 1,1%, cocco in polvere 0,4%, aroma, caramello (zucchero, acqua), sale, farina di <span class=\"allergen\">frumento</span> maltata, zucchero caramellato in polvere.\n\nPuò contenere altri cereali contenenti glutine, <span class=\"allergen\">soia</span>, prodotti a base di latte e <span class=\"allergen\">frutta a guscio</span>."
+        },
+        {
+          "lang": "it",
+          "text": "Fiocchi d'_avena_ 44%, fiocchi di _frumento_ 10,3%, zucchero, uvetta 9,2% (uvetta 9,1%, olio di semi di girasole), olio di semi di girasole (olio di semi di girasole, antiossidante: estratto ricco di tocoferolo), lamelle di cocco 6,5%, banane zuccherate aromatizzate 6,5% (banane 4,2%, olio di cocco, zucchero, aroma), farina di _frumento_ 5,4%, mirtilli rossi essiccati zuccherati 1,7% (mirtilli rossi 0,9%, zucchero, olio di semi di girasole), sciroppo di glucosio, mela essiccata 1,4%, semola di riso 1,1%, cocco in polvere 0,4%, aroma, caramello (zucchero, acqua), sale, farina di _frumento_ maltata, zucchero caramellato in polvere.\n\nPuò contenere altri cereali contenenti glutine, soia, prodotti a base di latte e frutta a guscio."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:cereals-with-fruits",
+        "en:mueslis",
+        "en:mueslis-with-fruits",
+        "en:breakfast-cereals-rich-in-fibre"
+      ],
+      "countries_tags": [
+        "en:belgium",
+        "en:france",
+        "en:italy",
+        "en:poland",
+        "en:spain"
+      ],
+      "last_modified_t": 1782211136
+    },
+    {
+      "code": "5053827168861",
+      "product_name": [
+        {
+          "lang": "main",
+          "text": "Cereali Spec. k. cio / Fon. gr290"
+        },
+        {
+          "lang": "it",
+          "text": "Cereali Spec. k. cio / Fon. gr290"
+        }
+      ],
+      "brands": "Special K",
+      "nutriscore_grade": "d",
+      "nutriments": [
+        {
+          "name": "energy-kj",
+          "value": null,
+          "100g": 1790.0999755859375,
+          "serving": null,
+          "unit": "kJ",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "fat",
+          "value": null,
+          "100g": 6.099999904632568,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "salt",
+          "value": null,
+          "100g": 0.800000011920929,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "energy-kcal",
+          "value": null,
+          "100g": 423.3333435058594,
+          "serving": null,
+          "unit": "kcal",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "sugars",
+          "value": null,
+          "100g": 17.0,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        },
+        {
+          "name": "proteins",
+          "value": null,
+          "100g": 8.199999809265137,
+          "serving": null,
+          "unit": "g",
+          "prepared_value": null,
+          "prepared_100g": null,
+          "prepared_serving": null,
+          "prepared_unit": null
+        }
+      ],
+      "allergens_tags": [
+        "en:gluten",
+        "en:milk",
+        "en:soybeans"
+      ],
+      "traces_tags": [],
+      "ingredients_text": [
+        {
+          "lang": "main",
+          "text": "Riso (39%), frumento integrale (31%), cioccolato (16%) [zuchero, pasta di cacao, grassi del latte, burro di cacao, emulsionante (lecitina di soia)], zucchero, orzo (4%), farina di malto d'orzo (3%), aroma di malto d'orzo, sale, vitamine (niacina, B2, B1, B6, acido folico, D, B12) e minerali (ferro e zinco)."
+        },
+        {
+          "lang": "it",
+          "text": "Riso (39%), frumento integrale (31%), cioccolato (16%) [zuchero, pasta di cacao, grassi del latte, burro di cacao, emulsionante (<span class=\"allergen\">lecitina di soia</span>)], zucchero, <span class=\"allergen\">orzo</span> (4%), farina di malto d'orzo (3%), aroma di malto d'orzo, sale, vitamine (niacina, B2, B1, B6, acido folico, D, B12) e minerali (ferro e zinco)."
+        },
+        {
+          "lang": "it",
+          "text": "Riso (39%), frumento integrale (31%), cioccolato (16%) [zuchero, pasta di cacao, grassi del latte, burro di cacao, emulsionante (lecitina di soia)], zucchero, orzo (4%), farina di malto d'orzo (3%), aroma di malto d'orzo, sale, vitamine (niacina, B2, B1, B6, acido folico, D, B12) e minerali (ferro e zinco)."
+        }
+      ],
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:chocolate-cereals",
+        "en:extruded-cereals",
+        "en:cereal-flakes-with-chocolate"
+      ],
+      "countries_tags": [
+        "en:france",
+        "en:greece",
+        "en:italy",
+        "en:spain",
+        "en:switzerland"
+      ],
+      "last_modified_t": 1793196018
+    }
+  ]
+}

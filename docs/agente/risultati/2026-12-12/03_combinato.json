@@ -1,0 +1,44 @@
+{
+  "caso": "03_combinato",
+  "chat_id": 13,
+  "turni": [
+    {
+      "domanda": "Sono allergico alla frutta a guscio: i Baiocchi vanno bene? E quanti zuccheri al giorno consigliano le linee guida?",
+      "inizio": "2026-12-12T14:01:32+01:00",
+      "http": 504,
+      "durata_s": 600.0,
+      "chiamate_modello_log": 4,
+      "avvisi_log_agente": [],
+      "risposta_api": {
+        "errore": "La risposta sta richiedendo troppo tempo: riprovare, magari con una domanda più semplice."
+      }
+    }
+  ],
+  "rilettura": {
+    "http": 200,
+    "chat": {
+      "id": 13,
+      "titolo": "Sono allergico alla frutta a guscio: i Baiocchi va…",
+      "creata": "2026-12-12T13:01:32.241398Z",
+      "in_corso": false,
+      "messaggi": [
+        {
+          "ruolo": "utente",
+          "testo": "Sono allergico alla frutta a guscio: i Baiocchi vanno bene? E quanti zuccheri al giorno consigliano le linee guida?",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-12T13:01:32.270383Z"
+        },
+        {
+          "ruolo": "errore",
+          "testo": "La risposta sta richiedendo troppo tempo: riprovare, magari con una domanda più semplice.",
+          "fonti": [],
+          "strumenti": [],
+          "limite_raggiunto": false,
+          "data": "2026-12-12T13:11:32.261497Z"
+        }
+      ]
+    }
+  }
+}

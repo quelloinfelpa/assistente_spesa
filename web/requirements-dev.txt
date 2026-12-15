@@ -1,0 +1,6 @@
+# Ambiente dei test: le librerie dei tre servizi più quelle che servono solo per provare.
+-r agente_finto/requirements.txt
+-r backend/requirements.txt
+-r frontend/requirements.txt
+pytest==9.1.1
+PyYAML==6.0.3

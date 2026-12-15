@@ -1,0 +1,7 @@
+# Contesto di costruzione comune ai due Dockerfile di web/: nell'immagine solo il codice.
+.env
+.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/node_modules/
+tests/

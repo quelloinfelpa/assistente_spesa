@@ -1,2 +1,4 @@
 CLAUDE.local.md
 .claude/settings.local.json
+# Configurazione locale di docker compose (si parte da .env.example)
+.env

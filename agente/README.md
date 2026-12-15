@@ -45,7 +45,7 @@ Server MCP non disponibile all'inizio del turno: i suoi strumenti mancano, e il 
 
 | | |
 |---|---|
-| Indirizzo nel container | `http://agente:8000` (`POST /messaggio`, `GET /salute`) |
+| Indirizzo nel container | `http://agente:8000` (`POST /messaggio`, `POST /messaggio/flusso`, `GET /salute`) |
 | Volumi | nessuno: l'agente non conserva stato tra le richieste |
 
 Variabili d'ambiente:
@@ -63,7 +63,7 @@ Variabili d'ambiente:
 | `SOGLIA_RIASSUNTO` | `8` | oltre questo numero di messaggi nella cronologia i più vecchi vengono riassunti; i casi di prova stanno sotto |
 | `MESSAGGI_RECENTI` | `4` | messaggi che restano parola per parola quando si riassume (gli ultimi due scambi) |
 | `TEMPO_MASSIMO` | `600` | secondi per l'intero turno. Misure del 5/12 in Compose con `google/gemma-4-e4b` su CPU, catalogo e indice veri: con i passaggi veri nel contesto una chiamata al modello costa circa 30-95 s, il caso combinato 466 s con 5 chiamate e, dopo le correzioni dei casi, 547 s. Con 480 s (il valore precedente) il combinato scadrebbe; con 600 s passa, ma con soli 53 s di margine: un rimando del revisore (una risposta e una revisione, circa 350 s con quel contesto) lo farebbe ancora scadere. È un limite noto (`docs/agente/appunti-presentazione.md`), da rivalutare con un modello più veloce o una GPU. Dall'interfaccia, l'11 e il 12/12, il combinato è scaduto a 600 s: gran parte del tempo è il ragionamento (thinking) di Gemma, attivo in ogni chiamata e lasciato acceso per non cambiare i casi già provati (`docs/agente/prove-sistema-completo.md`, caso 3). **Il timeout dell'interfaccia verso `POST /messaggio` deve essere più lungo: almeno 660 s**, così arriva il 504 leggibile dell'agente invece di scadere prima |
-| `AGENTE_FINTO` | `0` | con `1` `POST /messaggio` usa le risposte fisse (vedi sotto), senza LM Studio né server MCP |
+| `AGENTE_FINTO` | `0` | con `1` `POST /messaggio` e `POST /messaggio/flusso` usano le risposte fisse (vedi sotto), senza LM Studio né server MCP |
 
 ## Risposte fisse per provare l'interfaccia (`AGENTE_FINTO=1`)
 
@@ -81,6 +81,17 @@ Con `AGENTE_FINTO=1` l'agente non chiama il modello né i server MCP: chi svilup
 | `#citazione-scartata` | 200 con `citazioni_scartate: [4]` |
 
 Una richiesta malformata (messaggio vuoto, ruolo sconosciuto, campo mancante) restituisce già il 422 `richiesta_non_valida` definitivo.
+
+`POST /messaggio/flusso` usa le stesse parole chiave: invia i passi `avvio`, `lettura`, `ragionamento`, uno `strumento` per ogni chiamata della risposta fissa e `revisione`, a un secondo l'uno dall'altro (`RITARDO_PASSI_FINTI`), poi la stessa risposta. Con `#errore-modello`, `#tempo-scaduto` e `#errore-interno` il flusso è la sola riga `errore`.
+
+## Passi durante l'elaborazione (`POST /messaggio/flusso`)
+
+Un turno può durare minuti: `POST /messaggio/flusso` (decisione [0015](../docs/decisioni/0015-avanzamento-agente-a-passi.md), formato nel contratto [`messaggi.md`](../docs/contratti/messaggi.md)) invia in NDJSON una riga per ogni passo ("Cerco il prodotto «nutella»", "Controllo la risposta"…) e per ultima la stessa risposta di `POST /messaggio`, oppure una riga `errore`.
+
+- Il servizio esegue il grafo con `astream` invece di `ainvoke`: a ogni nodo finito [`passi.py`](src/agente/passi.py) traduce "nodo + stato" in passi. I testi sono costanti nel codice: il modello non scrive nessun passo, quindi un passo non può contenere informazioni inventate. Il ramo strumenti/limite si decide con la stessa funzione del grafo (`instrada_dopo_agente`), così passo e percorso reale coincidono.
+- NDJSON e non Server-Sent Events: SSE è pensato per il browser, che qui non legge l'agente direttamente. Chi legge è il back-end di `web/`, che con `httpx` (già usato per `POST /messaggio`) prende una riga JSON alla volta; la riga finale porta lo stesso oggetto di `POST /messaggio`.
+- Il tempo massimo si controlla attorno a ogni attesa del grafo, mai mentre il flusso aspetta chi legge; se il client chiude la connessione, il generatore viene chiuso e il grafo si ferma.
+- Il testo della risposta non arriva parola per parola: il revisore può farlo riscrivere e le citazioni si verificano solo alla fine.
 
 ## Scelte
 
@@ -118,14 +129,19 @@ Prova rapida con `curl` (API avviata):
 curl -s http://localhost:8000/salute
 curl -s -X POST http://localhost:8000/messaggio -H "Content-Type: application/json" \
   -d '{"messaggio": "Questi biscotti contengono latte?", "cronologia": []}'
+curl -N -X POST http://localhost:8000/messaggio/flusso -H "Content-Type: application/json" \
+  -d '{"messaggio": "Questi biscotti contengono latte?", "cronologia": []}'
 ```
+
+Con `-N` `curl` mostra ogni riga appena arriva.
 
 ## Struttura
 
 | File | Contenuto |
 |---|---|
 | `src/agente/app.py` | endpoint FastAPI, creazione del modello (`ChatOpenAI` verso LM Studio) e del caricatore degli strumenti, conversione degli errori nel formato del contratto, avvio |
-| `src/agente/servizio.py` | un turno: strumenti, grafo con tempo massimo, costruzione della risposta |
+| `src/agente/servizio.py` | un turno: strumenti, grafo con tempo massimo, costruzione della risposta; `esegui_turno` produce anche i passi |
+| `src/agente/passi.py` | testi dei passi del turno per `POST /messaggio/flusso` |
 | `src/agente/grafo.py`, `nodi.py`, `stato.py` | grafo LangGraph, nodi e instradamento, stato del turno |
 | `src/agente/prompt/*.md` | prompt di sistema dei nodi (`agente.md` contiene le regole dell'assistente; `non_disponibile_<server>.md` sono gli avvisi aggiunti quando un server MCP non risponde) |
 | `src/agente/strumenti.py` | client MCP (elenco e chiamate) e involucro che registra la traccia |
@@ -134,5 +150,5 @@ curl -s -X POST http://localhost:8000/messaggio -H "Content-Type: application/js
 | `src/agente/errori.py` | errori previsti dal contratto (503, 504) e messaggio di errore interno |
 | `src/agente/salute.py` | controlli di LM Studio e dei server MCP per `/salute` |
 | `src/agente/config.py` | lettura delle variabili d'ambiente |
-| `src/agente/risposte_fisse.py` | risposte fisse e parole chiave dei casi di prova (`AGENTE_FINTO=1`) |
-| `tests/` | grafo (`test_grafo.py`), servizio (`test_servizio.py`), client MCP (`test_client_mcp.py`), API con il grafo (`test_api_grafo.py`), contratto con le risposte fisse (`test_messaggio.py`), `/salute`, configurazione, fonti, involucro; `finti.py` è il modello finto con risposte preparate |
+| `src/agente/risposte_fisse.py` | risposte fisse, passi finti e parole chiave dei casi di prova (`AGENTE_FINTO=1`) |
+| `tests/` | grafo (`test_grafo.py`), servizio (`test_servizio.py`), client MCP (`test_client_mcp.py`), API con il grafo (`test_api_grafo.py`), contratto con le risposte fisse (`test_messaggio.py`), passi (`test_passi.py`) e flusso NDJSON (`test_flusso.py`), `/salute`, configurazione, fonti, involucro; `finti.py` è il modello finto con risposte preparate |

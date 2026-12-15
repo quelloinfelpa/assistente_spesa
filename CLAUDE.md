@@ -73,7 +73,7 @@ Flusso: interfaccia web → agente (ciclo modello/strumenti con numero massimo d
 ### Stack e indirizzi
 
 - `agente/` e `mcp_prodotti/`: Python 3.14, uv (`pyproject.toml` + `uv.lock` per componente), pytest (decisione 0010).
-- `agente`: API FastAPI sulla porta **8000** (`POST /messaggio`, `GET /salute`, decisione 0011); LangGraph per il grafo, `langchain-openai` verso LM Studio, client MCP scritto con l'SDK `mcp` 2.x (0014, sostituisce `langchain-mcp-adapters` della 0010). Variabili: `LMSTUDIO_URL`, `MODELLO`, `MCP_PRODOTTI_URL`, `MCP_LINEE_GUIDA_URL` (dettagli nel README di `agente/`).
+- `agente`: API FastAPI sulla porta **8000** (`POST /messaggio`, `GET /salute`, decisione 0011; `POST /messaggio/flusso` con i passi del turno in NDJSON, decisione 0015); LangGraph per il grafo, `langchain-openai` verso LM Studio, client MCP scritto con l'SDK `mcp` 2.x (0014, sostituisce `langchain-mcp-adapters` della 0010). Variabili: `LMSTUDIO_URL`, `MODELLO`, `MCP_PRODOTTI_URL`, `MCP_LINEE_GUIDA_URL` (dettagli nel README di `agente/`).
 - Server MCP in streamable HTTP su `/mcp`: `mcp_prodotti` sulla porta **8001** (SDK ufficiale `mcp`, 0010), `mcp_linee_guida` sulla porta **8002** (0012).
 - `web/`: Python 3.13 con `requirements.txt` (la 0010 riguarda solo agente e `mcp_prodotti`), FastAPI, PostgreSQL 17. Pagina (`frontend`) sulla porta **8080**, API delle conversazioni (`backend`) sulla **8081**, `db` senza porte sul PC. `AGENTE_TIMEOUT` 660 s, almeno `TEMPO_MASSIMO` + 60 (`messaggi.md`, "Tempi"). Specifica e scelte in `docs/web/`.
 

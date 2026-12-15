@@ -77,11 +77,11 @@ Regole:
 
 ## 5. Come si ricavano i passi
 
-`servizio.py` esegue il grafo con `grafo.astream(ingresso, stream_mode="updates", ...)` invece di `ainvoke`: LangGraph produce, alla fine di ogni nodo, il nome del nodo e l'aggiornamento di stato che ha prodotto. Il servizio tiene lo stato accumulato (per ricavare il testo finale come oggi) e, per ogni aggiornamento, chiede a `passi.py` i passi da annunciare in base al nodo appena finito e al suo aggiornamento (tabella del punto 4).
+`servizio.py` esegue il grafo con `grafo.astream(ingresso, stream_mode=["updates", "values"], ...)` invece di `ainvoke`: alla fine di ogni nodo LangGraph produce prima l'evento `updates` (il nome del nodo appena finito) e poi `values` (lo stato completo dopo quel nodo). Il servizio tiene l'ultimo stato (per ricavare il testo finale come oggi) e, a ogni `values`, chiede a `passi.py` i passi da annunciare in base al nodo appena finito e allo stato (tabella del punto 4).
 
 Struttura:
 
-- `passi.py`: dataclass `Passo(fase, testo)` e funzioni pure `passi_dopo(nodo, aggiornamento, stato, impostazioni) -> list[Passo]` e `testo_strumento(nome, argomenti) -> str`. Nessun I/O, testabili da sole.
+- `passi.py`: dataclass `Passo(fase, testo)` e funzioni pure `passi_dopo(nodo, stato, impostazioni) -> list[Passo]` e `testo_strumento(nome, argomenti) -> str`. Nessun I/O, testabili da sole.
 - `servizio.py`: `esegui_turno(richiesta, ...)` diventa un generatore asincrono che produce `Passo` e, per ultimo, la `Risposta`; contiene tutta la logica attuale (registro, caricamento degli strumenti, tempo massimo, citazioni, aggiunte finali). `rispondi(...)` resta con la firma di oggi: consuma il generatore e restituisce la `Risposta`. I test attuali di `rispondi` valgono senza modifiche.
 - `app.py`: `POST /messaggio/flusso` restituisce uno `StreamingResponse` che trasforma gli elementi del generatore in righe NDJSON e le eccezioni `ErroreAgente` (e quelle impreviste) nella riga `errore`.
 

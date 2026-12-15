@@ -189,3 +189,13 @@ def test_fuoco_visibile_e_movimento_ridotto():
     assert ":focus-visible" in css
     assert "prefers-reduced-motion" in css
     assert not re.search(r"outline:\s*(none|0)\b", css)
+
+
+def test_i_puntini_dell_attesa_saltellano():
+    # Durante l'attesa i tre puntini si muovono (salgono e scendono uno dopo l'altro), non solo sfumano;
+    # con il movimento ridotto chiesto dal sistema restano fermi.
+    css = leggi("stile.css")
+    fotogrammi = re.search(r"@keyframes puntino\s*\{(.*?)\}\s*\n", css, re.S).group(1)
+    assert "translateY(-" in fotogrammi
+    ridotto = css[css.index("prefers-reduced-motion"):]
+    assert re.search(r"\.puntini i\s*\{[^}]*animation:\s*none", ridotto)
